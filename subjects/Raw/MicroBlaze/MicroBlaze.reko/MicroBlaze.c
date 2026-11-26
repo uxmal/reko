@@ -866,10 +866,10 @@ l00001EBC:
 				{
 					Eq_n r26_n;
 					r26_n.u2 = r5.u3[2];
-					Eq_n v23_n;
-					v23_n.u0 = r5.u3->t0054.u2->t0000.u0;
-					r26_n.u2->t0000.u0 = (byte) v23_n;
-					r3_n = (word32) v23_n;
+					Eq_n v85_n;
+					v85_n.u0 = r5.u3->t0054.u2->t0000.u0;
+					r26_n.u2->t0000.u0 = (byte) v85_n;
+					r3_n = (word32) v85_n;
 					r22_n.u2 = r5.u3->t0058.u2;
 				}
 				int32 r21_n = 0x00;
@@ -3229,18 +3229,18 @@ l0000937C:
 						r3_n.u2 = r19_n.u2[20];
 						Eq_n r4_n;
 						r4_n.u2 = r19_n.u2[8];
-						Eq_n v105_n;
-						v105_n.u2 = r19_n.u3->t001C.u2[4];
+						Eq_n v489_n;
+						v489_n.u2 = r19_n.u3->t001C.u2[4];
 						r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-						*(r3_n + r4_n) = (word32) (byte) v105_n;
+						*(r3_n + r4_n) = (word32) (byte) v489_n;
 						Eq_n r3_n;
 						r3_n.u2 = r19_n.u2[20];
 						Eq_n r4_n;
 						r4_n.u2 = r19_n.u2[8];
-						Eq_n v107_n;
-						v107_n.u2 = r19_n.u3->t001C.u2[4];
+						Eq_n v491_n;
+						v491_n.u2 = r19_n.u3->t001C.u2[4];
 						r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-						*(r3_n + r4_n) = (word32) v107_n;
+						*(r3_n + r4_n) = (word32) v491_n;
 						Eq_n r3_n;
 						r3_n.u2 = r19_n.u3->t0084.u2;
 						word32 r6_n;
@@ -3771,13 +3771,13 @@ l0000AB14:
 l0000A7D0:
 														r4_n.u2 = r19_n.u3[362];
 l0000A7D4:
-														Eq_n v63_n;
-														v63_n.u2 = r5_n.u2[r7_n];
+														Eq_n v284_n;
+														v284_n.u2 = r5_n.u2[r7_n];
 														byte (* r6_n)[] = r19_n.u3->ptr1698;
 														r19_n.u3->ptr16A4[r4_n] = (word16) r0;
 														r19_n.u3[362] = (struct Eq_n) (r4_n.u2 + 1);
-														*(r4_n + r6_n) = (word32) v63_n;
-														struct Eq_n * r3_n = (struct Eq_n *) (r19_n.u2 + (word32) v63_n * 0x04);
+														*(r4_n + r6_n) = (word32) v284_n;
+														struct Eq_n * r3_n = (struct Eq_n *) (r19_n.u2 + (word32) v284_n * 0x04);
 														++r3_n->w0094;
 														ui32 r3_n = r19_n.u3->dw169C + ~0x00 ^ (r19_n.u3)[362];
 														Eq_n r6_n;
@@ -4085,19 +4085,19 @@ l000094DC:
 																	r4_n.u2 = r19_n.u2[8];
 																	r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
 																	*(r3_n + r4_n) = (word32) (byte) (r5_n >> 16);
-																	word16 v31_n = r21_n->w0032;
+																	word16 v133_n = r21_n->w0032;
 																	Eq_n r3_n;
 																	r3_n.u2 = r19_n.u2[20];
 																	Eq_n r5_n;
 																	r5_n.u2 = r19_n.u2[8];
 																	r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																	*(r3_n + r5_n) = (word32) (byte) ((word32) v31_n >> 8);
+																	*(r3_n + r5_n) = (word32) (byte) ((word32) v133_n >> 8);
 																	Eq_n r3_n;
 																	r3_n.u2 = r19_n.u2[20];
 																	Eq_n r5_n;
 																	r5_n.u2 = r19_n.u2[8];
 																	r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																	*(r3_n + r5_n) = (word32) (byte) v31_n;
+																	*(r3_n + r5_n) = (word32) (byte) v133_n;
 																}
 																else
 																{
@@ -4114,20 +4114,20 @@ l000094DC:
 																	*(r3_n + r4_n) = (word32) (byte) (r6_n >> 8);
 																	Eq_n r3_n;
 																	r3_n.u2 = r19_n.u2[20];
-																	Eq_n v43_n;
-																	v43_n.u1 = r21_n->t0030.u1;
+																	Eq_n v217_n;
+																	v217_n.u1 = r21_n->t0030.u1;
 																	Eq_n r4_n;
 																	r4_n.u2 = r19_n.u2[8];
 																	r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																	*(r3_n + r4_n) = (word32) (byte) v43_n;
+																	*(r3_n + r4_n) = (word32) (byte) v217_n;
 																	Eq_n r3_n;
 																	r3_n.u2 = r19_n.u2[20];
-																	Eq_n v45_n;
-																	v45_n.u0 = r21_n->t0030.u0;
+																	Eq_n v219_n;
+																	v219_n.u0 = r21_n->t0030.u0;
 																	Eq_n r4_n;
 																	r4_n.u2 = r19_n.u2[8];
 																	r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																	*(r3_n + r4_n) = (word32) v45_n;
+																	*(r3_n + r4_n) = (word32) v219_n;
 																	Eq_n r3_n;
 																	r3_n.u2 = r19_n.u2[20];
 																	Eq_n r5_n;
@@ -4146,20 +4146,20 @@ l000094DC:
 																	*(r3_n + r4_n) = (word32) (byte) (r6_n >> 8);
 																	Eq_n r3_n;
 																	r3_n.u2 = r19_n.u2[20];
-																	Eq_n v49_n;
-																	v49_n.u2 = r21_n->t0008.u2;
+																	Eq_n v231_n;
+																	v231_n.u2 = r21_n->t0008.u2;
 																	Eq_n r4_n;
 																	r4_n.u2 = r19_n.u2[8];
 																	r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																	*(r3_n + r4_n) = (word32) (byte) v49_n;
-																	Eq_n v51_n;
-																	v51_n.u1 = r21_n->t0008.u1;
+																	*(r3_n + r4_n) = (word32) (byte) v231_n;
+																	Eq_n v233_n;
+																	v233_n.u1 = r21_n->t0008.u1;
 																	Eq_n r3_n;
 																	r3_n.u2 = r19_n.u2[20];
 																	Eq_n r4_n;
 																	r4_n.u2 = r19_n.u2[8];
 																	r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																	*(r3_n + r4_n) = (word32) v51_n;
+																	*(r3_n + r4_n) = (word32) v233_n;
 																}
 																Eq_n r23_n;
 																r23_n.u2 = r21_n->t001C.u2;
@@ -4214,12 +4214,12 @@ l000094DC:
 											Eq_n r4_n;
 											r4_n.u2 = r19_n.u3[362];
 											r19_n.u3[6] = (struct Eq_n) r0;
-											byte v86_n = (byte) r3_n.u2[r5_n];
+											byte v431_n = (byte) r3_n.u2[r5_n];
 											byte (* r6_n)[] = r19_n.u3->ptr1698;
 											r19_n.u3->ptr16A4[r4_n] = (word16) r0;
 											r19_n.u3[362] = (struct Eq_n) (r4_n.u2 + 1);
-											*(r4_n + r6_n) = (word32) v86_n;
-											struct Eq_n * r3_n = (struct Eq_n *) (r19_n.u2 + (word32) v86_n * 0x04);
+											*(r4_n + r6_n) = (word32) v431_n;
+											struct Eq_n * r3_n = (struct Eq_n *) (r19_n.u2 + (word32) v431_n * 0x04);
 											++r3_n->w0094;
 											Eq_n r22_n;
 											r22_n.u2 = r19_n.u3->t0074.u2;
@@ -4319,7 +4319,7 @@ l0000A130:
 						r6_n.u2 = r19_n.u2[20];
 						Eq_n r7_n = r6_n;
 						Eq_n r4_n;
-						Eq_n v54_n;
+						Eq_n v267_n;
 						while (true)
 						{
 							if ((r19_n.u2[0x0C] ^ r7_n) == 0x00)
@@ -4374,15 +4374,15 @@ l0000A130:
 							r5_n.u2 = r4_n.u3->t001C.u2;
 							r4_n.u2 = r19_n.u2[8];
 							r19_n.u3[2] = (struct Eq_n) (r3_n.u2 + 1);
-							v54_n.u2 = *(r3_n + r5_n);
+							v267_n.u2 = *(r3_n + r5_n);
 							r19_n.u2[20] = (struct Eq_n) (r7_n.u2 + 1);
-							if (v54_n == 0x00)
+							if (v267_n == 0x00)
 								break;
-							*(r7_n + r4_n) = (word32) v54_n;
+							*(r7_n + r4_n) = (word32) v267_n;
 							r7_n.u2 = r19_n.u2[20];
 							r4_n.u2 = r19_n.u3->t001C.u2;
 						}
-						*(r7_n + r4_n) = (word32) v54_n;
+						*(r7_n + r4_n) = (word32) v267_n;
 						r4_n.u2 = r19_n.u3->t001C.u2;
 						if (r4_n.u3->t002C.u2 != 0x00)
 						{
@@ -4420,17 +4420,17 @@ l0000A2B0:
 						Eq_n r4_n;
 						r4_n.u2 = r19_n.u2[8];
 						r19_n.u3[2] = (struct Eq_n) (r3_n.u2 + 1);
-						Eq_n v59_n;
-						v59_n.u2 = *(r3_n + r5_n);
+						Eq_n v280_n;
+						v280_n.u2 = *(r3_n + r5_n);
 						r19_n.u2[20] = (struct Eq_n) (r7_n.u2 + 1);
-						if (v59_n != 0x00)
+						if (v280_n != 0x00)
 						{
-							*(r7_n + r4_n) = (word32) v59_n;
+							*(r7_n + r4_n) = (word32) v280_n;
 							r7_n.u2 = r19_n.u2[20];
 							r4_n.u2 = r19_n.u3->t001C.u2;
 							goto l0000A2E0;
 						}
-						*(r7_n + r4_n) = (word32) v59_n;
+						*(r7_n + r4_n) = (word32) v280_n;
 						r3_n.u2 = r19_n.u3->t001C.u2[44];
 						if (r3_n == 0x00)
 							goto l0000A528;
@@ -4668,19 +4668,19 @@ l00009188:
 						r5_n.u2 = r19_n.u2[8];
 						r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
 						*(r3_n + r5_n) = (word32) (byte) (r4_n >> 16);
-						word16 v38_n = r5->w0032;
+						word16 v196_n = r5->w0032;
 						Eq_n r3_n;
 						r3_n.u2 = r19_n.u2[20];
 						Eq_n r5_n;
 						r5_n.u2 = r19_n.u2[8];
 						r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-						*(r3_n + r5_n) = (word32) (byte) ((word32) v38_n >> 8);
+						*(r3_n + r5_n) = (word32) (byte) ((word32) v196_n >> 8);
 						Eq_n r3_n;
 						r3_n.u2 = r19_n.u2[20];
 						Eq_n r5_n;
 						r5_n.u2 = r19_n.u2[8];
 						r19_n.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-						*(r3_n + r5_n) = (word32) (byte) v38_n;
+						*(r3_n + r5_n) = (word32) (byte) v196_n;
 					}
 					Eq_n r3_n = fn00015318(0x00, 0x00, 0x00);
 					Eq_n r25_n;
@@ -5914,9 +5914,9 @@ l00010C58:
 																ui32 r11_n = (word32) *(r11_n + r6);
 																if (r11_n == 0x00)
 																	break;
-																word16 v96_n = fp->aFF70[r11_n].w0000;
-																r10[(word32) v96_n] = (struct Eq_n) (word16) r3_n;
-																fp->aFF70[r11_n].w0000 = v96_n + 0x01;
+																word16 v127_n = fp->aFF70[r11_n].w0000;
+																r10[(word32) v127_n] = (struct Eq_n) (word16) r3_n;
+																fp->aFF70[r11_n].w0000 = v127_n + 0x01;
 																++r3_n;
 																if ((r7 ^ r3_n) == 0x00)
 																	goto l00010EEC;
@@ -6787,17 +6787,17 @@ l000118F0:
 			}
 			else
 				r4_n = r28_n;
-			int16 v63_n = (int16) (r7_n | r4_n);
-			r7_n = (int32) v63_n;
+			int16 v90_n = (int16) (r7_n | r4_n);
+			r7_n = (int32) v90_n;
 			if (0x10 - r29_n < r9_n)
 			{
 				Eq_n r4_n;
 				r4_n.u2 = r5.u2[20];
 				Eq_n r9_n;
 				r9_n.u2 = r5.u2[8];
-				r5.u3->w16B8 = v63_n;
+				r5.u3->w16B8 = v90_n;
 				r5.u2[20] = (struct Eq_n) (r4_n.u2 + 1);
-				*(r4_n + r9_n) = (word32) (byte) v63_n;
+				*(r4_n + r9_n) = (word32) (byte) v90_n;
 				Eq_n r4_n;
 				r4_n.u2 = r5.u2[20];
 				uint32 r30_n = (word32) r5.u3->w16B8;
@@ -6833,7 +6833,7 @@ l000118F0:
 			else
 			{
 				r9_n.u2 += r29_n;
-				r5.u3->w16B8 = v63_n;
+				r5.u3->w16B8 = v90_n;
 				r5.u3->t16BC.u2 = (struct Eq_n *) r9_n;
 				r4_n = r3_n;
 			}
@@ -6856,8 +6856,8 @@ l000118F0:
 		}
 		else
 			r28_n = r29_n;
-		int16 v102_n = (int16) (r7_n | r28_n);
-		ui32 r28_n = (int32) v102_n & 0xFFFF;
+		int16 v165_n = (int16) (r7_n | r28_n);
+		ui32 r28_n = (int32) v165_n & 0xFFFF;
 		Eq_n r3_n;
 		if (0x10 - r3_n < r9_n)
 		{
@@ -6865,9 +6865,9 @@ l000118F0:
 			r9_n.u2 = r5.u2[20];
 			Eq_n r30_n;
 			r30_n.u2 = r5.u2[8];
-			r5.u3->w16B8 = v102_n;
+			r5.u3->w16B8 = v165_n;
 			r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-			*(r9_n + r30_n) = (word32) (byte) v102_n;
+			*(r9_n + r30_n) = (word32) (byte) v165_n;
 			Eq_n r7_n;
 			r7_n.u2 = r5.u2[20];
 			uint32 r30_n = (word32) r5.u3->w16B8;
@@ -6901,7 +6901,7 @@ l000118F0:
 		}
 		else
 		{
-			r5.u3->w16B8 = v102_n;
+			r5.u3->w16B8 = v165_n;
 			r3_n.u2 = r9_n.u2 + r3_n;
 			r5.u3->t16BC.u2 = (struct Eq_n *) r3_n;
 		}
@@ -6929,10 +6929,10 @@ l000118F0:
 				r7_n = r4_n & 0xFFFF;
 			Eq_n r29_n;
 			r29_n.u2 = r5.u2[8];
-			int16 v109_n = (int16) (r28_n | r7_n);
-			r5.u3->w16B8 = v109_n;
+			int16 v181_n = (int16) (r28_n | r7_n);
+			r5.u3->w16B8 = v181_n;
 			r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-			*(r9_n + r29_n) = (word32) (byte) v109_n;
+			*(r9_n + r29_n) = (word32) (byte) v181_n;
 			Eq_n r3_n;
 			r3_n.u2 = r5.u2[20];
 			uint32 r28_n = (word32) r5.u3->w16B8;
@@ -7039,21 +7039,21 @@ l00011AA4:
 		}
 		else
 			r30_n = r29_n;
-		int16 v72_n = (int16) (r7_n | r30_n);
+		int16 v108_n = (int16) (r7_n | r30_n);
 		Eq_n r9_n;
 		int32 r30_n;
 		int32 r30_n;
 		if (0x10 - r28_n >= r9_n)
 		{
 			r9_n.u2 = r9_n.u2 + r28_n;
-			r5.u3->w16B8 = v72_n;
+			r5.u3->w16B8 = v108_n;
 			r5.u3->t16BC.u2 = (struct Eq_n *) r9_n;
 			if (r9_n > 0x0D)
 			{
-				r30_n = (int32) v72_n;
+				r30_n = (int32) v108_n;
 				goto l00011E24;
 			}
-			r30_n = (int32) v72_n;
+			r30_n = (int32) v108_n;
 		}
 		else
 		{
@@ -7061,9 +7061,9 @@ l00011AA4:
 			r9_n.u2 = r5.u2[20];
 			Eq_n r31_n;
 			r31_n.u2 = r5.u2[8];
-			r5.u3->w16B8 = v72_n;
+			r5.u3->w16B8 = v108_n;
 			r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-			*(r9_n + r31_n) = (word32) (byte) v72_n;
+			*(r9_n + r31_n) = (word32) (byte) v108_n;
 			Eq_n r7_n;
 			r7_n.u2 = r5.u2[20];
 			uint32 r31_n = (word32) r5.u3->w16B8;
@@ -7119,10 +7119,10 @@ l00011E24:
 				}
 				else
 					r4_n = r3_n & 0xFFFF;
-				int16 v75_n = (int16) (r30_n | r4_n);
-				r5.u3->w16B8 = v75_n;
+				int16 v111_n = (int16) (r30_n | r4_n);
+				r5.u3->w16B8 = v111_n;
 				r5.u2[20] = (struct Eq_n) (r7_n.u2 + 1);
-				*(r7_n + r28_n) = (word32) (byte) v75_n;
+				*(r7_n + r28_n) = (word32) (byte) v111_n;
 				Eq_n r4_n;
 				r4_n.u2 = r5.u2[20];
 				uint32 r28_n = (word32) r5.u3->w16B8;
@@ -7194,21 +7194,21 @@ l00011E24:
 	}
 	else
 		r30_n = r29_n;
-	int16 v91_n = (int16) (r7_n | r30_n);
+	int16 v145_n = (int16) (r7_n | r30_n);
 	Eq_n r9_n;
 	int32 r30_n;
 	int32 r30_n;
 	if (0x10 - r28_n >= r9_n)
 	{
 		r9_n.u2 = r9_n.u2 + r28_n;
-		r5.u3->w16B8 = v91_n;
+		r5.u3->w16B8 = v145_n;
 		r5.u3->t16BC.u2 = (struct Eq_n *) r9_n;
 		if (r9_n > 0x09)
 		{
-			r30_n = (int32) v91_n;
+			r30_n = (int32) v145_n;
 			goto l00011FE0;
 		}
-		r30_n = (int32) v91_n;
+		r30_n = (int32) v145_n;
 	}
 	else
 	{
@@ -7216,9 +7216,9 @@ l00011E24:
 		r9_n.u2 = r5.u2[20];
 		Eq_n r31_n;
 		r31_n.u2 = r5.u2[8];
-		r5.u3->w16B8 = v91_n;
+		r5.u3->w16B8 = v145_n;
 		r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-		*(r9_n + r31_n) = (word32) (byte) v91_n;
+		*(r9_n + r31_n) = (word32) (byte) v145_n;
 		Eq_n r7_n;
 		r7_n.u2 = r5.u2[20];
 		uint32 r31_n = (word32) r5.u3->w16B8;
@@ -7274,10 +7274,10 @@ l00011FE0:
 			}
 			else
 				r4_n = r3_n & 0xFFFF;
-			int16 v94_n = (int16) (r30_n | r4_n);
-			r5.u3->w16B8 = v94_n;
+			int16 v148_n = (int16) (r30_n | r4_n);
+			r5.u3->w16B8 = v148_n;
 			r5.u2[20] = (struct Eq_n) (r7_n.u2 + 1);
-			*(r7_n + r28_n) = (word32) (byte) v94_n;
+			*(r7_n + r28_n) = (word32) (byte) v148_n;
 			Eq_n r4_n;
 			r4_n.u2 = r5.u2[20];
 			uint32 r28_n = (word32) r5.u3->w16B8;
@@ -7452,17 +7452,17 @@ l000124AC:
 			}
 			else
 				r9_n = r3_n & 0xFFFF;
-			int16 v42_n = (int16) (r4_n | r9_n);
-			r4_n = (int32) v42_n;
+			int16 v51_n = (int16) (r4_n | r9_n);
+			r4_n = (int32) v51_n;
 			if (0x10 - r8_n < r22_n)
 			{
 				Eq_n r9_n;
 				r9_n.u2 = r5.u2[20];
 				Eq_n r22_n;
 				r22_n.u2 = r5.u2[8];
-				r5.u3->w16B8 = v42_n;
+				r5.u3->w16B8 = v51_n;
 				r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-				*(r9_n + r22_n) = (word32) (byte) v42_n;
+				*(r9_n + r22_n) = (word32) (byte) v51_n;
 				Eq_n r4_n;
 				r4_n.u2 = r5.u2[20];
 				uint32 r22_n = (word32) r5.u3->w16B8;
@@ -7497,7 +7497,7 @@ l000124AC:
 			else
 			{
 				r22_n.u2 += r8_n;
-				r5.u3->w16B8 = v42_n;
+				r5.u3->w16B8 = v51_n;
 				r5.u3->t16BC.u2 = (struct Eq_n *) r22_n;
 			}
 		}
@@ -7527,17 +7527,17 @@ l000124AC:
 		}
 		else
 			r3_n = r19_n;
-		int16 v58_n = (int16) (r4_n | r3_n);
-		r3_n = (int32) v58_n & 0xFFFF;
+		int16 v85_n = (int16) (r4_n | r3_n);
+		r3_n = (int32) v85_n & 0xFFFF;
 		if (0x10 - r9_n < r22_n)
 		{
 			Eq_n r22_n;
 			r22_n.u2 = r5.u2[20];
 			Eq_n r23_n;
 			r23_n.u2 = r5.u2[8];
-			r5.u3->w16B8 = v58_n;
+			r5.u3->w16B8 = v85_n;
 			r5.u2[20] = (struct Eq_n) (r22_n.u2 + 1);
-			*(r22_n + r23_n) = (word32) (byte) v58_n;
+			*(r22_n + r23_n) = (word32) (byte) v85_n;
 			Eq_n r3_n;
 			r3_n.u2 = r5.u2[20];
 			uint32 r23_n = (word32) r5.u3->w16B8;
@@ -7571,7 +7571,7 @@ l000124AC:
 		}
 		else
 		{
-			r5.u3->w16B8 = v58_n;
+			r5.u3->w16B8 = v85_n;
 			r9_n.u2 = r22_n.u2 + r9_n;
 			r5.u3->t16BC.u2 = (struct Eq_n *) r9_n;
 		}
@@ -7603,8 +7603,8 @@ l000124AC:
 		}
 		else
 			r3_n = r8_n & 0xFFFF;
-		int16 v66_n = (int16) (r4_n | r3_n);
-		r4_n = (int32) v66_n;
+		int16 v102_n = (int16) (r4_n | r3_n);
+		r4_n = (int32) v102_n;
 		r3_n = r4_n & 0xFFFF;
 		if (0x10 - r19_n >= r9_n)
 		{
@@ -7616,9 +7616,9 @@ l000124AC:
 		r9_n.u2 = r5.u2[20];
 		Eq_n r21_n;
 		r21_n.u2 = r5.u2[8];
-		r5.u3->w16B8 = v66_n;
+		r5.u3->w16B8 = v102_n;
 		r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-		*(r9_n + r21_n) = (word32) (byte) v66_n;
+		*(r9_n + r21_n) = (word32) (byte) v102_n;
 		Eq_n r3_n;
 		r3_n.u2 = r5.u2[20];
 		uint32 r21_n = (word32) r5.u3->w16B8;
@@ -7667,8 +7667,8 @@ l000124AC:
 		}
 		else
 			r4_n = r21_n;
-		int16 v78_n = (int16) (r3_n | r4_n);
-		r4_n = (int32) v78_n;
+		int16 v130_n = (int16) (r3_n | r4_n);
+		r4_n = (int32) v130_n;
 		r3_n = r4_n & 0xFFFF;
 		if (0x10 - r19_n >= r9_n)
 		{
@@ -7754,9 +7754,9 @@ l000127D4:
 		r8_n.u2 = r5.u2[20];
 		Eq_n r9_n;
 		r9_n.u2 = r5.u2[8];
-		r5.u3->w16B8 = v78_n;
+		r5.u3->w16B8 = v130_n;
 		r5.u2[20] = (struct Eq_n) (r8_n.u2 + 1);
-		*(r8_n + r9_n) = (word32) (byte) v78_n;
+		*(r8_n + r9_n) = (word32) (byte) v130_n;
 		Eq_n r3_n;
 		r3_n.u2 = r5.u2[20];
 		uint32 r9_n = (word32) r5.u3->w16B8;
@@ -8272,10 +8272,10 @@ l00013348:
 												ui32 r4_n = (word32) r7_n->w0000;
 												if (r4_n != 0x00)
 												{
-													word16 v100_n = fp->aFF9C[r4_n];
-													fp->aFF9C[r4_n] = v100_n + 0x01;
+													word16 v102_n = fp->aFF9C[r4_n];
+													fp->aFF9C[r4_n] = v102_n + 0x01;
 													ui32 r6_n = 0x00;
-													uint32 r5_n = (word32) v100_n;
+													uint32 r5_n = (word32) v102_n;
 													ui32 r3_n;
 													while (true)
 													{
@@ -8397,13 +8397,13 @@ l000132F4:
 										struct Eq_n * r6_n = (struct Eq_n *) (r5.u2 + r6_n * 0x02);
 										r6_n->w0B3C += 0x02;
 										r27_n.u2 = (word32) r27_n - 2;
-										word16 v109_n = r5_n->w0B3C;
+										word16 v112_n = r5_n->w0B3C;
 										if (r27_n > 0x00)
 										{
-											r5_n->w0B3C = v109_n + ~0x00;
+											r5_n->w0B3C = v112_n + ~0x00;
 											goto l0001332C;
 										}
-										r5_n->w0B3C = v109_n + ~0x00;
+										r5_n->w0B3C = v112_n + ~0x00;
 										if (r28_n != 0x00)
 										{
 											word16 * r26_n = (word16 *) (r5.u2 + ((word32) r28_n.u0 + 0x059E) * 0x02);
@@ -8692,11 +8692,11 @@ void fn00013990(Eq_n r5)
 	{
 		Eq_n r3_n;
 		r3_n.u2 = r5.u2[20];
-		int16 v15_n = r5.u3->w16B8;
+		int16 v23_n = r5.u3->w16B8;
 		Eq_n r6_n;
 		r6_n.u2 = r5.u2[8];
 		r5.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-		*(r3_n + r6_n) = (word32) (byte) v15_n;
+		*(r3_n + r6_n) = (word32) (byte) v23_n;
 		Eq_n r3_n;
 		r3_n.u2 = r5.u2[20];
 		uint32 r8_n = (word32) r5.u3->w16B8;
@@ -9134,11 +9134,11 @@ l0001404C:
 																					goto l00014064;
 																				}
 																				int32 r6_n = r5.u3->dw0088;
-																				int16 v91_n = r5.u3->w16B8;
+																				int16 v145_n = r5.u3->w16B8;
 																				r4_n.u2 = r5.u3->t16BC.u2;
 																				if ((-(r6_n ^ 0x04) | r6_n ^ 0x04) < 0x00)
 																				{
-																					r3_n = (int32) v91_n;
+																					r3_n = (int32) v145_n;
 																					if ((r7_n >> 2) - (r8_n >> 2) < 0x00)
 																					{
 																						int32 r4_n;
@@ -9206,10 +9206,10 @@ l0001404C:
 																								r6_n = r7_n;
 																							Eq_n r9_n;
 																							r9_n.u2 = r5.u2[8];
-																							int16 v131_n = v91_n | (int16) r6_n;
-																							r5.u3->w16B8 = v131_n;
+																							int16 v221_n = v145_n | (int16) r6_n;
+																							r5.u3->w16B8 = v221_n;
 																							r5.u2[20] = (struct Eq_n) (r8_n.u2 + 1);
-																							*(r8_n + r9_n) = (word32) (byte) v131_n;
+																							*(r8_n + r9_n) = (word32) (byte) v221_n;
 																							Eq_n r3_n;
 																							r3_n.u2 = r5.u2[20];
 																							uint32 r8_n = (word32) r5.u3->w16B8;
@@ -9268,10 +9268,10 @@ l000142E8:
 																								}
 																								else
 																									r11_n = r8_n & 0xFFFF;
-																								int16 v95_n = (int16) (r3_n | r11_n);
-																								r5.u3->w16B8 = v95_n;
+																								int16 v149_n = (int16) (r3_n | r11_n);
+																								r5.u3->w16B8 = v149_n;
 																								r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-																								*(r9_n + r10_n) = (word32) (byte) v95_n;
+																								*(r9_n + r10_n) = (word32) (byte) v149_n;
 																								Eq_n r3_n;
 																								r3_n.u2 = r5.u2[20];
 																								uint32 r10_n = (word32) r5.u3->w16B8;
@@ -9361,10 +9361,10 @@ l000143B8:
 																							}
 																							else
 																								r11_n = r8_n;
-																							int16 v102_n = (int16) (r3_n | r11_n);
-																							r5.u3->w16B8 = v102_n;
+																							int16 v165_n = (int16) (r3_n | r11_n);
+																							r5.u3->w16B8 = v165_n;
 																							r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-																							*(r9_n + r10_n) = (word32) (byte) v102_n;
+																							*(r9_n + r10_n) = (word32) (byte) v165_n;
 																							Eq_n r3_n;
 																							r3_n.u2 = r5.u2[20];
 																							uint32 r10_n = (word32) r5.u3->w16B8;
@@ -9453,10 +9453,10 @@ l00014484:
 																								r10_n = r5_n & 0xFFFF;
 																							Eq_n r5_n;
 																							r5_n.u2 = r5.u2[8];
-																							int16 v109_n = (int16) (r3_n | r10_n);
-																							r5.u3->w16B8 = v109_n;
+																							int16 v181_n = (int16) (r3_n | r10_n);
+																							r5.u3->w16B8 = v181_n;
 																							r5.u2[20] = (struct Eq_n) (r9_n.u2 + 1);
-																							*(r9_n + r5_n) = (word32) (byte) v109_n;
+																							*(r9_n + r5_n) = (word32) (byte) v181_n;
 																							Eq_n r3_n;
 																							r3_n.u2 = r5.u2[20];
 																							uint32 r9_n = (word32) r5.u3->w16B8;
@@ -9534,17 +9534,17 @@ l00014558:
 																						}
 																						else
 																							r3_n = r9_n;
-																						int16 v116_n = (int16) (r3_n | r5_n);
-																						r5_n = (int32) v116_n & 0xFFFF;
+																						int16 v197_n = (int16) (r3_n | r5_n);
+																						r5_n = (int32) v197_n & 0xFFFF;
 																						if (r4_n > 0x0D)
 																						{
 																							Eq_n r4_n;
 																							r4_n.u2 = r5.u2[20];
 																							Eq_n r12_n;
 																							r12_n.u2 = r5.u2[8];
-																							r5.u3->w16B8 = v116_n;
+																							r5.u3->w16B8 = v197_n;
 																							r5.u2[20] = (struct Eq_n) (r4_n.u2 + 1);
-																							*(r4_n + r12_n) = (word32) (byte) v116_n;
+																							*(r4_n + r12_n) = (word32) (byte) v197_n;
 																							Eq_n r3_n;
 																							r3_n.u2 = r5.u2[20];
 																							uint32 r12_n = (word32) r5.u3->w16B8;
@@ -9585,7 +9585,7 @@ l00014558:
 																						else
 																						{
 																							r4_n.u2 = &r4_n.u3->b0003;
-																							r5.u3->w16B8 = v116_n;
+																							r5.u3->w16B8 = v197_n;
 																							++r8_n;
 																							if (r8_n < r6_n)
 																							{
@@ -9635,22 +9635,22 @@ l00014064:
 																								{
 																									Eq_n r3_n;
 																									r3_n.u2 = r5.u2[20];
-																									int16 v43_n = r5.u3->w16B8;
+																									int16 v74_n = r5.u3->w16B8;
 																									Eq_n r4_n;
 																									r4_n.u2 = r5.u2[8];
 																									r5.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																									*(r3_n + r4_n) = (word32) (byte) v43_n;
+																									*(r3_n + r4_n) = (word32) (byte) v74_n;
 																								}
 																							}
 																							else
 																							{
 																								Eq_n r3_n;
 																								r3_n.u2 = r5.u2[20];
-																								int16 v52_n = r5.u3->w16B8;
+																								int16 v92_n = r5.u3->w16B8;
 																								Eq_n r4_n;
 																								r4_n.u2 = r5.u2[8];
 																								r5.u2[20] = (struct Eq_n) (r3_n.u2 + 1);
-																								*(r3_n + r4_n) = (word32) (byte) v52_n;
+																								*(r3_n + r4_n) = (word32) (byte) v92_n;
 																								Eq_n r3_n;
 																								r3_n.u2 = r5.u2[20];
 																								uint32 r6_n = (word32) r5.u3->w16B8;
@@ -9668,7 +9668,7 @@ l00014064:
 																					}
 																				}
 																				else
-																					r3_n = (int32) v91_n;
+																					r3_n = (int32) v145_n;
 l00014688:
 																				if (r4_n <= 0x0D)
 																				{
@@ -9715,10 +9715,10 @@ l00014688:
 																					}
 																					else
 																						r5_n = r6_n;
-																					int16 v45_n = (int16) (r3_n | r5_n);
-																					r5.u3->w16B8 = v45_n;
+																					int16 v76_n = (int16) (r3_n | r5_n);
+																					r5.u3->w16B8 = v76_n;
 																					r5.u2[20] = (struct Eq_n) (r7_n.u2 + 1);
-																					*(r7_n + r8_n) = (word32) (byte) v45_n;
+																					*(r7_n + r8_n) = (word32) (byte) v76_n;
 																					Eq_n r3_n;
 																					r3_n.u2 = r5.u2[20];
 																					uint32 r7_n = (word32) r5.u3->w16B8;
@@ -10208,15 +10208,14 @@ word32 fn00015318(Eq_n r5, Eq_n r6, Eq_n r7)
 //      fn00017044
 uint32 fn000156B4(Eq_n r5, Eq_n r6, Eq_n r7)
 {
-	Eq_n r9_n = __rcr<word32,int32>(r5, 1, (r5 & 0x01) != 0x00 ? 0x01 : 0x00);
+	Eq_n r9_n = __rcr<word32,int32>(r5, 1, (r5 >> 23 & 0x01) != 0x00 ? 0x01 : 0x00);
+	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r5 & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00);
-	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00);
-	Eq_n r9_n = __rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00);
-	uint32 r3_n = (r5 >> 24) + (__rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00) & 0xFF000000) + (r5 >> 8 & 0xFF00) + (r5 * 0x0100 & 0x00FF0000);
+	uint32 r3_n = (r5 >> 24) + (__rcr<word32,int32>(__rcr<word32,int32>(r9_n, 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00), 1, (r9_n & 0x01) != 0x00 ? 0x01 : 0x00) & 0xFF000000) + (r5 >> 8 & 0xFF00) + (r5 * 0x0100 & 0x00FF0000);
 	uint32 r4_n;
 	if (r7 != 0x00)
 	{
@@ -10357,15 +10356,14 @@ l0001597C:
 	else
 		r4_n = ~r3_n;
 	Eq_n r3_n = ~r4_n;
-	Eq_n r7_n = __rcr<word32,int32>(r3_n, 1, (r3_n & 0x01) != 0x00 ? 0x01 : 0x00);
+	Eq_n r7_n = __rcr<word32,int32>(r3_n, 1, (r3_n >> 7 & 0x01) != 0x00 ? 0x01 : 0x00);
+	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r3_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00);
 	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00);
-	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00);
-	Eq_n r7_n = __rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00);
-	return (r3_n >> 24) + (__rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00) & 0xFF000000) + (r3_n >> 8 & 0xFF00) + (r3_n * 0x0100 & 0x00FF0000);
+	return (r3_n >> 24) + (__rcr<word32,int32>(__rcr<word32,int32>(r7_n, 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00), 1, (r7_n & 0x01) != 0x00 ? 0x01 : 0x00) & 0xFF000000) + (r3_n >> 8 & 0xFF00) + (r3_n * 0x0100 & 0x00FF0000);
 }
 
 // 00016D60: void fn00016D60(Register uint32 r5, Register int32 r7)
@@ -11217,14 +11215,14 @@ l00017574:
 							if (r19_n != 0x01)
 							{
 								ui32 r19_n = r19_n ^ 0x02;
-								byte v87_n = r6_n->b0001;
+								byte v102_n = r6_n->b0001;
 								if (r19_n != 0x00)
 								{
-									r19_n.u2->b0001 = v87_n;
+									r19_n.u2->b0001 = v102_n;
 									r19_n.u2->b0002 = r6_n->b0002;
 								}
 								else
-									r19_n.u2->b0001 = v87_n;
+									r19_n.u2->b0001 = v102_n;
 							}
 						}
 						goto l00017B98;
@@ -11459,7 +11457,7 @@ l0001764C:
 				if (r4_n > 0x02)
 				{
 					Eq_n r6_n = dwLoc40_n;
-					byte v51_n;
+					byte v62_n;
 					while (true)
 					{
 						r10_n.u0 = r10_n + 0x03;
@@ -11467,26 +11465,26 @@ l0001764C:
 						r6_n.u0 = &r6_n.u2->b0003;
 						r10_n.u1->bFFFE = r6_n.u1->bFFFE;
 						r4_n.u0 = r4_n + ~0x02;
-						v51_n = r6_n.u1->bFFFF;
+						v62_n = r6_n.u1->bFFFF;
 						if (r4_n <= 0x02)
 							break;
-						r10_n.u1->bFFFF = v51_n;
+						r10_n.u1->bFFFF = v62_n;
 					}
-					r10_n.u1->bFFFF = v51_n;
+					r10_n.u1->bFFFF = v62_n;
 					dwLoc40_n = r6_n;
 				}
 				if (r4_n != 0x00)
 				{
-					Eq_n v56_n = (Eq_n) dwLoc40_n.u1->b0000;
+					Eq_n v67_n = (Eq_n) dwLoc40_n.u1->b0000;
 					if ((r4_n ^ 0x02) == 0x00)
 					{
-						r10_n.u1->b0000 = (byte) v56_n;
+						r10_n.u1->b0000 = (byte) v67_n;
 						r10_n.u0 = r10_n + 0x02;
 						r10_n.u1->bFFFF = dwLoc40_n.u2->b0001;
 					}
 					else
 					{
-						r10_n.u1->b0000 = (byte) v56_n;
+						r10_n.u1->b0000 = (byte) v67_n;
 						r10_n.u0 = r10_n + 0x01;
 					}
 				}
@@ -11496,7 +11494,7 @@ l0001764C:
 				r7_n = r23_n;
 				Eq_n r3_n = r10_n - r24_n;
 				Eq_n r19_n = r10_n;
-				byte v121_n;
+				byte v138_n;
 				while (true)
 				{
 					r10_n.u0 = r10_n + 0x03;
@@ -11505,26 +11503,26 @@ l0001764C:
 					Eq_n r6_n;
 					r6_n.u0 = r3_n + 0x03;
 					r4_n.u0 = r4_n + ~0x02;
-					v121_n = r6_n.u1->bFFFF;
+					v138_n = r6_n.u1->bFFFF;
 					if (r4_n <= 0x02)
 						break;
-					r10_n.u1->bFFFF = v121_n;
+					r10_n.u1->bFFFF = v138_n;
 					r3_n = r6_n;
 					r19_n = r10_n;
 				}
-				r10_n.u1->bFFFF = v121_n;
+				r10_n.u1->bFFFF = v138_n;
 				if (r4_n != 0x00)
 				{
-					byte v123_n = r3_n.u2->b0003;
+					byte v140_n = r3_n.u2->b0003;
 					r10_n.u0 = r19_n + 0x04;
 					if ((r4_n ^ 0x02) == 0x00)
 					{
-						r19_n.u2->b0003 = v123_n;
+						r19_n.u2->b0003 = v140_n;
 						r19_n.u2->b0004 = r3_n.u2->b0004;
 						r10_n.u0 = r19_n + 0x05;
 					}
 					else
-						r19_n.u2->b0003 = v123_n;
+						r19_n.u2->b0003 = v140_n;
 				}
 			}
 		}
@@ -15259,9 +15257,9 @@ l000228DC:
 				r3_n = r11_n;
 				r5_n = r11_n + ~0x00;
 			}
-			word16 v33_n = (word16) r8_n[1];
+			word16 v95_n = (word16) r8_n[1];
 			r8_n[2] = (struct Eq_n) ((word16) r7_n + ~0x01);
-			r8_n[1] = (struct Eq_n) (v33_n + 0x01);
+			r8_n[1] = (struct Eq_n) (v95_n + 0x01);
 			struct Eq_n * r3_n = (fp->aF78C + r3_n).dw0000;
 			r3_n->w0808 += 0x02;
 			struct Eq_n * r5_n = (fp->aF78C + r5_n).dw0000;

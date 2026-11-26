@@ -621,9 +621,10 @@ namespace Reko.Arch.MicroBlaze
         {
             var src = Reg(1);
             var carry = binder.EnsureFlagGroup(Registers.C);
+            var tmp = binder.CreateTemporary(carry.DataType);
             var dst = Reg(0);
             m.Assign(
-                carry,
+                tmp,
                 m.Conditional(
                     PrimitiveType.Word32,
                     m.Ne0(m.And(src, 1)),
@@ -631,6 +632,7 @@ namespace Reko.Arch.MicroBlaze
                      m.Word32(0)));
 
             m.Assign(dst, fn(src, m.Int32(1)));
+            m.Assign(carry, tmp);
         }
 
         private void RewriteStoreIdx(PrimitiveType dt)

@@ -21,6 +21,7 @@
 using Reko.Core.Expressions;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace Reko.Core.Rtl
 {
@@ -87,12 +88,13 @@ namespace Reko.Core.Rtl
         }
 
         /// <summary>
-        /// Convenience method to generate a RtlAssignment ('dst = const' in the C language family).
-        /// The source is converted to a Constant.
+        /// Convenience method to generate a <see cref="RtlAssignment" />
+        /// (<c>dst = const</c> in the C language family).
+        /// The source is converted to a <see cref="Constant"/>.
         /// </summary>
         /// <param name="dst">Destination</param>
         /// <param name="src">Source</param>
-        /// <returns>A reference to this RtlEmitter.</returns>
+        /// <returns>A reference to this <see cref="RtlEmitter"/>.</returns>
         public RtlEmitter Assign(Expression dst, ulong src)
         {
             var ass = new RtlAssignment(dst, Constant.Create(dst.DataType, src));
