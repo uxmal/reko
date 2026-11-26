@@ -115,7 +115,10 @@ public class LincArchitecture : ProcessorArchitecture
 
     public override FlagGroupStorage? GetFlagGroup(RegisterStorage flagRegister, ulong grf)
     {
-        throw new NotImplementedException();
+        if (grf == Registers.L.FlagGroupBits) return Registers.L;
+        if (grf == Registers.Flow.FlagGroupBits) return Registers.Flow;
+        if (grf == Registers.LF.FlagGroupBits) return Registers.LF;
+        return null;
     }
 
     public override FlagGroupStorage? GetFlagGroup(string name)
@@ -131,6 +134,14 @@ public class LincArchitecture : ProcessorArchitecture
     public override int? GetMnemonicNumber(string name)
     {
         throw new NotImplementedException();
+    }
+
+    public override IEnumerable<FlagGroupStorage> GetSubFlags(FlagGroupStorage flags)
+    {
+        if (flags is null) yield break;
+        var f = flags.FlagGroupBits;
+        if ((f & Registers.L.FlagGroupBits) != 0) yield return Registers.L;
+        if ((f & Registers.Flow.FlagGroupBits) != 0) yield return Registers.Flow;
     }
 
     public override string GrfToString(RegisterStorage flagRegister, string prefix, ulong grf)

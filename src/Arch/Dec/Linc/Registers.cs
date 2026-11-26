@@ -46,6 +46,7 @@ public static class Registers
     /// Gets the flag group storage for flow-related flags.
     /// </summary>
     public static FlagGroupStorage Flow { get; }
+    public static FlagGroupStorage LF { get; }
 
 
     /// <summary>
@@ -69,8 +70,11 @@ public static class Registers
         Tac = factory.Reg("TAC", LincArchitecture.Word12);
         Status = factory.Reg("Status", LincArchitecture.Word12);
         SP = factory.Reg("SP", LincArchitecture.Word12);
+
         L = new FlagGroupStorage(Status, 1, "L");
         Flow = new FlagGroupStorage(Status, 2, "F");
+        LF = new FlagGroupStorage(Status, 3, "LF");
+
         RegisterBank = new RegisterBank(factory.DomainsToRegisters.Values);
     }
 }
