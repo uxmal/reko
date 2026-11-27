@@ -6,7 +6,7 @@
 // Equivalence classes ////////////
 Eq_1: (struct "Globals")
 	globals_t (in globals : (ptr32 (struct "Globals")))
-Eq_2: (fn word32 (word32))
+Eq_2: (fn void (word32))
 	T_2 (in puts @ 000D0002 : ptr32)
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
@@ -25,13 +25,13 @@ T_4: (in 0x10<32> @ 000D0002 : word32)
   Class: Eq_4
   DataType: word32
   OrigDataType: word32
-T_5: (in puts(0x10<32>) @ 000D0002 : word32)
+T_5: (in puts(0x10<32>) @ 000D0002 : void)
   Class: Eq_5
-  DataType: word32
-  OrigDataType: word32
+  DataType: void
+  OrigDataType: void
 */
 typedef struct Globals {
 } Eq_1;
 
-typedef word32 (Eq_2)(word32);
+typedef void (Eq_2)(word32);
 

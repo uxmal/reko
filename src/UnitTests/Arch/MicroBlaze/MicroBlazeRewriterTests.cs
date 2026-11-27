@@ -476,9 +476,10 @@ namespace Reko.UnitTests.Arch.MicroBlaze
         {
             Given_HexString("92640001"); // sra\tr19,r4
             AssertCode(
-                "0|L--|00100000(4): 2 instructions",
-                "1|L--|C = (r4 & 1<32>) != 0<32> ? 1<32> : 0<32>",
-                "2|L--|r19 = r4 >> 1<i32>");
+                "0|L--|00100000(4): 3 instructions",
+                "1|L--|v5 = (r4 & 1<32>) != 0<32> ? 1<32> : 0<32>",
+                "2|L--|r19 = r4 >> 1<i32>",
+                "3|L--|C = v5");
         }
 
         [Test]
@@ -486,9 +487,10 @@ namespace Reko.UnitTests.Arch.MicroBlaze
         {
             Given_HexString("90F90021");   // src	r7,r25
             AssertCode(
-                "0|L--|00100000(4): 2 instructions",
-                "1|L--|C = (r25 & 1<32>) != 0<32> ? 1<32> : 0<32>",
-                "2|L--|r7 = __rcr<word32,int32>(r25, 1<i32>, C)");
+                "0|L--|00100000(4): 3 instructions",
+                "1|L--|v5 = (r25 & 1<32>) != 0<32> ? 1<32> : 0<32>",
+                "2|L--|r7 = __rcr<word32,int32>(r25, 1<i32>, C)",
+                "3|L--|C = v5");
         }
 
         [Test]
@@ -496,9 +498,10 @@ namespace Reko.UnitTests.Arch.MicroBlaze
         {
             Given_HexString("92A40041"); // srl\tr21,r4
             AssertCode(
-                "0|L--|00100000(4): 2 instructions",
-                "1|L--|C = (r4 & 1<32>) != 0<32> ? 1<32> : 0<32>",
-                "2|L--|r21 = r4 >>u 1<i32>");
+                "0|L--|00100000(4): 3 instructions",
+                "1|L--|v5 = (r4 & 1<32>) != 0<32> ? 1<32> : 0<32>",
+                "2|L--|r21 = r4 >>u 1<i32>",
+                "3|L--|C = v5");
         }
 
         [Test]

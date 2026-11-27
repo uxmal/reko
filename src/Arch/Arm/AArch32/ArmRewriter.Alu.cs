@@ -486,7 +486,7 @@ namespace Reko.Arch.Arm.AArch32
         private void RewriteHint()
         {
             var ldrex = m.Fn(ldrex_intrinsic.MakeInstance(32, PrimitiveType.Word32), m.AddrOf(PrimitiveType.Ptr32, Operand(0)));
-            m.SideEffect(m.Fn(ldrex));
+            m.SideEffect(ldrex);
         }
 
         private void RewriteLdm(int initialOffset, Func<Expression, Expression, Expression> op)

@@ -274,6 +274,7 @@ namespace Reko.Arch.Tms7000
 
             var c = binder.EnsureFlagGroup(arch.GetFlagGroup(arch.st, (ulong) FlagM.CF));
             m.Assign(c, m.Fn(
+                intrinsic,
                 opLeft,
                 opRight,
                 c,

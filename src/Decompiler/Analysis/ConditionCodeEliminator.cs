@@ -914,6 +914,7 @@ public class ConditionCodeEliminator : IAnalysis<SsaState>
                 new ProcedureConstant(
                     program.Platform.PointerType,
                     new IntrinsicProcedure("isunordered", false, sig)),
+                PrimitiveType.Bool,
                 bin.Left,
                 bin.Right);
             if (isNegated)

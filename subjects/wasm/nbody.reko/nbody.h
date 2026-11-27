@@ -130,10 +130,10 @@ Eq_363: (struct "Eq_363" (20 real64 r0020))
 	T_363 (in arg1 + loc2_19 * 0x38<32> @ 000E0388 : word32)
 Eq_371: (struct "Eq_371" (28 real64 r0028))
 	T_371 (in arg1 + loc2_19 * 0x38<32> @ 000E039B : word32)
-Eq_564: (fn word32 (int32, (ptr32 Eq_3), real64))
+Eq_564: (fn void (int32, (ptr32 Eq_3), real64))
 	T_564 (in _advance @ 000E064A : ptr32)
 	T_565 (in signature of _advance @ 000E0000 : void)
-Eq_599: (fn word32 ())
+Eq_599: (fn void ())
 	T_599 (in runPostSets @ 000E0784 : ptr32)
 	T_600 (in signature of runPostSets @ 000E076E : void)
 Eq_602: (struct "Eq_602" 0038
@@ -2496,10 +2496,10 @@ T_568: (in 0.01 @ 000E064A : real64)
   Class: Eq_4
   DataType: real64
   OrigDataType: real64
-T_569: (in _advance(5<32>, g_ptr100000, 0.01) @ 000E064A : word32)
+T_569: (in _advance(5<32>, g_ptr100000, 0.01) @ 000E064A : void)
   Class: Eq_569
-  DataType: word32
-  OrigDataType: word32
+  DataType: void
+  OrigDataType: void
 T_570: (in 1<32> @ 000E0650 : word32)
   Class: Eq_570
   DataType: word32
@@ -2624,10 +2624,10 @@ T_600: (in signature of runPostSets @ 000E076E : void)
   Class: Eq_599
   DataType: (ptr32 Eq_599)
   OrigDataType: 
-T_601: (in runPostSets() @ 000E0784 : word32)
+T_601: (in runPostSets() @ 000E0784 : void)
   Class: Eq_601
-  DataType: word32
-  OrigDataType: word32
+  DataType: void
+  OrigDataType: void
 T_602:
   Class: Eq_602
   DataType: Eq_602
@@ -3086,9 +3086,9 @@ typedef struct Eq_371 {
 	real64 r0028;	// 28
 } Eq_371;
 
-typedef word32 (Eq_564)(int32, Eq_3 *, real64);
+typedef void (Eq_564)(int32, Eq_3 *, real64);
 
-typedef word32 (Eq_599)();
+typedef void (Eq_599)();
 
 typedef struct Eq_602 {	// size: 56 38
 	real64 r0000;	// 0

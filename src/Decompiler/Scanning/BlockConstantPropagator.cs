@@ -166,7 +166,7 @@ namespace Reko.Scanning
                 SegmentedPointer sp => m.SegPtr(sp.DataType, VisitExpression(sp.BasePointer), VisitExpression(sp.Offset)),
                 OutArgument o => o,
                 ProcedureConstant pc => pc,
-                Application app => m.Fn(VisitExpression(app.Procedure), VisitExpressions(app.Arguments)),
+                Application app => m.Fn(VisitExpression(app.Procedure), app.DataType, VisitExpressions(app.Arguments)),
                 ArrayAccess aref => m.ARef(aref.DataType, VisitExpression(aref.Array), VisitExpression(aref.Index)),
                 _ => Fail(e)
             };

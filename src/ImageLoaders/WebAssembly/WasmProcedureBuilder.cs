@@ -539,7 +539,7 @@ namespace Reko.ImageLoaders.WebAssembly
             var sig = this.wasmFile.TypeSection!.Types[(int)callee.TypeIndex];
             var args = PopValues(sig.Parameters!.Length);
             var pc = new ProcedureConstant(PrimitiveType.Ptr32, procCallee);
-            var application = m.Fn(pc, args);
+            var application = m.Fn(pc, sig.Outputs[0].DataType, args);
             if (sig.HasVoidReturn)
             {
                 SideEffect(application);

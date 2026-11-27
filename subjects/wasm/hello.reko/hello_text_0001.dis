@@ -7645,22 +7645,10 @@ word32 fn000ECBDB(word32 arg0, word32 arg1, word32 arg2, word32 arg3, word32 arg
 // Trashed: stack
 // Preserved:
 fn000ECBDB_entry:
-	def Mem0
-	def arg3
-	def arg1
-	def loc99
-	def loc12
-	def arg4
-	def arg5
-	def loc14
-	def loc16
-	def loc17
-	def arg2
-	def loc190
 l000ECBDB:
 	v190_2 = Mem0[0x00140030<p32>:word32]
 	Mem7[0x00140030<p32>:word32] = Mem0[0x00140030<p32>:word32] + 0xF0<32>
-	branch !(Mem7[0x00140030<p32>:word32] >= Mem7[0x00140034<p32>:word32]) l000ECBF7
+	branch Mem7[0x00140030<p32>:word32] < Mem7[0x00140034<p32>:word32] l000ECBF7
 l000ECBF1:
 	abortStackOverflow(0xF0<32>)
 l000ECBF7:
@@ -7669,95 +7657,79 @@ l000ECBF7:
 	Mem70[v190_2 + 0xB4<32>:word32] = 0<32>
 	loc6_72 = 0<32>
 l000ECC80:
-	Mem100 = PHI((Mem70, l000ECBF7), (Mem88, l000ECC92))
-	loc6_73 = PHI((loc6_72, l000ECBF7), (loc6_94, l000ECC92))
-	branch !(loc6_73 == 3<32>) l000ECC92
+	branch loc6_72 != 3<32> l000ECC92
 l000ECC8F:
 	goto l000ECCB0
 l000ECC92:
-	Mem88[v190_2 + 0xAC<32> + (loc6_73 << 2<32>):word32] = 0<32>
-	loc6_94 = loc6_73 + 1<32>
+	Mem88[v190_2 + 0xAC<32> + (loc6_72 << 2<32>):word32] = 0<32>
+	loc6_72 = loc6_72 + 1<32>
 	goto l000ECC80
 l000ECCB0:
-	branch CONVERT(Mem100[v190_2 + 0xB7<32>:int8], byte, int32) >= 0<32> l000ECCF8
+	branch Mem100[v190_2 + 0xB7<32>:int8] >= 0<8> l000ECCF8
 l000ECCD1:
-	loc107_131 = (Mem100[v190_2 + 0xB4<32>:word32] & 0x7FFFFFFF<32>) + 0xFFFFFFFF<32>
+	loc107_114 = (Mem100[v190_2 + 0xB4<32>:word32] & 0x7FFFFFFF<32>) + 0xFFFFFFFF<32>
 	goto l000ECCFC
 l000ECCF8:
 	loc107_114 = 0xA<32>
 l000ECCFC:
-	loc107_137 = PHI((loc107_114, l000ECCF8), (loc107_131, l000ECCD1))
 	Mem133[0x00140048<p32>:word32] = 0<32>
-	invoke_viii(0x17A<32>, v190_2 + 0xAC<32>, loc107_137, 0<32>)
+	invoke_viii(0x17A<32>, v190_2 + 0xAC<32>, loc107_114, 0<32>)
 	v190_140 = Mem133[0x00140048<p32>:word32]
 	Mem143[0x00140048<p32>:word32] = 0<32>
 	branch !(v190_140 & 1<32>) l000ECD34
 l000ECD1F:
-	loc9_1587 = ___cxa_find_matching_catch_2()
+	loc9_1555 = ___cxa_find_matching_catch_2()
 	goto l000ED4E3
 l000ECD34:
 	v190_163 = Mem143[v190_2 + 0xAC<32>:word32]
-	branch CONVERT(Mem143[v190_2 + 0xB7<32>:int8], byte, int32) >= 0<32> l000ECD56
+	branch Mem143[v190_2 + 0xB7<32>:int8] >= 0<8> l000ECD56
 l000ECD53:
-	v190_167 = v190_163
+	v190_166 = v190_163
 	goto l000ECD58
 l000ECD56:
 	v190_166 = v190_2 + 0xAC<32>
 l000ECD58:
-	v190_168 = PHI((v190_166, l000ECD56), (v190_167, l000ECD53))
-	Mem175[v190_2 + 0xA8<32>:word32] = v190_168
+	Mem175[v190_2 + 0xA8<32>:word32] = v190_166
 	Mem184[v190_2 + 4<32>:word32] = v190_2 + 8<32>
 	Mem190[v190_2:word32] = 0<32>
 	Mem197[v190_2 + 0xC5<32>:byte] = 1<8>
 	Mem204[v190_2 + 0xC4<32>:byte] = 0x45<8>
-	loc8_224 = v190_168
+	loc8_224 = v190_166
 	loc15_226 = Mem204[arg1:word32]
 l000ECD9E:
-	loc14_1169 = PHI((loc14, l000ECD58), (loc14_622, l000ED1E7), (loc14_622, l000ED1F3))
-	loc99_917 = PHI((loc99, l000ECD58), (loc99_910, l000ED1E7), (loc99_910, l000ED1F3))
-	loc190_408 = PHI((loc190, l000ECD58), (loc190_1630, l000ED1E7), (loc190_1630, l000ED1F3))
-	loc8_393 = PHI((loc8_224, l000ECD58), (loc8_900, l000ED1E7), (loc8_871, l000ED1F3))
-	Mem238 = PHI((Mem204, l000ECD58), (Mem893, l000ED1E7), (Mem869, l000ED1F3))
-	loc15_227 = PHI((loc15_226, l000ECD58), (loc15_902, l000ED1E7), (loc15_874, l000ED1F3))
-	loc16_1271 = loc16 (alias)
-	loc12_1062 = loc12 (alias)
-	branch !(loc15_227 == 0<32>) l000ECDB0
+	loc16_1270 = loc16 (alias)
+	loc12_1061 = loc12 (alias)
+	branch loc15_226 != 0<32> l000ECDB0
 l000ECDAB:
-	loc14_296 = 0<32>
+	loc14 = 0<32>
 	goto l000ECE37
 l000ECDB0:
-	branch !(Mem238[loc15_227 + 0xC<32>:word32] == Mem238[loc15_227 + 0x10<32>:word32]) l000ECE32
+	branch Mem238[loc15_226 + 0xC<32>:word32] != Mem238[loc15_226 + 0x10<32>:word32] l000ECE32
 l000ECDD7:
-	v190_263 = Mem238[Mem238[loc15_227:word32] + 0x24<32>:word32]
+	v190_263 = Mem238[Mem238[loc15_226:word32] + 0x24<32>:word32]
 	Mem266[0x00140048<p32>:word32] = 0<32>
-	v190_269 = invoke_ii(v190_263, loc15_227)
+	v190_269 = invoke_ii(v190_263, loc15_226)
 	v190_271 = Mem266[0x00140048<p32>:word32]
 	Mem274[0x00140048<p32>:word32] = 0<32>
 	branch !(v190_271 & 1<32>) l000ECE13
 l000ECE0B:
-	loc190_294 = 0x1C<32>
+	loc190_1354 = 0x1C<32>
 	goto l000ED20F
 l000ECE13:
 	branch v190_269 != 0xFFFFFFFF<32> l000ECE2C
 l000ECE20:
 	Mem290[arg1:word32] = 0<32>
-	loc14_292 = 0<32>
+	loc14 = 0<32>
 	goto l000ECE30
 l000ECE2C:
-	loc14_286 = loc15_227
+	loc14 = loc15_226
 l000ECE30:
-	Mem311 = PHI((Mem274, l000ECE2C), (Mem290, l000ECE20))
-	loc14_299 = PHI((loc14_286, l000ECE2C), (loc14_292, l000ECE20))
 	goto l000ECE36
 l000ECE32:
-	loc14_254 = loc15_227
+	loc14 = loc15_226
 l000ECE36:
-	Mem310 = PHI((Mem238, l000ECE32), (Mem311, l000ECE30))
-	loc14_298 = PHI((loc14_254, l000ECE32), (loc14_299, l000ECE30))
 l000ECE37:
-	Mem309 = PHI((Mem310, l000ECE36), (Mem238, l000ECDAB))
-	loc14_297 = PHI((loc14_298, l000ECE36), (loc14_296, l000ECDAB))
-	v192_302 = loc14_297 == 0<32>
+	v192_302 = loc14 == 0<32>
 	v190_312 = Mem309[arg2:word32]
 l000ECE51:
 	branch v190_312 != 0<32> l000ECE5E
@@ -7768,12 +7740,12 @@ l000ECE5E:
 l000ECE92:
 	branch !v192_302 l000ECE9F
 l000ECE97:
-	loc99_402 = v190_312
+	loc99 = v190_312
 	goto l000ECF37
 l000ECE9F:
-	loc12_396 = loc8_393
-	loc16_398 = v190_312
-	loc190_400 = 0x26<32>
+	loc12_1061 = loc8_224
+	loc16_1270 = v190_312
+	loc190_1354 = 0x26<32>
 	goto l000ED20F
 l000ECEB1:
 	Mem341 = Mem309
@@ -7782,196 +7754,173 @@ l000ECEB1:
 	v190_355 = invoke_ii(v190_349, v190_312)
 	v190_357 = Mem352[0x00140048<p32>:word32]
 	Mem360[0x00140048<p32>:word32] = 0<32>
-	loc16_1285 = loc16 (alias)
-	loc12_1076 = loc12 (alias)
-	loc99_912 = loc99_917
-	loc14_623 = loc14_297
-	loc190_410 = loc190_408
+	loc16_1270 = loc16 (alias)
+	loc12_1061 = loc12 (alias)
 	branch !(v190_357 & 1<32>) l000ECEFA
 l000ECEF2:
-	loc190_389 = 0x1C<32>
+	loc190_1354 = 0x1C<32>
 	goto l000ED20F
 l000ECEFA:
 	branch v190_355 != 0xFFFFFFFF<32> l000ECF17
 l000ECF08:
 	Mem385[arg2:word32] = 0<32>
-	loc190_387 = 0x13<32>
+	loc190 = 0x13<32>
 	goto l000ECF37
 l000ECF17:
 	branch !v192_302 l000ECF24
 l000ECF1C:
-	loc99_381 = v190_312
+	loc99 = v190_312
 	goto l000ECF37
 l000ECF24:
-	loc12_375 = loc8_393
-	loc16_377 = v190_312
-	loc190_379 = 0x26<32>
+	loc12_1061 = loc8_224
+	loc16_1270 = v190_312
+	loc190_1354 = 0x26<32>
 	goto l000ED20F
 l000ECF36:
-	loc99_913 = loc99_917
 	Mem436 = Mem309
-	loc190_411 = 0x13<32>
+	loc190 = 0x13<32>
 l000ECF37:
-	loc99_911 = PHI((loc99_402, l000ECE97), (loc99_912, l000ECF08), (loc99_381, l000ECF1C), (loc99_913, l000ECF36))
-	Mem435 = PHI((Mem309, l000ECE97), (Mem385, l000ECF08), (Mem360, l000ECF1C), (Mem436, l000ECF36))
-	loc190_405 = PHI((loc190_408, l000ECE97), (loc190_387, l000ECF08), (loc190_410, l000ECF1C), (loc190_411, l000ECF36))
-	loc16_1281 = loc16 (alias)
-	loc12_1072 = loc12 (alias)
-	loc14_622 = loc14_297
-	branch !(loc190_405 == 0x13<32>) l000ECF60
+	loc16_1270 = loc16 (alias)
+	loc12_1061 = loc12 (alias)
+	branch loc190 != 0x13<32> l000ECF60
 l000ECF40:
-	loc190_417 = 0<32>
+	loc190 = 0<32>
 	branch !v192_302 l000ECF5A
 l000ECF4A:
-	loc12_938 = loc8_393
-	loc16_940 = 0<32>
-	loc190_942 = 0x26<32>
+	loc12_1061 = loc8_224
+	loc16_1270 = 0<32>
+	loc190_1354 = 0x26<32>
 	goto l000ED20F
 l000ECF5A:
-	loc99_423 = 0<32>
+	loc99 = 0<32>
 l000ECF5E:
 l000ECF60:
-	loc190_1630 = PHI((loc190_405, l000ECF37), (loc190_417, l000ECF5E))
-	loc99_910 = PHI((loc99_911, l000ECF37), (loc99_423, l000ECF5E))
 	v201_450 = Mem435[v190_2 + 0xB7<32>:int8]
 	v190_438 = Mem435[v190_2 + 0xA8<32>:word32]
 	v190_451 = CONVERT(v201_450, int8, word32)
 	v190_471 = Mem435[v190_2 + 0xB0<32>:word32]
-	branch CONVERT(v201_450, byte, int32) >= 0<32> l000ECF9A
+	branch v201_450 >= 0<8> l000ECF9A
 l000ECF96:
-	v190_479 = v190_471
+	v190_478 = v190_471
 	goto l000ECF9D
 l000ECF9A:
 	v190_478 = v190_451 & 0xFF<32>
 l000ECF9D:
-	v190_480 = PHI((v190_478, l000ECF9A), (v190_479, l000ECF96))
-	branch !(v190_438 == loc8_393 + v190_480) l000ED0AD
+	branch v190_438 != loc8_224 + v190_478 l000ED0AD
 l000ECFB9:
 	Mem504[0x00140048<p32>:word32] = 0<32>
-	invoke_viii(0x17A<32>, v190_2 + 0xAC<32>, v190_480 << 1<32>, 0<32>)
+	invoke_viii(0x17A<32>, v190_2 + 0xAC<32>, v190_478 << 1<32>, 0<32>)
 	v190_519 = Mem504[0x00140048<p32>:word32]
 	Mem522[0x00140048<p32>:word32] = 0<32>
 	branch !(v190_519 & 1<32>) l000ECFF1
 l000ECFE9:
-	loc190_936 = 0x1E<32>
+	loc190_1354 = 0x1E<32>
 	goto l000ED20F
 l000ECFF1:
-	branch CONVERT(Mem522[v190_2 + 0xB7<32>:int8], byte, int32) >= 0<32> l000ED032
+	branch Mem522[v190_2 + 0xB7<32>:int8] >= 0<8> l000ED032
 l000ED00D:
-	loc161_566 = (Mem522[v190_2 + 0xB4<32>:word32] & 0x7FFFFFFF<32>) + 0xFFFFFFFF<32>
+	loc161_543 = (Mem522[v190_2 + 0xB4<32>:word32] & 0x7FFFFFFF<32>) + 0xFFFFFFFF<32>
 	goto l000ED037
 l000ED032:
 	loc161_543 = 0xA<32>
 l000ED037:
-	loc161_572 = PHI((loc161_543, l000ED032), (loc161_566, l000ED00D))
 	Mem568[0x00140048<p32>:word32] = 0<32>
-	invoke_viii(0x17A<32>, v190_2 + 0xAC<32>, loc161_572, 0<32>)
+	invoke_viii(0x17A<32>, v190_2 + 0xAC<32>, loc161_543, 0<32>)
 	v190_575 = Mem568[0x00140048<p32>:word32]
 	Mem578[0x00140048<p32>:word32] = 0<32>
 	branch !(v190_575 & 1<32>) l000ED067
 l000ED05F:
-	loc190_934 = 0x1E<32>
+	loc190_1354 = 0x1E<32>
 	goto l000ED20F
 l000ED067:
 	v190_598 = Mem578[v190_2 + 0xAC<32>:word32]
-	branch CONVERT(Mem578[v190_2 + 0xB7<32>:int8], byte, int32) >= 0<32> l000ED08F
+	branch Mem578[v190_2 + 0xB7<32>:int8] >= 0<8> l000ED08F
 l000ED08B:
-	v190_602 = v190_598
+	v190_601 = v190_598
 	goto l000ED091
 l000ED08F:
 	v190_601 = v190_2 + 0xAC<32>
 l000ED091:
-	v190_603 = PHI((v190_601, l000ED08F), (v190_602, l000ED08B))
-	Mem616[v190_2 + 0xA8<32>:word32] = v190_603 + v190_480
-	loc10_618 = v190_603
+	Mem616[v190_2 + 0xA8<32>:word32] = v190_601 + v190_478
+	loc10_498 = v190_601
 	goto l000ED0B1
 l000ED0AD:
-	loc10_498 = loc8_393
+	loc10_498 = loc8_224
 l000ED0B1:
-	loc10_760 = PHI((loc10_498, l000ED0AD), (loc10_618, l000ED091))
-	Mem633 = PHI((Mem435, l000ED0AD), (Mem616, l000ED091))
-	v190_630 = loc14_297 + 0xC<32>
-	v190_639 = loc14_297 + 0x10<32>
+	v190_630 = loc14 + 0xC<32>
+	v190_639 = loc14 + 0x10<32>
 	v190_635 = Mem633[v190_630:word32]
-	branch !(v190_635 == Mem633[v190_639:word32]) l000ED129
+	branch v190_635 != Mem633[v190_639:word32] l000ED129
 l000ED0E3:
-	v190_667 = Mem633[Mem633[loc14_297:word32] + 0x24<32>:word32]
+	v190_667 = Mem633[Mem633[loc14:word32] + 0x24<32>:word32]
 	Mem670[0x00140048<p32>:word32] = 0<32>
-	v190_673 = invoke_ii(v190_667, loc14_297)
+	v190_673 = invoke_ii(v190_667, loc14)
 	v190_675 = Mem670[0x00140048<p32>:word32]
 	Mem678[0x00140048<p32>:word32] = 0<32>
 	branch !(v190_675 & 1<32>) l000ED123
 l000ED11B:
-	loc190_932 = 0x1C<32>
+	loc190_1354 = 0x1C<32>
 	goto l000ED20F
 l000ED123:
-	loc7_685 = v190_673
+	loc7_658 = v190_673
 l000ED127:
 	goto l000ED13D
 l000ED129:
 	loc7_658 = CONVERT(Mem633[v190_635:int8], int8, word32) & 0xFF<32>
 l000ED13D:
-	Mem706 = PHI((Mem633, l000ED129), (Mem678, l000ED127))
-	loc7_686 = PHI((loc7_658, l000ED129), (loc7_685, l000ED127))
-	branch !(fn000EBAF2(loc7_686 & 0xFF<32>, v190_2 + 0xC5<32>, v190_2 + 0xC4<32>, loc10_760, v190_2 + 0xA8<32>, CONVERT(Mem706[v190_2 + 0xC7<32>:int8], int8, word32), CONVERT(Mem706[v190_2 + 0xC6<32>:int8], int8, word32), v190_2 + 0xB8<32>, v190_2 + 8<32>, v190_2 + 4<32>, v190_2, v190_2 + 0xC8<32>) == 0<32> == 0<32>) l000ED191
+	branch fn000EBAF2(loc7_658 & 0xFF<32>, v190_2 + 0xC5<32>, v190_2 + 0xC4<32>, loc10_498, v190_2 + 0xA8<32>, CONVERT(Mem706[v190_2 + 0xC7<32>:int8], int8, word32), CONVERT(Mem706[v190_2 + 0xC6<32>:int8], int8, word32), v190_2 + 0xB8<32>, v190_2 + 8<32>, v190_2 + 4<32>, v190_2, v190_2 + 0xC8<32>) == 0<32> != 0<32> l000ED191
 l000ED181:
-	loc12_906 = loc10_760
-	loc16_928 = loc99_910
-	loc190_930 = 0x26<32>
+	loc12_1061 = loc10_498
+	loc16_1270 = loc99
+	loc190_1354 = 0x26<32>
 	goto l000ED20F
 l000ED191:
 	v190_852 = Mem706[v190_630:word32]
-	branch !(v190_852 == Mem706[v190_639:word32]) l000ED1F3
+	branch v190_852 != Mem706[v190_639:word32] l000ED1F3
 l000ED1AC:
-	v190_883 = Mem706[Mem706[loc14_297:word32] + 0x28<32>:word32]
+	v190_883 = Mem706[Mem706[loc14:word32] + 0x28<32>:word32]
 	Mem886[0x00140048<p32>:word32] = 0<32>
-	invoke_ii(v190_883, loc14_297)
+	invoke_ii(v190_883, loc14)
 	v190_890 = Mem886[0x00140048<p32>:word32]
 	Mem893[0x00140048<p32>:word32] = 0<32>
 	branch !(v190_890 & 1<32>) l000ED1E7
 l000ED1DF:
-	loc190_904 = 0x1C<32>
+	loc190_1354 = 0x1C<32>
 	goto l000ED20F
 l000ED1E7:
-	loc8_900 = loc10_760
-	loc15_902 = loc14_297
+	loc8_224 = loc10_498
+	loc15_226 = loc14
 	goto l000ECD9E
 l000ED1F3:
 	Mem869[v190_630:word32] = v190_852 + 1<32>
-	loc8_871 = loc10_760
-	loc15_874 = loc14_297
+	loc8_224 = loc10_498
+	loc15_226 = loc14
 	goto l000ECD9E
 l000ED20F:
-	loc16_1270 = PHI((loc16_1271, l000ECE0B), (loc16_398, l000ECE9F), (loc16_1285, l000ECEF2), (loc16_377, l000ECF24), (loc16_940, l000ECF4A), (loc16_1281, l000ECFE9), (loc16_1281, l000ED05F), (loc16_1281, l000ED11B), (loc16_928, l000ED181), (loc16_1281, l000ED1DF))
-	loc14_1168 = PHI((loc14_1169, l000ECE0B), (loc14_297, l000ECE9F), (loc14_623, l000ECEF2), (loc14_623, l000ECF24), (loc14_622, l000ECF4A), (loc14_622, l000ECFE9), (loc14_622, l000ED05F), (loc14_622, l000ED11B), (loc14_622, l000ED181), (loc14_622, l000ED1DF))
-	loc12_1061 = PHI((loc12_1062, l000ECE0B), (loc12_396, l000ECE9F), (loc12_1076, l000ECEF2), (loc12_375, l000ECF24), (loc12_938, l000ECF4A), (loc12_1072, l000ECFE9), (loc12_1072, l000ED05F), (loc12_1072, l000ED11B), (loc12_906, l000ED181), (loc12_1072, l000ED1DF))
-	Mem959 = PHI((Mem274, l000ECE0B), (Mem309, l000ECE9F), (Mem360, l000ECEF2), (Mem360, l000ECF24), (Mem435, l000ECF4A), (Mem522, l000ECFE9), (Mem578, l000ED05F), (Mem678, l000ED11B), (Mem706, l000ED181), (Mem893, l000ED1DF))
-	loc190_943 = PHI((loc190_294, l000ECE0B), (loc190_400, l000ECE9F), (loc190_389, l000ECEF2), (loc190_379, l000ECF24), (loc190_942, l000ECF4A), (loc190_936, l000ECFE9), (loc190_934, l000ED05F), (loc190_932, l000ED11B), (loc190_930, l000ED181), (loc190_904, l000ED1DF))
-	loc17_1533 = loc17
-	branch !(loc190_943 == 0x1C<32>) l000ED22E
+	loc17_1382 = loc17
+	branch loc190_1354 != 0x1C<32> l000ED22E
 l000ED219:
-	loc17_1527 = ___cxa_find_matching_catch_2()
+	loc17_1382 = ___cxa_find_matching_catch_2()
 	goto l000ED4DA
 l000ED22E:
-	branch !(loc190_943 == 0x1E<32>) l000ED24B
+	branch loc190_1354 != 0x1E<32> l000ED24B
 l000ED236:
-	loc17_1519 = ___cxa_find_matching_catch_2()
+	loc17_1382 = ___cxa_find_matching_catch_2()
 	goto l000ED4D9
 l000ED24B:
-	branch !(loc190_943 == 0x26<32>) l000ED4D9
+	branch loc190_1354 != 0x26<32> l000ED4D9
 l000ED253:
 	v214_960 = Mem959[v190_2 + 0xC3<32>:int8]
 	v190_961 = CONVERT(v214_960, int8, word32)
 	v190_976 = Mem959[v190_2 + 0xBC<32>:word32]
-	branch CONVERT(v214_960, byte, int32) >= 0<32> l000ED28D
+	branch v214_960 >= 0<8> l000ED28D
 l000ED28A:
-	v190_984 = v190_976
+	v190_983 = v190_976
 	goto l000ED28F
 l000ED28D:
 	v190_983 = v190_961 & 0xFF<32>
 l000ED28F:
-	v190_985 = PHI((v190_983, l000ED28D), (v190_984, l000ED28A))
-	branch (v190_985 == 0<32> | CONVERT(Mem959[v190_2 + 0xC5<32>:int8], byte, int32) == 0<32>) != 0<32> l000ED2FB
+	branch (v190_983 == 0<32> | Mem959[v190_2 + 0xC5<32>:int8] == 0<8>) != 0<32> l000ED2FB
 l000ED2BB:
 	v190_1015 = Mem959[v190_2 + 4<32>:word32]
 	branch v190_1015 - (v190_2 + 8<32>) >= 0xA0<32> l000ED2FA
@@ -7980,39 +7929,27 @@ l000ED2DD:
 	Mem1043[v190_2 + 4<32>:word32] = v190_1015 + 4<32>
 	Mem1046[v190_1015:word32] = v190_1035
 l000ED2FA:
-	Mem1053 = PHI((Mem959, l000ED2BB), (Mem1046, l000ED2DD))
 l000ED2FB:
-	Mem1052 = PHI((Mem959, l000ED28F), (Mem1053, l000ED2FA))
 	v190_1054 = Mem1052[v190_2 + 0xA8<32>:word32]
 	Mem1057[0x00140048<p32>:word32] = 0<32>
-	v216_1111 = invoke_fiii(0x183<32>, loc12_1061, v190_1054, arg4)
-	v217_1112 = CONVERT(v216_1111, real64, real32)
+	v217_1112 = CONVERT(invoke_fiii(0x183<32>, loc12_1061, v190_1054, arg4), real64, real32)
 	v190_1114 = Mem1057[0x00140048<p32>:word32]
 	Mem1117[0x00140048<p32>:word32] = 0<32>
 l000ED324:
-	v192_1123 = (v190_1114 & 1<32>) == 0<32>
-	branch !v192_1123 l000ED4C3
+	branch (v190_1114 & 1<32>) != 0<32> l000ED4C3
 l000ED32B:
 	Mem1151[arg5:real32] = v217_1112
-	v190_1155 = Mem1151[v190_2 + 4<32>:word32]
-	fn000EC01D(v190_2 + 0xB8<32>, v190_2 + 8<32>, v190_1155, arg4)
-	v192_1179 = loc14_1168 == 0<32>
-	branch !v192_1179 l000ED356
+	fn000EC01D(v190_2 + 0xB8<32>, v190_2 + 8<32>, Mem1151[v190_2 + 4<32>:word32], arg4)
+	branch loc14 != 0<32> l000ED356
 l000ED351:
-	loc81_1258 = 0<32>
+	loc81_1202 = 0<32>
 	goto l000ED3D6
 l000ED356:
-	v190_1184 = loc14_1168 + 0xC<32>
-	v190_1187 = Mem1151[v190_1184:word32]
-	v190_1191 = loc14_1168 + 0x10<32>
-	v190_1194 = Mem1151[v190_1191:word32]
-	v192_1198 = v190_1187 == v190_1194
-	branch !v192_1198 l000ED3D1
+	branch Mem1151[loc14 + 0xC<32>:word32] != Mem1151[loc14 + 0x10<32>:word32] l000ED3D1
 l000ED37D:
-	v190_1204 = Mem1151[loc14_1168:word32]
-	v190_1211 = Mem1151[v190_1204 + 0x24<32>:word32]
+	v190_1211 = Mem1151[Mem1151[loc14:word32] + 0x24<32>:word32]
 	Mem1214[0x00140048<p32>:word32] = 0<32>
-	v190_1217 = invoke_ii(v190_1211, loc14_1168)
+	v190_1217 = invoke_ii(v190_1211, loc14)
 	v190_1219 = Mem1214[0x00140048<p32>:word32]
 	Mem1222[0x00140048<p32>:word32] = 0<32>
 	branch !(v190_1219 & 1<32>) l000ED3B4
@@ -8022,39 +7959,27 @@ l000ED3B4:
 	branch v190_1217 != 0xFFFFFFFF<32> l000ED3CB
 l000ED3BF:
 	Mem1254[arg1:word32] = 0<32>
-	loc81_1256 = 0<32>
+	loc81_1202 = 0<32>
 	goto l000ED3CF
 l000ED3CB:
-	loc81_1234 = loc14_1168
+	loc81_1202 = loc14
 l000ED3CF:
-	Mem1305 = PHI((Mem1222, l000ED3CB), (Mem1254, l000ED3BF))
-	loc81_1261 = PHI((loc81_1234, l000ED3CB), (loc81_1256, l000ED3BF))
 	goto l000ED3D5
 l000ED3D1:
-	loc81_1202 = loc14_1168
+	loc81_1202 = loc14
 l000ED3D5:
-	Mem1304 = PHI((Mem1151, l000ED3D1), (Mem1305, l000ED3CF))
-	loc81_1260 = PHI((loc81_1202, l000ED3D1), (loc81_1261, l000ED3CF))
 l000ED3D6:
-	Mem1303 = PHI((Mem1304, l000ED3D5), (Mem1151, l000ED351))
-	loc81_1259 = PHI((loc81_1260, l000ED3D5), (loc81_1258, l000ED351))
-	v192_1264 = loc81_1259 == 0<32>
+	v192_1264 = loc81_1202 == 0<32>
 	v192_1295 = loc16_1270 == 0<32>
 l000ED3E5:
 	branch !v192_1295 l000ED3F1
 l000ED3EB:
-	loc190_1386 = 0x35<32>
+	loc190_1354 = 0x35<32>
 	goto l000ED475
 l000ED3F1:
-	v190_1300 = loc16_1270 + 0xC<32>
-	v190_1306 = Mem1303[v190_1300:word32]
-	v190_1310 = loc16_1270 + 0x10<32>
-	v190_1313 = Mem1303[v190_1310:word32]
-	v192_1317 = v190_1306 == v190_1313
-	branch !v192_1317 l000ED46A
+	branch Mem1303[loc16_1270 + 0xC<32>:word32] != Mem1303[loc16_1270 + 0x10<32>:word32] l000ED46A
 l000ED418:
-	v190_1321 = Mem1303[loc16_1270:word32]
-	v190_1328 = Mem1303[v190_1321 + 0x24<32>:word32]
+	v190_1328 = Mem1303[Mem1303[loc16_1270:word32] + 0x24<32>:word32]
 	Mem1331[0x00140048<p32>:word32] = 0<32>
 	v190_1334 = invoke_ii(v190_1328, loc16_1270)
 	v190_1336 = Mem1331[0x00140048<p32>:word32]
@@ -8066,39 +7991,27 @@ l000ED44F:
 	branch v190_1334 != 0xFFFFFFFF<32> l000ED469
 l000ED45A:
 	Mem1373[arg2:word32] = 0<32>
-	loc190_1375 = 0x35<32>
+	loc190_1354 = 0x35<32>
 	goto l000ED476
 l000ED469:
 l000ED46A:
-	Mem1425 = PHI((Mem1303, l000ED3F1), (Mem1339, l000ED469))
 	branch v192_1264 != 0<32> l000ED475
 l000ED46F:
 	loc190_1354 = 0x36<32>
 l000ED475:
-	loc190_1389 = PHI((loc190_943, l000ED46A), (loc190_1354, l000ED46F))
 l000ED475:
-	Mem1423 = PHI((Mem1425, l000ED475), (Mem1303, l000ED3EB))
-	loc190_1388 = PHI((loc190_1389, l000ED475), (loc190_1386, l000ED3EB))
 l000ED476:
-	Mem1422 = PHI((Mem1373, l000ED45A), (Mem1423, l000ED475))
-	loc190_1387 = PHI((loc190_1375, l000ED45A), (loc190_1388, l000ED475))
-	v192_1399 = loc190_1387 == 0x35<32>
-	branch !v192_1399 l000ED48A
+	branch loc190_1354 != 0x35<32> l000ED48A
 l000ED47F:
 	branch !v192_1264 l000ED489
 l000ED483:
-	loc190_1405 = 0x36<32>
+	loc190_1354 = 0x36<32>
 l000ED489:
-	loc190_1407 = PHI((loc190_1387, l000ED47F), (loc190_1405, l000ED483))
 l000ED48A:
-	loc190_1406 = PHI((loc190_1387, l000ED476), (loc190_1407, l000ED489))
-	v192_1410 = loc190_1406 == 0x36<32>
-	branch !v192_1410 l000ED4A8
+	branch loc190_1354 != 0x36<32> l000ED4A8
 l000ED492:
-	v190_1427 = Mem1422[arg4:word32]
-	Mem1435[arg4:word32] = v190_1427 | 2<32>
+	Mem1435[arg4:word32] = Mem1422[arg4:word32] | 2<32>
 l000ED4A8:
-	Mem1447 = PHI((Mem1422, l000ED48A), (Mem1435, l000ED492))
 	v190_1448 = Mem1447[arg1:word32]
 	fn0011BAF7(v190_2 + 0xAC<32>)
 	fn0011BAF7(v190_2 + 0xB8<32>)
@@ -8106,20 +8019,15 @@ l000ED4A8:
 	return v190_1448
 l000ED4C3:
 l000ED4C3:
-	v190_1376 = ___cxa_find_matching_catch_2()
-	loc17_1382 = v190_1376
+	loc17_1382 = ___cxa_find_matching_catch_2()
 l000ED4D9:
-	loc17_1532 = PHI((loc17_1533, l000ED24B), (loc17_1382, l000ED4C3))
 l000ED4D9:
-	loc17_1531 = PHI((loc17_1532, l000ED4D9), (loc17_1519, l000ED236))
 l000ED4DA:
-	loc17_1530 = PHI((loc17_1531, l000ED4D9), (loc17_1527, l000ED219))
-	loc9_1555 = loc17_1530
+	loc9_1555 = loc17_1382
 l000ED4E3:
-	loc9_1604 = PHI((loc9_1555, l000ED4DA), (loc9_1587, l000ECD1F))
 	fn0011BAF7(v190_2 + 0xAC<32>)
 	fn0011BAF7(v190_2 + 0xB8<32>)
-	___resumeException(loc9_1604)
+	___resumeException(loc9_1555)
 	return 0<32>
 fn000ECBDB_exit:
 
