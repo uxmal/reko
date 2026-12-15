@@ -1754,5 +1754,122 @@ main_exit:
             });
             RunStringTest(pb.BuildProgram(), sExp);
         }
+
+        [Test]
+        public void TerArrayPointer_NegativeFieldOffset()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	Mem0[a + (r1 << 2<8>) + 0xFFFFFF68<32>:word32] = 1<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	(a + (r1 << 2<8>))->dwFF68 = 1<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r1 = m.Register("r1");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.MStore(
+                    m.IAdd(m.IAdd(a, m.Shl(r1, 2)), -152),
+                    m.Word32(1));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerArrayPointer_FieldOffsetExceedsStride()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	Mem0[a + r1 * 4<32> + 0x102<32>:word16] = 1<16>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	(a + r1 * 4<32>)->w0102 = 1<16>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r1 = m.Register("r1");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.MStore(
+                    m.IAdd(m.IAdd(a, m.IMul(r1, 4)), 0x102),
+                    m.Word16(1));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerArrayPointer_FieldSizeExceedsStride()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	Mem0[a + r1 * 4<32> + 2<32>:word32] = 1<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	(a + r1 * 4<32>)->dw0002 = 1<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r1 = m.Register("r1");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.MStore(
+                    m.IAdd(m.IAdd(a, m.IMul(r1, 4)), 2),
+                    m.Word32(1));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
     }
 }

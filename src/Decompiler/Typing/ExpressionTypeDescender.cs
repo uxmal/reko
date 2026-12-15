@@ -541,6 +541,28 @@ namespace Reko.Typing
             return dtSum;
         }
 
+        private static bool IsValidArrayElementPointee(DataType? pointee, int elemSize)
+        {
+            if (pointee is null or VoidType or UnknownType)
+                return false;
+            if (pointee.Size > elemSize)
+                return false;
+            if (pointee is StructureType strPointee)
+            {
+                if (strPointee.Fields.Count == 0)
+                    return false;
+                foreach (var f in strPointee.Fields)
+                {
+                    if (f.Offset < 0 || f.Offset >= elemSize)
+                        return false;
+                    var fType = f.DataType.ResolveAs<DataType>() ?? f.DataType;
+                    if (fType.Size > 0 && f.Offset + fType.Size > elemSize)
+                        return false;
+                }
+            }
+            return true;
+        }
+
         private void PushArrayElement(BinaryExpression binExp)
         {
             var eLeft = binExp.Left;
@@ -548,6 +570,14 @@ namespace Reko.Typing
             if (tvBin.DataType is not PointerType binPtr)
                 return;
             if (!aem.Match(binExp))
+                return;
+            if (aem.ElementSize is null || !aem.ElementSize.IsValid || aem.ElementSize is BigConstant)
+                return;
+            var elemSize = OffsetOf(aem.ElementSize);
+            if (elemSize <= 0)
+                return;
+            var pointee = binPtr.Pointee.ResolveAs<DataType>();
+            if (!IsValidArrayElementPointee(pointee, elemSize))
                 return;
             if (aem.ArrayPointer == eLeft)
             {
@@ -559,7 +589,7 @@ namespace Reko.Typing
                 }
                 ArrayField(
                     null, eLeft, eLeft.DataType.BitSize, 0,
-                    OffsetOf(aem.ElementSize!), 0, tvField);
+                    elemSize, 0, tvField);
             }
         }
 
