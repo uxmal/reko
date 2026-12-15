@@ -678,5 +678,130 @@ namespace Reko.UnitTests.Decompiler.Typing
             var t1 = PrimitiveType.Create(Domain.Integer | Domain.Real | Domain.Pointer, 32);
             var t2 = PrimitiveType.SegPtr32;
         }
+
+        [Test]
+        public void Unify_Array_With_FlexibleStructContainingSameStrideArray()
+        {
+            var arr = new ArrayType(PrimitiveType.Word32, 0);
+            var str = new StructureType
+            {
+                Fields = { { 0, new ArrayType(PrimitiveType.Int32, 0) } }
+            };
+            Assert.AreEqual("(struct (0 (arr int32) a0000))", un.Unify(arr, str).ToString());
+            Assert.AreEqual("(struct (0 (arr int32) a0000))", un.Unify(str, arr).ToString());
+        }
+
+        [Test]
+        public void Unify_TypeVariableArray_With_FlexibleStructContainingArray()
+        {
+            var store = new TypeStore();
+            var dbu = new DataTypeBuilderUnifier(factory, store);
+
+            var tvElem1 = store.CreateTypeVariable(factory);
+            var dtElem1 = new StructureType(null, 4) { Fields = { { 0, PrimitiveType.Word32 } } };
+            tvElem1.DataType = tvElem1.OriginalDataType = dtElem1;
+            tvElem1.Class.DataType = dtElem1;
+
+            var tvArr1 = store.CreateTypeVariable(factory);
+            var dtArr1 = new ArrayType(tvElem1, 0);
+            tvArr1.DataType = tvArr1.OriginalDataType = dtArr1;
+            tvArr1.Class.DataType = dtArr1;
+
+            var tvElem2 = store.CreateTypeVariable(factory);
+            var dtElem2 = new StructureType(null, 4) { Fields = { { 0, PrimitiveType.UInt32 } } };
+            tvElem2.DataType = tvElem2.OriginalDataType = dtElem2;
+            tvElem2.Class.DataType = dtElem2;
+
+            var tvArr2 = store.CreateTypeVariable(factory);
+            var dtArr2 = new ArrayType(tvElem2, 0);
+            tvArr2.DataType = tvArr2.OriginalDataType = dtArr2;
+            tvArr2.Class.DataType = dtArr2;
+
+            var str = new StructureType { Fields = { { 0, tvArr2 } } };
+
+            var dt = dbu.Unify(tvArr1, str);
+            Assert.AreEqual("(struct (0 (arr T_1) a0000))", dt.ToString());
+            Assert.AreSame(tvElem1, dtArr1.ElementType, "Should not mutate original ArrayType in place");
+            Assert.AreSame(tvElem1.Class, tvElem2.Class);
+            Assert.AreEqual("(struct 0004 (0 uint32 dw0000))", tvElem1.Class.DataType.ToString());
+        }
+
+        [Test]
+        public void Unify_Array_With_FlexibleStructContainingArrayAndExtraField()
+        {
+            var arr = new ArrayType(PrimitiveType.Word32, 0);
+            var str = new StructureType
+            {
+                Fields =
+                {
+                    { -4, PrimitiveType.Word32 },
+                    { 0, new ArrayType(PrimitiveType.Int32, 0) }
+                }
+            };
+            Assert.AreEqual(
+                "(struct (-4 word32 dwFFFC) (0 (arr int32) a0000))",
+                un.Unify(arr, str).ToString());
+            Assert.AreEqual(
+                "(struct (-4 word32 dwFFFC) (0 (arr int32) a0000))",
+                un.Unify(str, arr).ToString());
+        }
+
+        [Test]
+        public void Unify_Array_With_FlexibleStructContainingSmallerNestedArray()
+        {
+            var arr = new ArrayType(new StructureType(null, 16), 0);
+            var strBounded = new StructureType
+            {
+                Fields = { { 0, new ArrayType(PrimitiveType.Word32, 4) } }
+            };
+            Assert.AreEqual(
+                "(arr (struct 0010 (0 (arr word32 4) a0000)))",
+                un.Unify(arr, strBounded).ToString());
+
+            var arr2 = new ArrayType(new StructureType(null, 16), 0);
+            var strUnbounded = new StructureType
+            {
+                Fields = { { 0, new ArrayType(PrimitiveType.Word32, 0) } }
+            };
+            Assert.AreEqual(
+                "(arr (struct 0010 (0 (arr word32) a0000)))",
+                un.Unify(arr2, strUnbounded).ToString());
+        }
+
+        [Test]
+        public void Unify_Array_With_FlexibleStructContainingLargerStrideArray()
+        {
+            var arr = new ArrayType(PrimitiveType.Byte, 0);
+            var str = new StructureType
+            {
+                Fields = { { 0, new ArrayType(PrimitiveType.Word32, 0) } }
+            };
+            Assert.AreEqual(
+                "(struct (0 (union ((arr byte) u0) ((arr word32) u1)) u0000))",
+                un.Unify(arr, str).ToString());
+        }
+
+        [Test]
+        public void Unify_TypeVariableArray_With_FlexibleStructDoesNotMutateArray()
+        {
+            var store = new TypeStore();
+            var dbu = new DataTypeBuilderUnifier(factory, store);
+
+            var tvElem = store.CreateTypeVariable(factory);
+            var dtElem = PrimitiveType.Word32;
+            tvElem.DataType = tvElem.OriginalDataType = dtElem;
+            tvElem.Class.DataType = dtElem;
+
+            var tvArr = store.CreateTypeVariable(factory);
+            var dtArr = new ArrayType(tvElem, 0);
+            tvArr.DataType = tvArr.OriginalDataType = dtArr;
+            tvArr.Class.DataType = dtArr;
+
+            var str = new StructureType { Fields = { { 0, PrimitiveType.Int32 } } };
+
+            var dt = dbu.Unify(tvArr, str);
+            Assert.AreEqual("(struct (0 (arr int32) a0000))", dt.ToString());
+            Assert.AreSame(tvElem, dtArr.ElementType, "Should not mutate resolved ArrayType in place");
+        }
     }
 }

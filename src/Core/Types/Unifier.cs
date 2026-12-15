@@ -468,16 +468,28 @@ namespace Reko.Core.Types
             }
 
 			ArrayType? arrA = a as ArrayType;
-			ArrayType? arrB = b.ResolveAs<ArrayType>();
-			if (arrA is not null && arrB is not null)
+			ArrayType? arrBResolved = b.ResolveAs<ArrayType>();
+			if (arrA is not null && arrBResolved is not null)
 			{
-				return UnifyArrays(arrA, arrB);
+				return UnifyArrays(arrA, arrBResolved);
 			}
-            arrA = a.ResolveAs<ArrayType>();
-            arrB = b as ArrayType;
-            if (arrA is not null && arrB is not null)
+            ArrayType? arrAResolved = a.ResolveAs<ArrayType>();
+            ArrayType? arrB = b as ArrayType;
+            if (arrAResolved is not null && arrB is not null)
             {
-                return UnifyArrays(arrA, arrB);
+                return UnifyArrays(arrAResolved, arrB);
+            }
+            if (arrA is not null && b is StructureType strArrB)
+            {
+                var dt = TryUnifyArrayWithStruct(arrA, strArrB, arrayFirst: true);
+                if (dt is not null)
+                    return dt;
+            }
+            if (arrB is not null && a is StructureType strArrA)
+            {
+                var dt = TryUnifyArrayWithStruct(arrB, strArrA, arrayFirst: false);
+                if (dt is not null)
+                    return dt;
             }
             if (arrA is not null && arrA.ElementType.Size >= b.Size)
 			{
@@ -584,6 +596,35 @@ namespace Reko.Core.Types
 			}
 			return MakeUnion(a, b);
 		}
+
+        private DataType? TryUnifyArrayWithStruct(ArrayType arr, StructureType str, bool arrayFirst)
+        {
+            if (str.Size != 0)
+                return null;
+            var field0 = str.Fields.AtOffset(0);
+            if (field0 is null)
+                return null;
+            var strArr = field0.DataType.ResolveAs<ArrayType>();
+            if (strArr is null)
+                return null;
+            var arrElemSize = ResolvedSize(arr.ElementType);
+            var strArrElemSize = ResolvedSize(strArr.ElementType);
+            if (arrElemSize > 0 && strArrElemSize > 0 &&
+                strArrElemSize < arrElemSize &&
+                strArr.Length >= 0 &&
+                strArrElemSize * strArr.Length <= arrElemSize)
+            {
+                return null;
+            }
+            var wrapped = factory.CreateStructureType(null, 0);
+            wrapped.Fields.Add(0, arr);
+            return arrayFirst
+                ? UnifyStructures(wrapped, str)
+                : UnifyStructures(str, wrapped);
+        }
+
+        private static long ResolvedSize(DataType dt)
+            => dt.ResolveAs<DataType>()?.Size ?? 0;
 
         /// <summary>
         /// Unify a datatype into a union.
