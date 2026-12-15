@@ -1871,5 +1871,175 @@ main_exit:
             });
             RunStringTest(pb.BuildProgram(), sExp);
         }
+
+        [Test]
+        public void TerArrayPointer_SameStride1D()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = Mem0[a + r1 * 4<32> + r2 * 4<32>:word32]
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = (a + r1)[r2]
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.Assign(
+                    r0,
+                    m.Mem32(m.IAdd(m.IAdd(a, m.IMul(r1, 4)), m.IMul(r2, 4)))
+                );
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerArrayPointer_InnerStrideExceedsOuterStride()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = Mem0[a + r1 * 4<32> + r2 * 8<32>:word32]
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = (a + r1 * 4<32>)[r2].dw0000
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.Assign(
+                    r0,
+                    m.Mem32(m.IAdd(m.IAdd(a, m.IMul(r1, 4)), m.IMul(r2, 8)))
+                );
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerArrayPointer_UnsizedUnboundedArrayPointee()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	p = a + r1 * 4<32>
+	r0 = Mem0[p:word32]
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	p = a + r1 * 4<32>
+	r0 = p[0<i32>]
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var elem = new StructureType { Fields = { { 0, PrimitiveType.Word32 } } };
+                var ptrArr = new PointerType(new ArrayType(elem, 0), 32);
+                var p = m.Temp(ptrArr, "p");
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.Assign(p, m.IAdd(a, m.IMul(r1, 4)));
+                m.Assign(r0, m.Mem32(p));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerArrayPointer_SameStridePointerBase()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	q = p + (r1 << 1<8>)
+	Mem0[p:word16] = 2<16>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	q = p + r1
+	*p = 2<16>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var elem = new StructureType(null, 2) { Fields = { { 0, PrimitiveType.Word16 } } };
+                var p = m.Temp(new PointerType(elem, 32), "p");
+                var q = m.Temp(new PointerType(PrimitiveType.Word16, 32), "q");
+                var r1 = m.Register("r1");
+                m.Assign(q, m.IAdd(p, m.Shl(r1, 1)));
+                m.MStore(p, m.Word16(2));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
     }
 }

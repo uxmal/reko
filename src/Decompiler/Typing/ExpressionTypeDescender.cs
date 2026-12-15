@@ -541,11 +541,80 @@ namespace Reko.Typing
             return dtSum;
         }
 
+        private static long UnboundedArrayElementSize(DataType dt)
+        {
+            if (dt is ArrayType arr && arr.Length == 0)
+            {
+                var elem = arr.ElementType.ResolveAs<DataType>() ?? arr.ElementType;
+                return elem.Size;
+            }
+            return 0;
+        }
+
+        private bool TryPushSameStrideArray(Expression eArrayPtr, PointerType binPtr, DataType? pointee, int elemSize)
+        {
+            if (pointee is null)
+                return false;
+            if (UnboundedArrayElementSize(pointee) == elemSize)
+            {
+                if (binPtr.Pointee is not TypeVariable tvArray)
+                {
+                    tvArray = store.CreateTypeVariable(factory);
+                    tvArray.DataType = binPtr.Pointee;
+                    tvArray.OriginalDataType = binPtr.Pointee;
+                }
+                StructField(null, eArrayPtr, 0, tvArray, eArrayPtr.DataType.BitSize);
+                return true;
+            }
+            if (pointee is StructureType strPointee && strPointee.Fields.Count > 0)
+            {
+                foreach (var f in strPointee.Fields)
+                {
+                    if (f.Offset < 0 || f.Offset >= elemSize)
+                        return false;
+                    var fType = f.DataType.ResolveAs<DataType>() ?? f.DataType;
+                    if (UnboundedArrayElementSize(fType) != elemSize)
+                        return false;
+                }
+                foreach (var f in strPointee.Fields)
+                {
+                    StructField(null, eArrayPtr, f.Offset, f.DataType, eArrayPtr.DataType.BitSize);
+                }
+                return true;
+            }
+            return false;
+        }
+
+        private static bool IsSameStrideElementPointee(DataType arrPointee, int elemSize)
+        {
+            if (arrPointee is ArrayType || arrPointee.Size != elemSize)
+                return false;
+            if (arrPointee is StructureType str &&
+                str.Fields.AtOffset(0)?.DataType.ResolveAs<ArrayType>() is not null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private static bool IsValidNestedArray(ArrayType arr, long offset, int elemSize)
+        {
+            var arrElem = arr.ElementType.ResolveAs<DataType>() ?? arr.ElementType;
+            var arrElemSize = arrElem.Size;
+            if (arr.Length == 0)
+            {
+                return arrElemSize > 0 && arrElemSize < elemSize && offset + arrElemSize <= elemSize;
+            }
+            return arrElemSize <= 0 || offset + arrElemSize * arr.Length <= elemSize;
+        }
+
         private static bool IsValidArrayElementPointee(DataType? pointee, int elemSize)
         {
             if (pointee is null or VoidType or UnknownType)
                 return false;
             if (pointee.Size > elemSize)
+                return false;
+            if (pointee is ArrayType pointeeArr && !IsValidNestedArray(pointeeArr, 0, elemSize))
                 return false;
             if (pointee is StructureType strPointee)
             {
@@ -557,6 +626,8 @@ namespace Reko.Typing
                         return false;
                     var fType = f.DataType.ResolveAs<DataType>() ?? f.DataType;
                     if (fType.Size > 0 && f.Offset + fType.Size > elemSize)
+                        return false;
+                    if (fType is ArrayType fArr && !IsValidNestedArray(fArr, f.Offset, elemSize))
                         return false;
                 }
             }
@@ -576,21 +647,32 @@ namespace Reko.Typing
             var elemSize = OffsetOf(aem.ElementSize);
             if (elemSize <= 0)
                 return;
+            if (aem.ArrayPointer != eLeft)
+                return;
             var pointee = binPtr.Pointee.ResolveAs<DataType>();
+            if (TryPushSameStrideArray(eLeft, binPtr, pointee, elemSize))
+                return;
             if (!IsValidArrayElementPointee(pointee, elemSize))
                 return;
-            if (aem.ArrayPointer == eLeft)
+            if (TypeVar(eLeft).DataType.ResolveAs<PointerType>() is PointerType arrPtr &&
+                arrPtr.Pointee.ResolveAs<DataType>() is DataType arrPointee &&
+                IsSameStrideElementPointee(arrPointee, elemSize))
             {
-                if (binPtr.Pointee is not TypeVariable tvField)
+                if (arrPointee is not StructureType { UserDefined: true })
                 {
-                    tvField = store.CreateTypeVariable(factory);
-                    tvField.DataType = binPtr.Pointee;
-                    tvField.OriginalDataType = binPtr.Pointee;
+                    MeetDataType(eLeft, factory.CreatePointer(binPtr.Pointee, eLeft.DataType.BitSize));
                 }
-                ArrayField(
-                    null, eLeft, eLeft.DataType.BitSize, 0,
-                    elemSize, 0, tvField);
+                return;
             }
+            if (binPtr.Pointee is not TypeVariable tvField)
+            {
+                tvField = store.CreateTypeVariable(factory);
+                tvField.DataType = binPtr.Pointee;
+                tvField.OriginalDataType = binPtr.Pointee;
+            }
+            ArrayField(
+                null, eLeft, eLeft.DataType.BitSize, 0,
+                elemSize, 0, tvField);
         }
 
         private static DataType PushMinuendDataType(DataType dtDiff, DataType dtSub)
