@@ -13,7 +13,7 @@ Eq_1: (struct "Globals")
 	globals_t (in globals : (ptr32 (struct "Globals")))
 Eq_13: (struct 0008 (0 word32 dw0000) (4 word32 dw0004))
 	T_13
-Eq_15: (struct 0008 (4 word32 dw0004))
+Eq_15: (struct 0008 (0 word32 dw0000))
 	T_15
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))

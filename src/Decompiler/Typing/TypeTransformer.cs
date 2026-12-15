@@ -139,11 +139,12 @@ namespace Reko.Typing
 		public StructureType MergeOffsetStructures(StructureType a, long aOffset, StructureType b, long bOffset)
 		{
 			long delta = bOffset - aOffset;
-			foreach (StructureField f in b.Fields)
+			var bShifted = (StructureType) b.Clone();
+			foreach (StructureField f in bShifted.Fields)
 			{
 				f.Offset += delta;
 			}
-			return (StructureType) unifier.UnifyStructures(a, b);
+			return (StructureType) unifier.UnifyStructures(a, bShifted);
 		}
 
 		/// <summary>

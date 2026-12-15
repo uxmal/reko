@@ -45,6 +45,19 @@ namespace Reko.UnitTests.Decompiler.Typing
 		}
 
 		[Test]
+		public void MergeOffsetStructures_DoesNotMutateInput()
+		{
+			StructureType s1 = new StructureType(null, 8);
+			s1.Fields.Add(0, PrimitiveType.Word32);
+			StructureType s2 = new StructureType(null, 8);
+			s2.Fields.Add(0, PrimitiveType.Word32);
+			StructureType dt1 = trans.MergeOffsetStructures(s1, 0, s2, 4);
+			StructureType dt2 = trans.MergeOffsetStructures(dt1, 0, s2, 4);
+			Assert.AreEqual("(struct 0008 (0 word32 dw0000))", s2.ToString());
+			Assert.AreEqual("(struct 0008 (0 word32 dw0000) (4 word32 dw0004))", dt2.ToString());
+		}
+
+		[Test]
 		public void MergeStaggeredArrays()
 		{
 			StructureType s = BuildStaggeredArrays();
