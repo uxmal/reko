@@ -82,6 +82,8 @@ namespace Reko.Typing
         /// </summary>
         protected readonly IReadOnlyDictionary<Identifier,LinearInductionVariable> ivs;
 
+        private readonly List<BinaryExpression> pendingArrayExps;
+
         /// <summary>
         /// Constructs an instance of the <see cref="ExpressionTypeDescender"/> class.
         /// </summary>
@@ -97,6 +99,7 @@ namespace Reko.Typing
             this.factory = factory;
             this.unifier = new DataTypeBuilderUnifier(factory, store);
             this.aem = new ArrayExpressionMatcher(program.Platform.PointerType);
+            this.pendingArrayExps = [];
         }
 
         /// <summary>
@@ -289,7 +292,7 @@ namespace Reko.Typing
             {
                 foreach (var f in strField.Fields)
                 {
-                    dtElement.Fields.Add(f);
+                    dtElement.Fields.Add(f.Clone());
                 }
             }
             else
@@ -363,7 +366,10 @@ namespace Reko.Typing
             {
             case OperatorType.IAdd:
             {
-                PushArrayElement(binExp);
+                if (!PushArrayElement(binExp) && IsPendingArrayCandidate(binExp))
+                {
+                    pendingArrayExps.Add(binExp);
+                }
                 var dt = PushAddendDataType(tvBin.DataType, tvRight.DataType);
                 if (dt is not null)
                     MeetDataType(eLeft, dt);
@@ -634,35 +640,61 @@ namespace Reko.Typing
             return true;
         }
 
-        private void PushArrayElement(BinaryExpression binExp)
+        private bool TryMatchArrayPointer(BinaryExpression binExp, out Expression? eArrayPtr, out int elemSize)
         {
-            var eLeft = binExp.Left;
+            eArrayPtr = null;
+            elemSize = 0;
+            if (!aem.Match(binExp))
+                return false;
+            if (aem.ElementSize is null || !aem.ElementSize.IsValid || aem.ElementSize is BigConstant)
+                return false;
+            elemSize = OffsetOf(aem.ElementSize);
+            if (elemSize <= 0)
+                return false;
+            if (aem.ArrayPointer == binExp.Left)
+            {
+                eArrayPtr = aem.ArrayPointer;
+                return true;
+            }
+            return false;
+        }
+
+        private bool IsPendingArrayCandidate(BinaryExpression binExp)
+        {
+            if (!TryMatchArrayPointer(binExp, out var eArrayPtr, out _))
+                return false;
+            return TypeVar(binExp).Class != TypeVar(eArrayPtr!).Class;
+        }
+
+        private bool PushArrayElement(BinaryExpression binExp)
+        {
             var tvBin = TypeVar(binExp);
             if (tvBin.DataType is not PointerType binPtr)
-                return;
-            if (!aem.Match(binExp))
-                return;
-            if (aem.ElementSize is null || !aem.ElementSize.IsValid || aem.ElementSize is BigConstant)
-                return;
-            var elemSize = OffsetOf(aem.ElementSize);
-            if (elemSize <= 0)
-                return;
-            if (aem.ArrayPointer != eLeft)
-                return;
+                return false;
+            return PushArrayElement(binExp, binPtr);
+        }
+
+        private bool PushArrayElement(BinaryExpression binExp, PointerType binPtr)
+        {
+            if (!TryMatchArrayPointer(binExp, out var eArrayPtr, out var elemSize))
+                return false;
+            var tvBin = TypeVar(binExp);
+            if (tvBin.Class == TypeVar(eArrayPtr!).Class)
+                return false;
             var pointee = binPtr.Pointee.ResolveAs<DataType>();
-            if (TryPushSameStrideArray(eLeft, binPtr, pointee, elemSize))
-                return;
+            if (TryPushSameStrideArray(eArrayPtr!, binPtr, pointee, elemSize))
+                return true;
             if (!IsValidArrayElementPointee(pointee, elemSize))
-                return;
-            if (TypeVar(eLeft).DataType.ResolveAs<PointerType>() is PointerType arrPtr &&
+                return false;
+            if (TypeVar(eArrayPtr!).DataType.ResolveAs<PointerType>() is PointerType arrPtr &&
                 arrPtr.Pointee.ResolveAs<DataType>() is DataType arrPointee &&
                 IsSameStrideElementPointee(arrPointee, elemSize))
             {
                 if (arrPointee is not StructureType { UserDefined: true })
                 {
-                    MeetDataType(eLeft, factory.CreatePointer(binPtr.Pointee, eLeft.DataType.BitSize));
+                    MeetDataType(eArrayPtr!, factory.CreatePointer(binPtr.Pointee, eArrayPtr!.DataType.BitSize));
                 }
-                return;
+                return true;
             }
             if (binPtr.Pointee is not TypeVariable tvField)
             {
@@ -671,8 +703,96 @@ namespace Reko.Typing
                 tvField.OriginalDataType = binPtr.Pointee;
             }
             ArrayField(
-                null, eLeft, eLeft.DataType.BitSize, 0,
+                null, eArrayPtr!, eArrayPtr!.DataType.BitSize, 0,
                 elemSize, 0, tvField);
+            return true;
+        }
+
+        /// <summary>
+        /// Propagates pointer types resolved through equivalence classes across
+        /// statements back into deferred array-indexing addition expressions
+        /// (e.g. <c>r0 = a + r1 * 0x20</c> where <c>r0</c> is dereferenced in
+        /// another statement).
+        /// </summary>
+        internal void PropagateArrayElementTypes()
+        {
+            if (pendingArrayExps.Count == 0)
+                return;
+
+            var remaining = new List<(BinaryExpression binExp, Expression arrayPtr)>();
+            foreach (var binExp in pendingArrayExps)
+            {
+                if (TryMatchArrayPointer(binExp, out var eArrayPtr, out _))
+                {
+                    remaining.Add((binExp, eArrayPtr!));
+                }
+            }
+            pendingArrayExps.Clear();
+
+            bool changed;
+            do
+            {
+                changed = false;
+                var targetClasses = new HashSet<EquivalenceClass>();
+                foreach (var (_, arrayPtr) in remaining)
+                {
+                    targetClasses.Add(TypeVar(arrayPtr).Class);
+                }
+
+                for (int i = remaining.Count - 1; i >= 0; --i)
+                {
+                    var (binExp, arrayPtr) = remaining[i];
+                    var eqBin = TypeVar(binExp).Class;
+                    if (targetClasses.Contains(eqBin))
+                        continue;
+
+                    remaining.RemoveAt(i);
+                    changed = true;
+
+                    if (eqBin == TypeVar(arrayPtr).Class)
+                        continue;
+
+                    var dtClass = GetEquivalenceClassDataType(eqBin);
+                    if (dtClass is PointerType binPtr && PushArrayElement(binExp, binPtr))
+                    {
+                        var eOther = arrayPtr == binExp.Left ? binExp.Right : binExp.Left;
+                        var dtOther = PushAddendDataType(binPtr, TypeVar(arrayPtr).DataType);
+                        if (dtOther is not null)
+                            MeetDataType(eOther, dtOther);
+                    }
+                }
+            } while (changed && remaining.Count > 0);
+        }
+
+        private sealed class ReadOnlyUnifier : Unifier
+        {
+            public ReadOnlyUnifier(TypeFactory factory) : base(factory)
+            {
+            }
+
+            public override DataType UnifyTypeVariables(TypeVariable tA, TypeVariable tB)
+            {
+                if (tA.Class == tB.Class)
+                    return tA.Class.Representative;
+                return base.UnifyTypeVariables(tA, tB);
+            }
+        }
+
+        private DataType? GetEquivalenceClassDataType(EquivalenceClass eq)
+        {
+            var roUnifier = new ReadOnlyUnifier(factory);
+            DataType? dtClass = null;
+            foreach (var tv in eq.ClassMembers.ToArray())
+            {
+                var dt = tv.OriginalDataType ?? tv.DataType;
+                if (dt is null)
+                    continue;
+                if (dtClass is null)
+                    dtClass = dt.Clone();
+                else
+                    dtClass = roUnifier.Unify(dtClass, dt.Clone());
+            }
+            return dtClass;
         }
 
         private static DataType PushMinuendDataType(DataType dtDiff, DataType dtSub)

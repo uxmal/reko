@@ -98,6 +98,7 @@ namespace Reko.Typing
                     }
                 }
             }
+            desc.PropagateArrayElementTypes();
             eventListener.Progress.Finish();
         }
 

@@ -1684,7 +1684,7 @@ define main
 main_entry:
 	// succ:  l1
 l1:
-	r0 = a + r1 * 0x20<32>
+	r0 = (a + r1)->a0000
 	r0[r2].dw0000 = 1<32>
 	r0[r2].dw0004 = 2<32>
 main_exit:
@@ -1704,6 +1704,284 @@ main_exit:
                 );
                 m.MStore(m.IAdd(r0, m.IMul(r2, 8)), m.Word32(1));
                 m.MStore(m.IAdd(r0, m.IAdd(m.IMul(r2, 8), 4)), m.Word32(2));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerMultiDimensionalArray_TwoStatements_ReverseOrder()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	Mem0[r0 + r2 * 8<32>:word32] = 1<32>
+	Mem0[r0 + (r2 * 8<32> + 4<32>):word32] = 2<32>
+	r0 = a + r1 * 0x20<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0[r2].dw0000 = 1<32>
+	r0[r2].dw0004 = 2<32>
+	r0 = (a + r1)->a0000
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.MStore(m.IAdd(r0, m.IMul(r2, 8)), m.Word32(1));
+                m.MStore(m.IAdd(r0, m.IAdd(m.IMul(r2, 8), 4)), m.Word32(2));
+                m.Assign(
+                    r0,
+                    m.IAdd(a, m.IMul(r1, 32))
+                );
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerMultiDimensionalArray_ThreeStatements()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = a + r1 * 0x80<32>
+	r3 = r0 + r2 * 0x20<32>
+	Mem0[r3 + r4 * 8<32>:word32] = 1<32>
+	Mem0[r3 + (r4 * 8<32> + 4<32>):word32] = 2<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = (a + r1)->a0000
+	r3 = (r0 + r2)->a0000
+	r3[r4].dw0000 = 1<32>
+	r3[r4].dw0004 = 2<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                var r3 = m.Register("r3");
+                var r4 = m.Register("r4");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.Assign(r0, m.IAdd(a, m.IMul(r1, 0x80)));
+                m.Assign(r3, m.IAdd(r0, m.IMul(r2, 0x20)));
+                m.MStore(m.IAdd(r3, m.IMul(r4, 8)), m.Word32(1));
+                m.MStore(m.IAdd(r3, m.IAdd(m.IMul(r4, 8), 4)), m.Word32(2));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerMultiDimensionalArray_TwoStatements_UnusedDerivedPtr()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = a + r1 * 0x20<32>
+	r3 = r0 + r2 * 4<32>
+	Mem0[r0 + r2 * 4<32>:word32] = 1<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = (a + r1)->a0000
+	r3 = (word32) (r0 + r2)
+	r0[r2] = 1<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                var r3 = m.Register("r3");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.Assign(r0, m.IAdd(a, m.IMul(r1, 32)));
+                m.Assign(r3, m.IAdd(r0, m.IMul(r2, 4)));
+                m.MStore(m.IAdd(r0, m.IMul(r2, 4)), m.Word32(1));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerMultiDimensionalArray_TwoStatements_Shift()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = a + (r1 << 5<8>)
+	Mem0[r0 + r2 * 8<32>:word32] = 1<32>
+	Mem0[r0 + (r2 * 8<32> + 4<32>):word32] = 2<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = (a + r1)->a0000
+	r0[r2].dw0000 = 1<32>
+	r0[r2].dw0004 = 2<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.Assign(
+                    r0,
+                    m.IAdd(a, m.Shl(r1, 5))
+                );
+                m.MStore(m.IAdd(r0, m.IMul(r2, 8)), m.Word32(1));
+                m.MStore(m.IAdd(r0, m.IAdd(m.IMul(r2, 8), 4)), m.Word32(2));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerMultiDimensionalArray_TwoStatements_SameStride1D()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = a + r1 * 4<32>
+	Mem0[r0 + r2 * 4<32>:word32] = 1<32>
+	Mem0[a:word32] = 2<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = a + r1
+	r0[r2] = 1<32>
+	a[0<i32>] = 2<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                var a = m.Temp(PrimitiveType.Word32, "a");
+                m.Assign(r0, m.IAdd(a, m.IMul(r1, 4)));
+                m.MStore(m.IAdd(r0, m.IMul(r2, 4)), m.Word32(1));
+                m.MStore(a, m.Word32(2));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
+
+        [Test]
+        public void TerMultiDimensionalArray_SelfIncrement()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	Mem0[r0 + r2 * 4<32>:word32] = 1<32>
+	r0 = r0 + r1 * 0x20<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0[r2] = 1<32>
+	r0 = r0 + r1 * 8<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r1 = m.Register("r1");
+                var r2 = m.Register("r2");
+                m.MStore(m.IAdd(r0, m.IMul(r2, 4)), m.Word32(1));
+                m.Assign(r0, m.IAdd(r0, m.IMul(r1, 32)));
             });
             RunStringTest(pb.BuildProgram(), sExp);
         }
