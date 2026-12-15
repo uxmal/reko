@@ -509,6 +509,13 @@ namespace Reko.Typing
         {
             if (compTypes.Compare(dtSrc, dtDst) == 0)
                 return true;
+            if (dtSrc.ResolveAs<ArrayType>() is ArrayType arrSrc &&
+                dtDst.ResolveAs<PointerType>() is PointerType ptrDst)
+            {
+                return unifier.AreCompatible(
+                    new PointerType(arrSrc, (int) ptrDst.BitSize),
+                    ptrDst);
+            }
             return unifier.AreCompatible(dtSrc, dtDst);
         }
 

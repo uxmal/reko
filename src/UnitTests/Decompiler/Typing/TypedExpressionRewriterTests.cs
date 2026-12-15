@@ -1707,5 +1707,52 @@ main_exit:
             });
             RunStringTest(pb.BuildProgram(), sExp);
         }
+
+        [Test]
+        public void TerAssignStructArrayFieldToPointer()
+        {
+            var sExp =
+            #region Expected
+@"// Before ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = p + 4<32>
+	Mem0[r0 + r2 * 4<32>:word32] = 2<32>
+	Mem0[p:word32] = 0<32>
+	Mem0[p + 4<32> + r2 * 4<32>:word32] = 1<32>
+main_exit:
+
+// After ///////
+// main
+// Return size: 0
+define main
+main_entry:
+	// succ:  l1
+l1:
+	r0 = p->a0004
+	r0[r2] = 2<32>
+	p->dw0000 = 0<32>
+	p->a0004[r2] = 1<32>
+main_exit:
+
+";
+            #endregion
+            var pb = new ProgramBuilder();
+            pb.Add("main", m =>
+            {
+                var r0 = m.Register("r0");
+                var r2 = m.Register("r2");
+                var p = m.Temp(PrimitiveType.Word32, "p");
+                m.Assign(r0, m.IAdd(p, 4));
+                m.MStore(m.IAdd(r0, m.IMul(r2, 4)), m.Word32(2));
+                m.MStore(p, m.Word32(0));
+                m.MStore(m.IAdd(m.IAdd(p, 4), m.IMul(r2, 4)), m.Word32(1));
+            });
+            RunStringTest(pb.BuildProgram(), sExp);
+        }
     }
 }
