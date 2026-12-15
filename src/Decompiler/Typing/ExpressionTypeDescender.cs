@@ -651,7 +651,7 @@ namespace Reko.Typing
             elemSize = OffsetOf(aem.ElementSize);
             if (elemSize <= 0)
                 return false;
-            if (aem.ArrayPointer == binExp.Left)
+            if (aem.ArrayPointer == binExp.Left || aem.ArrayPointer == binExp.Right)
             {
                 eArrayPtr = aem.ArrayPointer;
                 return true;
