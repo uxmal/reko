@@ -102,6 +102,33 @@ namespace Reko.UserInterfaces.WindowsForms
                 return ValueTask.FromResult<string>(null);
         }
 
+        public virtual ValueTask<string> ShowSelectFolderDialog(string description, string suggestedFolder)
+        {
+            using var fbd = new FolderBrowserDialog
+            {
+                Description = description,
+                UseDescriptionForTitle = true,
+                ShowNewFolderButton = true,
+            };
+            // The suggested folder may not exist yet; if so, start browsing 
+            // from its closest existing ancestor.
+            var startFolder = Gui.Services.DecompilerShellUiService.FindStartingFolder(suggestedFolder);
+            if (startFolder is not null)
+            {
+                if (startFolder == suggestedFolder)
+                    fbd.SelectedPath = startFolder;
+                else
+                    fbd.InitialDirectory = startFolder;
+            }
+            string result = null;
+            form.Invoke(new Action(() =>
+            {
+                if ((DialogResult) fbd.ShowDialog(form) == DialogResult.OK)
+                    result = fbd.SelectedPath;
+            }));
+            return ValueTask.FromResult(result);
+        }
+
         public virtual ValueTask ShowError(Exception ex, string format, params object[] args)
         {
             StringBuilder sb = new StringBuilder();

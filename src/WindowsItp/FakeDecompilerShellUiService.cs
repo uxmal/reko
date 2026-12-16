@@ -140,5 +140,10 @@ namespace Reko.WindowsItp
         {
             throw new NotImplementedException();
         }
+
+        public ValueTask<string> ShowSelectFolderDialog(string description, string suggestedFolder)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

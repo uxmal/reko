@@ -495,15 +495,43 @@ namespace Reko.Core
         /// <param name="imageLocation">Absolute URI of the binary being decompiled.</param>
         public void EnsureDirectoryNames(ImageLocation imageLocation)
         {
+            EnsureDirectoryNames(imageLocation, null);
+        }
+
+        /// <summary>
+        /// Given the absolute file name of a binary being decompiled, make sure that 
+        /// absolute file names for each of the output directories. Directories
+        /// that have already been set are left unchanged.
+        /// </summary>
+        /// <param name="imageLocation">Absolute URI of the binary being decompiled.</param>
+        /// <param name="baseDirectory">Directory in which the ".reko" output directory
+        /// is to be placed. If null, the directory containing the binary is used.
+        /// </param>
+        public void EnsureDirectoryNames(ImageLocation imageLocation, string? baseDirectory)
+        {
             //$TODO how to handle nested archives? 
             var absFileName = imageLocation.FilesystemPath;
-            var dir = Path.GetDirectoryName(absFileName) ?? "";
+            var dir = baseDirectory ?? Path.GetDirectoryName(absFileName) ?? "";
             var filename = Path.GetFileName(absFileName);
             var outputDir = Path.Combine(dir, Path.ChangeExtension(filename, ".reko"));
             this.DisassemblyDirectory = DisassemblyDirectory ?? outputDir;
             this.SourceDirectory = SourceDirectory ?? outputDir;
             this.IncludeDirectory = IncludeDirectory ?? outputDir;
             this.ResourcesDirectory = ResourcesDirectory ?? Path.Combine(outputDir, "resources");
+        }
+
+        /// <summary>
+        /// Sets all the output directories so that they are located in 
+        /// <paramref name="outputDirectory"/>, overriding any previous values.
+        /// </summary>
+        /// <param name="outputDirectory">Absolute path of the directory in which
+        /// output files are to be written.</param>
+        public void SetOutputDirectory(string outputDirectory)
+        {
+            this.DisassemblyDirectory = outputDirectory;
+            this.SourceDirectory = outputDirectory;
+            this.IncludeDirectory = outputDirectory;
+            this.ResourcesDirectory = Path.Combine(outputDirectory, "resources");
         }
 
         /// <inheritdoc/>

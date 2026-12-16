@@ -215,6 +215,35 @@ namespace Reko.UserInterfaces.AvaloniaUI.Services
             throw new NotImplementedException();
         }
 
+        public async ValueTask<string?> ShowSelectFolderDialog(string description, string? suggestedFolder)
+        {
+            var storage = this.mainWindow.StorageProvider;
+            IStorageFolder? startLocation = null;
+            string? suggestedName = null;
+            if (!string.IsNullOrEmpty(suggestedFolder))
+            {
+                // The suggested folder may not exist yet; if so, start browsing 
+                // from its closest existing ancestor.
+                var dir = DecompilerShellUiService.FindStartingFolder(suggestedFolder);
+                if (dir is not null)
+                {
+                    startLocation = await storage.TryGetFolderFromPathAsync(dir);
+                }
+                suggestedName = System.IO.Path.GetFileName(suggestedFolder);
+            }
+            var options = new FolderPickerOpenOptions
+            {
+                Title = description,
+                AllowMultiple = false,
+                SuggestedStartLocation = startLocation,
+                SuggestedFileName = suggestedName,
+            };
+            var folders = await storage.OpenFolderPickerAsync(options);
+            if (folders is null || folders.Count == 0)
+                return null;
+            return folders[0].TryGetLocalPath() ?? folders[0].Path.LocalPath;
+        }
+
         public void WithWaitCursor(Action p)
         {
             throw new NotImplementedException();

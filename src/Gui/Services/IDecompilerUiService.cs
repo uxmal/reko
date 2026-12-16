@@ -34,6 +34,17 @@ namespace Reko.Gui.Services
         ValueTask ShowError(Exception ex, string format, params object[] args);
         ValueTask<string?> ShowOpenFileDialog(string? fileName);
         ValueTask<string?> ShowSaveFileDialog(string? fileName);
+
+        /// <summary>
+        /// Prompts the user to select a folder.
+        /// </summary>
+        /// <param name="description">Text explaining to the user why a folder
+        /// is being requested.</param>
+        /// <param name="suggestedFolder">Absolute path of the folder to suggest
+        /// to the user. The folder need not exist.</param>
+        /// <returns>The absolute path of the selected folder, or null if the
+        /// user cancelled the operation.</returns>
+        ValueTask<string?> ShowSelectFolderDialog(string description, string? suggestedFolder);
         ValueTask<bool> Prompt(string prompt);
 
         ValueTask ShowMessage(string msg);

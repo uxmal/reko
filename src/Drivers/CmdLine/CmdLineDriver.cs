@@ -183,6 +183,7 @@ namespace Reko.CmdLine
                 switch (loadedImage)
                 {
                 case Program loadedProgram:
+                    SetDefaultOutputDirectories(loadedProgram, imageLocation, options);
                     project = Project.FromSingleProgram(loadedProgram);
                     break;
                 case Project loadedProject:
@@ -275,6 +276,7 @@ namespace Reko.CmdLine
                 switch (loadedImage)
                 {
                 case Program loadedProgram:
+                    SetDefaultOutputDirectories(loadedProgram, imageLocation, options);
                     project = Project.FromSingleProgram(loadedProgram);
                     break;
                 case Project loadedProject:
@@ -426,6 +428,10 @@ namespace Reko.CmdLine
                     EntryPoint = new EntryPointDefinition { Address = sAddrEntry }
                 };
                 var program = LoadProgram(options, loadDetails);
+                if (program.Location is not null)
+                {
+                    SetDefaultOutputDirectories(program, program.Location, options);
+                }
                 var project = Project.FromSingleProgram(program);
                 var decompiler = new Decompiler(project, services);
                 dcSvc.Decompiler = decompiler;
@@ -456,6 +462,26 @@ namespace Reko.CmdLine
             {
                 listener.Error(ex, "An error occurred during decompilation.");
             }
+        }
+
+        /// <summary>
+        /// When running from the command line, output files are written to
+        /// a ".reko" directory in the current working directory, rather than
+        /// next to the binary being decompiled.
+        /// </summary>
+        /// <remarks>
+        /// <see cref="Program.EnsureDirectoryNames(ImageLocation, string?)"/> only 
+        /// sets directories which haven't been set, so the subsequent call made
+        /// by <see cref="Project.AddProgram"/> leaves these values unchanged.
+        /// </remarks>
+        private static void SetDefaultOutputDirectories(
+            Program program,
+            ImageLocation imageLocation,
+            CmdLineOptions options)
+        {
+            program.EnsureDirectoryNames(
+                imageLocation,
+                options.OutputDirectory ?? Environment.CurrentDirectory);
         }
 
         private Program LoadProgram(CmdLineOptions options, LoadDetails loadDetails)
@@ -569,6 +595,16 @@ namespace Reko.CmdLine
                 {
                     if (i < args.Length - 1)
                         parsedArgs.Environment = args[++i];
+                }
+                else if (args[i] == "--output" || args[i] == "--o")
+                {
+                    if (i < args.Length - 1)
+                        parsedArgs.OutputDirectory = args[++i];
+                }
+                else if (args[i] == "--loader" || args[i] == "-l")
+                {
+                    if (i < args.Length - 1)
+                        parsedArgs.Loader = args[++i];
                 }
                 else if (args[i] == "--base")
                 {
@@ -786,6 +822,7 @@ namespace Reko.CmdLine
             w.WriteLine(" --entry <address>        Use <address> as an entry point to the program.");
             w.WriteLine(" --extract-resources <flag>  If <flag> is true, extract any embedded");
             w.WriteLine("                          resources (defaults to true).");
+            w.WriteLine(" --o, --output <directory>   Write output files to <directory>.");
             w.WriteLine(" -q, --quiet              Suppress most output during execution.");
             w.WriteLine(" --reg <regInit>          Set register to value, where regInit is formatted as");
             w.WriteLine("                          reg_name:value, e.g. sp:FF00");

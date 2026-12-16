@@ -31,6 +31,7 @@ using Reko.Services;
 using Reko.UnitTests.Mocks;
 using System;
 using System.ComponentModel.Design;
+using System.IO;
 using System.Threading.Tasks;
 
 namespace Reko.UnitTests.Gui.Forms
@@ -226,6 +227,84 @@ namespace Reko.UnitTests.Gui.Forms
 
             Assert.IsTrue(i.QueryStatus(cmd, status, null));
             Assert.AreEqual(MenuStatus.Visible | MenuStatus.Enabled, status.Status);
+        }
+
+        private void Given_ProgramInReadOnlyDirectory(string binPath)
+        {
+            program.Location = ImageLocation.FromUri(binPath);
+            program.EnsureDirectoryNames(program.Location);
+            fsSvc.Setup(f => f.CreateDirectory(program.SourceDirectory))
+                .Throws(new UnauthorizedAccessException("Access denied."));
+            loader.Setup(l => l.Load(It.IsAny<ImageLocation>(), null, null, null)).Returns(project);
+            dec.Setup(d => d.Project).Returns(project);
+        }
+
+        [Test]
+        public async Task Ipi_OpenBinary_WritableOutputDirectory_NoPrompt()
+        {
+            var binPath = Path.GetFullPath("foo.exe");
+            program.Location = ImageLocation.FromUri(binPath);
+            program.EnsureDirectoryNames(program.Location);
+            loader.Setup(l => l.Load(It.IsAny<ImageLocation>(), null, null, null)).Returns(project);
+            dec.Setup(d => d.Project).Returns(project);
+
+            await i.OpenBinary(binPath);
+
+            uiSvc.Verify(u => u.Prompt(It.IsAny<string>()), Times.Never);
+            fsSvc.Verify(f => f.CreateDirectory(Path.Combine(Path.GetDirectoryName(binPath), "foo.reko")));
+        }
+
+        [Test]
+        public async Task Ipi_OpenBinary_ReadOnlyOutputDirectory_UseSuggestion()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "ls.exe"));
+            Given_ProgramInReadOnlyDirectory(binPath);
+            uiSvc.Setup(u => u.Prompt(It.IsAny<string>())).Returns(ValueTask.FromResult(true));
+
+            await i.OpenBinary(binPath);
+
+            var expected = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                "ls.reko");
+            Assert.AreEqual(expected, program.SourceDirectory);
+            Assert.AreEqual(expected, program.DisassemblyDirectory);
+            Assert.AreEqual(expected, program.IncludeDirectory);
+            Assert.AreEqual(Path.Combine(expected, "resources"), program.ResourcesDirectory);
+            fsSvc.Verify(f => f.CreateDirectory(expected));
+        }
+
+        [Test]
+        public async Task Ipi_OpenBinary_ReadOnlyOutputDirectory_UserSelectsFolder()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "ls.exe"));
+            var userDir = Path.GetFullPath("my_output");
+            Given_ProgramInReadOnlyDirectory(binPath);
+            uiSvc.Setup(u => u.Prompt(It.IsAny<string>())).Returns(ValueTask.FromResult(false));
+            uiSvc.Setup(u => u.ShowSelectFolderDialog(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns(ValueTask.FromResult<string>(userDir))
+                .Verifiable();
+
+            await i.OpenBinary(binPath);
+
+            uiSvc.Verify();
+            Assert.AreEqual(userDir, program.SourceDirectory);
+            Assert.AreEqual(Path.Combine(userDir, "resources"), program.ResourcesDirectory);
+        }
+
+        [Test]
+        public async Task Ipi_OpenBinary_ReadOnlyOutputDirectory_UserCancels()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "ls.exe"));
+            Given_ProgramInReadOnlyDirectory(binPath);
+            var originalDir = program.SourceDirectory;
+            uiSvc.Setup(u => u.Prompt(It.IsAny<string>())).Returns(ValueTask.FromResult(false));
+            uiSvc.Setup(u => u.ShowSelectFolderDialog(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns(ValueTask.FromResult<string>(null));
+
+            var result = await i.OpenBinary(binPath);
+
+            Assert.IsTrue(result, "Binary should still be opened.");
+            Assert.AreEqual(originalDir, program.SourceDirectory);
         }
 
         private class TestInitialPageInteractor : InitialPageInteractorImpl

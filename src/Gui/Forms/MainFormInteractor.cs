@@ -839,9 +839,9 @@ namespace Reko.Gui.Forms
                 return true;
             if (string.IsNullOrEmpty(this.ProjectFileName))
             {
-                var filename = decompilerSvc.Decompiler.Project.Programs[0].Location.FilesystemPath;
+                var program = decompilerSvc.Decompiler.Project.Programs[0];
                 string? newName = await uiSvc.ShowSaveFileDialog(
-                    Path.ChangeExtension(filename, Project_v5.FileExtension));
+                    GetDefaultProjectFileName(program));
                 if (newName is null)
                     return false;
                 RememberFilenameInMru(newName);
@@ -863,6 +863,44 @@ namespace Reko.Gui.Forms
                 await uiSvc.ShowError(ex, "Unable to save file.", ProjectFileName);
             }
             return true;
+        }
+
+        /// <summary>
+        /// Determines the default path of the project file for <paramref name="program"/>.
+        /// </summary>
+        /// <remarks>
+        /// Normally the project file is placed next to the binary. However, if
+        /// the output directory was moved away from its default location next 
+        /// to the binary (e.g. because the user chose a different folder when
+        /// the binary was in a write-protected directory), the project file is
+        /// placed in that output directory instead.
+        /// </remarks>
+        public static string GetDefaultProjectFileName(Program program)
+        {
+            var binaryPath = program.Location.FilesystemPath;
+            var binaryDir = Path.GetDirectoryName(binaryPath) ?? "";
+            var binaryName = Path.GetFileName(binaryPath);
+            var projectName = Path.ChangeExtension(binaryName, Project_v5.FileExtension);
+
+            var outputDir = program.SourceDirectory;
+            if (!string.IsNullOrEmpty(outputDir))
+            {
+                var defaultOutputDir = Path.Combine(binaryDir, Path.ChangeExtension(binaryName, ".reko"));
+                if (!PathsEqual(outputDir, defaultOutputDir))
+                    return Path.Combine(outputDir, projectName);
+            }
+            return Path.Combine(binaryDir, projectName);
+        }
+
+        private static bool PathsEqual(string a, string b)
+        {
+            var comparison = OperatingSystem.IsWindows() || OperatingSystem.IsMacOS()
+                ? StringComparison.OrdinalIgnoreCase
+                : StringComparison.Ordinal;
+            return string.Equals(
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)),
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(b)),
+                comparison);
         }
 
         public async ValueTask SwitchInteractor(IPhasePageInteractor interactor)

@@ -24,8 +24,10 @@ using Reko.Core.Loading;
 using Reko.Core.Services;
 using Reko.Gui.Services;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.Design;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -153,6 +155,7 @@ namespace Reko.Gui.Forms
                 return false;
             }
 
+            await EnsureOutputDirectories(project);
             this.Decompiler = CreateDecompiler(project);
             Decompiler.ExtractResources();
             var browserSvc = Services.RequireService<IProjectBrowserService>();
@@ -195,7 +198,6 @@ namespace Reko.Gui.Forms
                 }
                 var project = Project.FromSingleProgram(program);
                 this.Decompiler = CreateDecompiler(project);
-                Decompiler.ExtractResources();
                 eventListener.Progress.ShowStatus("Source program loaded.");
             }))
                 return false;
@@ -204,6 +206,8 @@ namespace Reko.Gui.Forms
             var project = Decompiler?.Project;
             if (project is not null)
             {
+                await EnsureOutputDirectories(project);
+                Decompiler!.ExtractResources();
                 browserSvc.Load(project);
                 browserSvc.Show();
                 procListSvc.Clear();
@@ -281,16 +285,122 @@ namespace Reko.Gui.Forms
                 var program = ldr.AssembleExecutable(asmFileLocation, asm, platform, default);
                 var project = Project.FromSingleProgram(program);
                 this.Decompiler = CreateDecompiler(project);
-                this.Decompiler.ExtractResources();
                 eventListener.Progress.ShowStatus("Assembled program.");
             });
             if (Decompiler?.Project is null)
                 return false;
+            await EnsureOutputDirectories(Decompiler.Project);
+            Decompiler.ExtractResources();
             var browserSvc = Services.RequireService<IProjectBrowserService>();
             browserSvc.Load(Decompiler.Project);
             browserSvc.Show();
             ShowLowLevelWindow();
             return true;
+        }
+
+        /// <summary>
+        /// Make sure that the output directories of each program in the
+        /// <paramref name="project"/> can be created. If a directory can't
+        /// be created (e.g. because the binary is located in a write-protected
+        /// directory like /bin), the user is asked to select a different 
+        /// folder in which to write the output files.
+        /// </summary>
+        /// <param name="project">Project whose programs' output directories
+        /// are to be checked.</param>
+        protected async ValueTask EnsureOutputDirectories(Project project)
+        {
+            var fsSvc = Services.GetService<IFileSystemService>();
+            var uiSvc = Services.GetService<IDecompilerUIService>();
+            if (fsSvc is null || uiSvc is null)
+                return;
+            foreach (var program in project.Programs)
+            {
+                await EnsureOutputDirectories(program, fsSvc, uiSvc);
+            }
+        }
+
+        private async ValueTask EnsureOutputDirectories(
+            Program program,
+            IFileSystemService fsSvc, 
+            IDecompilerUIService uiSvc)
+        {
+            var (failedDir, exception) = TryCreateOutputDirectories(program, fsSvc);
+            if (failedDir is null)
+                return;
+            var suggestedDir = SuggestOutputDirectory(program);
+            for (;;)
+            {
+                var nl = Environment.NewLine;
+                var useSuggested = await uiSvc.Prompt(
+                    $"Unable to create the output directory '{failedDir}'.{nl}{exception?.Message}{nl}{nl}" +
+                    $"Do you want to write the output files to '{suggestedDir}' instead?{nl}" +
+                    "Choose 'No' to select a different folder.");
+                string? newDir = useSuggested
+                    ? suggestedDir
+                    : await uiSvc.ShowSelectFolderDialog(
+                        "Select a folder in which Reko will write its output files",
+                        suggestedDir);
+                if (string.IsNullOrEmpty(newDir))
+                {
+                    // User cancelled; leave the directories as they are. Any 
+                    // subsequent attempts to write output will report errors.
+                    var listener = Services.GetService<IEventListener>();
+                    listener?.Warn(
+                        "No output directory selected; Reko will be unable to write output files to '{0}'.",
+                        failedDir);
+                    return;
+                }
+                program.SetOutputDirectory(Path.GetFullPath(newDir));
+                (failedDir, exception) = TryCreateOutputDirectories(program, fsSvc);
+                if (failedDir is null)
+                    return;
+            }
+        }
+
+        /// <summary>
+        /// Attempts to create the output directories of the <paramref name="program"/>.
+        /// </summary>
+        /// <returns>A tuple of the directory that couldn't be created and the 
+        /// exception that was thrown, or (null, null) if all directories could 
+        /// be created.
+        /// </returns>
+        private static (string?, Exception?) TryCreateOutputDirectories(Program program, IFileSystemService fsSvc)
+        {
+            var dirs = new List<string?>
+            {
+                program.DisassemblyDirectory,
+                program.SourceDirectory,
+                program.IncludeDirectory,
+            }.Distinct();
+            foreach (var dir in dirs)
+            {
+                if (string.IsNullOrEmpty(dir))
+                    continue;
+                try
+                {
+                    fsSvc.CreateDirectory(dir);
+                }
+                catch (Exception ex)
+                {
+                    return (dir, ex);
+                }
+            }
+            return (null, null);
+        }
+
+        /// <summary>
+        /// Suggests an output directory in the user's home directory, named
+        /// after the file being opened, with its extension replaced by ".reko".
+        /// </summary>
+        private static string SuggestOutputDirectory(Program program)
+        {
+            var homeDir = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            var fileName = program.Location is not null
+                ? Path.GetFileName(program.Location.FilesystemPath)
+                : program.Name;
+            if (string.IsNullOrEmpty(fileName))
+                fileName = "program";
+            return Path.Combine(homeDir, Path.ChangeExtension(fileName, ".reko"));
         }
 
         private bool NeedsScanning()

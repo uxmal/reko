@@ -58,4 +58,5 @@ public class CmdLineOptions
     public bool DasmBaseInstrs { get; set; }
     public Dictionary<string, object> ArchOptions { get; }
     public string? Syntax { get;  set; }
+    public string OutputDirectory { get; internal set; }
 }

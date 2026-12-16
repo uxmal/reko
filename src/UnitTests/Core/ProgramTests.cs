@@ -27,6 +27,7 @@ using Reko.Core.Loading;
 using Reko.Core.Memory;
 using Reko.Core.Serialization;
 using Reko.Core.Types;
+using System.IO;
 
 namespace Reko.UnitTests.Core
 {
@@ -230,6 +231,45 @@ namespace Reko.UnitTests.Core
             var proc = program.EnsureProcedure(this.arch.Object, addr, "NewName");
 
             Assert.AreEqual("NewName", proc.Name);
+        }
+
+        [Test]
+        public void Prog_EnsureDirectoryNames_NextToBinary()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "foo.exe"));
+            program.EnsureDirectoryNames(ImageLocation.FromUri(binPath));
+
+            var expected = Path.Combine(Path.GetDirectoryName(binPath), "foo.reko");
+            Assert.AreEqual(expected, program.SourceDirectory);
+            Assert.AreEqual(expected, program.DisassemblyDirectory);
+            Assert.AreEqual(expected, program.IncludeDirectory);
+            Assert.AreEqual(Path.Combine(expected, "resources"), program.ResourcesDirectory);
+        }
+
+        [Test]
+        public void Prog_EnsureDirectoryNames_BaseDirectory()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "foo.exe"));
+            var cwd = Path.GetFullPath("work");
+            program.EnsureDirectoryNames(ImageLocation.FromUri(binPath), cwd);
+
+            var expected = Path.Combine(cwd, "foo.reko");
+            Assert.AreEqual(expected, program.SourceDirectory);
+            Assert.AreEqual(expected, program.DisassemblyDirectory);
+            Assert.AreEqual(expected, program.IncludeDirectory);
+            Assert.AreEqual(Path.Combine(expected, "resources"), program.ResourcesDirectory);
+        }
+
+        [Test]
+        public void Prog_EnsureDirectoryNames_DoesNotOverwrite()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "foo.exe"));
+            var cwd = Path.GetFullPath("work");
+            program.EnsureDirectoryNames(ImageLocation.FromUri(binPath), cwd);
+            // Second call, e.g. from Project.AddProgram, must not change anything.
+            program.EnsureDirectoryNames(ImageLocation.FromUri(binPath));
+
+            Assert.AreEqual(Path.Combine(cwd, "foo.reko"), program.SourceDirectory);
         }
 	}
 }

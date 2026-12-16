@@ -182,5 +182,37 @@ namespace Reko.UnitTests.Gui.Forms
             await mfi.CloseProject();
             Assert.AreEqual("Reko Decompiler (??-bit)", Regex.Replace(mfi.TitleText, "32|64", "??"));
         }
+
+        private static Program Given_Program(string binPath)
+        {
+            var program = new Program();
+            program.Location = ImageLocation.FromUri(binPath);
+            program.EnsureDirectoryNames(program.Location);
+            return program;
+        }
+
+        [Test]
+        public void Mfi_DefaultProjectFileName_NextToBinary()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "ls.exe"));
+            var program = Given_Program(binPath);
+
+            var projectFile = MainFormInteractor.GetDefaultProjectFileName(program);
+
+            Assert.AreEqual(Path.ChangeExtension(binPath, ".dcproject"), projectFile);
+        }
+
+        [Test]
+        public void Mfi_DefaultProjectFileName_ChosenOutputDirectory()
+        {
+            var binPath = Path.GetFullPath(Path.Combine("bin", "ls.exe"));
+            var userDir = Path.GetFullPath(Path.Combine("home", "ls.reko"));
+            var program = Given_Program(binPath);
+            program.SetOutputDirectory(userDir);
+
+            var projectFile = MainFormInteractor.GetDefaultProjectFileName(program);
+
+            Assert.AreEqual(Path.Combine(userDir, "ls.dcproject"), projectFile);
+        }
     }
 }
