@@ -14,7 +14,7 @@ word32 count_neighbors(word32 arg0, word32 arg1, word32 arg2)
 void update_gen(ui32 arg0)
 {
 	Eq_n loc1_n = arg0 * 10000 + 0x10;
-	byte (* loc2_n)[] = (0x01 - arg0) * 10000 + 0x10;
+	byte (* loc2_n)[] = ((Eq_n[]) 0x10 + (0x01 - arg0))->a0000;
 	word32 arg0_n = ~0x00;
 	word32 v17_n;
 	do
@@ -27,12 +27,12 @@ void update_gen(ui32 arg0)
 		do
 		{
 			word32 loc13_n = 0x00;
-			ui32 v16_n = arg0 * 10000 + 0x10;
+			Eq_n v16_n[] = ((Eq_n[]) 0x10 + arg0)->a0000;
 			v18_n = loc12_n + 0x01;
-			byte v16_n[] = v16_n + (v16_n % 100) * 100;
+			byte v16_n[] = (v16_n + v16_n % 100)->a0000;
 			int32 v17_n = loc12_n == 99 ? 0x00 : v18_n;
 			int32 v18_n = loc12_n + ~0x00;
-			byte v17_n[] = v16_n + v16_n * 100;
+			byte v17_n[] = (v16_n + v16_n)->a0000;
 			loc12_n = v18_n;
 			word32 v16_n = (word32) (v16_n[v17_n] + v16_n[v18_n % 100] + v17_n[v18_n % 100] + v17_n[v17_n]);
 			switch (v16_n)
@@ -47,7 +47,7 @@ void update_gen(ui32 arg0)
 			loc2_n[loc12_n] = (byte) loc13_n;
 		} while (v18_n != 100);
 		loc1_n = (word32) loc1_n + 100;
-		loc2_n = (byte (*)[]) (loc2_n + 100);
+		loc2_n += 100;
 		arg0_n = v17_n;
 	} while (v17_n == 100 == 0x00);
 }

@@ -671,12 +671,12 @@ void unexpand_if_needed(struct Eq_n * o0)
 		goto l00011EC8;
 	}
 	l1_n.u0 = line_buf.78.u0;
-	char * o0_n = (char *) "struct _iobuf";
+	char * o0_n = "struct _iobuf";
 l00011DA0:
 	if (o0_n != null)
 	{
 		struct Eq_n * l4_n = (struct Eq_n *) &g_ptr16F14_struct__iobuf;
-		char * l0_n = (char *) "struct _iobuf";
+		char * l0_n = "struct _iobuf";
 		while (true)
 		{
 			Eq_n o0_n = strlen(l0_n);
@@ -762,7 +762,7 @@ l00011EC8:
 		}
 		return;
 	}
-	o0_n = (char *) "struct _iobuf";
+	o0_n = "struct _iobuf";
 	goto l00011DA0;
 }
 
@@ -1608,7 +1608,7 @@ word32 process_aux_info_file(Eq_n o0, word32 o2, word32 & l1Out)
 				shortpath(0x00, l4_n);
 				xstrerror(l3_n);
 				sp_n = (struct Eq_n *) <invalid>;
-				o0_n = (char *) "%s: can't read aux info file `%s': %s\n";
+				o0_n = "%s: can't read aux info file `%s': %s\n";
 				o1_n = l2_n;
 				goto l000131F0;
 			}
@@ -1640,7 +1640,7 @@ word32 process_aux_info_file(Eq_n o0, word32 o2, word32 & l1Out)
 			{
 				l2_n = errno;
 				l3_n.u0 = g_t28150.u0;
-				l0_n = (char *) "%s: can't read aux info file `%s': %s\n";
+				l0_n = "%s: can't read aux info file `%s': %s\n";
 				o1_n = l4_n;
 				goto l000131D0;
 			}
@@ -1652,7 +1652,7 @@ word32 process_aux_info_file(Eq_n o0, word32 o2, word32 & l1Out)
 		{
 			l2_n = errno;
 			l3_n.u0 = g_t28150.u0;
-			l0_n = (char *) "%s: can't get status of aux info file `%s': %s\n";
+			l0_n = "%s: can't get status of aux info file `%s': %s\n";
 			o1_n = l4_n;
 			goto l000131D0;
 		}
@@ -1683,7 +1683,7 @@ l00013218:
 			{
 				l2_n = errno;
 				l3_n.u0 = g_t28150.u0;
-				l0_n = (char *) "%s: error reading aux info file `%s': %s\n";
+				l0_n = "%s: error reading aux info file `%s': %s\n";
 			}
 			else
 			{
@@ -1691,7 +1691,7 @@ l00013218:
 					break;
 				l2_n = errno;
 				l3_n.u0 = g_t28150.u0;
-				l0_n = (char *) "%s: error closing aux info file `%s': %s\n";
+				l0_n = "%s: error closing aux info file `%s': %s\n";
 			}
 			shortpath(0x00, l4_n);
 			xstrerror(l2_n);
@@ -1706,7 +1706,7 @@ l00013218:
 		{
 			l2_n = errno;
 			l3_n.u0 = g_t28150.u0;
-			l0_n = (char *) "%s: can't get status of aux info file `%s': %s\n";
+			l0_n = "%s: can't get status of aux info file `%s': %s\n";
 			o1_n = i0_n;
 l000131D0:
 			shortpath(0x00, o1_n);
@@ -2310,12 +2310,12 @@ l00014850:
 		g_t28130.u0 = o0_n + (char *) 0x01;
 		sp_n -= l0_n + 0x6B & ~0x07;
 		strncpy(sp_n->a0060, o0_n + (char *) 0x01, l0_n);
-		char * o0_n = (char *) "if";
+		char * o0_n = "if";
 		sp_n->a0060[l0_n] = 0x00;
 		if (o0_n != null)
 		{
 			word32 * l0_n = &g_ptr1753C_if;
-			char * o1_n = (char *) "if";
+			char * o1_n = "if";
 			while (strcmp(sp_n->a0060, o1_n) != 0x00)
 			{
 				++l0_n;
@@ -2972,7 +2972,7 @@ Eq_n choose_temp_base()
 	char * o0_n = try(&g_b28038, try(&g_b28040, try("/var/tmp/", try(getenv("TEMP"), try(getenv("TMP"), try(getenv("TMPDIR"), null))))));
 	char * l0_n = o0_n;
 	if (o0_n == null)
-		l0_n = (char *) ".";
+		l0_n = ".";
 	Eq_n o0_n = strlen(l0_n);
 	Eq_n o0_n = xmalloc((word32) o0_n + 0x0A);
 	strcpy(o0_n, l0_n);
@@ -3012,7 +3012,7 @@ void make_temp_file(char * o0)
 	char * o0_n = try(&g_b28050, try(&g_b28058, try("/var/tmp/", try(getenv("TEMP"), try(getenv("TMP"), try(getenv("TMPDIR"), null))))));
 	char * l0_n = o0_n;
 	if (o0_n == null)
-		l0_n = (char *) ".";
+		l0_n = ".";
 	Eq_n o0_n = strlen(l0_n);
 	Eq_n l2_n;
 	if (o0 != null)
@@ -3725,7 +3725,7 @@ l0001600C:
 							o1_n = (word32) (o0_n != 0x2D);
 						else
 							o1_n = 0x00;
-						g_t2B2C0.u0 = (byte (*)[]) (o3_n.u0 + (o1_n + 0x01));
+						g_t2B2C0.u0 = o3_n.u0 + (o1_n + 0x01);
 						goto l000160C0;
 					}
 					o0_n = g_dw2B2D0;

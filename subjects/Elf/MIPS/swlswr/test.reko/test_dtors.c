@@ -4,4 +4,6 @@
 
 #include "test.h"
 
-<unknown> g_t10A68 = // 00010A68;
+<anonymous> * g_a10A68[] = // 00010A68
+	{
+	};

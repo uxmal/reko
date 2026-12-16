@@ -805,7 +805,7 @@ void fn000011FA(word32 a4, word32 a8)
 		__load_upper_context();
 	else
 	{
-		<anonymous> * a2_n = (d15_n << 0x02) + 0xC000121C;
+		<anonymous> * a2_n = &((Eq_n[]) 0xC000121C + d15_n)->t0000;
 		a2_n();
 	}
 }

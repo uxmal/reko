@@ -26169,9 +26169,9 @@ Eq_51150: (struct "Eq_51150" 0046 (0 Eq_40994 t0000))
 	T_51150
 Eq_51152: (struct "Eq_51152" 0046 (0 byte b0000) (1 byte b0001) (3 byte b0003))
 	T_51152
-Eq_51154: (struct "Eq_51154" 0046 (1 byte b0001))
+Eq_51154: (struct "Eq_51154" 0046 (0 byte b0000))
 	T_51154
-Eq_51156: (struct "Eq_51156" 0046 (3 byte b0003))
+Eq_51156: (struct "Eq_51156" 0046 (0 byte b0000))
 	T_51156
 Eq_51158: (segment "Eq_51158"
 		(0 Eq_51393 t0000)
@@ -264996,11 +264996,11 @@ typedef struct Eq_51152 {	// size: 70 46
 } Eq_51152;
 
 typedef struct Eq_51154 {	// size: 70 46
-	byte b0001;	// 1
+	byte b0000;	// 0
 } Eq_51154;
 
 typedef struct Eq_51156 {	// size: 70 46
-	byte b0003;	// 3
+	byte b0000;	// 0
 } Eq_51156;
 
 typedef struct Eq_51158 {

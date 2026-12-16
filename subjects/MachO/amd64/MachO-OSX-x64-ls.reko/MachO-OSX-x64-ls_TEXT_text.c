@@ -11,7 +11,7 @@ void fn0000000100001778(word32 dwArg04)
 	ptr64 fp;
 	__align_stack<word64>(fp - 4);
 	int32 edi_n = (word32) qwArg04;
-	word64 * rcx_n = (uint64) (edi_n + 0x01 << 0x03) + (fp + 0x0C);
+	word64 * rcx_n = (word64 *) ((char *) (fp + 0x0C) + (uint64) (edi_n + 0x01 << 0x03));
 	while (*rcx_n != 0x00)
 		++rcx_n;
 	fn00000001000026A0(fp + 0x0C, edi_n);
@@ -1316,8 +1316,8 @@ void fn0000000100003AA8(int64 rdi)
 	if (0x100006594 != 0x00)
 	{
 		v51_n = g_dw62D8 != 0x00;
-		rax_n = (char *) "%b %e %T %Y ";
-		rbx_n = (char *) "%e %b %T %Y ";
+		rax_n = "%b %e %T %Y ";
+		rbx_n = "%e %b %T %Y ";
 		goto l0000000100003B9F;
 	}
 	compat_mode();
@@ -1338,8 +1338,8 @@ void fn0000000100003AA8(int64 rdi)
 		{
 			v51_n = g_dw62D8 != 0x00;
 l0000000100003B5D:
-			rax_n = (char *) "%b %e %R ";
-			rbx_n = (char *) "%e %b %R ";
+			rax_n = "%b %e %R ";
+			rbx_n = "%e %b %R ";
 l0000000100003B9F:
 			if (!v51_n)
 				rbx_n = rax_n;
@@ -1353,8 +1353,8 @@ l0000000100003B9F:
 		}
 		v51_n = g_dw62D8 != 0x00;
 	}
-	rax_n = (char *) "%b %e  %Y ";
-	rbx_n = (char *) "%e %b  %Y ";
+	rax_n = "%b %e  %Y ";
+	rbx_n = "%e %b  %Y ";
 	goto l0000000100003B9F;
 }
 

@@ -232,7 +232,7 @@ l000E37E9:
 		}
 		Eq_n v349_n;
 		v349_n.u2 = v349_n.u17->dw001C;
-		union Eq_n * v349_n = (v349_n << 0x02) + 0x4794;
+		union Eq_n * v349_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v349_n)->u0;
 		if (v349_n == v349_n->u2)
 		{
 			v349_n->u2 = (int8 *) loc15;
@@ -559,7 +559,7 @@ l000E3062:
 	}
 	Eq_n v349_n;
 	v349_n.u2 = v349_n.u17->dw001C;
-	union Eq_n * v349_n = (v349_n << 0x02) + 0x4794;
+	union Eq_n * v349_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v349_n)->u0;
 	if (v349_n == v349_n->u2)
 	{
 		v349_n->u2 = (int8 *) loc14;
@@ -915,7 +915,7 @@ l000E4703:
 		goto l000E4703;
 	}
 	ui32 v194_n = v194_n.u17->dw001C;
-	union Eq_n * v194_n = (v194_n << 0x02) + 0x4794;
+	union Eq_n * v194_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v194_n)->u0;
 	if (v194_n == v194_n->u2)
 	{
 		v194_n->u2 = (int8 *) loc5;
@@ -1190,7 +1190,7 @@ l000E5312:
 		}
 		Eq_n v332_n;
 		v332_n.u2 = v332_n.u17->dw001C;
-		union Eq_n * v332_n = (v332_n << 0x02) + 0x4794;
+		union Eq_n * v332_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v332_n)->u0;
 		if (v332_n == v332_n->u2)
 		{
 			v332_n->u2 = (int8 *) loc14;
@@ -1503,7 +1503,7 @@ l000E4BBB:
 	}
 	Eq_n v332_n;
 	v332_n.u2 = v332_n.u17->dw001C;
-	union Eq_n * v332_n = (v332_n << 0x02) + 0x4794;
+	union Eq_n * v332_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v332_n)->u0;
 	if (v332_n == v332_n->u2)
 	{
 		v332_n->u2 = (int8 *) loc13;
@@ -4881,7 +4881,7 @@ l000EAAB9:
 		union Eq_n * loc13_n;
 		while (true)
 		{
-			union Eq_n * v62_n = (union Eq_n *) (&arg9->t0000.u0 + loc11_n);
+			union Eq_n * v62_n = (union Eq_n *) (&arg9->a0000->u0 + loc11_n);
 			if (loc11_n == 0x1A)
 				break;
 			int32 v62_n = loc11_n + 0x01;
@@ -5565,12 +5565,12 @@ void fn000EB941(Eq_n arg0, Eq_n arg1, Eq_n arg2, Eq_n arg3, Eq_n arg4)
 	___resumeException(loc5);
 }
 
-// 000EBAF2: Stack Eq_n fn000EBAF2(Stack Eq_n arg0, Stack (ptr32 byte) arg1, Stack (ptr32 byte) arg2, Stack Eq_n arg3, Stack (ptr32 Eq_n) arg4, Stack Eq_n arg5, Stack Eq_n arg6, Stack (ptr32 Eq_n) arg7, Stack Eq_n arg8, Stack (ptr32 word32) arg9, Stack Eq_n arg10, Stack Eq_n arg11)
+// 000EBAF2: Stack Eq_n fn000EBAF2(Stack Eq_n arg0, Stack (ptr32 byte) arg1, Stack (ptr32 byte) arg2, Stack Eq_n arg3, Stack (ptr32 Eq_n) arg4, Stack Eq_n arg5, Stack Eq_n arg6, Stack (ptr32 Eq_n) arg7, Stack Eq_n arg8, Stack (ptr32 word32) arg9, Stack Eq_n arg10, Stack (ptr32 (arr Eq_n)) arg11)
 // Called from:
 //      fn000EB025
 //      fn000EC1F8
 //      fn000ECBDB
-Eq_n fn000EBAF2(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg4, Eq_n arg5, Eq_n arg6, struct Eq_n * arg7, Eq_n arg8, word32 * arg9, Eq_n arg10, Eq_n arg11)
+Eq_n fn000EBAF2(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg4, Eq_n arg5, Eq_n arg6, struct Eq_n * arg7, Eq_n arg8, word32 * arg9, Eq_n arg10, Eq_n (* arg11)[])
 {
 	bool v103_n = (int32) (byte) arg0 == (int32) ((byte) arg5);
 	if (!v103_n)
@@ -5605,7 +5605,7 @@ Eq_n fn000EBAF2(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg
 		int8 * loc15_n;
 		while (true)
 		{
-			int8 * v100_n = (word32) arg11.u0 + loc13_n;
+			int8 * v100_n = (int8 *) (&arg11->u0 + loc13_n);
 			if (loc13_n == 0x20)
 				break;
 			word32 v100_n = loc13_n + 0x01;
@@ -5616,7 +5616,7 @@ Eq_n fn000EBAF2(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg
 			}
 			loc13_n = v100_n;
 		}
-		loc15_n = (word32) arg11.u0 + 32;
+		loc15_n = &(arg11 + 8)->u0;
 l000EBD18:
 		struct Eq_n * v100_n = loc15_n - arg11;
 		if (v100_n > &g_t001F)

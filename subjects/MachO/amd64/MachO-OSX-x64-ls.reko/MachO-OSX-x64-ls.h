@@ -1041,7 +1041,7 @@ Eq_2031: (struct "Eq_2031" (0 (ptr64 Eq_2031) ptr0000) (C word32 dw000C) (18 wor
 	T_2113 (in rax_232 @ 0000000100003D54 : (ptr64 Eq_2031))
 	T_2138 (in Mem237[rbp_617 + -3248<i64>:word64] @ 0000000100003D92 : word64)
 	T_2412 (in Mem610[rbp_617 + -3248<i64>:word64] @ 0000000100004170 : word64)
-Eq_2084: (union "Eq_2084" (word32 u0) ((ptr64 Eq_3746) u1))
+Eq_2084: (union "Eq_2084" (word32 u0) ((ptr64 Eq_3749) u1))
 	T_2084 (in Mem169[Mem169[rbp_617 + -3248<i64>:word64] + 96<i64>:word64] @ 0000000100003CC1 : word64)
 	T_2087 (in Mem181[rbp_617 + -3208<i64>:word64] @ 0000000100003CC1 : word64)
 	T_2104 (in Mem181[rbp_617 + -3208<i64>:word64] @ 0000000100003D4F : word64)
@@ -1480,8 +1480,8 @@ Eq_3732: (struct "Eq_3732" 000C (0 word32 dw0000))
 	T_3732
 Eq_3734: (struct "Eq_3734" 000C (0 word32 dw0000))
 	T_3734
-Eq_3746: (struct "Eq_3746" (4 word16 w0004) (18 ui32 dw0018) (20 int64 qw0020) (30 int64 qw0030) (40 int64 qw0040) (50 int64 qw0050))
-	T_3746
+Eq_3749: (struct "Eq_3749" (4 word16 w0004) (18 ui32 dw0018) (20 int64 qw0020) (30 int64 qw0030) (40 int64 qw0040) (50 int64 qw0050))
+	T_3749
 // Type Variables ////////////
 globals_t: (in globals : (ptr64 (struct "Globals")))
   Class: Eq_1
@@ -1555,11 +1555,11 @@ T_18: (in 12<i64> @ 0000000100001794 : int64)
   Class: Eq_18
   DataType: int64
   OrigDataType: int64
-T_19: (in fp + 12<i64> @ 0000000100001794 : word64)
+T_19: (in fp + 12<i64> @ 0000000100001794 : (arr word64))
   Class: Eq_19
-  DataType: ptr64
-  OrigDataType: ptr64
-T_20: (in (uint64) (edi_8 + 1<32> << 3<32>) + (fp + 12<i64>) @ 0000000100001794 : word64)
+  DataType: (ptr64 (arr word64))
+  OrigDataType: (ptr64 (struct (0 T_3748 t0000)))
+T_20: (in CONVERT(edi_8 + 1<32> << 3<32>, word32, uint64) + (fp + 12<i64>) @ 0000000100001794 : word64)
   Class: Eq_20
   DataType: (ptr64 word64)
   OrigDataType: uint64
@@ -16540,7 +16540,19 @@ T_3745:
   OrigDataType: (arr T_3744)
 T_3746:
   Class: Eq_3746
-  DataType: Eq_3746
+  DataType: word64
+  OrigDataType: (struct 0008 (0 word64 qw0000))
+T_3747:
+  Class: Eq_3747
+  DataType: word64
+  OrigDataType: (struct 0008 (0 word64 qw0000))
+T_3748:
+  Class: Eq_3748
+  DataType: (arr word64)
+  OrigDataType: (arr T_3747)
+T_3749:
+  Class: Eq_3749
+  DataType: Eq_3749
   OrigDataType: 
 */
 typedef struct Eq_37;
@@ -17041,7 +17053,7 @@ typedef struct Eq_2031 {
 
 typedef union Eq_2084 {
 	word32 u0;
-	struct Eq_3746 * u1;
+	struct Eq_3749 * u1;
 } Eq_2084;
 
 typedef void (Eq_2096)(char *, word32);
@@ -17362,12 +17374,12 @@ typedef struct Eq_3734 {	// size: 12 C
 	word32 dw0000;	// 0
 } Eq_3734;
 
-typedef struct Eq_3746 {
+typedef struct Eq_3749 {
 	word16 w0004;	// 4
 	ui32 dw0018;	// 18
 	int64 qw0020;	// 20
 	int64 qw0030;	// 30
 	int64 qw0040;	// 40
 	int64 qw0050;	// 50
-} Eq_3746;
+} Eq_3749;
 

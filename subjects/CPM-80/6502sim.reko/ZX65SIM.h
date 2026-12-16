@@ -28,6 +28,7 @@ Eq_1: (struct "Globals"
 		(B1D byte b0B1D)
 		(B30 byte b0B30)
 		(B41 byte b0B41)
+		(C72 (arr Eq_1906) a0C72)
 		(DA0 word16 w0DA0)
 		(E75 byte b0E75)
 		(E76 Eq_87 t0E76)
@@ -302,7 +303,7 @@ Eq_352: (fn Eq_368 (byte, byte, byte, (ptr16 Eq_133), byte, word16, byte))
 	T_396 (in fn01FF @ 0172 : ptr16)
 	T_453 (in fn01FF @ 01BA : ptr16)
 	T_1025 (in fn01FF @ 033D : ptr16)
-Eq_368: (union "Eq_368" (byte u0) (Eq_1905 u1))
+Eq_368: (union "Eq_368" (byte u0) (Eq_1908 u1))
 	T_368 (in fn01FF(f_389, (byte) bc_378, d_388, ix_383, out f_862, out bc_863, out d_864) @ 01A6 : bool)
 	T_406 (in fn01FF((byte) af_542, (byte) bc_543, SLICE(de_544, byte, 8), ix_328, out f_868, out bc_869, out d_870) @ 0172 : bool)
 	T_461 (in fn01FF(f_351, (byte) bc_353, d_367, ix_328, out f_873, out bc_874, out d_875) @ 01BA : bool)
@@ -343,7 +344,7 @@ Eq_462: (fn Eq_472 (Eq_87, cu8, Eq_87))
 	T_1386 (in fn0E24 @ 0449 : ptr16)
 	T_1710 (in fn0E24 @ 09DB : ptr16)
 	T_1738 (in fn0E24 @ 09E8 : ptr16)
-Eq_472: (union "Eq_472" (bool u0) (Eq_1906 u1))
+Eq_472: (union "Eq_472" (bool u0) (Eq_1909 u1))
 	T_472 (in fn0E24(hl_157, out a_158, out hl_159) @ 08AB : bool)
 	T_509 (in fn0E24(hl_136, out a_183, out hl_184) @ 08BE : bool)
 	T_633 (in fn0E24(hl_241, out a_251, out hl_252) @ 08EC : bool)
@@ -412,7 +413,7 @@ Eq_593: (fn Eq_611 (word16, word16, byte))
 	T_1580 (in fn09A2 @ 099F : ptr16)
 	T_1718 (in fn09A2 @ 09DF : ptr16)
 	T_1746 (in fn09A2 @ 09EC : ptr16)
-Eq_611: (union "Eq_611" (bool u0) (Eq_1907 u1))
+Eq_611: (union "Eq_611" (bool u0) (Eq_1910 u1))
 	T_611 (in fn09A2(SEQ(ix_328->b0000, fn027A(f_438, d_437, iy_433, out d_876, out iy_433)), out af_451, out c_877) @ 01EA : bool)
 	T_727 (in fn09A2(SEQ(ix->b0000, fn027A(f_121, d_120, iy_116, out d_207, out iy_116)), out af_134, out c_208) @ 0266 : bool)
 	T_1474 (in fn09A2(af, out af_10, out c_20) @ 092B : bool)
@@ -457,7 +458,7 @@ Eq_929: (fn Eq_939 (Eq_87, (ptr16 Eq_53), (ptr16 Eq_53)))
 	T_929 (in fn03E9 @ 03A3 : ptr16)
 	T_930 (in signature of fn03E9 @ 03E9 : void)
 	T_1257 (in fn03E9 @ 03D7 : ptr16)
-Eq_939: (union "Eq_939" (bool u0) (Eq_1908 u1))
+Eq_939: (union "Eq_939" (bool u0) (Eq_1911 u1))
 	T_939 (in fn03E9((word16) hl_12.u1 + 1<i32>, out de_565, out hl_159) @ 03A3 : bool)
 	T_969 (in fn0443(hl_357, ix, out d_574, out hl_159) @ 042E : bool)
 	T_970 (in Z_125 @ 042E : Eq_939)
@@ -560,7 +561,7 @@ Eq_1598: (fn byte (byte, byte))
 	T_1598 (in __ror<byte,byte> @ 09AC : ptr32)
 	T_1599 (in signature of __ror : void)
 	T_1626 (in __ror<byte,byte> @ 09AC : ptr32)
-Eq_1610: (union "Eq_1610" (bool u0) (Eq_1909 u1))
+Eq_1610: (union "Eq_1610" (bool u0) (Eq_1912 u1))
 	T_1610 (in fn09B0(__ror<byte,byte>(e, 4<8>), out a_35, out c_36) @ 09AC : bool)
 	T_1616 (in fn09B0(e, out a_23, out c_24) @ 09AF : bool)
 	T_1617 (in Z_26 @ 09AF : Eq_1610)
@@ -618,16 +619,18 @@ Eq_1870: (union "Eq_1870" (bool u0) (byte u1))
 	T_1871 (in Z_6 @ 0E24 : Eq_1870)
 	T_1878 (in 0<8> @ 0E2B : byte)
 	T_1883 (in fn0E35(hl, out hl_4) @ 0E2C : bool)
-Eq_1905: (union "Eq_1905" (bool u0) (byte u1))
-	T_1905
-Eq_1906: (union "Eq_1906" (bool u0) (byte u1))
+Eq_1906: (struct "Eq_1906" 0008 (0 byte b0000))
 	T_1906
-Eq_1907: (union "Eq_1907" (bool u0) (byte u1))
-	T_1907
 Eq_1908: (union "Eq_1908" (bool u0) (byte u1))
 	T_1908
 Eq_1909: (union "Eq_1909" (bool u0) (byte u1))
 	T_1909
+Eq_1910: (union "Eq_1910" (bool u0) (byte u1))
+	T_1910
+Eq_1911: (union "Eq_1911" (bool u0) (byte u1))
+	T_1911
+Eq_1912: (union "Eq_1912" (bool u0) (byte u1))
+	T_1912
 // Type Variables ////////////
 globals_t: (in globals : (ptr16 (struct "Globals")))
   Class: Eq_1
@@ -3439,9 +3442,9 @@ T_702: (in CONVERT(SLICE(bc, byte, 8) << 3<8>, uint8, uint16) @ 0259 : uint16)
   OrigDataType: uint16
 T_703: (in 0xC72<16> @ 0259 : word16)
   Class: Eq_703
-  DataType: word16
-  OrigDataType: word16
-T_704: (in (uint16) (SLICE(bc, byte, 8) << 3<8>) + 0xC72<16> @ 0259 : word16)
+  DataType: (ptr16 (arr Eq_1906))
+  OrigDataType: (ptr16 (struct (0 T_1907 t0000)))
+T_704: (in CONVERT(SLICE(bc, byte, 8) << 3<8>, uint8, uint16) + 0xC72<16> @ 0259 : word16)
   Class: Eq_35
   DataType: (ptr16 byte)
   OrigDataType: uint16
@@ -3457,7 +3460,7 @@ T_707: (in dOut @ 0259 : byte)
   Class: Eq_38
   DataType: byte
   OrigDataType: byte
-T_708: (in fn027F(f_108, 0<8>, (uint16) (SLICE(bc, byte, 8) << 3<8>) + 0xC72<16>, out d_206) @ 0259 : byte)
+T_708: (in fn027F(f_108, 0<8>, &g_a0C72->b0000 + (uint16) (SLICE(bc, byte, 8) << 3<8>), out d_206) @ 0259 : byte)
   Class: Eq_2
   DataType: byte
   OrigDataType: byte
@@ -8247,16 +8250,16 @@ T_1904:
   OrigDataType: (arr T_1903)
 T_1905:
   Class: Eq_1905
-  DataType: Eq_1905
-  OrigDataType: 
+  DataType: byte
+  OrigDataType: (struct 0001 (0 byte b0000))
 T_1906:
   Class: Eq_1906
   DataType: Eq_1906
-  OrigDataType: 
+  OrigDataType: (struct 0008 (0 T_1905 t0000))
 T_1907:
   Class: Eq_1907
-  DataType: Eq_1907
-  OrigDataType: 
+  DataType: (arr Eq_1906)
+  OrigDataType: (arr T_1906)
 T_1908:
   Class: Eq_1908
   DataType: Eq_1908
@@ -8264,6 +8267,18 @@ T_1908:
 T_1909:
   Class: Eq_1909
   DataType: Eq_1909
+  OrigDataType: 
+T_1910:
+  Class: Eq_1910
+  DataType: Eq_1910
+  OrigDataType: 
+T_1911:
+  Class: Eq_1911
+  DataType: Eq_1911
+  OrigDataType: 
+T_1912:
+  Class: Eq_1912
+  DataType: Eq_1912
   OrigDataType: 
 */
 typedef struct Globals {
@@ -8290,6 +8305,7 @@ typedef struct Globals {
 	byte b0B1D;	// B1D
 	byte b0B30;	// B30
 	byte b0B41;	// B41
+	Eq_1906 a0C72[];	// C72
 	word16 w0DA0;	// DA0
 	byte b0E75;	// E75
 	Eq_87 t0E76;	// E76
@@ -8369,7 +8385,7 @@ typedef Eq_368 (Eq_352)(byte, byte, byte, Eq_133 *, byte, word16, byte);
 
 typedef union Eq_368 {
 	byte u0;
-	Eq_1905 u1;
+	Eq_1908 u1;
 } Eq_368;
 
 typedef union Eq_369 {
@@ -8388,7 +8404,7 @@ typedef Eq_472 (Eq_462)(Eq_87, cu8, Eq_87);
 
 typedef union Eq_472 {
 	bool u0;
-	Eq_1906 u1;
+	Eq_1909 u1;
 } Eq_472;
 
 typedef word16 (Eq_473)(word16);
@@ -8409,7 +8425,7 @@ typedef Eq_611 (Eq_593)(word16, word16, byte);
 
 typedef union Eq_611 {
 	bool u0;
-	Eq_1907 u1;
+	Eq_1910 u1;
 } Eq_611;
 
 typedef byte (Eq_692)(byte, byte, byte *, byte);
@@ -8439,7 +8455,7 @@ typedef Eq_939 (Eq_929)(Eq_87, Eq_53 *, Eq_53 *);
 
 typedef union Eq_939 {
 	bool u0;
-	Eq_1908 u1;
+	Eq_1911 u1;
 } Eq_939;
 
 typedef word16 (Eq_942)(Eq_133 *, word16);
@@ -8503,7 +8519,7 @@ typedef byte (Eq_1598)(byte, byte);
 
 typedef union Eq_1610 {
 	bool u0;
-	Eq_1909 u1;
+	Eq_1912 u1;
 } Eq_1610;
 
 typedef cu8 (Eq_1645)(byte);
@@ -8541,20 +8557,9 @@ typedef union Eq_1870 {
 	byte u1;
 } Eq_1870;
 
-typedef union Eq_1905 {
-	bool u0;
-	byte u1;
-} Eq_1905;
-
-typedef union Eq_1906 {
-	bool u0;
-	byte u1;
+typedef struct Eq_1906 {	// size: 8 8
+	byte b0000;	// 0
 } Eq_1906;
-
-typedef union Eq_1907 {
-	bool u0;
-	byte u1;
-} Eq_1907;
 
 typedef union Eq_1908 {
 	bool u0;
@@ -8565,4 +8570,19 @@ typedef union Eq_1909 {
 	bool u0;
 	byte u1;
 } Eq_1909;
+
+typedef union Eq_1910 {
+	bool u0;
+	byte u1;
+} Eq_1910;
+
+typedef union Eq_1911 {
+	bool u0;
+	byte u1;
+} Eq_1911;
+
+typedef union Eq_1912 {
+	bool u0;
+	byte u1;
+} Eq_1912;
 

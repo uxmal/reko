@@ -54,11 +54,15 @@ Rewriting procedures to high-level language. [Done]
 00011C44: warning: Expected sizes of arrays to have been determined by now
 00011C48: warning: Expected sizes of arrays to have been determined by now
 00011C81: warning: Expected sizes of arrays to have been determined by now
+00011C9A: warning: Expected sizes of arrays to have been determined by now
+00011CB0: warning: Expected sizes of arrays to have been determined by now
 00014D74: warning: Expected sizes of arrays to have been determined by now
 00011BF9: warning: Expected sizes of arrays to have been determined by now
 00011C44: warning: Expected sizes of arrays to have been determined by now
 00011C48: warning: Expected sizes of arrays to have been determined by now
 00011C81: warning: Expected sizes of arrays to have been determined by now
+00011C9A: warning: Expected sizes of arrays to have been determined by now
+00011CB0: warning: Expected sizes of arrays to have been determined by now
 00014D74: warning: Expected sizes of arrays to have been determined by now
 
 === CPM-80\6502sim
@@ -69,8 +73,10 @@ Collecting data types. [Done]
 Rewriting expressions. [Done]
 Rewriting procedures to high-level language. [Done]
 0A1E: warning: Expected sizes of arrays to have been determined by now
+0C72: warning: Expected sizes of arrays to have been determined by now
 006D: warning: Expected sizes of arrays to have been determined by now
 0A1E: warning: Expected sizes of arrays to have been determined by now
+0C72: warning: Expected sizes of arrays to have been determined by now
 006D: warning: Expected sizes of arrays to have been determined by now
 
 === CPM-80\CB80
@@ -87,6 +93,10 @@ Rewriting expressions. [Done]
 fn08EC: warning: Structure analysis stopped making progress, quitting. Please report this issue at https://github.com/uxmal/reko
 fn08FD: warning: Structure analysis stopped making progress, quitting. Please report this issue at https://github.com/uxmal/reko
 Rewriting procedures to high-level language. [Done]
+0227: warning: Expected sizes of arrays to have been determined by now
+152C: warning: Expected sizes of arrays to have been determined by now
+0227: warning: Expected sizes of arrays to have been determined by now
+152C: warning: Expected sizes of arrays to have been determined by now
 
 === CPM-80\unarcz13
 Rewriting procedures. [Done]
@@ -115,10 +125,14 @@ Rewriting procedures to high-level language. [Done]
 0000A2A4: warning: Expected sizes of arrays to have been determined by now
 0000A554: warning: Expected sizes of arrays to have been determined by now
 20000000: warning: Expected sizes of arrays to have been determined by now
+200000CC: warning: Expected sizes of arrays to have been determined by now
+20000800: warning: Expected sizes of arrays to have been determined by now
 0000A284: warning: Expected sizes of arrays to have been determined by now
 0000A2A4: warning: Expected sizes of arrays to have been determined by now
 0000A554: warning: Expected sizes of arrays to have been determined by now
 20000000: warning: Expected sizes of arrays to have been determined by now
+200000CC: warning: Expected sizes of arrays to have been determined by now
+20000800: warning: Expected sizes of arrays to have been determined by now
 
 === Elf\ARM\switch\switch
 00008420: warning: Call target address 00000000 is invalid.
@@ -153,10 +167,8 @@ l00009F1C: warning: Non-integral switch expression
 fn0000ACB0: error: Removing edge (l0000AD24, l0000B67C) caused loss of some code blocks
 fn0000ACB0: warning: Structure analysis stopped making progress, quitting. Please report this issue at https://github.com/uxmal/reko
 Rewriting procedures to high-level language. [Done]
-000065AC: warning: Expected sizes of arrays to have been determined by now
 000099B4: warning: Expected sizes of arrays to have been determined by now
 0000C2E0: warning: Expected sizes of arrays to have been determined by now
-000065AC: warning: Expected sizes of arrays to have been determined by now
 000099B4: warning: Expected sizes of arrays to have been determined by now
 0000C2E0: warning: Expected sizes of arrays to have been determined by now
 
@@ -340,6 +352,8 @@ Gathering primitive datatypes from instructions. [Done]
 Collecting data types. [Done]
 Rewriting expressions. [Done]
 Rewriting procedures to high-level language. [Done]
+00010A68: warning: Expected sizes of arrays to have been determined by now
+00010A68: warning: Expected sizes of arrays to have been determined by now
 
 === Elf\Msp430\a
 Finding procedure candidates [Done]
@@ -407,8 +421,7 @@ Building procedures [Done]
 Rewriting procedures. [Done]
 finish: error: An error occurred while renaming variables.
     The given key 'l004028A8' was not present in the dictionary.
-       at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
-   at Reko.Analysis.SsaLivenessAnalysis.LiveOutAtBlock(Block block, SsaIdentifier sid) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 214
+       at Reko.Analysis.SsaLivenessAnalysis.LiveOutAtBlock(Block block, SsaIdentifier sid) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 214
    at Reko.Analysis.SsaLivenessAnalysis.BuildInterferenceGraph(SsaIdentifierCollection ssaIds) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 114
    at Reko.Analysis.SsaLivenessAnalysis..ctor(SsaState ssa) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 76
    at Reko.Analysis.LiveCopyInserter..ctor(SsaState ssa) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\LiveCopyInserter.cs:line 50
@@ -1320,9 +1333,11 @@ Rewriting procedures to high-level language. [Done]
 00012490: warning: Expected sizes of arrays to have been determined by now
 00012510: warning: Expected sizes of arrays to have been determined by now
 00012590: warning: Expected sizes of arrays to have been determined by now
+00012624: warning: Expected sizes of arrays to have been determined by now
 00012B68: warning: Expected sizes of arrays to have been determined by now
 00012BA4: warning: Expected sizes of arrays to have been determined by now
 00012E16: warning: Expected sizes of arrays to have been determined by now
+00012E90: warning: Expected sizes of arrays to have been determined by now
 0001300E: warning: Expected sizes of arrays to have been determined by now
 000137E8: warning: Expected sizes of arrays to have been determined by now
 00013974: warning: Expected sizes of arrays to have been determined by now
@@ -1332,9 +1347,11 @@ Rewriting procedures to high-level language. [Done]
 00012490: warning: Expected sizes of arrays to have been determined by now
 00012510: warning: Expected sizes of arrays to have been determined by now
 00012590: warning: Expected sizes of arrays to have been determined by now
+00012624: warning: Expected sizes of arrays to have been determined by now
 00012B68: warning: Expected sizes of arrays to have been determined by now
 00012BA4: warning: Expected sizes of arrays to have been determined by now
 00012E16: warning: Expected sizes of arrays to have been determined by now
+00012E90: warning: Expected sizes of arrays to have been determined by now
 0001300E: warning: Expected sizes of arrays to have been determined by now
 000137E8: warning: Expected sizes of arrays to have been determined by now
 00013974: warning: Expected sizes of arrays to have been determined by now
@@ -1896,7 +1913,8 @@ fn0001B1D0: warning: Structure analysis stopped making progress, quitting. Pleas
 fn0001B1F8: warning: Structure analysis stopped making progress, quitting. Please report this issue at https://github.com/uxmal/reko
 fn0001B2AC: error: An error occurred while rewriting procedure to high-level language.
     Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
-       at Reko.Structure.CompoundConditionCoalescer.MaybeCoalesce(Block block) in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 135
+       at Reko.Core.Block.get_ThenBlock() in c:\dev\uxmal\reko\master\src\Core\Block.cs:line 106
+   at Reko.Structure.CompoundConditionCoalescer.MaybeCoalesce(Block block) in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 100
    at Reko.Structure.CompoundConditionCoalescer.Transform() in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 66
    at Reko.Structure.StructureAnalysis.Structure() in c:\dev\uxmal\reko\master\src\Decompiler\Structure\StructureAnalysis.cs:line 89
    at Reko.Decompiler.StructureProgram() in c:\dev\uxmal\reko\master\src\Decompiler\Decompiler.cs:line 724
@@ -1911,6 +1929,7 @@ Rewriting procedures to high-level language. [Done]
 00018E34: warning: Expected sizes of arrays to have been determined by now
 00018E3C: warning: Expected sizes of arrays to have been determined by now
 00019ABC: warning: Expected sizes of arrays to have been determined by now
+00019DB4: warning: Expected sizes of arrays to have been determined by now
 00019DBC: warning: Expected sizes of arrays to have been determined by now
 0001A05C: warning: Expected sizes of arrays to have been determined by now
 0001A980: warning: Expected sizes of arrays to have been determined by now
@@ -1934,6 +1953,7 @@ Rewriting procedures to high-level language. [Done]
 00018E34: warning: Expected sizes of arrays to have been determined by now
 00018E3C: warning: Expected sizes of arrays to have been determined by now
 00019ABC: warning: Expected sizes of arrays to have been determined by now
+00019DB4: warning: Expected sizes of arrays to have been determined by now
 00019DBC: warning: Expected sizes of arrays to have been determined by now
 0001A05C: warning: Expected sizes of arrays to have been determined by now
 0001A980: warning: Expected sizes of arrays to have been determined by now
@@ -2158,6 +2178,7 @@ fn0800_C177: error: An error occurred while renaming variables.
     The given key 'l0800_C22D' was not present in the dictionary.
        at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
    at Reko.Analysis.SsaLivenessAnalysis.IsLiveIn(Identifier id, Statement stm) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 157
+   at Reko.Analysis.LiveCopyInserter.IsLiveAtCopyPoint(Identifier id, Block b) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\LiveCopyInserter.cs:line 134
    at Reko.Analysis.LiveCopyInserter.Transform(Statement stm, PhiAssignment phi) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\LiveCopyInserter.cs:line 175
    at Reko.Analysis.LiveCopyInserter.Transform() in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\LiveCopyInserter.cs:line 160
    at Reko.Analysis.WebBuilder.Worker.Transform() in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\WebBuilder.cs:line 119
@@ -3024,4 +3045,4 @@ Collecting data types. [Done]
 Rewriting expressions. [Done]
 Rewriting procedures to high-level language. [Done]
 
-Decompiled 101 binaries in 61.16 seconds.
+Decompiled 101 binaries in 66.35 seconds.

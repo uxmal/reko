@@ -5,6 +5,7 @@
 #include "MATRIXMU.h"
 
 struct Eq_n * g_ptr0000; // 00000000
+Eq_n g_a0001[];
 struct Eq_n * g_ptr0004; // 00000004
 word32 g_a0008[];
 ui32 g_a0010[];

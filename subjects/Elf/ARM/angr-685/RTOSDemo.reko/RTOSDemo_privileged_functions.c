@@ -1156,7 +1156,7 @@ word32 xTaskIncrementTick()
 				goto l00000E14;
 l00000DB2:
 			r6_n = 0x00;
-			word32 r8_n = g_dw0E68;
+			Eq_n r8_n[] = g_ptr0E68;
 			while (r4_n->ptr006C->dw0000 != 0x00)
 			{
 				struct Eq_n * r5_n = r4_n->ptr006C->ptr000C->ptr000C;
@@ -1171,7 +1171,7 @@ l00000DB2:
 					uxListRemove(&r5_n->dw0024 + 5);
 				uint32 r0_n = r5_n->dw004C;
 				r4_n->dw007C = 0x01 << r0_n | r4_n->dw007C;
-				vListInsertEnd(r8_n + r0_n * 0x14, &r5_n->dw0024);
+				vListInsertEnd(&(r8_n + r0_n)->dw0000, &r5_n->dw0024);
 				if (r5_n->dw004C >= (r4_n->ptr0004)->dw004C)
 					r6_n = 0x01;
 			}
@@ -1193,7 +1193,7 @@ l00000E28:
 }
 
 struct Eq_n * g_ptr0E64 = &g_t200000C4; // 00000E64
-word32 g_dw0E68 = 0x200000CC; // 00000E68
+Eq_n (* g_ptr0E68)[] = &g_a200000CC; // 00000E68
 // 00000E6C: Register word32 xTaskResumeAll(Register word32 cpsr)
 // Called from:
 //      xQueueGenericSend
@@ -1407,7 +1407,7 @@ void vTaskSwitchContext()
 	else
 	{
 		r2_n->dw0090 = r3_n;
-		struct Eq_n * r0_n = (struct Eq_n *) ((char *) r2_n + (0x1F - (uint32) ((byte) __count_leading_zeros<word32>(r2_n->dw007C))) * 0x14);
+		struct Eq_n * r0_n = (struct Eq_n *) (r2_n->a0000 + (0x1F - (uint32) ((byte) __count_leading_zeros<word32>(r2_n->dw007C))));
 		struct Eq_n * r1_n = r0_n->ptr000C->ptr0004;
 		r0_n->ptr000C = r1_n;
 		struct Eq_n * r1_n = r1_n;
@@ -1510,8 +1510,8 @@ void vTaskPriorityInherit(Eq_n r0)
 		return;
 	if (*((word32) r0 + 56) >= 0x00)
 		*((word32) r0 + 56) = 0x02 - (r4_n->ptr0004)->dw004C;
-	word32 r5_n = g_dw124C;
-	if (*((word32) r0 + 52) == r5_n + r3_n * 0x14)
+	Eq_n r5_n[] = g_ptr124C;
+	if (*((word32) r0 + 52) == &(r5_n + r3_n)->dw0000)
 	{
 		if (uxListRemove((word32) r0 + 36) == 0x00)
 		{
@@ -1523,7 +1523,7 @@ void vTaskPriorityInherit(Eq_n r0)
 		ui32 r3_n = 0x01 << r2_n | r4_n->dw007C;
 		r0.u2->u1.dw004C = r2_n;
 		r4_n->dw007C = r3_n;
-		struct Eq_n * r0_n = r5_n + r2_n * 0x14;
+		struct Eq_n * r0_n = (struct Eq_n *) &(r5_n + r2_n)->dw0000;
 		vListInsertEnd(r0_n, (word32) r0 + 36);
 	}
 	else
@@ -1531,7 +1531,7 @@ void vTaskPriorityInherit(Eq_n r0)
 }
 
 struct Eq_n * g_ptr1248 = &g_t200000C4; // 00001248
-word32 g_dw124C = 0x200000CC; // 0000124C
+Eq_n (* g_ptr124C)[] = &g_a200000CC; // 0000124C
 // 00001250: Register Eq_n xTaskPriorityDisinherit(Register Eq_n r0)
 // Called from:
 //      prvCopyDataToQueue
@@ -1557,16 +1557,16 @@ Eq_n xTaskPriorityDisinherit(Eq_n r0)
 		r2_n = g_ptr12CC;
 	uint32 r3_n = r0.u2->u1.dw0058;
 	ui32 lr_n = r2_n->dw007C;
-	word32 r0_n = g_dw12D0;
+	Eq_n r0_n[] = g_ptr12D0;
 	r0.u2->u1.dw004C = r3_n;
 	*((word32) r0 + 56) = 0x02 - r3_n;
 	r2_n->dw007C = 0x01 << r3_n | lr_n;
-	vListInsertEnd(r0_n + r3_n * 0x14, (word32) r0 + 36);
+	vListInsertEnd(&(r0_n + r3_n)->dw0000, (word32) r0 + 36);
 	return 0x01;
 }
 
 struct Eq_n * g_ptr12CC = &g_t200000C4; // 000012CC
-word32 g_dw12D0 = 0x200000CC; // 000012D0
+Eq_n (* g_ptr12D0)[] = &g_a200000CC; // 000012D0
 // 000012D4: Register (ptr32 Eq_n) pvTaskIncrementMutexHeldCount()
 // Called from:
 //      xQueueGenericReceive

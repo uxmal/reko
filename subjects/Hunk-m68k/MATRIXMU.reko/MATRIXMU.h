@@ -6,6 +6,7 @@
 // Equivalence classes ////////////
 Eq_1: (struct "Globals"
 		(0 (ptr32 Eq_112) ptr0000)
+		(1 (arr Eq_739) a0001)
 		(4 (ptr32 Eq_5) ptr0004)
 		(8 (arr word32) a0008)
 		(10 (arr ui32) a0010)
@@ -241,6 +242,8 @@ Eq_714: (struct "Eq_714" 0004 (0 uint8 b0000))
 	T_718
 Eq_729: (struct "Eq_729" 0010 (0 (arr Eq_548) a0000))
 	T_729
+Eq_739: (struct "Eq_739" 0004 (0 (arr byte) a0000))
+	T_739
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
   Class: Eq_1
@@ -836,12 +839,12 @@ T_146: (in 2<32> @ 000010CC : word32)
   OrigDataType: word32
 T_147: (in d0_266 << 2<32> @ 000010CC : word32)
   Class: Eq_147
-  DataType: ui32
-  OrigDataType: ui32
-T_148: (in 1<i32> @ 000010CC : int32)
-  Class: Eq_148
   DataType: int32
   OrigDataType: int32
+T_148: (in 1<i32> @ 000010CC : int32)
+  Class: Eq_148
+  DataType: (ptr32 (arr Eq_739))
+  OrigDataType: (ptr32 (struct (0 T_740 t0000)))
 T_149: (in (d0_266 << 2<32>) + 1<i32> @ 000010CC : word32)
   Class: Eq_149
   DataType: (ptr32 (arr byte))
@@ -2610,19 +2613,19 @@ T_590: (in (word16) d2_142 *32 0x14<32> + SEQ(SLICE(__swap(SEQ(SLICE(d1_70, word
   Class: Eq_590
   DataType: uint32
   OrigDataType: uint32
-T_591: (in dwArg08 + ((word16) d2_142 *32 0x14<32> + SEQ(SLICE(__swap(SEQ(SLICE(d1_70, word16, 16), (word16) d1_70 + (word16) __swap(d2_142) * 0x14<16>)), word16, 16), 0<16>)) @ 000013E0 : word32)
+T_591: (in dwArg08 + ((word16) d2_142 *32 0x14<32> + SEQ(SLICE(__swap(SEQ(SLICE(d1_70, word16, 16), (word16) d1_70 + (word16) __swap(d2_142) * 0x14<16>)), word16, 16), 0<16>)) @ 000013E0 : (arr Eq_548))
   Class: Eq_591
-  DataType: word32
-  OrigDataType: word32
+  DataType: (ptr32 (arr Eq_548))
+  OrigDataType: (ptr32 (struct (0 T_737 t0000)))
 T_592: (in 2<32> @ 000013E0 : word32)
   Class: Eq_592
   DataType: word32
   OrigDataType: word32
 T_593: (in d3_144 << 2<32> @ 000013E0 : word32)
   Class: Eq_593
-  DataType: ui32
-  OrigDataType: ui32
-T_594: (in dwArg08 + ((word16) d2_142 *32 0x14<32> + SEQ(SLICE(__swap(SEQ(SLICE(d1_70, word16, 16), (word16) d1_70 + (word16) __swap(d2_142) * 0x14<16>)), word16, 16), 0<16>)) + (d3_144 << 2<32>) @ 000013E0 : word32)
+  DataType: int32
+  OrigDataType: int32
+T_594: (in dwArg08 + (SLICE(d2_142, word16, 0) *u32 0x14<32> + SEQ(SLICE(__swap(SEQ(SLICE(d1_70, word16, 16), (word16) d1_70 + (word16) __swap(d2_142) * 0x14<16>)), word16, 16), 0<16>)) + (d3_144 << 2<32>) @ 000013E0 : word32)
   Class: Eq_594
   DataType: (ptr32 Eq_548)
   OrigDataType: word32
@@ -3186,9 +3189,34 @@ T_734:
   Class: Eq_734
   DataType: (arr uint32)
   OrigDataType: (arr T_733)
+T_735:
+  Class: Eq_735
+  DataType: Eq_548
+  OrigDataType: (struct (0 T_605 t0000))
+T_736:
+  Class: Eq_736
+  DataType: Eq_548
+  OrigDataType: (struct 0004 (0 T_605 t0000))
+T_737:
+  Class: Eq_737
+  DataType: (arr Eq_548)
+  OrigDataType: (arr T_736)
+T_738:
+  Class: Eq_738
+  DataType: (arr byte)
+  OrigDataType: (struct (0 (arr T_716) a0000))
+T_739:
+  Class: Eq_739
+  DataType: Eq_739
+  OrigDataType: (struct 0004 (0 (arr T_716) a0000))
+T_740:
+  Class: Eq_740
+  DataType: (arr Eq_739)
+  OrigDataType: (arr T_739)
 */
 typedef struct Globals {
 	struct Eq_112 * ptr0000;	// 0
+	Eq_739 a0001[];	// 1
 	struct Eq_5 * ptr0004;	// 4
 	word32 a0008[];	// 8
 	ui32 a0010[];	// 10
@@ -3379,4 +3407,8 @@ typedef struct Eq_714 {	// size: 4 4
 typedef struct Eq_729 {	// size: 16 10
 	Eq_548 a0000[];	// 0
 } Eq_729;
+
+typedef struct Eq_739 {	// size: 4 4
+	byte a0000[];	// 0
+} Eq_739;
 

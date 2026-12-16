@@ -90,7 +90,7 @@ l000011F8:
 			}
 			ui32 d0_n = ((ui32[]) 16)[d0_n];
 			byte * a1_n = d0_n->ptr0008;
-			byte (* a0_n)[] = (d0_n << 0x02) + 1;
+			byte (* a0_n)[] = ((Eq_n[]) 1 + d0_n)->a0000;
 			a0_n[(uint32) null[d0_n].b0000] = 0x00;
 			d0_n->ptr0010 = a0_n;
 			word32 * a6_n = (word32 *) ((char *) &d0_n->ptr0010 + 4);
@@ -325,7 +325,7 @@ word32 fn00001390(Eq_n dwArg04[], ptr32 dwArg08, ptr32 dwArg0C)
 			while (d2_n < 0x04)
 			{
 				uint32 d1_n = __swap(0x14) *32 (word16) d2_n;
-				union Eq_n * a1_n = dwArg08 + ((word16) d2_n *32 0x14 + SEQ(SLICE(__swap(SEQ(SLICE(d1_n, word16, 16), (word16) d1_n + (word16) __swap(d2_n) * 0x14)), word16, 16), 0x00)) + (d3_n << 0x02);
+				union Eq_n * a1_n = (union Eq_n *) &(dwArg08 + ((word16) d2_n *32 0x14 + SEQ(SLICE(__swap(SEQ(SLICE(d1_n, word16, 16), (word16) d1_n + (word16) __swap(d2_n) * 0x14)), word16, 16), 0x00)) + d3_n)->u0;
 				Eq_n d0_n = (dwArg04 + d4_n)->a0000[d2_n];
 				Eq_n d1_n;
 				d1_n.u0 = a1_n->u0;

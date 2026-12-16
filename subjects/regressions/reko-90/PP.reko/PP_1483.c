@@ -680,8 +680,8 @@ union Eq_n Eq_n::* fn1483-1BB9(union Eq_n Eq_n::* ax, ui16 cx, Eq_n dx, Eq_n bx,
 			si = (Eq_n (*)[]) (&ss->t0002.a0000)[0].t0000[ds->*((word16) bx + 29290)].t0000.u0;
 			bx.u0 = (&ss->t0008.a0000)[0].t0000[ds->*((word16) bx + 29290)].t0000.u0;
 			dh_n = ss->a000B[0].b0000[ds->*((word16) bx + 29290)].b0000;
-			cl_n = (byte) ss->a000B[0].b0001[ds->*((word16) bx + 29290)];
-			al_n = (byte) ss->a000B[0].b0003[ds->*((word16) bx + 29290)];
+			cl_n = ss->a000B[0].b0001[ds->*((word16) bx + 29290)].b0000;
+			al_n = ss->a000B[0].b0003[ds->*((word16) bx + 29290)].b0000;
 			sp_n = ds->*((word16) bx + 29290) *s 0x46 + 0x10;
 		}
 		bp = ds->*((word16) si + 101) *s 14948;

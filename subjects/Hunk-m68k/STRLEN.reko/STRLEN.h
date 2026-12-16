@@ -6,6 +6,7 @@
 // Equivalence classes ////////////
 Eq_1: (struct "Globals"
 		(0 (ptr32 Eq_112) ptr0000)
+		(1 (arr Eq_578) a0001)
 		(4 (ptr32 Eq_5) ptr0004)
 		(8 (arr word32) a0008)
 		(10 (arr ui32) a0010)
@@ -171,6 +172,8 @@ Eq_545: (fn word32 ((ptr32 byte)))
 Eq_565: (struct "Eq_565" 0004 (0 uint8 b0000))
 	T_565
 	T_569
+Eq_578: (struct "Eq_578" 0004 (0 (arr byte) a0000))
+	T_578
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
   Class: Eq_1
@@ -766,12 +769,12 @@ T_146: (in 2<32> @ 000010CC : word32)
   OrigDataType: word32
 T_147: (in d0_266 << 2<32> @ 000010CC : word32)
   Class: Eq_147
-  DataType: ui32
-  OrigDataType: ui32
-T_148: (in 1<i32> @ 000010CC : int32)
-  Class: Eq_148
   DataType: int32
   OrigDataType: int32
+T_148: (in 1<i32> @ 000010CC : int32)
+  Class: Eq_148
+  DataType: (ptr32 (arr Eq_578))
+  OrigDataType: (ptr32 (struct (0 T_579 t0000)))
 T_149: (in (d0_266 << 2<32>) + 1<i32> @ 000010CC : word32)
   Class: Eq_149
   DataType: (ptr32 (arr byte))
@@ -2484,9 +2487,22 @@ T_576:
   Class: Eq_576
   DataType: (arr (ptr32 code))
   OrigDataType: (arr T_575)
+T_577:
+  Class: Eq_577
+  DataType: (arr byte)
+  OrigDataType: (struct (0 (arr T_567) a0000))
+T_578:
+  Class: Eq_578
+  DataType: Eq_578
+  OrigDataType: (struct 0004 (0 (arr T_567) a0000))
+T_579:
+  Class: Eq_579
+  DataType: (arr Eq_578)
+  OrigDataType: (arr T_578)
 */
 typedef struct Globals {
 	struct Eq_112 * ptr0000;	// 0
+	Eq_578 a0001[];	// 1
 	struct Eq_5 * ptr0004;	// 4
 	word32 a0008[];	// 8
 	ui32 a0010[];	// 10
@@ -2615,4 +2631,8 @@ typedef word32 (Eq_545)(byte *);
 typedef struct Eq_565 {	// size: 4 4
 	uint8 b0000;	// 0
 } Eq_565;
+
+typedef struct Eq_578 {	// size: 4 4
+	byte a0000[];	// 0
+} Eq_578;
 

@@ -153,6 +153,8 @@ Eq_297: (union "Eq_297" (real64 u0) ((arr real64 4) u1))
 	T_301
 	T_303
 	T_305
+	T_310
+	T_313
 // Type Variables ////////////
 globals_t: (in globals : (ptr64 (struct "Globals")))
   Class: Eq_1
@@ -769,7 +771,7 @@ T_153: (in _mm_malloc(0x2000<64>, 0x20<u64>) @ 00000000000008B8 : word64)
 T_154: (in rax_16 @ 00000000000008B8 : (ptr64 (arr Eq_297)))
   Class: Eq_113
   DataType: (ptr64 (arr Eq_297))
-  OrigDataType: word64
+  OrigDataType: (ptr64 (struct (0 T_314 t0000)))
 T_155: (in _mm_malloc @ 00000000000008D1 : ptr64)
   Class: Eq_149
   DataType: (ptr64 Eq_149)
@@ -789,7 +791,7 @@ T_158: (in _mm_malloc(0x2000<64>, 0x20<u64>) @ 00000000000008D1 : word64)
 T_159: (in rax_33 @ 00000000000008D1 : (ptr64 (arr Eq_297)))
   Class: Eq_113
   DataType: (ptr64 (arr Eq_297))
-  OrigDataType: word64
+  OrigDataType: (ptr64 (struct (0 T_311 t0000)))
 T_160: (in _mm_malloc @ 00000000000008EA : ptr64)
   Class: Eq_149
   DataType: (ptr64 Eq_149)
@@ -832,8 +834,8 @@ T_169: (in 8<64> @ 000000000000090D : word64)
   OrigDataType: ui64
 T_170: (in qwLoc10_220 * 8<64> @ 000000000000090D : word64)
   Class: Eq_170
-  DataType: ui64
-  OrigDataType: ui64
+  DataType: int64
+  OrigDataType: int64
 T_171: (in qwLoc10_220 * 8<64> + rax_16 @ 000000000000090D : word64)
   Class: Eq_171
   DataType: (ptr64 real64)
@@ -980,8 +982,8 @@ T_206: (in 8<64> @ 000000000000096B : word64)
   OrigDataType: ui64
 T_207: (in qwLoc18_226 * 8<64> @ 000000000000096B : word64)
   Class: Eq_207
-  DataType: ui64
-  OrigDataType: ui64
+  DataType: int64
+  OrigDataType: int64
 T_208: (in qwLoc18_226 * 8<64> + rax_33 @ 000000000000096B : word64)
   Class: Eq_208
   DataType: (ptr64 real64)
@@ -1083,7 +1085,7 @@ T_232: (in SEQ(SLICE(xmm0, word64, 64), CONVERT(qwLoc18_226 + 1<64>, word64, rea
   DataType: word128
   OrigDataType: word128
 T_233: (in SLICE(xmm0, real64, 0) @ 000000000000098F : real64)
-  Class: Eq_233
+  Class: Eq_196
   DataType: real64
   OrigDataType: real64
 T_234: (in 0<64> @ 000000000000098F : word64)
@@ -1095,7 +1097,7 @@ T_235: (in rcx_110 + 0<64> @ 000000000000098F : word64)
   DataType: ui64
   OrigDataType: ui64
 T_236: (in Mem133[rcx_110 + 0<64>:real64] @ 000000000000098F : real64)
-  Class: Eq_233
+  Class: Eq_196
   DataType: real64
   OrigDataType: real64
 T_237: (in 1<64> @ 0000000000000993 : word64)
@@ -1107,7 +1109,7 @@ T_238: (in qwLoc18_226 + 1<64> @ 0000000000000993 : word64)
   DataType: Eq_177
   OrigDataType: (union (int64 u1) (uint64 u0))
 T_239: (in 0.0 @ 00000000000009C3 : real64)
-  Class: Eq_239
+  Class: Eq_196
   DataType: real64
   OrigDataType: real64
 T_240: (in 8<64> @ 00000000000009C3 : word64)
@@ -1119,7 +1121,7 @@ T_241: (in qwLoc20_232 * 8<64> @ 00000000000009C3 : word64)
   DataType: ui64
   OrigDataType: ui64
 T_242: (in rax_50[qwLoc20_232 * 8<64>] @ 00000000000009C3 : real64)
-  Class: Eq_239
+  Class: Eq_196
   DataType: real64
   OrigDataType: real64
 T_243: (in 1<64> @ 00000000000009C7 : word64)
@@ -1175,7 +1177,7 @@ T_255: (in format @ 0000000000000A23 : (ptr64 char))
   DataType: (ptr64 char)
   OrigDataType: 
 T_256: (in  @ 0000000000000A23 : real64)
-  Class: Eq_239
+  Class: Eq_196
   DataType: real64
   OrigDataType: 
 T_257: (in "%g\n" @ 0000000000000A23 : (ptr64 char))
@@ -1191,7 +1193,7 @@ T_259: (in qwLoc28_241 * 8<64> @ 0000000000000A23 : word64)
   DataType: ui64
   OrigDataType: ui64
 T_260: (in rax_50[qwLoc28_241 * 8<64>] @ 0000000000000A23 : word64)
-  Class: Eq_239
+  Class: Eq_196
   DataType: real64
   OrigDataType: real64
 T_261: (in printf("%g\n", (&rax_50[0<i32>].u0)[qwLoc28_241]) @ 0000000000000A23 : int32)
@@ -1386,6 +1388,30 @@ T_308:
   Class: Eq_308
   DataType: (arr (ptr64 code))
   OrigDataType: (arr T_307)
+T_309:
+  Class: Eq_309
+  DataType: real64
+  OrigDataType: (struct (0 T_236 t0000))
+T_310:
+  Class: Eq_297
+  DataType: Eq_297
+  OrigDataType: (struct 0008 (0 T_236 t0000))
+T_311:
+  Class: Eq_311
+  DataType: (arr Eq_297)
+  OrigDataType: (arr T_310)
+T_312:
+  Class: Eq_312
+  DataType: real64
+  OrigDataType: (struct (0 T_199 t0000))
+T_313:
+  Class: Eq_297
+  DataType: Eq_297
+  OrigDataType: (struct 0008 (0 T_199 t0000))
+T_314:
+  Class: Eq_314
+  DataType: (arr Eq_297)
+  OrigDataType: (arr T_313)
 */
 typedef Eq_1Eq_1Eq_1struct Globals {
 	<anonymous> t05D6;	// 5D6

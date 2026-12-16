@@ -155,6 +155,15 @@ Eq_602: (struct "Eq_602" 0038
 	T_625
 	T_628
 	T_631
+	T_677
+	T_680
+	T_683
+	T_686
+	T_689
+	T_692
+	T_695
+	T_698
+	T_701
 Eq_604: (struct "Eq_604" (8 real64 r0008))
 	T_604
 Eq_607: (struct "Eq_607" (10 real64 r0010))
@@ -223,6 +232,22 @@ Eq_670: (struct "Eq_670" (20 real64 r0020))
 	T_670
 Eq_673: (struct "Eq_673" (28 real64 r0028))
 	T_673
+Eq_676: (struct "Eq_676" (10 real64 r0010))
+	T_676
+Eq_679: (struct "Eq_679" (8 real64 r0008))
+	T_679
+Eq_685: (struct "Eq_685" (28 real64 r0028))
+	T_685
+Eq_688: (struct "Eq_688" (20 real64 r0020))
+	T_688
+Eq_691: (struct "Eq_691" (18 real64 r0018))
+	T_691
+Eq_694: (struct "Eq_694" (28 real64 r0028))
+	T_694
+Eq_697: (struct "Eq_697" (20 real64 r0020))
+	T_697
+Eq_700: (struct "Eq_700" (18 real64 r0018))
+	T_700
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
   Class: Eq_1
@@ -713,7 +738,7 @@ T_122: (in v19_167 + 0x18<32> @ 000E0129 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_123: (in Mem162[v19_167 + 0x18<32>:real64] @ 000E0129 : real64)
-  Class: Eq_123
+  Class: Eq_95
   DataType: real64
   OrigDataType: real64
 T_124: (in v24_86 * v23_69 @ 000E0129 : real64)
@@ -725,7 +750,7 @@ T_125: (in v23_122 * (v24_86 * v23_69) @ 000E0129 : real64)
   DataType: real64
   OrigDataType: real64
 T_126: (in v19_167->r0018 + v23_122 * (v24_86 * v23_69) @ 000E0129 : real64)
-  Class: Eq_123
+  Class: Eq_95
   DataType: real64
   OrigDataType: real64
 T_127: (in v19_167 + 0x18<32> @ 000E0129 : word32)
@@ -733,7 +758,7 @@ T_127: (in v19_167 + 0x18<32> @ 000E0129 : word32)
   DataType: (ptr32 real64)
   OrigDataType: (ptr32 real64)
 T_128: (in Mem180[v19_167 + 0x18<32>:real64] @ 000E0129 : real64)
-  Class: Eq_123
+  Class: Eq_95
   DataType: real64
   OrigDataType: real64
 T_129: (in 0x38<32> @ 000E0133 : word32)
@@ -761,7 +786,7 @@ T_134: (in v19_185 + 0x20<32> @ 000E0147 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_135: (in Mem180[v19_185 + 0x20<32>:real64] @ 000E0147 : real64)
-  Class: Eq_135
+  Class: Eq_103
   DataType: real64
   OrigDataType: real64
 T_136: (in v27_98 * v23_69 @ 000E0147 : real64)
@@ -773,7 +798,7 @@ T_137: (in v23_122 * (v27_98 * v23_69) @ 000E0147 : real64)
   DataType: real64
   OrigDataType: real64
 T_138: (in v19_185->r0020 + v23_122 * (v27_98 * v23_69) @ 000E0147 : real64)
-  Class: Eq_135
+  Class: Eq_103
   DataType: real64
   OrigDataType: real64
 T_139: (in v19_185 + 0x20<32> @ 000E0147 : word32)
@@ -781,7 +806,7 @@ T_139: (in v19_185 + 0x20<32> @ 000E0147 : word32)
   DataType: (ptr32 real64)
   OrigDataType: (ptr32 real64)
 T_140: (in Mem197[v19_185 + 0x20<32>:real64] @ 000E0147 : real64)
-  Class: Eq_135
+  Class: Eq_103
   DataType: real64
   OrigDataType: real64
 T_141: (in 0x38<32> @ 000E0151 : word32)
@@ -809,7 +834,7 @@ T_146: (in v19_202 + 0x28<32> @ 000E0165 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_147: (in Mem197[v19_202 + 0x28<32>:real64] @ 000E0165 : real64)
-  Class: Eq_147
+  Class: Eq_111
   DataType: real64
   OrigDataType: real64
 T_148: (in v27_111 * v23_69 @ 000E0165 : real64)
@@ -821,7 +846,7 @@ T_149: (in v23_122 * (v27_111 * v23_69) @ 000E0165 : real64)
   DataType: real64
   OrigDataType: real64
 T_150: (in v19_202->r0028 + v23_122 * (v27_111 * v23_69) @ 000E0165 : real64)
-  Class: Eq_147
+  Class: Eq_111
   DataType: real64
   OrigDataType: real64
 T_151: (in v19_202 + 0x28<32> @ 000E0165 : word32)
@@ -829,7 +854,7 @@ T_151: (in v19_202 + 0x28<32> @ 000E0165 : word32)
   DataType: (ptr32 real64)
   OrigDataType: (ptr32 real64)
 T_152: (in Mem214[v19_202 + 0x28<32>:real64] @ 000E0165 : real64)
-  Class: Eq_147
+  Class: Eq_111
   DataType: real64
   OrigDataType: real64
 T_153: (in 1<32> @ 000E016C : word32)
@@ -889,7 +914,7 @@ T_166: (in v19_240 + 0<32> @ 000E01B0 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_167: (in Mem243[v19_240 + 0<32>:real64] @ 000E01B0 : real64)
-  Class: Eq_167
+  Class: Eq_15
   DataType: real64
   OrigDataType: real64
 T_168: (in 0x38<32> @ 000E01B0 : word32)
@@ -913,7 +938,7 @@ T_172: (in arg1 + loc4_233 * 0x38<32> + 0x18<u32> @ 000E01B0 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_173: (in Mem243[arg1 + loc4_233 * 0x38<32> + 0x18<u32>:real64] @ 000E01B0 : real64)
-  Class: Eq_173
+  Class: Eq_95
   DataType: real64
   OrigDataType: real64
 T_174: (in (&(arg1->a0000 + loc4_233)->r0000)[3<i32>] * arg2 @ 000E01B0 : real64)
@@ -921,7 +946,7 @@ T_174: (in (&(arg1->a0000 + loc4_233)->r0000)[3<i32>] * arg2 @ 000E01B0 : real64
   DataType: real64
   OrigDataType: real64
 T_175: (in *v19_240 + (&(arg1->a0000 + loc4_233)->r0000)[3<i32>] * arg2 @ 000E01B0 : real64)
-  Class: Eq_167
+  Class: Eq_15
   DataType: real64
   OrigDataType: real64
 T_176: (in 0<32> @ 000E01B0 : word32)
@@ -933,7 +958,7 @@ T_177: (in v19_240 + 0<32> @ 000E01B0 : word32)
   DataType: (ptr32 real64)
   OrigDataType: (ptr32 real64)
 T_178: (in Mem255[v19_240 + 0<32>:real64] @ 000E01B0 : real64)
-  Class: Eq_167
+  Class: Eq_15
   DataType: real64
   OrigDataType: real64
 T_179: (in 0x38<32> @ 000E01BA : word32)
@@ -961,7 +986,7 @@ T_184: (in v19_260 + 8<32> @ 000E01D4 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_185: (in Mem255[v19_260 + 8<32>:real64] @ 000E01D4 : real64)
-  Class: Eq_185
+  Class: Eq_22
   DataType: real64
   OrigDataType: real64
 T_186: (in 0x38<32> @ 000E01D4 : word32)
@@ -985,7 +1010,7 @@ T_190: (in arg1 + loc4_233 * 0x38<32> + 0x20<u32> @ 000E01D4 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_191: (in Mem255[arg1 + loc4_233 * 0x38<32> + 0x20<u32>:real64] @ 000E01D4 : real64)
-  Class: Eq_191
+  Class: Eq_103
   DataType: real64
   OrigDataType: real64
 T_192: (in (&(arg1->a0000 + loc4_233)->r0000)[4<i32>] * arg2 @ 000E01D4 : real64)
@@ -993,7 +1018,7 @@ T_192: (in (&(arg1->a0000 + loc4_233)->r0000)[4<i32>] * arg2 @ 000E01D4 : real64
   DataType: real64
   OrigDataType: real64
 T_193: (in v19_260->r0008 + (&(arg1->a0000 + loc4_233)->r0000)[4<i32>] * arg2 @ 000E01D4 : real64)
-  Class: Eq_185
+  Class: Eq_22
   DataType: real64
   OrigDataType: real64
 T_194: (in v19_260 + 8<32> @ 000E01D4 : word32)
@@ -1001,7 +1026,7 @@ T_194: (in v19_260 + 8<32> @ 000E01D4 : word32)
   DataType: (ptr32 real64)
   OrigDataType: (ptr32 real64)
 T_195: (in Mem275[v19_260 + 8<32>:real64] @ 000E01D4 : real64)
-  Class: Eq_185
+  Class: Eq_22
   DataType: real64
   OrigDataType: real64
 T_196: (in 0x38<32> @ 000E01DE : word32)
@@ -1029,7 +1054,7 @@ T_201: (in v19_280 + 0x10<32> @ 000E01F8 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_202: (in Mem275[v19_280 + 0x10<32>:real64] @ 000E01F8 : real64)
-  Class: Eq_202
+  Class: Eq_29
   DataType: real64
   OrigDataType: real64
 T_203: (in 0x38<32> @ 000E01F8 : word32)
@@ -1053,7 +1078,7 @@ T_207: (in arg1 + loc4_233 * 0x38<32> + 0x28<u32> @ 000E01F8 : word32)
   DataType: ptr32
   OrigDataType: ptr32
 T_208: (in Mem275[arg1 + loc4_233 * 0x38<32> + 0x28<u32>:real64] @ 000E01F8 : real64)
-  Class: Eq_208
+  Class: Eq_111
   DataType: real64
   OrigDataType: real64
 T_209: (in (&(arg1->a0000 + loc4_233)->r0000)[5<i32>] * arg2 @ 000E01F8 : real64)
@@ -1061,7 +1086,7 @@ T_209: (in (&(arg1->a0000 + loc4_233)->r0000)[5<i32>] * arg2 @ 000E01F8 : real64
   DataType: real64
   OrigDataType: real64
 T_210: (in v19_280->r0010 + (&(arg1->a0000 + loc4_233)->r0000)[5<i32>] * arg2 @ 000E01F8 : real64)
-  Class: Eq_202
+  Class: Eq_29
   DataType: real64
   OrigDataType: real64
 T_211: (in v19_280 + 0x10<32> @ 000E01F8 : word32)
@@ -1069,7 +1094,7 @@ T_211: (in v19_280 + 0x10<32> @ 000E01F8 : word32)
   DataType: (ptr32 real64)
   OrigDataType: (ptr32 real64)
 T_212: (in Mem295[v19_280 + 0x10<32>:real64] @ 000E01F8 : real64)
-  Class: Eq_202
+  Class: Eq_29
   DataType: real64
   OrigDataType: real64
 T_213: (in 1<32> @ 000E01FF : word32)
@@ -2924,6 +2949,114 @@ T_675:
   Class: Eq_675
   DataType: (arr Eq_665)
   OrigDataType: (arr T_674)
+T_676:
+  Class: Eq_676
+  DataType: Eq_676
+  OrigDataType: (struct (10 T_202 t0010))
+T_677:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (10 T_202 t0010))
+T_678:
+  Class: Eq_678
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_677)
+T_679:
+  Class: Eq_679
+  DataType: Eq_679
+  OrigDataType: (struct (8 T_185 t0008))
+T_680:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (8 T_185 t0008))
+T_681:
+  Class: Eq_681
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_680)
+T_682:
+  Class: Eq_682
+  DataType: real64
+  OrigDataType: (struct (0 T_167 t0000))
+T_683:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (0 T_167 t0000))
+T_684:
+  Class: Eq_684
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_683)
+T_685:
+  Class: Eq_685
+  DataType: Eq_685
+  OrigDataType: (struct (28 T_147 t0028))
+T_686:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (28 T_147 t0028))
+T_687:
+  Class: Eq_687
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_686)
+T_688:
+  Class: Eq_688
+  DataType: Eq_688
+  OrigDataType: (struct (20 T_135 t0020))
+T_689:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (20 T_135 t0020))
+T_690:
+  Class: Eq_690
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_689)
+T_691:
+  Class: Eq_691
+  DataType: Eq_691
+  OrigDataType: (struct (18 T_123 t0018))
+T_692:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (18 T_123 t0018))
+T_693:
+  Class: Eq_693
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_692)
+T_694:
+  Class: Eq_694
+  DataType: Eq_694
+  OrigDataType: (struct (28 T_111 t0028))
+T_695:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (28 T_111 t0028))
+T_696:
+  Class: Eq_696
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_695)
+T_697:
+  Class: Eq_697
+  DataType: Eq_697
+  OrigDataType: (struct (20 T_103 t0020))
+T_698:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (20 T_103 t0020))
+T_699:
+  Class: Eq_699
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_698)
+T_700:
+  Class: Eq_700
+  DataType: Eq_700
+  OrigDataType: (struct (18 T_95 t0018))
+T_701:
+  Class: Eq_602
+  DataType: Eq_602
+  OrigDataType: (struct 0038 (18 T_95 t0018))
+T_702:
+  Class: Eq_702
+  DataType: (arr Eq_602)
+  OrigDataType: (arr T_701)
 */
 typedef struct Globals {
 	struct Eq_3 * ptr100000;	// 100000
@@ -3204,4 +3337,36 @@ typedef struct Eq_670 {
 typedef struct Eq_673 {
 	real64 r0028;	// 28
 } Eq_673;
+
+typedef struct Eq_676 {
+	real64 r0010;	// 10
+} Eq_676;
+
+typedef struct Eq_679 {
+	real64 r0008;	// 8
+} Eq_679;
+
+typedef struct Eq_685 {
+	real64 r0028;	// 28
+} Eq_685;
+
+typedef struct Eq_688 {
+	real64 r0020;	// 20
+} Eq_688;
+
+typedef struct Eq_691 {
+	real64 r0018;	// 18
+} Eq_691;
+
+typedef struct Eq_694 {
+	real64 r0028;	// 28
+} Eq_694;
+
+typedef struct Eq_697 {
+	real64 r0020;	// 20
+} Eq_697;
+
+typedef struct Eq_700 {
+	real64 r0018;	// 18
+} Eq_700;
 

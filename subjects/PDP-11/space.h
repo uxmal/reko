@@ -1515,7 +1515,7 @@ Eq_4757: (union "Eq_4757" (char u0) (word16 u1))
 	T_4758 (in chOut @ 5A9E : char)
 Eq_4762: (struct "Eq_4762" 0004 (0 ui16 w0000) (2 int16 w0002))
 	T_4762
-Eq_4764: (struct "Eq_4764" 0004 (2 int16 w0002))
+Eq_4764: (struct "Eq_4764" 0004 (0 int16 w0000))
 	T_4764
 	T_4766
 Eq_4772: (struct "sav_header_t" 0200
@@ -11161,8 +11161,8 @@ T_2382: (in fn1836(r3_101, r4_100, out r2_351, out r3_101, out r4_100) @ 1518 : 
   OrigDataType: word16
 T_2383: (in r5_118 << 1<i16> @ 1542 : word16)
   Class: Eq_2383
-  DataType: ui16
-  OrigDataType: ui16
+  DataType: int16
+  OrigDataType: int16
 T_2384: (in r2_121 + (r5_118 << 1<i16>) @ 1542 : word16)
   Class: Eq_1321
   DataType: (ptr16 word16)
@@ -21643,7 +21643,7 @@ typedef struct Eq_4762 {	// size: 4 4
 } Eq_4762;
 
 typedef struct Eq_4764 {	// size: 4 4
-	int16 w0002;	// 2
+	int16 w0000;	// 0
 } Eq_4764;
 
 typedef struct sav_header_t {	// size: 512 200

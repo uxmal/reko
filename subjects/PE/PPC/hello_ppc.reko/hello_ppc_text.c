@@ -52,7 +52,7 @@ struct Eq_n * fn004002F8(struct Eq_n * r2, union Eq_n * r3, word32 & r3Out)
 		{
 			struct Eq_n * r30_n[] = r2->ptr0050;
 			struct Eq_n * r11_n = r30_n[r10_n];
-			struct Eq_n ** r30_n = (struct Eq_n **) (r30_n + r10_n);
+			struct Eq_n ** r30_n = r30_n + r10_n;
 			if (r11_n == null)
 			{
 				struct Eq_n * r3_n;
@@ -818,7 +818,7 @@ struct Eq_n * fn00401ADC(struct Eq_n * r2, struct Eq_n * r3, word32 & r3Out)
 		for (ctr_n = 0x20; ctr_n != 0x00; --ctr_n)
 		{
 			*(r10_n + r11_n) = 0x00;
-			word32 (* r11_n)[] = (word32 (*)[]) (r11_n + 1);
+			word32 (* r11_n)[] = r11_n + 1;
 			*(r10_n + r11_n) = 0x00;
 			*((char *) &r10_n[0] + (r11_n + (word32 (*)[]) 0x04)) = 0x00;
 			*((char *) &r10_n[0] + (r11_n + (word32 (*)[]) 0x08)) = 0x00;
@@ -886,7 +886,7 @@ struct Eq_n * fn00401DD8(struct Eq_n * r2, int32 r3, int32 r4, word32 & r3Out)
 	Eq_n r5_n[] = (Eq_n (*)[]) **r29_n;
 	struct Eq_n * r11_n = (struct Eq_n *) &(r5_n + r3)->u0;
 	word32 r8_n = r11_n->dw0004;
-	ui32 r9_n = r11_n->dw0008;
+	int32 r9_n = r11_n->dw0008;
 	int32 r30_n = r4 + 0x07 & ~0x07;
 	int32 r10_n = r9_n - r8_n;
 	struct Eq_n * r8_n = r8_n + (r5_n)[r3].u0;
@@ -894,7 +894,7 @@ struct Eq_n * fn00401DD8(struct Eq_n * r2, int32 r3, int32 r4, word32 & r3Out)
 	{
 		fn0040411C(r2);
 		Eq_n r10_n[] = (Eq_n (*)[]) **r29_n;
-		ui32 r28_n = r30_n - r10_n + r9_n + 0x08 & ~0x07;
+		int32 r28_n = r30_n - r10_n + r9_n + 0x08 & ~0x07;
 		struct Eq_n * dwLoc3C;
 		r2 = dwLoc3C;
 		r11_n = (struct Eq_n *) &(r10_n + r3)->u0;
@@ -1086,7 +1086,7 @@ struct Eq_n * fn00402248(struct Eq_n * r2, int32 r3, struct Eq_n * r4, int32 r5,
 		int32 r11_n = (int32) r2->ptr0078[r3];
 		if ((r11_n & 0x01) != 0x00 && (r11_n & 0x10) == 0x00)
 		{
-			word32 (* r3_n)[][];
+			Eq_n r3_n;
 			if ((r11_n & 0x40) != 0x00)
 			{
 				struct Eq_n * r31_n = r2->ptr009C[r3];
@@ -1094,9 +1094,9 @@ struct Eq_n * fn00402248(struct Eq_n * r2, int32 r3, struct Eq_n * r4, int32 r5,
 				r31_n->ptr0010 = r4;
 				r31_n->dw000C = r5;
 				fn00403F10(r2, r30_n->ptr0010);
-				r3_n = (int32) (int16) r31_n;
-				if (r3_n != null)
-					r3_n = (int32) r31_n->w0002;
+				r3_n.u0 = (int32) (int16) r31_n;
+				if (r3_n != 0x00)
+					r3_n.u0 = (int32) r31_n->w0002;
 				else
 					r11_n = r5 - r31_n->dw000C;
 			}
@@ -1109,7 +1109,7 @@ struct Eq_n * fn00402248(struct Eq_n * r2, int32 r3, struct Eq_n * r4, int32 r5,
 				r11_n = dwLoc38;
 			}
 			struct Eq_n * dwLoc8C;
-			if (r3_n != null)
+			if (r3_n != 0x00)
 			{
 				fn00403104(dwLoc8C, r3_n);
 				r3Out = ~0x00;
@@ -1227,7 +1227,7 @@ struct Eq_n * fn004026B8(struct Eq_n * r2, int32 r3, word32 r5)
 		if ((r11_n & 0x01) != 0x00 && (r11_n & 0x40) == 0x00)
 		{
 			struct Eq_n * fp;
-			word32 (* r3_n)[][];
+			Eq_n r3_n;
 			struct Eq_n * dwLoc8C;
 			if (r5 != 0x00)
 			{
@@ -1250,7 +1250,7 @@ struct Eq_n * fn004026B8(struct Eq_n * r2, int32 r3, word32 r5)
 						r11_n = r11_n + 0x0C;
 					}
 					fn00403FFC(r2);
-					r3_n = (word32 (*)[][]) fp->aFF98;
+					r3_n.u0 = fp->aFF98;
 					r2 = dwLoc8C;
 				}
 				else
@@ -1267,13 +1267,13 @@ struct Eq_n * fn004026B8(struct Eq_n * r2, int32 r3, word32 r5)
 						r11_n = r11_n + 0x0C;
 					}
 					fn00403FE4(r2);
-					r3_n = (word32 (*)[][]) fp->aFF98;
+					r3_n.u0 = fp->aFF98;
 					r2 = dwLoc8C;
 				}
 			}
 			else
-				r3_n = null;
-			if (r3_n == null)
+				r3_n.u0 = 0x00;
+			if (r3_n == 0x00)
 			{
 				int32 r11_n = 0x00;
 				word32 ctr_n;
@@ -1287,7 +1287,7 @@ struct Eq_n * fn004026B8(struct Eq_n * r2, int32 r3, word32 r5)
 					r11_n = r11_n + 0x0C;
 				}
 				fn00404014(r2);
-				r3_n = (word32 (*)[][]) fp->aFF98;
+				r3_n.u0 = fp->aFF98;
 				r2 = dwLoc8C;
 				if (fp == (struct Eq_n *) 0x41)
 				{
@@ -1303,7 +1303,7 @@ struct Eq_n * fn004026B8(struct Eq_n * r2, int32 r3, word32 r5)
 						r11_n = r11_n + 0x0C;
 					}
 					fn0040402C(dwLoc8C);
-					r3_n = (word32 (*)[][]) fp->aFF98;
+					r3_n.u0 = fp->aFF98;
 					r2 = dwLoc8C;
 					if (fp == (struct Eq_n *) 0x68)
 					{
@@ -1319,12 +1319,12 @@ struct Eq_n * fn004026B8(struct Eq_n * r2, int32 r3, word32 r5)
 							r11_n = r11_n + 0x0C;
 						}
 						fn00404014(dwLoc8C);
-						r3_n = (word32 (*)[][]) fp->aFF98;
+						r3_n.u0 = fp->aFF98;
 						r2 = dwLoc8C;
 					}
 				}
 			}
-			if (r3_n == null)
+			if (r3_n == 0x00)
 				return r2;
 			fn00403104(r2, r3_n);
 			return r2;
@@ -1580,14 +1580,14 @@ void fn00403070(struct Eq_n * r3, int32 r4, struct Eq_n * r5, struct Eq_n *** r6
 	r3->ptr0000 = r5;
 }
 
-// 00403104: void fn00403104(Register (ptr32 Eq_n) r2, Register (ptr32 (arr (arr word32))) r3)
+// 00403104: void fn00403104(Register (ptr32 Eq_n) r2, Register Eq_n r3)
 // Called from:
 //      fn004020BC
 //      fn00402248
 //      fn004026B8
 //      fn00403744
 //      fn00403898
-void fn00403104(struct Eq_n * r2, word32 (* r3)[][])
+void fn00403104(struct Eq_n * r2, Eq_n r3)
 {
 	struct Eq_n * r8_n = r2->ptr00E4;
 	int32 r3_n = (int32) (int16) r3;
@@ -1944,11 +1944,12 @@ struct Eq_n * fn00403744(struct Eq_n * r2, struct Eq_n * r3, word32 & r3Out)
 //      fn00403170
 struct Eq_n * fn00403898(struct Eq_n * r2, int32 r3, word32 & r3Out)
 {
-	word32 (* r3_n)[][] = null;
+	Eq_n r3_n;
+	r3_n.u0 = 0x00;
 	if (*r2->ptr0074 > r3)
 	{
 		int8 r28_n[] = r2->ptr0078;
-		byte * r28_n = (byte *) (r28_n + r3);
+		byte * r28_n = r28_n + r3;
 		int32 r11_n = (int32) r28_n[r3];
 		if ((r11_n & 0x01) != 0x00)
 		{
@@ -1980,12 +1981,12 @@ struct Eq_n * fn00403898(struct Eq_n * r2, int32 r3, word32 & r3Out)
 						r11_n = r11_n + 0x0C;
 					}
 					fn00403F3C(dwLoc84);
-					r3_n = (word32 (*)[][]) fp->aFFA0;
+					r3_n.u0 = fp->aFFA0;
 					r2 = dwLoc84;
 				}
 			}
 			*r28_n = 0x00;
-			if (r3_n == null)
+			if (r3_n == 0x00)
 			{
 				r3Out = 0x00;
 				return r2;

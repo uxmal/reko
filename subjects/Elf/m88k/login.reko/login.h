@@ -251,7 +251,7 @@ Eq_1: (struct "Globals"
 		(56BEC (ptr32 code) closefrom_GOT)
 		(56BF0 (ptr32 code) auth_getvalue_GOT)
 		(56BF4 (ptr32 code) free_GOT)
-		(56BF8 (arr word32) a56BF8)
+		(56BF8 (arr (ptr32 code)) a56BF8)
 		(56BFC word32 dw56BFC)
 		(60000 char b60000)
 		(66C08 (ptr32 char) optarg)
@@ -2690,12 +2690,12 @@ T_186: (in 4<32> @ 0000277C : word32)
   OrigDataType: ui32
 T_187: (in r25_29 * 4<32> @ 0000277C : word32)
   Class: Eq_187
-  DataType: ui32
-  OrigDataType: ui32
+  DataType: int32
+  OrigDataType: int32
 T_188: (in 0x56BF8<32> @ 0000277C : word32)
   Class: Eq_188
-  DataType: word32
-  OrigDataType: word32
+  DataType: (ptr32 (arr (ptr32 code)))
+  OrigDataType: (ptr32 (struct (0 T_4319 t0000)))
 T_189: (in r25_29 * 4<32> + 0x56BF8<32> @ 0000277C : word32)
   Class: Eq_189
   DataType: (ptr32 (ptr32 code))
@@ -2752,7 +2752,7 @@ T_202: (in 0<32> @ 00002770 : word32)
   Class: Eq_201
   DataType: word32
   OrigDataType: word32
-T_203: (in g_a56BF8[r25_18] != 0<32> @ 00002770 : bool)
+T_203: (in *((char *) g_a56BF8 + r25_18 * 4<32>) != 0<32> @ 00002770 : bool)
   Class: Eq_203
   DataType: bool
   OrigDataType: bool
@@ -19241,6 +19241,18 @@ T_4316:
   Class: Eq_4316
   DataType: (arr (ptr32 Eq_349))
   OrigDataType: (arr T_4315)
+T_4317:
+  Class: Eq_4317
+  DataType: (ptr32 code)
+  OrigDataType: (struct (0 T_217 t0000))
+T_4318:
+  Class: Eq_4318
+  DataType: (ptr32 code)
+  OrigDataType: (struct 0004 (0 T_217 t0000))
+T_4319:
+  Class: Eq_4319
+  DataType: (arr (ptr32 code))
+  OrigDataType: (arr T_4318)
 */
 typedef Eq_1Eq_1struct Globals {
 	void t4260(int32 r2);	// 4260
@@ -19489,7 +19501,7 @@ typedef Eq_1Eq_1struct Globals {
 	<anonymous> * closefrom_GOT;	// 56BEC
 	<anonymous> * auth_getvalue_GOT;	// 56BF0
 	<anonymous> * free_GOT;	// 56BF4
-	word32 a56BF8[];	// 56BF8
+	<anonymous> * a56BF8[];	// 56BF8
 	word32 dw56BFC;	// 56BFC
 	char b60000;	// 60000
 	char * optarg;	// 66C08

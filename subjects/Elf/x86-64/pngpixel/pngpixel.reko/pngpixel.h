@@ -280,7 +280,7 @@ Eq_728: (struct "Eq_728" 0003 (0 byte b0000))
 	T_728
 Eq_730: (struct "Eq_730" 0003 (0 byte b0000) (1 byte b0001))
 	T_730
-Eq_732: (struct "Eq_732" 0003 (1 byte b0001))
+Eq_732: (struct "Eq_732" 0003 (0 byte b0000))
 	T_732
 Eq_736: (struct "Eq_736" 0003 (0 byte b0000))
 	T_736
@@ -1653,7 +1653,7 @@ T_341: (in CONVERT(2<i64>[CONVERT(eax_276, word32, uint64) * 3<64>], byte, word3
   Class: Eq_322
   DataType: word32
   OrigDataType: word32
-T_342: (in printf("INDEXED %u = %d %d %d\n", eax_276, (word32) 0x0000000000000000<p0>[(uint64) eax_276].b0000, (word32) ((Eq_730[]) 1<i64>)[(uint64) eax_276].b0000, (word32) ((Eq_732[]) 2<i64>)[(uint64) eax_276]) @ 0000000000401130 : int32)
+T_342: (in printf("INDEXED %u = %d %d %d\n", eax_276, (word32) 0x0000000000000000<p0>[(uint64) eax_276].b0000, (word32) ((Eq_730[]) 1<i64>)[(uint64) eax_276].b0000, (word32) ((Eq_732[]) 2<i64>)[(uint64) eax_276].b0000) @ 0000000000401130 : int32)
   Class: Eq_342
   DataType: int32
   OrigDataType: int32
@@ -3491,7 +3491,7 @@ typedef struct Eq_730 {	// size: 3 3
 } Eq_730;
 
 typedef struct Eq_732 {	// size: 3 3
-	byte b0001;	// 1
+	byte b0000;	// 0
 } Eq_732;
 
 typedef struct Eq_736 {	// size: 3 3

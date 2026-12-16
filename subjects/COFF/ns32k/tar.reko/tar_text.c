@@ -3007,12 +3007,12 @@ word32 fn0000204C(word32 r5, word32 r6, word32 r7, word32 fp, struct Eq_n * sp, 
 			r2_n = (int32) *r7_n;
 		} while (r2_n == 0);
 	}
-	struct Eq_n * r0_n = sp->ptr0004->dw0018 * 0x03 + 0x00011C9A;
+	struct Eq_n * r0_n = (struct Eq_n *) (g_a11C9A + (sp->ptr0004)->dw0018);
 	g_b11BF8 = r0_n->b0000;
 	g_a11BF9[0] = r0_n->b0001;
 	g_b11BFA = r0_n->b0002;
 	struct Eq_n * r5_n = (struct Eq_n *) ((char *) sp->ptr0004 + 16);
-	struct Eq_n * r0_n = r5_n->dw0000 * 0x03 + 0x00011CB0;
+	struct Eq_n * r0_n = (struct Eq_n *) (g_a11CB0 + r5_n->dw0000);
 	g_b11BFC = r0_n->b0000;
 	g_b11BFD = r0_n->b0001;
 	g_b11BFE = r0_n->b0002;

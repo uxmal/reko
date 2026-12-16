@@ -6,6 +6,7 @@
 // Equivalence classes ////////////
 Eq_1: (struct "Globals"
 		(0 (ptr32 Eq_112) ptr0000)
+		(1 (arr Eq_3296) a0001)
 		(4 Eq_5 t0004)
 		(8 (arr word32) a0008)
 		(10 (arr ui32) a0010)
@@ -36,7 +37,7 @@ Eq_1: (struct "Globals"
 		(2CE8 (ptr32 Eq_609) ptr2CE8)
 		(2CF0 (ptr32 Eq_609) ptr2CF0))
 	globals_t (in globals : (ptr32 (struct "Globals")))
-Eq_5: (union "Eq_5" (word16 u0) ((ptr32 word32) u1) ((ptr32 Eq_3295) u2))
+Eq_5: (union "Eq_5" (word16 u0) ((ptr32 word32) u1) ((ptr32 Eq_3298) u2))
 	T_5 (in Mem0[0x00000004<p32>:word32] @ 00001014 : word32)
 	T_6 (in a6_9 @ 00001014 : Eq_5)
 	T_18 (in Mem32[0x00002B8C<p32>:word32] @ 0000103A : word32)
@@ -1272,7 +1273,9 @@ Eq_3264: (fn word32 (Eq_567))
 Eq_3279: (struct "Eq_3279" 0004 (0 uint8 b0000))
 	T_3279
 	T_3283
-Eq_3295: (struct "Eq_3295"
+Eq_3296: (struct "Eq_3296" 0004 (0 (arr byte) a0000))
+	T_3296
+Eq_3298: (struct "Eq_3298"
 		(0 word32 dw0000)
 		(8 byte b0008)
 		(C ui32 dw000C)
@@ -1280,7 +1283,7 @@ Eq_3295: (struct "Eq_3295"
 		(14 Eq_11 t0014)
 		(18 Eq_11 t0018)
 		(1C word32 dw001C))
-	T_3295
+	T_3298
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
   Class: Eq_1
@@ -1876,12 +1879,12 @@ T_146: (in 2<32> @ 000010CC : word32)
   OrigDataType: word32
 T_147: (in d0_266 << 2<32> @ 000010CC : word32)
   Class: Eq_147
-  DataType: ui32
-  OrigDataType: ui32
-T_148: (in 1<i32> @ 000010CC : int32)
-  Class: Eq_148
   DataType: int32
   OrigDataType: int32
+T_148: (in 1<i32> @ 000010CC : int32)
+  Class: Eq_148
+  DataType: (ptr32 (arr Eq_3296))
+  OrigDataType: (ptr32 (struct (0 T_3297 t0000)))
 T_149: (in (d0_266 << 2<32>) + 1<i32> @ 000010CC : word32)
   Class: Eq_149
   DataType: (ptr32 (arr byte))
@@ -14468,11 +14471,24 @@ T_3294:
   OrigDataType: (arr T_3293)
 T_3295:
   Class: Eq_3295
-  DataType: Eq_3295
+  DataType: (arr byte)
+  OrigDataType: (struct (0 (arr T_3281) a0000))
+T_3296:
+  Class: Eq_3296
+  DataType: Eq_3296
+  OrigDataType: (struct 0004 (0 (arr T_3281) a0000))
+T_3297:
+  Class: Eq_3297
+  DataType: (arr Eq_3296)
+  OrigDataType: (arr T_3296)
+T_3298:
+  Class: Eq_3298
+  DataType: Eq_3298
   OrigDataType: 
 */
 typedef struct Globals {
 	struct Eq_112 * ptr0000;	// 0
+	Eq_3296 a0001[];	// 1
 	Eq_5 t0004;	// 4
 	word32 a0008[];	// 8
 	ui32 a0010[];	// 10
@@ -14507,7 +14523,7 @@ typedef struct Globals {
 typedef union Eq_5 {
 	word16 u0;
 	word32 * u1;
-	struct Eq_3295 * u2;
+	struct Eq_3298 * u2;
 } Eq_5;
 
 typedef union Eq_11 {
@@ -15122,7 +15138,11 @@ typedef struct Eq_3279 {	// size: 4 4
 	uint8 b0000;	// 0
 } Eq_3279;
 
-typedef struct Eq_3295 {
+typedef struct Eq_3296 {	// size: 4 4
+	byte a0000[];	// 0
+} Eq_3296;
+
+typedef struct Eq_3298 {
 	word32 dw0000;	// 0
 	byte b0008;	// 8
 	ui32 dw000C;	// C
@@ -15130,5 +15150,5 @@ typedef struct Eq_3295 {
 	Eq_11 t0014;	// 14
 	Eq_11 t0018;	// 18
 	word32 dw001C;	// 1C
-} Eq_3295;
+} Eq_3298;
 

@@ -7,9 +7,7 @@
 byte g_b0000; // 00000000
 Eq_n g_t0001;
 Eq_n g_t0002;
-Eq_n g_t000A;
 Eq_n g_t000E;
-Eq_n g_t0018;
 byte g_b001A; // 0000001A
 Eq_n g_t0025;
 Eq_n g_t002E;
@@ -61,6 +59,7 @@ word32 g_dw41202C0; // 041202C0
 word32 g_dw41202C4; // 041202C4
 word32 g_dw41202C8; // 041202C8
 word32 g_dw41202CC; // 041202CC
+Eq_n g_tCCCCCCC;
 Eq_n g_a7FFFFFFF[];
 Eq_n g_tFBEE0054;
 Eq_n g_tFFFFF470;

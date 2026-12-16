@@ -1772,7 +1772,7 @@ l000134E9:
 					{
 						byte * r4_n = &fp_n->bFFD7;
 						int32 r0_n;
-						byte * r2_n = (byte *) fp_n->aFFEC;
+						byte * r2_n = fp_n->aFFEC;
 						for (r0_n = 0x00; r0_n <= 11; ++r0_n)
 						{
 							*r2_n = 0x00;
@@ -3624,7 +3624,7 @@ void fn00017DEE(struct Eq_n * ap, struct Eq_n * fp, ptr32 * pc)
 	if (g_dw7BED == 0x00)
 	{
 		int32 r0_n;
-		word32 * r2_n = (word32 *) fp->aFB7C;
+		word32 * r2_n = fp->aFB7C;
 		for (r0_n = 0x00; r0_n <= 0x8F; ++r0_n)
 		{
 			*r2_n = 0x08;
@@ -3648,7 +3648,7 @@ void fn00017DEE(struct Eq_n * ap, struct Eq_n * fp, ptr32 * pc)
 			return;
 		}
 		int32 r0_n;
-		word32 * r2_n = (word32 *) fp_n->aFB7C;
+		word32 * r2_n = fp_n->aFB7C;
 		for (r0_n = 0x00; r0_n <= 0x1D; ++r0_n)
 		{
 			*r2_n = 0x05;
@@ -3891,7 +3891,7 @@ int32 fn0001878E(struct Eq_n * ap, struct Eq_n * fp, union Eq_n & r3Out, word32 
 			fp_n->aFFB8[r11_n] = (word32) (fp_n->aFFB8[0] + (sp_n->t0004).u0);
 			fp_n->dwFA74 = 0x00;
 			word32 r10_n = 0x00;
-			word32 * r2_n = (word32 *) (fp_n->aFFB8 + 1);
+			word32 * r2_n = fp_n->aFFB8 + 1;
 			word32 * r5_n = (word32 *) (&fp_n->dwFA74 + 1);
 			uint32 r11_n;
 			for (r11_n = r11_n - 0x01; r11_n != 0x00; --r11_n)
@@ -3929,7 +3929,7 @@ int32 fn0001878E(struct Eq_n * ap, struct Eq_n * fp, union Eq_n & r3Out, word32 
 			*sp_n[9].dwFFFC = (struct Eq_n) 0x00;
 			fp_n->aFF34[0] = 0x00;
 			sp_n[11] = (struct Eq_n) 0x00;
-			Eq_n r8_n[] = (Eq_n (*)[]) fp_n->aFAB4;
+			Eq_n r8_n[] = fp_n->aFAB4;
 			int32 r6_n = 0x00;
 			int32 r9_n;
 			word32 r5_n;

@@ -502,16 +502,17 @@ l00002A4C:
 word32 fn00002A54(struct Eq_n * a5, int32 dwArg04, up32 dwArg08, union Eq_n & d3Out, int32 & d4Out, word32 & d5Out, uipr32 & a2Out, struct Eq_n & a5Out, word32 & a6Out)
 {
 	struct Eq_n * a2_n = (struct Eq_n *) (a5->tFADC.u1->a0000[0].u1 + dwArg04 * 0x04);
-	uipr32 d4_n = a2_n->dw0008;
+	up32 d4_n = a2_n->dw0008;
 	word32 d1_n = a2_n->dw0004;
 	Eq_n d0_n = d4_n - d1_n;
 	Eq_n d3_n = SEQ(SLICE(dwArg08 + 0x03, word16, 16), (word16) dwArg08 + 0x03 & ~0x03);
-	Eq_n a1_n = a2_n->dw0000 + d1_n;
+	Eq_n a1_n;
+	a1_n.u2 = (char *) &a2_n->t0000.u1->a0000->u0 + d1_n;
 	if (d3_n > d0_n)
 	{
 		__syscall<word16>(0xA020);
 		word32 d4_n = (word32) d3_n.u1 + (d4_n - d0_n);
-		uipr32 d4_n = SEQ(SLICE(d4_n + 0x04, word16, 16), (word16) d4_n + 0x04 & ~0x03);
+		up32 d4_n = SEQ(SLICE(d4_n + 0x04, word16, 16), (word16) d4_n + 0x04 & ~0x03);
 		a2_n = (struct Eq_n *) (a5->tFADC.u1->a0000[0].u1 + dwArg04 * 0x04);
 		if (a5->tFAF0.u1->a0000[0].u0 != 0x00)
 		{
@@ -529,7 +530,7 @@ word32 fn00002A54(struct Eq_n * a5, int32 dwArg04, up32 dwArg08, union Eq_n & d3
 			return ~0x00;
 		}
 		a2_n->dw0008 = d4_n;
-		a1_n = a2_n->dw0000 + a2_n->dw0004;
+		a1_n.u2 = (char *) &a2_n->t0000.u1->a0000->u0 + a2_n->dw0004;
 	}
 	a2_n->dw0004 = (word32) d3_n.u1 + a2_n->dw0004;
 	struct Eq_n * a7_n = (struct Eq_n *) <invalid>;

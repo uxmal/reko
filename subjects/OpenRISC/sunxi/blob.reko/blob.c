@@ -22,7 +22,7 @@ word32 fn000043D0(struct Eq_n * r3, struct Eq_n * r4, struct Eq_n * r5, Eq_n r15
 	word32 r14;
 	if (r5 != null)
 	{
-		int32 * r2_n = (r3 << 0x04) + 0x01F01540 + (r4 << 0x02);
+		int32 * r2_n = ((Eq_n[]) 0x01F01540 + r3)->a0000 + r4;
 		if (*r2_n != 0x00)
 		{
 			*r2_n = -0x00FE;
@@ -51,7 +51,7 @@ l000044C0:
 	}
 	else
 	{
-		int32 * r2_n = (r3 << 0x04) + 0x01F01540 + (r4 << 0x02);
+		int32 * r2_n = ((Eq_n[]) 0x01F01540 + r3)->a0000 + r4;
 		if (*r2_n != 0xFF)
 		{
 			*r2_n = -0x00FF;
@@ -244,7 +244,7 @@ word32 fn000049C0(Eq_n r3, Eq_n r4)
 //      fn00004B44
 void fn00004A00(struct Eq_n * r3, struct Eq_n * r4, struct Eq_n * r5)
 {
-	ui32 * r3_n = (r3 << 0x04) + 0x01700000;
+	ui32 * r3_n = &((Eq_n[]) 0x01700000 + r3)->dw0000;
 	*r3_n = (int32) (byte) r5 << (char *) r4 - 24 | (-1 << (char *) r4 - 24 ^ 0xFFFF) & *r3_n;
 }
 
@@ -280,15 +280,15 @@ void fn00004B44(struct Eq_n * r3, struct Eq_n * r4, Eq_n r15)
 {
 	word32 r15_n;
 	ui32 * r14_n;
-	ui32 * r14_n = (r3 << 0x02) + 0x01700080;
+	ui32 * r14_n = (ui32[]) 0x01700080 + r3;
 	ui32 r2_n = -1 << r4;
 	*r14_n = (r2_n ^ 0xFFFF) & *r14_n;
-	ui32 * r16_n = (r3 << 0x02) + 0x01F01C30;
+	ui32 * r16_n = (ui32[]) 0x01F01C30 + r3;
 	*r16_n = (r2_n ^ 0xFFFF) & *r16_n;
 	fn00004A00(r3, r4, (struct Eq_n *) -1);
 	Eq_n r15_n;
 	fn000043D0(r3, r4, (struct Eq_n *) -1, r15, out r15_n);
-	ui32 * r22_n = (r3 << 0x02) + 0x01F01500;
+	ui32 * r22_n = (ui32[]) 0x01F01500 + r3;
 	*r22_n = (r2_n ^ 0xFFFF) & *r22_n;
 	__csync();
 	struct Eq_n * r2_n = fn0000C8A0(-1, r15_n, out r14_n, out r15_n);
@@ -304,13 +304,13 @@ void fn00004C48(struct Eq_n * r3, Eq_n r4, Eq_n r15)
 {
 	Eq_n r15_n;
 	struct Eq_n * r14_n;
-	ui32 * r5_n = (r3 << 0x02) + 0x01700030;
+	ui32 * r5_n = (ui32[]) 0x01700030 + r3;
 	ui32 r3_n = -1 << (word64) r4 - 16;
 	while ((r3_n & *r5_n) == 0x00)
 		;
 	ui32 r5_n = -1 << r4;
 	*(union Eq_n *) 0x01700020 = (r5_n ^ 0xFFFF) & *((union Eq_n *) 0x01700020);
-	ui32 * r4_n = (r3 << 0x02) + 0x01F01500;
+	ui32 * r4_n = (ui32[]) 0x01F01500 + r3;
 	*r4_n |= r5_n;
 	__csync();
 	struct Eq_n * r2_n = fn0000C8A0(-1, r15, out r14_n, out r15_n);
@@ -2404,7 +2404,7 @@ void fn000082AC(int32 r3)
 word32 fn000082FC()
 {
 	fn0000B320(-0x0011);
-	fn0000BC38((word32 *) -0x0011);
+	fn0000BC38((Eq_n (**)[]) -0x0011);
 	fn000080EC(0, 0x00);
 	fn00008080(0, -1);
 	fn000080EC(-1, -1);
@@ -2436,7 +2436,7 @@ word32 fn000082FC()
 //      fn0000875C
 int32 * fn000083F8()
 {
-	fn0000BC38((word32 *) -0x0011);
+	fn0000BC38((Eq_n (**)[]) -0x0011);
 	return fn0000B320(-0x0011);
 }
 
@@ -2620,7 +2620,7 @@ word32 fn00008788()
 void fn000087BC()
 {
 	fn0000B320(-16);
-	word32 * r2_n = fn0000BC38((word32 *) -16);
+	Eq_n (** r2_n)[] = fn0000BC38((Eq_n (**)[]) -16);
 	g_ptr137EC = r2_n;
 	g_ptr137F4 = r2_n;
 	g_ptr137FC = r2_n;
@@ -2664,13 +2664,13 @@ void fn00008834(int32 r4, uint32 VR)
 //      fn0000F368
 void fn000088FC(int32 r3, uint32 VR)
 {
-	word32 * r2_n = g_ptr13160;
+	Eq_n (** r2_n)[] = g_ptr13160;
 	if (r2_n != null)
 		fn0000E740(g_a137E8[r3], VR);
 	else
 	{
-		null[r3 + 0x00706040] = r2_n;
-		struct Eq_n * r3_n = (r3 << 0x03) + 79848;
+		null[r3 + 0x00706040] = (Eq_n (***)[]) r2_n;
+		struct Eq_n * r3_n = (struct Eq_n *) (g_a137E8 + r3);
 		r3_n->ptr0004 = r2_n;
 		fn0000E740(r3_n->dw0000, VR);
 	}
@@ -2682,7 +2682,7 @@ void fn000088FC(int32 r3, uint32 VR)
 //      fn00010570
 void fn0000897C()
 {
-	g_ptr13160 = (word32 *) -1;
+	g_ptr13160 = (Eq_n (**)[]) -1;
 }
 
 // 00008998: void fn00008998()
@@ -2691,7 +2691,7 @@ void fn0000897C()
 void fn00008998()
 {
 	fn0000B320(-16);
-	g_ptr13160 = fn0000BC38((word32 *) -16);
+	g_ptr13160 = fn0000BC38((Eq_n (**)[]) -16);
 }
 
 // 000089E0: void fn000089E0()
@@ -2778,7 +2778,7 @@ int32 fn00008B90(Eq_n r3)
 //      fn0000C48C
 void fn00008BB8(int32 r3, word32 r4, struct Eq_n * r5)
 {
-	struct Eq_n * r3_n = (r3 << 0x03) + 0x00013834;
+	struct Eq_n * r3_n = (struct Eq_n *) (&g_t13834 + r3);
 	r3_n->dw0000 = r4;
 	r3_n->ptr0004 = r5;
 }
@@ -3006,7 +3006,7 @@ void fn00009290()
 	fn0000B610(-31, -1, r1_n[20], out r14_n);
 	fn0000B320(-31);
 	fn0000B0B8(-31, -1);
-	fn0000BDC8((word32 *) -31);
+	fn0000BDC8((Eq_n (**)[]) -31);
 	fn0000B320(-31);
 	int32 * r2_n = fn0000B320(-23);
 	*r2_n = -48;
@@ -3328,7 +3328,7 @@ word32 fn00009834(int32 r3, Eq_n r4, int32 r5)
 //      fn0000AC14
 void fn000098AC(int32 r3, int32 r4, Eq_n r5)
 {
-	ui32 * r3_n = r3 * 0x24 + 32517100;
+	ui32 * r3_n = &((Eq_n[]) 32517100 + r3)->dw0000;
 	*r3_n = (r5 & 0x01) << r4 | (-1 << r4 ^ 0xFFFF) & *r3_n;
 }
 
@@ -3487,7 +3487,7 @@ int32 fn00009C2C(Eq_n r3, Eq_n r4, Eq_n r15, uint32 VR, union Eq_n & r15Out, wor
 	}
 	r1_n[2] = (struct Eq_n) (byte) r11_n;
 l00009D10:
-	struct Eq_n * r3_n = r3 *32 0x18 + 77456;
+	struct Eq_n * r3_n = (struct Eq_n *) (g_a12E90 + r3);
 	r1_n[3] = (struct Eq_n) r3_n->b0003;
 	r1_n[2] = (struct Eq_n) (r3_n->b0014 & r1_n[2]);
 	ptr32 r14_n = (char *) &r1_n->dwFFF8 + 5;
@@ -3933,7 +3933,7 @@ Eq_n fn0000A92C(Eq_n r15, uint32 VR, Eq_n dwArg00)
 	fn0000B950(-11);
 	fn0000B950(-0x0C);
 	fn0000C768(-1);
-	fn0000BC38((word32 *) -33);
+	fn0000BC38((Eq_n (**)[]) -33);
 	Eq_n r2_n;
 	r2_n.u2 = fn0000C768(-1).u2->t0000.u2;
 	if (r2_n == 0x01)
@@ -4582,7 +4582,7 @@ Eq_n fn0000B8D8(struct Eq_n * r3, Eq_n r4, Eq_n r15)
 	ui32 r11_n;
 	Eq_n r15_n;
 	fn0000FEDC(r4, 6000000, r15, out r11_n, out r15_n);
-	struct Eq_n * r11_n = (r11_n << 0x02) + 0x00012624;
+	struct Eq_n * r11_n = (struct Eq_n *) (g_a12624 + r11_n);
 	r3->b0000 = r11_n->b0000;
 	r3->b0001 = r11_n->b0001;
 	word32 r11_n = (word32) r11_n->b0003;
@@ -4658,7 +4658,7 @@ int32 fn0000BC28()
 	return g_dw134B8;
 }
 
-// 0000BC38: Register word32 fn0000BC38(Register (ptr32 word32) r3)
+// 0000BC38: Register word32 fn0000BC38(Register (ptr32 (ptr32 (arr Eq_n))) r3)
 // Called from:
 //      fn000082FC
 //      fn000083F8
@@ -4671,9 +4671,9 @@ int32 fn0000BC28()
 //      fn0000D640
 //      fn0000D76C
 //      fn00010570
-word32 fn0000BC38(word32 * r3)
+word32 fn0000BC38(Eq_n (** r3)[])
 {
-	if (r3 > &g_dw0021 || r3 < (char *) (&g_dw000B) + 3)
+	if (r3 > &g_ptr0021 || r3 < (char *) (&g_dw000B) + 3)
 	{
 		word32 dwLoc0C;
 		return dwLoc0C;
@@ -4684,10 +4684,10 @@ word32 fn0000BC38(word32 * r3)
 	return r2_n;
 }
 
-// 0000BDC8: void fn0000BDC8(Register (ptr32 word32) r3)
+// 0000BDC8: void fn0000BDC8(Register (ptr32 (ptr32 (arr Eq_n))) r3)
 // Called from:
 //      fn00009290
-void fn0000BDC8(word32 * r3)
+void fn0000BDC8(Eq_n (** r3)[])
 {
 	fn0000BC38(fn0000BC38(r3));
 }
@@ -4855,13 +4855,13 @@ void fn0000C32C(uint32 VR)
 {
 	g_ptr13958 = (struct Eq_n *) 0x01F00800;
 	fn0000B320(-28);
-	word32 r6_n = *fn0000BC38((word32 *) -28);
+	Eq_n r6_n[] = (Eq_n (*)[]) *fn0000BC38((Eq_n (**)[]) -28);
 	struct Eq_n * r4_n = (struct Eq_n *) &g_ptr130BC;
 	int32 r3_n = 0;
 	while (true)
 	{
 		int32 r2_n = r3_n + -1;
-		int32 * r3_n = r6_n + (r2_n << 0x05);
+		int32 * r3_n = &(r6_n + r2_n)->dw0000;
 		r4_n->dw0000 = r3_n;
 		*r3_n = 0;
 		*r3_n &= ~0x0C;
@@ -5168,7 +5168,7 @@ Eq_n fn0000CB40(Eq_n r15, uint32 VR)
 		fn000097BC(-1, -1, fn00009744(-1, -1, -2));
 		fn00009834(-1, -1, -2);
 		fn0000B320(-25);
-		word32 * r2_n = fn0000BC38((word32 *) -25);
+		Eq_n (** r2_n)[] = fn0000BC38((Eq_n (**)[]) -25);
 		r15 = fn0000C9C8(r15);
 		*(r2_n | 9228) = -0x0044;
 		fn0000C970();
@@ -5689,7 +5689,7 @@ Eq_n fn0000D640(Eq_n r15, uint32 VR)
 		g_t134C8.u2 = (struct Eq_n *) 0x0001C200;
 		fn00009744(-1, -2, ~0x01);
 		fn00009744(-1, -3, -2);
-		fn0000BC38((word32 *) -27);
+		fn0000BC38((Eq_n (**)[]) -27);
 		fn0000B320(-27);
 		Eq_n r2_n = fn0000BF88(-25, r15, out r11_n, out r14_n, out r15_n);
 		uint32 r11_n;
@@ -5716,7 +5716,7 @@ void fn0000D76C()
 	g_dw134C4 = ((0x00 - r11_n | r11_n) ^ 0xFFFF) >> 0x1F;
 	fn00009744(fn00009744(fn0000B4F0(0xDA70), -2, -7), -3, -7);
 	fn0000B320(-27);
-	fn0000BC38((word32 *) -27);
+	fn0000BC38((Eq_n (**)[]) -27);
 }
 
 // 0000D804: void fn0000D804(Register int32 r3)
@@ -6347,7 +6347,7 @@ void fn0000E758(word32 r3, word32 r4, word32 r5, Eq_n r15, uint32 VR)
 	}
 	else
 	{
-		<anonymous> ** r3_n = (fn00008AC0() << 0x03) + 0x00013834;
+		<anonymous> ** r3_n = (<anonymous> **) (&g_t13834 + fn00008AC0());
 		<anonymous> * r11_n = (<anonymous> *) *r3_n;
 		r11_n();
 	}
@@ -8239,7 +8239,7 @@ l00011734:
 						}
 						else
 						{
-							fn0000BC38((word32 *) -33);
+							fn0000BC38((Eq_n (**)[]) -33);
 							fn0000C768(-1);
 						}
 					}
@@ -8250,7 +8250,7 @@ l00011734:
 					}
 				}
 				else
-					fn0000BC38((word32 *) -33);
+					fn0000BC38((Eq_n (**)[]) -33);
 			}
 			else
 			{
@@ -8676,14 +8676,14 @@ void fn00018A60(struct Eq_n * r3)
 	fn00018C68(-25);
 }
 
-// 00018AC4: void fn00018AC4(Register (arr Eq_n) r3, Register word32 r9)
-void fn00018AC4(Eq_n r3[], word32 r9)
+// 00018AC4: void fn00018AC4(Register ptr32 r3, Register word32 r9)
+void fn00018AC4(ptr32 r3, word32 r9)
 {
 	fn000188CC(g_ptr1310C, 0x01C20800, -151, -1);
 	fn00018F10(&g_tC768, -1, r9);
 	int32 r3_n;
 	for (r3_n = 0; r3_n <= 1; r3_n += -1)
-		*(r3 + r3_n)[0x0A] = *(r3 + r3_n)[0x0A] & (*((word96) (&(r3 + r3_n)[0x0A]) + 4) ^ 0xFFFF) | *((word96) (&(r3 + r3_n)[0x0A]) + 4) & ((char *) r3 + ((r3_n + -1) * 0x02 + (r3_n + -1) << 0x02))[116];
+		*(r3 + r3_n * 0x0C)->ptr0078 = *(r3 + r3_n * 0x0C)->ptr0078 & ((r3 + r3_n * 0x0C)->dw007C ^ 0xFFFF) | (r3 + r3_n * 0x0C)->dw007C & (r3 + ((r3_n + -1) * 0x02 + (r3_n + -1) << 0x02))->dw0074;
 }
 
 // 00018BDC: void fn00018BDC()

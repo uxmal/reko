@@ -1728,7 +1728,7 @@ l000F2FDB:
 		union Eq_n * loc13_n;
 		while (true)
 		{
-			union Eq_n * v63_n = (union Eq_n *) (&arg9->t0000.u0 + (loc11_n << 0x02));
+			union Eq_n * v63_n = (union Eq_n *) &(arg9->a0000 + loc11_n)->u0;
 			if (loc11_n == 0x1A)
 				break;
 			ui32 v63_n = loc11_n + 0x01;
@@ -2276,12 +2276,12 @@ void fn000F3B58(Eq_n arg0, Eq_n arg1, Eq_n arg2, Eq_n arg3, Eq_n arg4)
 	___resumeException(loc5);
 }
 
-// 000F3D09: Stack Eq_n fn000F3D09(Stack Eq_n arg0, Stack (ptr32 byte) arg1, Stack (ptr32 byte) arg2, Stack Eq_n arg3, Stack (ptr32 Eq_n) arg4, Stack Eq_n arg5, Stack Eq_n arg6, Stack (ptr32 Eq_n) arg7, Stack Eq_n arg8, Stack (ptr32 word32) arg9, Stack Eq_n arg10, Stack Eq_n arg11)
+// 000F3D09: Stack Eq_n fn000F3D09(Stack Eq_n arg0, Stack (ptr32 byte) arg1, Stack (ptr32 byte) arg2, Stack Eq_n arg3, Stack (ptr32 Eq_n) arg4, Stack Eq_n arg5, Stack Eq_n arg6, Stack (ptr32 Eq_n) arg7, Stack Eq_n arg8, Stack (ptr32 word32) arg9, Stack Eq_n arg10, Stack (ptr32 (arr Eq_n)) arg11)
 // Called from:
 //      fn000F3224
 //      fn000F4131
 //      fn000F4A65
-Eq_n fn000F3D09(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg4, Eq_n arg5, Eq_n arg6, struct Eq_n * arg7, Eq_n arg8, word32 * arg9, Eq_n arg10, Eq_n arg11)
+Eq_n fn000F3D09(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg4, Eq_n arg5, Eq_n arg6, struct Eq_n * arg7, Eq_n arg8, word32 * arg9, Eq_n arg10, Eq_n (* arg11)[])
 {
 	bool v101_n = arg0 == arg5;
 	if (!v101_n)
@@ -2316,7 +2316,7 @@ Eq_n fn000F3D09(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg
 		union Eq_n * loc15_n;
 		while (true)
 		{
-			union Eq_n * v99_n = (word32) arg11.u0 + (loc13_n << 0x02);
+			union Eq_n * v99_n = (union Eq_n *) &(arg11 + loc13_n)->u0;
 			if (loc13_n == 0x20)
 				break;
 			ui32 v99_n = loc13_n + 0x01;
@@ -2327,7 +2327,7 @@ Eq_n fn000F3D09(Eq_n arg0, byte * arg1, byte * arg2, Eq_n arg3, union Eq_n * arg
 			}
 			loc13_n = v99_n;
 		}
-		loc15_n = (word32) arg11.u0 + 0x0080;
+		loc15_n = (union Eq_n *) &(arg11 + 32)->u0;
 l000F3F0F:
 		Eq_n v99_n = loc15_n - arg11;
 		if (v99_n <= 0x7C)

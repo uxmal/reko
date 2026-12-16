@@ -1747,7 +1747,7 @@ struct Eq_n * fn15F2(Eq_n r0, struct Eq_n * r1)
 	{
 		cui16 r3_n;
 		r2_n = fn126C((uint32) r0, 100, out r3_n);
-		r3_n = (r3_n << 1) + 10260;
+		r3_n = &g_b2814 + (r3_n << 1);
 	}
 	else
 	{
@@ -1758,7 +1758,7 @@ struct Eq_n * fn15F2(Eq_n r0, struct Eq_n * r1)
 	word16 r3_n;
 	byte * r3_n;
 	word16 r3_n;
-	return fn1658(fn1658(fn1658(fn1658(&r1->b0001 + 1, r3_n, ptrLoc02_n, out r3_n), r3_n, ptrLoc02_n, out r3_n), (r2_n << 1) + 10260, ptrLoc02_n, out r3_n), r3_n, &g_t1630, out r3_n);
+	return fn1658(fn1658(fn1658(fn1658(&r1->b0001 + 1, r3_n, ptrLoc02_n, out r3_n), r3_n, ptrLoc02_n, out r3_n), &g_b2814 + (r2_n << 1), ptrLoc02_n, out r3_n), r3_n, &g_t1630, out r3_n);
 }
 
 <unknown> g_t1630 = // 1630;

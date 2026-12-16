@@ -1580,7 +1580,7 @@ byte g_b08F9 = 0x10; // 08F9
 bool fn0905(ui16 hl, byte & eOut, byte & hlOut)
 {
 	eOut = <invalid>;
-	byte * hl_n = hl * 0x03 + 0x1A01;
+	byte * hl_n = &((Eq_n[]) 0x1A01 + hl)->b0000;
 	hlOut = hl_n;
 	return (cond(hl_n) & 0x01) != 0x00;
 }

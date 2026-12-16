@@ -72,6 +72,7 @@ Eq_1: (struct "Globals"
 		(807FFFFF word32 dw807FFFFF)
 		(C00000A8 code tC00000A8)
 		(C0000294 (ptr32 word32) ptrC0000294)
+		(C000121C (arr Eq_1862) aC000121C)
 		(C0001F60 word32 dwC0001F60)
 		(C0001F80 word32 dwC0001F80)
 		(C0001FA8 word32 dwC0001FA8)
@@ -699,6 +700,8 @@ Eq_1855: (struct "Eq_1855" 0020 (0 word32 dw0000))
 	T_1855
 Eq_1857: (struct "Eq_1857" 0020 (0 word32 dw0000))
 	T_1857
+Eq_1862: (struct "Eq_1862" 0004 (0 code t0000))
+	T_1862
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
   Class: Eq_1
@@ -7509,12 +7512,12 @@ T_1700: (in 2<8> @ 00001210 : byte)
   OrigDataType: byte
 T_1701: (in d15_6 << 2<8> @ 00001210 : word32)
   Class: Eq_1701
-  DataType: ui32
-  OrigDataType: ui32
+  DataType: int32
+  OrigDataType: int32
 T_1702: (in 0xC000121C<32> @ 00001210 : word32)
   Class: Eq_1702
-  DataType: word32
-  OrigDataType: word32
+  DataType: (ptr32 (arr Eq_1862))
+  OrigDataType: (ptr32 (struct (0 T_1863 t0000)))
 T_1703: (in (d15_6 << 2<8>) + 0xC000121C<32> @ 00001210 : word32)
   Class: Eq_1703
   DataType: (ptr32 code)
@@ -8147,6 +8150,18 @@ T_1860:
   Class: Eq_1860
   DataType: (arr byte)
   OrigDataType: (arr T_1859)
+T_1861:
+  Class: Eq_1861
+  DataType: code
+  OrigDataType: code
+T_1862:
+  Class: Eq_1862
+  DataType: Eq_1862
+  OrigDataType: (struct 0004 (0 T_1861 t0000))
+T_1863:
+  Class: Eq_1863
+  DataType: (arr Eq_1862)
+  OrigDataType: (arr T_1862)
 */
 typedef struct Globals {
 	word32 aC0000294[];	// FFFFFFFFC0000294
@@ -8216,6 +8231,7 @@ typedef struct Globals {
 	word32 dw807FFFFF;	// 807FFFFF
 	<anonymous> tC00000A8;	// C00000A8
 	word32 * ptrC0000294;	// C0000294
+	Eq_1862 aC000121C[];	// C000121C
 	word32 dwC0001F60;	// C0001F60
 	word32 dwC0001F80;	// C0001F80
 	word32 dwC0001FA8;	// C0001FA8
@@ -8677,4 +8693,8 @@ typedef struct Eq_1855 {	// size: 32 20
 typedef struct Eq_1857 {	// size: 32 20
 	word32 dw0000;	// 0
 } Eq_1857;
+
+typedef struct Eq_1862 {	// size: 4 4
+	<anonymous> t0000;	// 0
+} Eq_1862;
 

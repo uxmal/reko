@@ -314,6 +314,9 @@ Eq_n g_a19ABC[] = // 00019ABC
 	};
 byte g_b19CA0 = 0x30; // 00019CA0
 byte g_b19D1C = 0xB0; // 00019D1C
+Eq_n g_a19DB4[] = // 00019DB4
+	{
+	};
 Eq_n g_a19DBC[] = // 00019DBC
 	{
 	};
@@ -356,7 +359,7 @@ ui32 g_a1AB64[] = // 0001AB64
 	};
 byte g_b1ACD8 = 0xB0; // 0001ACD8
 <unknown> g_t1AE48 = // 0001AE48;
-Eq_n g_a1AED8[] = // 0001AED8
+word16 g_a1AED8[] = // 0001AED8
 	{
 	};
 Eq_n g_t1AF50 = // 0001AF50

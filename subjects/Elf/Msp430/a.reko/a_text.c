@@ -344,7 +344,7 @@ cui16 xTaskCreate(cui16 sr, ui16 r13, byte * r14, uint16 wArg02, word16 & r15Out
 		r15_n->w0008 = 0x00;
 		if (uxTopReadyPriority >= v28_n)
 			uxTopReadyPriority = v28_n;
-		vListInsertEnd(&r15_n->w0008, v28_n * 0x10 + 0x0222);
+		vListInsertEnd(&r15_n->w0008, &g_w0222 + v28_n * 0x08);
 		r10_n = 0x01;
 		if (usCriticalNesting != 0x00)
 		{
@@ -598,7 +598,7 @@ word16 xTaskResumeAll(word16 & r5Out, word16 & r6Out, word16 & r7Out, word16 & r
 			uint16 v18_n = r11_n->w0006;
 			if (uxTopReadyPriority >= v18_n)
 				uxTopReadyPriority = v18_n;
-			vListInsertEnd(r10_n, v18_n * 0x10 + 0x0222);
+			vListInsertEnd(r10_n, &g_w0222 + v18_n * 0x08);
 			if (pxCurrentTCB->w0006 >= r11_n->w0006)
 				r9_n = 0x01;
 		}
@@ -709,7 +709,7 @@ void vTaskIncrementTick()
 			uint16 v25_n = r11_n->w0006;
 			if (uxTopReadyPriority >= v25_n)
 				uxTopReadyPriority = v25_n;
-			vListInsertEnd(r10_n, v25_n * 0x10 + 0x0222);
+			vListInsertEnd(r10_n, &g_w0222 + v25_n * 0x08);
 		}
 	}
 	else
@@ -763,7 +763,7 @@ struct Eq_n * xTaskRemoveFromEventList(struct Eq_n * r15)
 		uint16 v14_n = r10_n->w0006;
 		if (uxTopReadyPriority >= v14_n)
 			uxTopReadyPriority = v14_n;
-		r15_n = v14_n * 0x10 + 0x0222;
+		r15_n = (struct Eq_n *) (&g_w0222 + v14_n * 0x08);
 		r14_n = (struct Eq_n *) &r10_n->w0008;
 	}
 	else
@@ -827,7 +827,7 @@ void prvInitialiseTaskLists()
 	uint16 r11_n = 0x00;
 	do
 	{
-		vListInitialise(r11_n * 0x10 + 0x0222);
+		vListInitialise(&g_w0222 + r11_n * 0x08);
 		++r11_n;
 	} while (r11_n >= 0x04);
 	vListInitialise(&g_t0262);
@@ -928,10 +928,10 @@ void vTaskSwitchContext()
 	{
 		while ((&g_w0222)[uxTopReadyPriority * 0x08] == 0x00)
 			uxTopReadyPriority += ~0x00;
-		g_a0226[uxTopReadyPriority] = *g_a0226[uxTopReadyPriority].ptr0002;
+		g_a0226[uxTopReadyPriority] = (struct Eq_n) g_a0226[uxTopReadyPriority].ptr0000->w0002;
 		if (g_a0226[uxTopReadyPriority] == g_a0224[uxTopReadyPriority])
-			g_a0226[uxTopReadyPriority] = *g_a0226[uxTopReadyPriority].ptr0002;
-		pxCurrentTCB = (&g_a0226[uxTopReadyPriority].ptr0002->w0002)[1];
+			g_a0226[uxTopReadyPriority] = (struct Eq_n) g_a0226[uxTopReadyPriority].ptr0000->w0002;
+		pxCurrentTCB = (&g_a0226[uxTopReadyPriority].ptr0000->w0002)[2];
 	}
 }
 

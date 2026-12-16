@@ -429,7 +429,7 @@ Eq_1: (struct "Globals"
 		(61A580 int32 dw61A580)
 		(61A5A0 Eq_13635 t61A5A0)
 		(61A5D8 Eq_14 t61A5D8)
-		(61A5E0 word64 qw61A5E0)
+		(61A5E0 Eq_13671 t61A5E0)
 		(61A5E8 word64 qw61A5E8)
 		(61A5F0 Eq_8638 t61A5F0)
 		(61A600 (ptr64 char) __progname)
@@ -573,7 +573,7 @@ Eq_11: (segment "Eq_11" (28 word64 qw0028))
 Eq_12: (fn void (Eq_14))
 	T_12 (in fn000000000040D6A0 @ 00000000004028EC : ptr64)
 	T_13 (in signature of fn000000000040D6A0 @ 000000000040D6A0 : void)
-Eq_14: (union "Eq_14" (byte u0) (word16 u1) ((arr Eq_14) u2) (size_t u3) (ssize_t u4) (Eq_17808 u5))
+Eq_14: (union "Eq_14" (byte u0) (word16 u1) ((arr Eq_14) u2) (size_t u3) (ssize_t u4) (Eq_17829 u5))
 	T_14 (in rdi @ 00000000004028EC : Eq_14)
 	T_17 (in Mem23[rsi + 0<64>:word64] @ 00000000004028EC : word64)
 	T_58 (in 0<64> @ 0000000000402955 : word64)
@@ -2534,7 +2534,7 @@ Eq_627: (struct "Eq_627" 0008 (0 int32 dw0000))
 	T_627 (in tLoc0380 @ 0000000000402B44 : Eq_627)
 Eq_628: (struct "Eq_628" 0008 (0 int32 dw0000))
 	T_628 (in &tLoc0380 @ 0000000000402B44 : (ptr64 (struct 0008 (0 int32 dw0000))))
-Eq_632: (fn Eq_308 (Eq_10, (ptr64 (ptr64 char)), (ptr64 char), (ptr64 Eq_637), (ptr64 Eq_638)))
+Eq_632: (fn Eq_308 (Eq_10, (ptr64 (arr (ptr64 char))), (ptr64 char), (ptr64 Eq_637), (ptr64 Eq_638)))
 	T_632 (in getopt_long @ 0000000000402B4C : ptr64)
 	T_633 (in signature of getopt_long : void)
 Eq_637: (struct "option")
@@ -3459,7 +3459,7 @@ Eq_2247: (fn Eq_14 (Eq_305, ui32, Eq_2251, Eq_1746, Eq_305, (ptr32 Eq_11)))
 	T_6278 (in fn000000000040BD70 @ 00000000004079DE : ptr64)
 	T_7294 (in fn000000000040BD70 @ 000000000040815B : ptr64)
 	T_7539 (in fn000000000040BD70 @ 0000000000408A57 : ptr64)
-Eq_2251: (union "Eq_2251" ((ptr64 char) u0) ((ptr64 Eq_17810) u1) ((ptr64 Eq_17813) u2) (size_t u3))
+Eq_2251: (union "Eq_2251" ((ptr64 char) u0) ((ptr64 Eq_17831) u1) ((ptr64 Eq_17834) u2) (size_t u3))
 	T_2251 (in rsi @ 0000000000403DB2 : Eq_2251)
 	T_2257 (in &tLoc02D8 @ 0000000000403DB2 : (ptr64 (struct 0289 (0 char b0000))))
 	T_4455 (in &tLoc02B8 @ 0000000000405E92 : (ptr64 (struct 0289 (0 char b0000))))
@@ -4229,7 +4229,7 @@ Eq_4377: (fn (ptr64 char) (uint64, (ptr64 Eq_4380)))
 	T_7499 (in fn000000000040CD70 @ 0000000000408653 : ptr64)
 	T_7559 (in fn000000000040CD70 @ 00000000004087A7 : ptr64)
 	T_7586 (in fn000000000040CD70 @ 00000000004087D9 : ptr64)
-Eq_4380: (union "Eq_4380" (Eq_17815 u0) (Eq_17816 u1))
+Eq_4380: (union "Eq_4380" (Eq_17836 u0) (Eq_17837 u1))
 	T_4380 (in rsi @ 0000000000405EB6 : (ptr64 Eq_4380))
 	T_4385 (in &tLoc02B8 @ 0000000000405EB6 : (ptr64 (struct 0289 (0 char b0000))))
 	T_5664 (in &tLoc1278 @ 0000000000407129 : (ptr64 (struct 0289 (0 char b0000))))
@@ -4589,10 +4589,10 @@ Eq_6391: (fn uint64 (word32, (ptr32 Eq_11)))
 	T_6392 (in signature of fn0000000000405ED0 @ 0000000000405ED0 : void)
 	T_6415 (in fn0000000000405ED0 @ 0000000000407A4D : ptr64)
 Eq_6404: (struct "Eq_6404" (10 ptr64 ptr0010))
-	T_6404 (in g_t61B028.u3 - 24<i64> + rax_363 * 0x18<64> @ 0000000000407CF2 : word64)
+	T_6404 (in Mem25[0x000000000061B028<p64>:word64] - 24<i64> + rax_363 * 0x18<64> @ 0000000000407CF2 : word64)
 	T_6405 (in r15_375 @ 0000000000407CF2 : (ptr64 Eq_6404))
 Eq_6424: (struct "Eq_6424" (10 (ptr64 (arr word64)) ptr0010))
-	T_6424 (in g_t61B028.u3 - 24<i64> + rax_167 * 0x18<64> @ 0000000000407A60 : word64)
+	T_6424 (in Mem25[0x000000000061B028<p64>:word64] - 24<i64> + rax_167 * 0x18<64> @ 0000000000407A60 : word64)
 	T_6425 (in r14_179 @ 0000000000407A60 : (ptr64 Eq_6424))
 Eq_6441: (fn void (Eq_14, Eq_14, (ptr32 Eq_11)))
 	T_6441 (in fn0000000000407870 @ 0000000000407A8D : ptr64)
@@ -4823,7 +4823,7 @@ Eq_7583: (fn Eq_14 ((ptr64 char)))
 Eq_7613: (fn int32 (Eq_2251, int32, Eq_14, (ptr64 char), Eq_4085))
 	T_7613 (in __sprintf_chk @ 0000000000408AB8 : ptr64)
 	T_7614 (in signature of __sprintf_chk : void)
-Eq_7621: (union "Eq_7621" (Eq_17817 u0) (Eq_17818 u1))
+Eq_7621: (union "Eq_7621" (Eq_17838 u0) (Eq_17839 u1))
 	T_7621 (in &tLoc02D8 @ 0000000000408ABD : (ptr64 (struct 0289 (0 char b0000))))
 	T_7622 (in rdx_1665 @ 0000000000408ABD : (ptr64 Eq_7621))
 	T_7636 (in rdx_1665 + 4<64> @ 0000000000408AC2 : word64)
@@ -5131,7 +5131,7 @@ Eq_8626: (fn (ptr64 char) ((ptr64 char), (ptr64 char), int32))
 Eq_8635: (fn void (Eq_14, Eq_8638, (ptr32 Eq_11)))
 	T_8635 (in fn000000000040EBF0 @ 0000000000409FAC : ptr64)
 	T_8636 (in signature of fn000000000040EBF0 @ 000000000040EBF0 : void)
-Eq_8638: (union "Eq_8638" (int32 u0) (up32 u1) (Eq_17819 u2))
+Eq_8638: (union "Eq_8638" (int32 u0) (up32 u1) (Eq_17840 u2))
 	T_8638 (in edi @ 0000000000409FAC : Eq_8638)
 	T_8640 (in 1<32> @ 0000000000409FAC : word32)
 	T_8646 (in edi @ 0000000000409FBE : Eq_8638)
@@ -6360,6 +6360,11 @@ Eq_13658: (union "Eq_13658" (int32 u0) (up32 u1))
 	T_13658 (in 1<32> @ 000000000040E499 : word32)
 Eq_13659: (union "Eq_13659" (int32 u0) (up32 u1))
 	T_13659 (in edi + 1<32> @ 000000000040E499 : word32)
+Eq_13671: (struct "Eq_13671" 0010 (0 word64 qw0000) (8 Eq_14 t0008))
+	T_13671 (in Mem41[0x000000000061A5E0<p64>:word64] @ 000000000040E4B7 : word64)
+	T_13672 (in rsi_75 @ 000000000040E4B7 : Eq_13671)
+	T_13679 (in Mem79[rax_69 + 0<64>:word64] @ 000000000040E4CF : word64)
+	T_17809
 Eq_13686: (fn (ptr64 void) ((ptr64 void), int32, Eq_14))
 	T_13686 (in memset @ 000000000040E4EF : ptr64)
 	T_13687 (in signature of memset : void)
@@ -6474,7 +6479,7 @@ Eq_14374: (union "Eq_14374" (int64 u0) (uint64 u1))
 	T_15439 (in rdx_497 @ 000000000040FB3B : Eq_14374)
 	T_15440 (in 0<64> @ 000000000040FB3B : word64)
 	T_15485 (in (SLICE(rcx_480 *s128 0x6666666666666667<64>, word64, 64) >> 2<64>) - (rcx_480 >> 0x3F<64>) @ 000000000040FB15 : word64)
-Eq_14376: (union "Eq_14376" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_14376: (union "Eq_14376" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_14376 (in fp @ 000000000040FA77 : Eq_14376)
 Eq_14450: (union "Eq_14450" (int32 u0) (up32 u1))
 	T_14450 (in (eax_1166 >> 0x1F<32> & 0x190<32>) - 0x64<32> + eax_1166 @ 000000000040FC18 : word32)
@@ -6498,7 +6503,7 @@ Eq_14740: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 Eq_14751: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 	T_14751 (in memset @ 000000000040FA4A : ptr64)
 	T_14752 (in signature of memset : void)
-Eq_14773: (union "Eq_14773" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_14773: (union "Eq_14773" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_14773 (in rax_1088 @ 000000000040EF3C : Eq_14773)
 	T_15516 (in fp - 0x456<64> @ 000000000040EF24 : word64)
 	T_15597 (in fp - 0x455<64> @ 000000000040F269 : word64)
@@ -6575,7 +6580,7 @@ Eq_15178: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 Eq_15206: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 	T_15206 (in memset @ 00000000004101DF : ptr64)
 	T_15207 (in signature of memset : void)
-Eq_15220: (union "Eq_15220" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_15220: (union "Eq_15220" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_15220 (in 0x431<64> @ 000000000040F6D2 : word64)
 Eq_15221: (union "Eq_15221" (int64 u0) (ptr64 u1))
 	T_15221 (in fp - 0x431<64> @ 000000000040F6D2 : word64)
@@ -6593,14 +6598,14 @@ Eq_15413: (union "Eq_15413" (int32 u0) (up32 u1))
 Eq_15414: (union "Eq_15414" (int32 u0) (up32 u1))
 	T_15414 (in r10d_1249 - ((edx_1262 >> 7<32>) - (r10d_1249 >> 0x1F<32>)) *s 0x190<32> @ 000000000041044E : word32)
 	T_15415 (in 1<32> @ 000000000041044E : word32)
-Eq_15437: (union "Eq_15437" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_15437: (union "Eq_15437" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_15437 (in r15_2302 + 0<64> @ 000000000040FB38 : word64)
 Eq_15466: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 	T_15466 (in memset @ 000000000040FFF6 : ptr64)
 	T_15467 (in signature of memset : void)
-Eq_15494: (union "Eq_15494" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_15494: (union "Eq_15494" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_15494 (in 1<64> @ 000000000040FB03 : word64)
-Eq_15515: (union "Eq_15515" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_15515: (union "Eq_15515" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_15515 (in 0x456<64> @ 000000000040EF24 : word64)
 Eq_15574: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 	T_15574 (in memset @ 0000000000410523 : ptr64)
@@ -6608,9 +6613,9 @@ Eq_15574: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 Eq_15585: (fn (ptr64 void) (Eq_2251, int32, Eq_14))
 	T_15585 (in memset @ 000000000040FBC6 : ptr64)
 	T_15586 (in signature of memset : void)
-Eq_15596: (union "Eq_15596" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_15596: (union "Eq_15596" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_15596 (in 0x455<64> @ 000000000040F269 : word64)
-Eq_15622: (union "Eq_15622" ((ptr64 Eq_17820) u0) ((ptr64 void) u1))
+Eq_15622: (union "Eq_15622" ((ptr64 Eq_17841) u0) ((ptr64 void) u1))
 	T_15622 (in 0x456<64> @ 000000000040F0A5 : word64)
 Eq_15627: (fn Eq_14 (Eq_14))
 	T_15627 (in strlen @ 000000000040F42A : ptr64)
@@ -6976,25 +6981,25 @@ Eq_17293: (fn int32 (Eq_17259, (ptr64 Eq_17057)))
 Eq_17298: (fn int32 ((ptr64 Eq_17057), (ptr64 char), (ptr64 char), (ptr64 char)))
 	T_17298 (in fscanf @ 0000000000411B01 : ptr64)
 	T_17299 (in signature of fscanf : void)
-Eq_17316: (union "Eq_17316" ((ptr64 char) u0) ((ptr64 Eq_17821) u1))
+Eq_17316: (union "Eq_17316" ((ptr64 char) u0) ((ptr64 Eq_17842) u1))
 	T_17316 (in &bLocB8 @ 0000000000411B07 : (ptr64 char))
 	T_17317 (in rdx_218 @ 0000000000411B07 : Eq_17316)
 	T_17331 (in rdx_218 + 4<64> @ 0000000000411B0C : word64)
 	T_17363 (in rdx_218 + 2<i64> @ 0000000000411B37 : word64)
-Eq_17338: (union "Eq_17338" ((ptr64 char) u0) ((ptr64 Eq_17822) u1))
+Eq_17338: (union "Eq_17338" ((ptr64 char) u0) ((ptr64 Eq_17843) u1))
 	T_17338 (in &bLoc78 @ 0000000000411B23 : (ptr64 char))
 	T_17339 (in r10_244 @ 0000000000411B23 : Eq_17338)
 	T_17384 (in r10_244 + 4<64> @ 0000000000411B47 : word64)
 	T_17435 (in r10_244 + 2<i64> @ 0000000000411B6D : word64)
-Eq_17351: (union "Eq_17351" ((ptr64 char) u0) ((ptr64 Eq_17821) u1))
+Eq_17351: (union "Eq_17351" ((ptr64 char) u0) ((ptr64 Eq_17842) u1))
 	T_17351 (in 3<64> @ 0000000000411B41 : word64)
-Eq_17352: (union "Eq_17352" ((ptr64 char) u0) ((ptr64 Eq_17821) u1))
+Eq_17352: (union "Eq_17352" ((ptr64 char) u0) ((ptr64 Eq_17842) u1))
 	T_17352 (in rdx_218 - 3<64> @ 0000000000411B41 : word64)
 Eq_17358: (union "Eq_17358" (int64 u0) (ptr64 u1))
 	T_17358 (in rdx_218 - 3<64> - (word64) (al_259 * 2<8> < 0<8>) @ 0000000000411B41 : word64)
-Eq_17359: (union "Eq_17359" ((ptr64 char) u0) ((ptr64 Eq_17821) u1))
+Eq_17359: (union "Eq_17359" ((ptr64 char) u0) ((ptr64 Eq_17842) u1))
 	T_17359 (in &bLocB8 @ 0000000000411B41 : (ptr64 char))
-Eq_17362: (union "Eq_17362" ((ptr64 char) u0) ((ptr64 Eq_17821) u1))
+Eq_17362: (union "Eq_17362" ((ptr64 char) u0) ((ptr64 Eq_17842) u1))
 	T_17362 (in 2<i64> @ 0000000000411B37 : int64)
 Eq_17367: (fn void ((ptr64 char)))
 	T_17367 (in free @ 0000000000411C31 : ptr64)
@@ -7002,15 +7007,15 @@ Eq_17367: (fn void ((ptr64 char)))
 Eq_17401: (fn int32 ((ptr64 Eq_17057)))
 	T_17401 (in __uflow @ 0000000000411D20 : ptr64)
 	T_17402 (in signature of __uflow : void)
-Eq_17419: (union "Eq_17419" ((ptr64 char) u0) ((ptr64 Eq_17822) u1))
+Eq_17419: (union "Eq_17419" ((ptr64 char) u0) ((ptr64 Eq_17843) u1))
 	T_17419 (in 3<64> @ 0000000000411B7C : word64)
-Eq_17420: (union "Eq_17420" ((ptr64 char) u0) ((ptr64 Eq_17822) u1))
+Eq_17420: (union "Eq_17420" ((ptr64 char) u0) ((ptr64 Eq_17843) u1))
 	T_17420 (in r10_244 - 3<64> @ 0000000000411B7C : word64)
 Eq_17426: (union "Eq_17426" (int64 u0) (ptr64 u1))
 	T_17426 (in r10_244 - 3<64> - (word64) (al_310 * 2<8> < 0<8>) @ 0000000000411B7C : word64)
-Eq_17427: (union "Eq_17427" ((ptr64 char) u0) ((ptr64 Eq_17822) u1))
+Eq_17427: (union "Eq_17427" ((ptr64 char) u0) ((ptr64 Eq_17843) u1))
 	T_17427 (in &bLoc78 @ 0000000000411B7C : (ptr64 char))
-Eq_17434: (union "Eq_17434" ((ptr64 char) u0) ((ptr64 Eq_17822) u1))
+Eq_17434: (union "Eq_17434" ((ptr64 char) u0) ((ptr64 Eq_17843) u1))
 	T_17434 (in 2<i64> @ 0000000000411B6D : int64)
 Eq_17442: (fn (ptr64 Eq_17107) ((ptr64 Eq_17107), Eq_14))
 	T_17442 (in realloc @ 0000000000411CE5 : ptr64)
@@ -7122,48 +7127,64 @@ Eq_17802: (struct "Eq_17802" 0002 (0 byte b0000))
 	T_17802
 Eq_17804: (struct "Eq_17804" 0002 (0 byte b0000))
 	T_17804
-Eq_17808: (struct "Eq_17808" 0008 (0 Eq_14 t0000))
+Eq_17808: (struct "Eq_17808" (0 (ptr64 uint8) ptr0000) (8 Eq_14 t0008))
 	T_17808
-Eq_17809: (struct "Eq_17809" 0001
+Eq_17811: (struct "Eq_17811" (10 (ptr64 (arr word64)) ptr0010))
+	T_17811
+Eq_17812: (struct "Eq_17812" 0018 (10 (ptr64 (arr word64)) ptr0010))
+	T_17812
+Eq_17814: (struct "Eq_17814" (10 ptr64 ptr0010))
+	T_17814
+Eq_17815: (struct "Eq_17815" 0018 (10 ptr64 ptr0010))
+	T_17815
+Eq_17818: (struct "Eq_17818" 00A0 (0 char b0000))
+	T_17818
+Eq_17823: (struct "Eq_17823" 0018 (0 word64 qw0000))
+	T_17823
+Eq_17824: (struct "Eq_17824" 0018 (0 word64 qw0000))
+	T_17824
+Eq_17829: (struct "Eq_17829" 0008 (0 Eq_14 t0000))
+	T_17829
+Eq_17830: (struct "Eq_17830" 0001
 		(FFFFFFFFFFFFFFFE byte bFFFE)
 		(FFFFFFFFFFFFFFFF byte bFFFF)
-		(0 Eq_17823 t0000)
+		(0 Eq_17844 t0000)
 		(1 byte b0001)
 		(2 byte b0002)
 		(8 Eq_14 t0008)
 		(10 byte b0010)
 		(A0 word32 dw00A0))
-	T_17809
-Eq_17810: (struct "Eq_17810" 0289 (0 Eq_17824 t0000))
-	T_17810
-Eq_17811: (struct "Eq_17811" 0001 (-1 byte bFFFF) (0 char b0000))
-	T_17811
-Eq_17812: (struct "Eq_17812" 0289 (0 char b0000) (287 byte b0287) (288 byte b0288))
-	T_17812
-Eq_17813: (union "Eq_17813" (Eq_17811 u0) (Eq_17812 u1))
-	T_17813
-Eq_17814: (struct "Eq_17814" 0001 (-1 byte bFFFF) (0 byte b0000))
-	T_17814
-Eq_17815: (struct "Eq_17815" 0015)
-	T_17815
-Eq_17816: (struct "Eq_17816" 0289 (14 byte b0014))
-	T_17816
-Eq_17817: (struct "Eq_17817" 0004 (0 char b0000))
-	T_17817
-Eq_17818: (struct "Eq_17818" 0289 (0 char b0000))
-	T_17818
-Eq_17819: (struct "Eq_17819" (0 Eq_8638 t0000))
-	T_17819
-Eq_17820: (struct "Eq_17820" 0001 (0 byte b0000) (1 byte b0001))
-	T_17820
-Eq_17821: (union "Eq_17821" (char u0) (ui32 u1))
-	T_17821
-Eq_17822: (union "Eq_17822" (char u0) (ui32 u1))
-	T_17822
-Eq_17823: (union "Eq_17823" (byte u0) (word64 u1) ((arr char) u2) ((arr Eq_14) u3) (Eq_14 u4))
-	T_17823
-Eq_17824: (union "Eq_17824" ((arr char) u0) ((arr byte) u1))
-	T_17824
+	T_17830
+Eq_17831: (struct "Eq_17831" 0289 (0 Eq_17845 t0000))
+	T_17831
+Eq_17832: (struct "Eq_17832" 0001 (-1 byte bFFFF) (0 char b0000))
+	T_17832
+Eq_17833: (struct "Eq_17833" 0289 (0 char b0000) (287 byte b0287) (288 byte b0288))
+	T_17833
+Eq_17834: (union "Eq_17834" (Eq_17832 u0) (Eq_17833 u1))
+	T_17834
+Eq_17835: (struct "Eq_17835" 0001 (-1 byte bFFFF) (0 byte b0000))
+	T_17835
+Eq_17836: (struct "Eq_17836" 0015)
+	T_17836
+Eq_17837: (struct "Eq_17837" 0289 (14 byte b0014))
+	T_17837
+Eq_17838: (struct "Eq_17838" 0004 (0 char b0000))
+	T_17838
+Eq_17839: (struct "Eq_17839" 0289 (0 char b0000))
+	T_17839
+Eq_17840: (struct "Eq_17840" (0 Eq_8638 t0000))
+	T_17840
+Eq_17841: (struct "Eq_17841" 0001 (0 byte b0000) (1 byte b0001))
+	T_17841
+Eq_17842: (union "Eq_17842" (char u0) (ui32 u1))
+	T_17842
+Eq_17843: (union "Eq_17843" (char u0) (ui32 u1))
+	T_17843
+Eq_17844: (union "Eq_17844" (byte u0) (word64 u1) ((arr char) u2) ((arr Eq_14) u3) (Eq_14 u4))
+	T_17844
+Eq_17845: (union "Eq_17845" ((arr char) u0) ((arr byte) u1))
+	T_17845
 // Type Variables ////////////
 globals_t: (in globals : (ptr64 (struct "Globals")))
   Class: Eq_1
@@ -7197,10 +7218,10 @@ T_8: (in __gmon_start__() @ 0000000000402178 : word64)
   Class: Eq_8
   DataType: word64
   OrigDataType: word64
-T_9: (in rsi @ 0000000000402178 : (ptr64 (ptr64 char)))
+T_9: (in rsi @ 0000000000402178 : (arr (ptr64 char)))
   Class: Eq_9
-  DataType: (ptr64 (ptr64 char))
-  OrigDataType: (ptr64 (struct (0 (ptr64 char) ptr0000)))
+  DataType: (ptr64 (arr (ptr64 char)))
+  OrigDataType: (ptr64 (struct (0 (arr (ptr64 char)) a0000)))
 T_10: (in edi @ 0000000000402178 : Eq_10)
   Class: Eq_10
   DataType: Eq_10
@@ -7233,7 +7254,7 @@ T_17: (in Mem23[rsi + 0<64>:word64] @ 00000000004028EC : word64)
   Class: Eq_14
   DataType: Eq_14
   OrigDataType: word64
-T_18: (in fn000000000040D6A0(*rsi) @ 00000000004028EC : void)
+T_18: (in fn000000000040D6A0(rsi[0<i32>]) @ 00000000004028EC : void)
   Class: Eq_18
   DataType: void
   OrigDataType: void
@@ -9703,7 +9724,7 @@ T_634: (in argc @ 0000000000402B4C : int32)
   OrigDataType: 
 T_635: (in argv @ 0000000000402B4C : (ptr64 (ptr64 char)))
   Class: Eq_9
-  DataType: (ptr64 (ptr64 char))
+  DataType: (ptr64 (arr (ptr64 char)))
   OrigDataType: 
 T_636: (in optstring @ 0000000000402B4C : (ptr64 char))
   Class: Eq_636
@@ -25419,7 +25440,7 @@ T_4561: (in Mem75[0x000000000061B028<p64>:word64] @ 0000000000405FA6 : word64)
 T_4562: (in rsi_108 @ 0000000000405FA6 : Eq_14)
   Class: Eq_14
   DataType: Eq_14
-  OrigDataType: word64
+  OrigDataType: (ptr64 (struct (0 T_17825 t0000)))
 T_4563: (in 8<64> @ 0000000000405FB6 : word64)
   Class: Eq_4563
   DataType: ui64
@@ -25470,8 +25491,8 @@ T_4574: (in 0x18<64> @ 0000000000405FC2 : word64)
   OrigDataType: ui64
 T_4575: (in rbp_50 *64 0x18<64> @ 0000000000405FC2 : word64)
   Class: Eq_4575
-  DataType: ui64
-  OrigDataType: ui64
+  DataType: int64
+  OrigDataType: int64
 T_4576: (in rsi_108 + rbp_50 *64 0x18<64> @ 0000000000405FC2 : word64)
   Class: Eq_4572
   DataType: (ptr64 Eq_4572)
@@ -25774,16 +25795,16 @@ T_4650: (in rsi_204 + 16<i64> @ 000000000040607A : word64)
   OrigDataType: ptr64
 T_4651: (in Mem209[rsi_204 + 16<i64>:word64] @ 000000000040607A : word64)
   Class: Eq_4651
-  DataType: word64
-  OrigDataType: word64
+  DataType: (ptr64 (arr up64))
+  OrigDataType: (ptr64 (struct (0 T_17822 t0000)))
 T_4652: (in 8<64> @ 000000000040607A : word64)
   Class: Eq_4652
   DataType: ui64
   OrigDataType: ui64
 T_4653: (in r10_239 * 8<64> @ 000000000040607A : word64)
   Class: Eq_4653
-  DataType: ui64
-  OrigDataType: ui64
+  DataType: int64
+  OrigDataType: int64
 T_4654: (in Mem209[rsi_204 + 16<i64>:word64] + r10_239 * 8<64> @ 000000000040607A : word64)
   Class: Eq_4654
   DataType: (ptr64 up64)
@@ -28989,23 +29010,23 @@ T_5452: (in 6399840<i64> @ 0000000000406B5C : int64)
   Class: Eq_5452
   DataType: int64
   OrigDataType: int64
-T_5453: (in rcx_57 + 6399840<i64> @ 0000000000406B5C : word64)
+T_5453: (in rcx_57 + 6399840<i64> @ 0000000000406B5C : (arr Eq_17818))
   Class: Eq_5453
-  DataType: int64
-  OrigDataType: int64
+  DataType: (ptr64 (arr Eq_17818))
+  OrigDataType: (ptr64 (struct (0 T_17819 t0000)))
 T_5454: (in 0xA0<64> @ 0000000000406B5C : ui64)
   Class: Eq_5454
   DataType: ui64
   OrigDataType: ui64
 T_5455: (in rcx_57 * 0xA0<64> @ 0000000000406B5C : word64)
   Class: Eq_5455
-  DataType: ui64
-  OrigDataType: ui64
+  DataType: int64
+  OrigDataType: int64
 T_5456: (in rcx_57 + 6399840<i64> + rcx_57 * 0xA0<64> @ 0000000000406B5C : word64)
   Class: Eq_5451
   DataType: (ptr64 char)
   OrigDataType: (ptr64 char)
-T_5457: (in stpcpy(rax_56, rcx_57 + 6399840<i64> + rcx_57 * 0xA0<64>) @ 0000000000406B5C : (ptr64 char))
+T_5457: (in stpcpy(rax_56, &(rcx_57 + 6399840<i64> + rcx_57)->b0000) @ 0000000000406B5C : (ptr64 char))
   Class: Eq_5446
   DataType: (ptr64 char)
   OrigDataType: (ptr64 char)
@@ -29017,7 +29038,7 @@ T_5459: (in rax_39 + 2<i64> @ 0000000000406B5C : word64)
   Class: Eq_5447
   DataType: (ptr64 char)
   OrigDataType: (ptr64 char)
-T_5460: (in strcpy(stpcpy(rax_56, rcx_57 + 6399840<i64> + rcx_57 * 0xA0<64>), rax_39 + 2<i32>) @ 0000000000406B5C : (ptr64 char))
+T_5460: (in strcpy(stpcpy(rax_56, &(rcx_57 + 6399840<i64> + rcx_57)->b0000), rax_39 + 2<i32>) @ 0000000000406B5C : (ptr64 char))
   Class: Eq_5460
   DataType: (ptr64 char)
   OrigDataType: (ptr64 char)
@@ -29940,7 +29961,7 @@ T_5681: (in rbp_117 + strlen(rbp_117) @ 0000000000406CD2 : word64)
 T_5682: (in rbp_1264 @ 0000000000406CD2 : Eq_2251)
   Class: Eq_2251
   DataType: Eq_2251
-  OrigDataType: (union ((ptr64 char) u0) ((ptr64 (struct 0001 (-1 byte bFFFF) (0 byte b0000))) u1) ((ptr64 (struct 0289)) u3) ((ptr64 Eq_17813) u2))
+  OrigDataType: (union ((ptr64 char) u0) ((ptr64 (struct 0001 (-1 byte bFFFF) (0 byte b0000))) u1) ((ptr64 (struct 0289)) u3) ((ptr64 Eq_17834) u2))
 T_5683: (in Mem364[0x000000000061B130<p64>:byte] @ 0000000000406CDC : byte)
   Class: Eq_366
   DataType: byte
@@ -32813,19 +32834,19 @@ T_6400: (in 24<i64> @ 0000000000407CF2 : int64)
   Class: Eq_6400
   DataType: int64
   OrigDataType: int64
-T_6401: (in g_t61B028.u3 - 24<i64> @ 0000000000407CF2 : word64)
+T_6401: (in g_t61B028.u3 - 24<i64> @ 0000000000407CF2 : (arr Eq_17815))
   Class: Eq_6401
-  DataType: word64
-  OrigDataType: word64
+  DataType: (ptr64 (arr Eq_17815))
+  OrigDataType: (ptr64 (struct (0 T_17816 t0000)))
 T_6402: (in 0x18<64> @ 0000000000407CF2 : word64)
   Class: Eq_6402
   DataType: ui64
   OrigDataType: ui64
 T_6403: (in rax_363 * 0x18<64> @ 0000000000407CF2 : word64)
   Class: Eq_6403
-  DataType: ui64
-  OrigDataType: ui64
-T_6404: (in g_t61B028.u3 - 24<i64> + rax_363 * 0x18<64> @ 0000000000407CF2 : word64)
+  DataType: int64
+  OrigDataType: int64
+T_6404: (in Mem25[0x000000000061B028<p64>:word64] - 24<i64> + rax_363 * 0x18<64> @ 0000000000407CF2 : word64)
   Class: Eq_6404
   DataType: (ptr64 Eq_6404)
   OrigDataType: word64
@@ -32893,19 +32914,19 @@ T_6420: (in 24<i64> @ 0000000000407A60 : int64)
   Class: Eq_6420
   DataType: int64
   OrigDataType: int64
-T_6421: (in g_t61B028.u3 - 24<i64> @ 0000000000407A60 : word64)
+T_6421: (in g_t61B028.u3 - 24<i64> @ 0000000000407A60 : (arr Eq_17812))
   Class: Eq_6421
-  DataType: word64
-  OrigDataType: word64
+  DataType: (ptr64 (arr Eq_17812))
+  OrigDataType: (ptr64 (struct (0 T_17813 t0000)))
 T_6422: (in 0x18<64> @ 0000000000407A60 : word64)
   Class: Eq_6422
   DataType: ui64
   OrigDataType: ui64
 T_6423: (in rax_167 * 0x18<64> @ 0000000000407A60 : word64)
   Class: Eq_6423
-  DataType: ui64
-  OrigDataType: ui64
-T_6424: (in g_t61B028.u3 - 24<i64> + rax_167 * 0x18<64> @ 0000000000407A60 : word64)
+  DataType: int64
+  OrigDataType: int64
+T_6424: (in Mem25[0x000000000061B028<p64>:word64] - 24<i64> + rax_167 * 0x18<64> @ 0000000000407A60 : word64)
   Class: Eq_6424
   DataType: (ptr64 Eq_6424)
   OrigDataType: word64
@@ -37718,7 +37739,7 @@ T_7621: (in &tLoc02D8 @ 0000000000408ABD : (ptr64 (struct 0289 (0 char b0000))))
 T_7622: (in rdx_1665 @ 0000000000408ABD : (ptr64 Eq_7621))
   Class: Eq_7621
   DataType: (ptr64 Eq_7621)
-  OrigDataType: (ptr64 (union ((struct "Eq_17817" 0004) u0) ((struct "Eq_17818" 0289) u1)))
+  OrigDataType: (ptr64 (union ((struct "Eq_17838" 0004) u0) ((struct "Eq_17839" 0289) u1)))
 T_7623: (in 0<64> @ 0000000000408AC0 : word64)
   Class: Eq_7623
   DataType: word64
@@ -61882,7 +61903,7 @@ T_13651: (in Mem30[0x000000000061A5D8<p64>:word64] @ 000000000040E47B : word64)
 T_13652: (in r12_106 @ 000000000040E47B : Eq_14)
   Class: Eq_14
   DataType: Eq_14
-  OrigDataType: (ptr64 (struct (0 T_13679 t0000) (8 T_13682 t0008)))
+  OrigDataType: (ptr64 (struct (0 (arr T_13671) a0000) (8 T_13682 t0008)))
 T_13653: (in 0<32> @ 000000000040E486 : word32)
   Class: Eq_8638
   DataType: int32
@@ -61953,15 +61974,15 @@ T_13669: (in rax_69 @ 000000000040E4B2 : Eq_14)
   OrigDataType: (ptr64 (struct (0 T_13679 t0000) (8 T_13682 t0008)))
 T_13670: (in 0x000000000061A5E0<p64> @ 000000000040E4B7 : ptr64)
   Class: Eq_13670
-  DataType: (ptr64 word64)
+  DataType: (ptr64 Eq_13671)
   OrigDataType: (ptr64 (struct (0 T_13671 t0000)))
 T_13671: (in Mem41[0x000000000061A5E0<p64>:word64] @ 000000000040E4B7 : word64)
   Class: Eq_13671
-  DataType: word64
+  DataType: Eq_13671
   OrigDataType: word64
-T_13672: (in rsi_75 @ 000000000040E4B7 : word64)
+T_13672: (in rsi_75 @ 000000000040E4B7 : Eq_13671)
   Class: Eq_13671
-  DataType: word64
+  DataType: Eq_13671
   OrigDataType: word64
 T_13673: (in 0x000000000061A5E8<p64> @ 000000000040E4BE : ptr64)
   Class: Eq_13673
@@ -61989,7 +62010,7 @@ T_13678: (in rax_69 + 0<64> @ 000000000040E4CF : word64)
   OrigDataType: word64
 T_13679: (in Mem79[rax_69 + 0<64>:word64] @ 000000000040E4CF : word64)
   Class: Eq_13671
-  DataType: word64
+  DataType: Eq_13671
   OrigDataType: word64
 T_13680: (in 8<i64> @ 000000000040E4D2 : int64)
   Class: Eq_13680
@@ -62074,7 +62095,7 @@ T_13699: (in edi + 1<32> @ 000000000040E4F4 : word32)
 T_13700: (in Mem96[0x000000000061A5F0<p64>:word32] @ 000000000040E4F4 : word32)
   Class: Eq_8638
   DataType: Eq_8638
-  OrigDataType: (struct "Eq_17819" (0 Eq_8638 t0000))
+  OrigDataType: (struct "Eq_17840" (0 Eq_8638 t0000))
 T_13701: (in 4<64> @ 000000000040E505 : word64)
   Class: Eq_13701
   DataType: word64
@@ -64778,7 +64799,7 @@ T_14375: (in rax_474 @ 000000000040FAD6 : Eq_14374)
 T_14376: (in fp @ 000000000040FA77 : Eq_14376)
   Class: Eq_14376
   DataType: Eq_14376
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_14377: (in 0x431<64> @ 000000000040FA77 : word64)
   Class: Eq_14377
   DataType: ui64
@@ -64790,7 +64811,7 @@ T_14378: (in fp - 0x431<64> @ 000000000040FA77 : word64)
 T_14379: (in r15_2302 @ 000000000040FA77 : Eq_14)
   Class: Eq_14
   DataType: Eq_14
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_14380: (in 0x3F<64> @ 000000000040FADE : word64)
   Class: Eq_14380
   DataType: word64
@@ -66366,7 +66387,7 @@ T_14772: (in r10b_1965 != 0<8> @ 000000000040F23B : bool)
 T_14773: (in rax_1088 @ 000000000040EF3C : Eq_14773)
   Class: Eq_14773
   DataType: Eq_14773
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_14774: (in 0<64> @ 000000000040EF3C : word64)
   Class: Eq_14774
   DataType: word64
@@ -68153,8 +68174,8 @@ T_15219: (in SLICE(r9d_1069, word24, 8) @ 000000000040F6C7 : word24)
   OrigDataType: word24
 T_15220: (in 0x431<64> @ 000000000040F6D2 : word64)
   Class: Eq_15220
-  DataType: (ptr64 Eq_17820)
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  DataType: (ptr64 Eq_17841)
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15221: (in fp - 0x431<64> @ 000000000040F6D2 : word64)
   Class: Eq_15221
   DataType: Eq_15221
@@ -69022,7 +69043,7 @@ T_15436: (in 0<64> @ 000000000040FB38 : word64)
 T_15437: (in r15_2302 + 0<64> @ 000000000040FB38 : word64)
   Class: Eq_15437
   DataType: Eq_15437
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15438: (in Mem527[r15_2302 + 0<64>:byte] @ 000000000040FB38 : byte)
   Class: Eq_15435
   DataType: byte
@@ -69249,12 +69270,12 @@ T_15493: (in edx_508 @ 000000000040FB2A : word32)
   OrigDataType: word32
 T_15494: (in 1<64> @ 000000000040FB03 : word64)
   Class: Eq_15494
-  DataType: (ptr64 Eq_17820)
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  DataType: (ptr64 Eq_17841)
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15495: (in r15_2302 - 1<64> @ 000000000040FB03 : word64)
   Class: Eq_14
   DataType: Eq_14
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15496: (in CONVERT(edx_508, word32, uint64) @ 000000000040FB35 : uint64)
   Class: Eq_15496
   DataType: uint64
@@ -69333,12 +69354,12 @@ T_15514: (in 0<32> @ 00000000004105EF : word32)
   OrigDataType: word32
 T_15515: (in 0x456<64> @ 000000000040EF24 : word64)
   Class: Eq_15515
-  DataType: (ptr64 Eq_17820)
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  DataType: (ptr64 Eq_17841)
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15516: (in fp - 0x456<64> @ 000000000040EF24 : word64)
   Class: Eq_14773
   DataType: Eq_14773
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15517: (in 0<32> @ 000000000040EF2F : word32)
   Class: Eq_14174
   DataType: int32
@@ -69657,12 +69678,12 @@ T_15595: (in SLICE(esi_217, byte, 0) @ 000000000040F264 : byte)
   OrigDataType: byte
 T_15596: (in 0x455<64> @ 000000000040F269 : word64)
   Class: Eq_15596
-  DataType: (ptr64 Eq_17820)
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  DataType: (ptr64 Eq_17841)
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15597: (in fp - 0x455<64> @ 000000000040F269 : word64)
   Class: Eq_14773
   DataType: Eq_14773
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15598: (in 2<32> @ 000000000040F2EC : word32)
   Class: Eq_14174
   DataType: int32
@@ -69761,12 +69782,12 @@ T_15621: (in 0<32> @ 000000000040F09D : word32)
   OrigDataType: word32
 T_15622: (in 0x456<64> @ 000000000040F0A5 : word64)
   Class: Eq_15622
-  DataType: (ptr64 Eq_17820)
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  DataType: (ptr64 Eq_17841)
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15623: (in fp - 0x456<64> @ 000000000040F0A5 : word64)
   Class: Eq_14773
   DataType: Eq_14773
-  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17820) u2))
+  OrigDataType: (union ((ptr64 void) u1) ((ptr64 void) u0) ((ptr64 Eq_17841) u2))
 T_15624: (in 0<u64> @ 0000000000410542 : uint64)
   Class: Eq_14
   DataType: byte
@@ -76542,7 +76563,7 @@ T_17316: (in &bLocB8 @ 0000000000411B07 : (ptr64 char))
 T_17317: (in rdx_218 @ 0000000000411B07 : Eq_17316)
   Class: Eq_17316
   DataType: Eq_17316
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17821) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17842) u0))
 T_17318: (in 0<64> @ 0000000000411B0A : word64)
   Class: Eq_17318
   DataType: word64
@@ -76630,7 +76651,7 @@ T_17338: (in &bLoc78 @ 0000000000411B23 : (ptr64 char))
 T_17339: (in r10_244 @ 0000000000411B23 : Eq_17338)
   Class: Eq_17338
   DataType: Eq_17338
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17822) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17843) u0))
 T_17340: (in 0x8080<32> @ 0000000000411B30 : word32)
   Class: Eq_17340
   DataType: ui32
@@ -76678,11 +76699,11 @@ T_17350: (in Mem477[0x000000000061B358<p64>:word64] @ 0000000000411C36 : word64)
 T_17351: (in 3<64> @ 0000000000411B41 : word64)
   Class: Eq_17351
   DataType: (ptr64 char)
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17821) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17842) u0))
 T_17352: (in rdx_218 - 3<64> @ 0000000000411B41 : word64)
   Class: Eq_17352
   DataType: Eq_17352
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17821) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17842) u0))
 T_17353: (in 2<8> @ 0000000000411B41 : byte)
   Class: Eq_17353
   DataType: bui8
@@ -76710,7 +76731,7 @@ T_17358: (in rdx_218 - 3<64> - (word64) (al_259 * 2<8> < 0<8>) @ 0000000000411B4
 T_17359: (in &bLocB8 @ 0000000000411B41 : (ptr64 char))
   Class: Eq_17359
   DataType: Eq_17359
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17821) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17842) u0))
 T_17360: (in rdx_218 - 3<64> - (word64) (al_259 * 2<8> < 0<8>) - &bLocB8 @ 0000000000411B41 : word64)
   Class: Eq_17360
   DataType: int64
@@ -76722,11 +76743,11 @@ T_17361: (in rdx_270 @ 0000000000411B41 : int64)
 T_17362: (in 2<i64> @ 0000000000411B37 : int64)
   Class: Eq_17362
   DataType: (ptr64 char)
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17821) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17842) u0))
 T_17363: (in rdx_218 + 2<i64> @ 0000000000411B37 : word64)
   Class: Eq_17316
   DataType: Eq_17316
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17821) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17842) u0))
 T_17364: (in 0<8> @ 0000000000411CB2 : byte)
   Class: Eq_17364
   DataType: byte
@@ -76950,11 +76971,11 @@ T_17418: (in eax_188 != 0xFFFFFFFF<32> @ 0000000000411C96 : bool)
 T_17419: (in 3<64> @ 0000000000411B7C : word64)
   Class: Eq_17419
   DataType: (ptr64 char)
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17822) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17843) u0))
 T_17420: (in r10_244 - 3<64> @ 0000000000411B7C : word64)
   Class: Eq_17420
   DataType: Eq_17420
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17822) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17843) u0))
 T_17421: (in 2<8> @ 0000000000411B7C : byte)
   Class: Eq_17421
   DataType: bui8
@@ -76982,7 +77003,7 @@ T_17426: (in r10_244 - 3<64> - (word64) (al_310 * 2<8> < 0<8>) @ 0000000000411B7
 T_17427: (in &bLoc78 @ 0000000000411B7C : (ptr64 char))
   Class: Eq_17427
   DataType: Eq_17427
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17822) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17843) u0))
 T_17428: (in r10_244 - 3<64> - (word64) (al_310 * 2<8> < 0<8>) - &bLoc78 @ 0000000000411B7C : word64)
   Class: Eq_17428
   DataType: int64
@@ -77010,11 +77031,11 @@ T_17433: (in qwLocD0_633 != 0<64> @ 0000000000411B89 : bool)
 T_17434: (in 2<i64> @ 0000000000411B6D : int64)
   Class: Eq_17434
   DataType: (ptr64 char)
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17822) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17843) u0))
 T_17435: (in r10_244 + 2<i64> @ 0000000000411B6D : word64)
   Class: Eq_17338
   DataType: Eq_17338
-  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17822) u0))
+  OrigDataType: (union ((ptr64 char) u1) ((ptr64 Eq_17843) u0))
 T_17436: (in 0xA<32> @ 0000000000411C91 : word32)
   Class: Eq_17404
   DataType: int32
@@ -78506,70 +78527,154 @@ T_17807:
 T_17808:
   Class: Eq_17808
   DataType: Eq_17808
-  OrigDataType: 
+  OrigDataType: (struct (0 T_3699 t0000) (8 T_3700 t0008))
 T_17809:
-  Class: Eq_17809
-  DataType: Eq_17809
-  OrigDataType: 
+  Class: Eq_13671
+  DataType: Eq_13671
+  OrigDataType: (struct "Eq_13671" 0010 (0 word64 qw0000) (8 Eq_14 t0008))
 T_17810:
   Class: Eq_17810
-  DataType: Eq_17810
-  OrigDataType: 
+  DataType: (arr Eq_13671)
+  OrigDataType: (arr T_17809)
 T_17811:
   Class: Eq_17811
   DataType: Eq_17811
-  OrigDataType: 
+  OrigDataType: (struct (10 T_6436 t0010))
 T_17812:
   Class: Eq_17812
   DataType: Eq_17812
-  OrigDataType: 
+  OrigDataType: (struct 0018 (10 T_6436 t0010))
 T_17813:
   Class: Eq_17813
-  DataType: Eq_17813
-  OrigDataType: 
+  DataType: (arr Eq_17812)
+  OrigDataType: (arr T_17812)
 T_17814:
   Class: Eq_17814
   DataType: Eq_17814
-  OrigDataType: 
+  OrigDataType: (struct (10 T_6588 t0010))
 T_17815:
   Class: Eq_17815
   DataType: Eq_17815
-  OrigDataType: 
+  OrigDataType: (struct 0018 (10 T_6588 t0010))
 T_17816:
   Class: Eq_17816
-  DataType: Eq_17816
-  OrigDataType: 
+  DataType: (arr Eq_17815)
+  OrigDataType: (arr T_17815)
 T_17817:
   Class: Eq_17817
-  DataType: Eq_17817
-  OrigDataType: 
+  DataType: char
+  OrigDataType: char
 T_17818:
   Class: Eq_17818
   DataType: Eq_17818
-  OrigDataType: 
+  OrigDataType: (struct 00A0 (0 T_17817 t0000))
 T_17819:
   Class: Eq_17819
-  DataType: Eq_17819
-  OrigDataType: 
+  DataType: (arr Eq_17818)
+  OrigDataType: (arr T_17818)
 T_17820:
   Class: Eq_17820
-  DataType: Eq_17820
-  OrigDataType: 
+  DataType: up64
+  OrigDataType: (struct (0 T_4661 t0000))
 T_17821:
   Class: Eq_17821
-  DataType: Eq_17821
-  OrigDataType: 
+  DataType: up64
+  OrigDataType: (struct 0008 (0 T_4661 t0000))
 T_17822:
   Class: Eq_17822
-  DataType: Eq_17822
-  OrigDataType: 
+  DataType: (arr up64)
+  OrigDataType: (arr T_17821)
 T_17823:
   Class: Eq_17823
   DataType: Eq_17823
-  OrigDataType: 
+  OrigDataType: (struct 0018 (0 word64 qw0000))
 T_17824:
   Class: Eq_17824
   DataType: Eq_17824
+  OrigDataType: (struct 0018 (0 word64 qw0000))
+T_17825:
+  Class: Eq_17825
+  DataType: (arr Eq_17824)
+  OrigDataType: (arr T_17824)
+T_17826:
+  Class: Eq_17826
+  DataType: word64
+  OrigDataType: (struct 0008 (0 word64 qw0000))
+T_17827:
+  Class: Eq_17827
+  DataType: word64
+  OrigDataType: (struct 0008 (0 word64 qw0000))
+T_17828:
+  Class: Eq_17828
+  DataType: (arr word64)
+  OrigDataType: (arr T_17827)
+T_17829:
+  Class: Eq_17829
+  DataType: Eq_17829
+  OrigDataType: 
+T_17830:
+  Class: Eq_17830
+  DataType: Eq_17830
+  OrigDataType: 
+T_17831:
+  Class: Eq_17831
+  DataType: Eq_17831
+  OrigDataType: 
+T_17832:
+  Class: Eq_17832
+  DataType: Eq_17832
+  OrigDataType: 
+T_17833:
+  Class: Eq_17833
+  DataType: Eq_17833
+  OrigDataType: 
+T_17834:
+  Class: Eq_17834
+  DataType: Eq_17834
+  OrigDataType: 
+T_17835:
+  Class: Eq_17835
+  DataType: Eq_17835
+  OrigDataType: 
+T_17836:
+  Class: Eq_17836
+  DataType: Eq_17836
+  OrigDataType: 
+T_17837:
+  Class: Eq_17837
+  DataType: Eq_17837
+  OrigDataType: 
+T_17838:
+  Class: Eq_17838
+  DataType: Eq_17838
+  OrigDataType: 
+T_17839:
+  Class: Eq_17839
+  DataType: Eq_17839
+  OrigDataType: 
+T_17840:
+  Class: Eq_17840
+  DataType: Eq_17840
+  OrigDataType: 
+T_17841:
+  Class: Eq_17841
+  DataType: Eq_17841
+  OrigDataType: 
+T_17842:
+  Class: Eq_17842
+  DataType: Eq_17842
+  OrigDataType: 
+T_17843:
+  Class: Eq_17843
+  DataType: Eq_17843
+  OrigDataType: 
+T_17844:
+  Class: Eq_17844
+  DataType: Eq_17844
+  OrigDataType: 
+T_17845:
+  Class: Eq_17845
+  DataType: Eq_17845
   OrigDataType: 
 */
 typedef struct Eq_2321;
@@ -78999,7 +79104,7 @@ struct Globals {
 	int32 dw61A580;	// 61A580
 	Eq_13635 t61A5A0;	// 61A5A0
 	Eq_14 t61A5D8;	// 61A5D8
-	word64 qw61A5E0;	// 61A5E0
+	Eq_13671 t61A5E0;	// 61A5E0
 	word64 qw61A5E8;	// 61A5E8
 	Eq_8638 t61A5F0;	// 61A5F0
 	char * __progname;	// 61A600
@@ -79117,7 +79222,7 @@ typedef union Eq_14 {
 	Eq_14 u2[];
 	size_t u3;
 	ssize_t u4;
-	Eq_17808 u5;
+	Eq_17829 u5;
 } Eq_14;
 
 typedef char * (Eq_19)(int32, char *);
@@ -79203,7 +79308,7 @@ typedef struct Eq_628 {	// size: 8 8
 	int32 dw0000;	// 0
 } Eq_628;
 
-typedef Eq_308 (Eq_632)(Eq_10, char * *, char *, option *, Eq_638 *);
+typedef Eq_308 (Eq_632)(Eq_10, char * *[], char *, option *, Eq_638 *);
 
 typedef struct option {
 } Eq_637;
@@ -79723,8 +79828,8 @@ typedef Eq_14 (Eq_2247)(Eq_305, ui32, Eq_2251, Eq_1746, Eq_305, Eq_11 *);
 
 typedef union Eq_2251 {
 	char * u0;
-	struct Eq_17810 * u1;
-	union Eq_17813 * u2;
+	struct Eq_17831 * u1;
+	union Eq_17834 * u2;
 	size_t u3;
 } Eq_2251;
 
@@ -80170,8 +80275,8 @@ typedef Eq_14 (Eq_4374)(char *);
 typedef char * (Eq_4377)(uint64, Eq_4380 *);
 
 typedef union Eq_4380 {
-	Eq_17815 u0;
-	Eq_17816 u1;
+	Eq_17836 u0;
+	Eq_17837 u1;
 } Eq_4380;
 
 typedef struct Eq_4384 {	// size: 649 289
@@ -80703,8 +80808,8 @@ typedef Eq_14 (Eq_7583)(char *);
 typedef int32 (Eq_7613)(Eq_2251, int32, Eq_14, char *, Eq_4085);
 
 typedef union Eq_7621 {
-	Eq_17817 u0;
-	Eq_17818 u1;
+	Eq_17838 u0;
+	Eq_17839 u1;
 } Eq_7621;
 
 typedef union Eq_7625 {
@@ -80931,7 +81036,7 @@ typedef void (Eq_8635)(Eq_14, Eq_8638, Eq_11 *);
 typedef union Eq_8638 {
 	int32 u0;
 	up32 u1;
-	Eq_17819 u2;
+	Eq_17840 u2;
 } Eq_8638;
 
 typedef void (Eq_8642)(Eq_14, word32, Eq_8638, Eq_11 *);
@@ -81808,6 +81913,11 @@ typedef union Eq_13659 {
 	up32 u1;
 } Eq_13659;
 
+typedef struct Eq_13671 {	// size: 16 10
+	word64 qw0000;	// 0
+	Eq_14 t0008;	// 8
+} Eq_13671;
+
 typedef void (Eq_13686)(void, int32, Eq_14);
 
 typedef struct Eq_13703 {
@@ -81915,7 +82025,7 @@ typedef union Eq_14374 {
 } Eq_14374;
 
 typedef union Eq_14376 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_14376;
 
@@ -81949,7 +82059,7 @@ typedef void (Eq_14740)(Eq_2251, int32, Eq_14);
 typedef void (Eq_14751)(Eq_2251, int32, Eq_14);
 
 typedef union Eq_14773 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_14773;
 
@@ -82012,7 +82122,7 @@ typedef void (Eq_15178)(Eq_2251, int32, Eq_14);
 typedef void (Eq_15206)(Eq_2251, int32, Eq_14);
 
 typedef union Eq_15220 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_15220;
 
@@ -82038,19 +82148,19 @@ typedef union Eq_15414 {
 } Eq_15414;
 
 typedef union Eq_15437 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_15437;
 
 typedef void (Eq_15466)(Eq_2251, int32, Eq_14);
 
 typedef union Eq_15494 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_15494;
 
 typedef union Eq_15515 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_15515;
 
@@ -82059,12 +82169,12 @@ typedef void (Eq_15574)(Eq_2251, int32, Eq_14);
 typedef void (Eq_15585)(Eq_2251, int32, Eq_14);
 
 typedef union Eq_15596 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_15596;
 
 typedef union Eq_15622 {
-	struct Eq_17820 * u0;
+	struct Eq_17841 * u0;
 	void * u1;
 } Eq_15622;
 
@@ -82381,22 +82491,22 @@ typedef int32 (Eq_17298)(FILE *, char *, char *, char *);
 
 typedef union Eq_17316 {
 	char * u0;
-	union Eq_17821 * u1;
+	union Eq_17842 * u1;
 } Eq_17316;
 
 typedef union Eq_17338 {
 	char * u0;
-	union Eq_17822 * u1;
+	union Eq_17843 * u1;
 } Eq_17338;
 
 typedef union Eq_17351 {
 	char * u0;
-	union Eq_17821 * u1;
+	union Eq_17842 * u1;
 } Eq_17351;
 
 typedef union Eq_17352 {
 	char * u0;
-	union Eq_17821 * u1;
+	union Eq_17842 * u1;
 } Eq_17352;
 
 typedef union Eq_17358 {
@@ -82406,12 +82516,12 @@ typedef union Eq_17358 {
 
 typedef union Eq_17359 {
 	char * u0;
-	union Eq_17821 * u1;
+	union Eq_17842 * u1;
 } Eq_17359;
 
 typedef union Eq_17362 {
 	char * u0;
-	union Eq_17821 * u1;
+	union Eq_17842 * u1;
 } Eq_17362;
 
 typedef void (Eq_17367)(char *);
@@ -82420,12 +82530,12 @@ typedef int32 (Eq_17401)(FILE *);
 
 typedef union Eq_17419 {
 	char * u0;
-	union Eq_17822 * u1;
+	union Eq_17843 * u1;
 } Eq_17419;
 
 typedef union Eq_17420 {
 	char * u0;
-	union Eq_17822 * u1;
+	union Eq_17843 * u1;
 } Eq_17420;
 
 typedef union Eq_17426 {
@@ -82435,12 +82545,12 @@ typedef union Eq_17426 {
 
 typedef union Eq_17427 {
 	char * u0;
-	union Eq_17822 * u1;
+	union Eq_17843 * u1;
 } Eq_17427;
 
 typedef union Eq_17434 {
 	char * u0;
-	union Eq_17822 * u1;
+	union Eq_17843 * u1;
 } Eq_17434;
 
 typedef Eq_17107 * (Eq_17442)(Eq_17107 *, Eq_14);
@@ -82559,90 +82669,123 @@ typedef struct Eq_17804 {	// size: 2 2
 	byte b0000;	// 0
 } Eq_17804;
 
-typedef struct Eq_17808 {	// size: 8 8
-	Eq_14 t0000;	// 0
+typedef struct Eq_17808 {
+	uint8 * ptr0000;	// 0
+	Eq_14 t0008;	// 8
 } Eq_17808;
 
-typedef struct Eq_17809 {	// size: 1 1
+typedef struct Eq_17811 {
+	word64 (* ptr0010)[];	// 10
+} Eq_17811;
+
+typedef struct Eq_17812 {	// size: 24 18
+	word64 (* ptr0010)[];	// 10
+} Eq_17812;
+
+typedef struct Eq_17814 {
+	ptr64 ptr0010;	// 10
+} Eq_17814;
+
+typedef struct Eq_17815 {	// size: 24 18
+	ptr64 ptr0010;	// 10
+} Eq_17815;
+
+typedef struct Eq_17818 {	// size: 160 A0
+	char b0000;	// 0
+} Eq_17818;
+
+typedef struct Eq_17823 {	// size: 24 18
+	word64 qw0000;	// 0
+} Eq_17823;
+
+typedef struct Eq_17824 {	// size: 24 18
+	word64 qw0000;	// 0
+} Eq_17824;
+
+typedef struct Eq_17829 {	// size: 8 8
+	Eq_14 t0000;	// 0
+} Eq_17829;
+
+typedef struct Eq_17830 {	// size: 1 1
 	byte bFFFE;	// FFFFFFFFFFFFFFFE
 	byte bFFFF;	// FFFFFFFFFFFFFFFF
-	Eq_17823 t0000;	// 0
+	Eq_17844 t0000;	// 0
 	byte b0001;	// 1
 	byte b0002;	// 2
 	Eq_14 t0008;	// 8
 	byte b0010;	// 10
 	word32 dw00A0;	// A0
-} Eq_17809;
+} Eq_17830;
 
-typedef struct Eq_17810 {	// size: 649 289
-	Eq_17824 t0000;	// 0
-} Eq_17810;
+typedef struct Eq_17831 {	// size: 649 289
+	Eq_17845 t0000;	// 0
+} Eq_17831;
 
-typedef struct Eq_17811 {	// size: 1 1
+typedef struct Eq_17832 {	// size: 1 1
 	byte bFFFF;	// FFFFFFFFFFFFFFFF
 	char b0000;	// 0
-} Eq_17811;
+} Eq_17832;
 
-typedef struct Eq_17812 {	// size: 649 289
+typedef struct Eq_17833 {	// size: 649 289
 	char b0000;	// 0
 	byte b0287;	// 287
 	byte b0288;	// 288
-} Eq_17812;
+} Eq_17833;
 
-typedef union Eq_17813 {
-	Eq_17811 u0;
-	Eq_17812 u1;
-} Eq_17813;
+typedef union Eq_17834 {
+	Eq_17832 u0;
+	Eq_17833 u1;
+} Eq_17834;
 
-typedef struct Eq_17814 {	// size: 1 1
+typedef struct Eq_17835 {	// size: 1 1
 	byte bFFFF;	// FFFFFFFFFFFFFFFF
 	byte b0000;	// 0
-} Eq_17814;
+} Eq_17835;
 
-typedef struct Eq_17815 {	// size: 21 15
-} Eq_17815;
+typedef struct Eq_17836 {	// size: 21 15
+} Eq_17836;
 
-typedef struct Eq_17816 {	// size: 649 289
+typedef struct Eq_17837 {	// size: 649 289
 	byte b0014;	// 14
-} Eq_17816;
+} Eq_17837;
 
-typedef struct Eq_17817 {	// size: 4 4
+typedef struct Eq_17838 {	// size: 4 4
 	char b0000;	// 0
-} Eq_17817;
+} Eq_17838;
 
-typedef struct Eq_17818 {	// size: 649 289
+typedef struct Eq_17839 {	// size: 649 289
 	char b0000;	// 0
-} Eq_17818;
+} Eq_17839;
 
-typedef struct Eq_17819 {
+typedef struct Eq_17840 {
 	Eq_8638 t0000;	// 0
-} Eq_17819;
+} Eq_17840;
 
-typedef struct Eq_17820 {	// size: 1 1
+typedef struct Eq_17841 {	// size: 1 1
 	byte b0000;	// 0
 	byte b0001;	// 1
-} Eq_17820;
+} Eq_17841;
 
-typedef union Eq_17821 {
+typedef union Eq_17842 {
 	char u0;
 	ui32 u1;
-} Eq_17821;
+} Eq_17842;
 
-typedef union Eq_17822 {
+typedef union Eq_17843 {
 	char u0;
 	ui32 u1;
-} Eq_17822;
+} Eq_17843;
 
-typedef union Eq_17823 {
+typedef union Eq_17844 {
 	byte u0;
 	word64 u1;
 	char u2[];
 	Eq_14 u3[];
 	Eq_14 u4;
-} Eq_17823;
+} Eq_17844;
 
-typedef union Eq_17824 {
+typedef union Eq_17845 {
 	char u0[];
 	byte u1[];
-} Eq_17824;
+} Eq_17845;
 

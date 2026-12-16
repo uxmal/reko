@@ -1310,7 +1310,7 @@ word32 vCoRoutineSchedule(word32 r4, word32 r5, word32 r6, word32 r7, word32 r8,
 		__msr(cpsr, 0x00);
 		uxListRemove((char *) r4_n + 4);
 		uint32 r3_n = r4_n->dw002C;
-		struct Eq_n * r0_n = (struct Eq_n *) ((&r5_n->a0000->u0 + 1)->a0000 + r3_n);
+		struct Eq_n * r0_n = (struct Eq_n *) (&r5_n->a0000->dw0004 + r3_n * 0x05);
 		if (r3_n > r5_n->dw0070)
 			r5_n->dw0070 = r3_n;
 		vListInsertEnd(r0_n, (char *) r4_n + 4);
@@ -1318,7 +1318,7 @@ word32 vCoRoutineSchedule(word32 r4, word32 r5, word32 r6, word32 r7, word32 r8,
 	word32 r0_n = MPU_xTaskGetTickCount(cpsr);
 	up32 r3_n = r5_n->dw0074;
 	word32 r0_n = r0_n - r5_n->dw0078;
-	word32 r8_n = g_dw9090;
+	Eq_n r8_n[] = g_ptr9090;
 	r5_n->dw007C = r0_n;
 l00008F94:
 	while (r0_n != 0x00)
@@ -1353,7 +1353,7 @@ l00008F94:
 				uxListRemove(r0_n);
 			__msr(cpsr, 0x00);
 			uint32 r3_n = r4_n->dw002C;
-			struct Eq_n * r0_n = r8_n + r3_n * 0x14;
+			struct Eq_n * r0_n = (struct Eq_n *) &(r8_n + r3_n)->dw0000;
 			if (r3_n > r5_n->dw0070)
 				r5_n->dw0070 = r3_n;
 			vListInsertEnd(r0_n, r6_n);
@@ -1372,7 +1372,7 @@ l00008F94:
 	r5_n->dw0078 = r3_n;
 	ui32 r3_n = r1_n << 2;
 	uint32 r2_n;
-	if (*((word160) &(r5_n->a0000 + r1_n)[0] + 4) == 0x00)
+	if ((r5_n->a0000 + r1_n)[0].dw0004 == 0x00)
 	{
 		if (r1_n == 0x00)
 			return cpsr;
@@ -1407,7 +1407,7 @@ l00009046:
 	r0_n.u0 = r2_n->t000C.u0;
 	if (r2_n == r3_n)
 		r1_n->ptr0008 = r2_n;
-	r5_n->a0000[0] = r0_n;
+	r5_n->a0000[0] = (Eq_n) r0_n;
 	(*r0_n.u0)();
 	word32 cpsr_n;
 	return cpsr_n;
@@ -1415,7 +1415,7 @@ l00009046:
 
 struct Eq_n * g_ptr9088 = &g_t200007FC; // 00009088
 word32 g_dw908C = 0x20000808; // 0000908C
-word32 g_dw9090 = 0x20000800; // 00009090
+Eq_n (* g_ptr9090)[] = &g_a20000800; // 00009090
 // 00009094: FlagGroup bool xCoRoutineRemoveFromEventList(Register (ptr32 Eq_n) r0, Register out word32 r0Out)
 // Called from:
 //      xQueueCRSend
@@ -2354,7 +2354,7 @@ ui32 * (* g_ptr9B38)[] = &g_aA554; // 00009B38
 // 00009B3C: void SysCtlPeripheralReset(Register uint32 r0)
 void SysCtlPeripheralReset(uint32 r0)
 {
-	ui32 * r2_n = (ui32 *) (g_ptr9B78 + (r0 >> 28))[4];
+	ui32 * r2_n = (g_ptr9B78 + ((r0 >> 28) << 0x02))->ptr0010;
 	*r2_n = r0 & 0x0FFFFFFF | *r2_n;
 	up32 dwLoc0C_n = 0x00;
 	if (false)
@@ -2366,58 +2366,58 @@ void SysCtlPeripheralReset(uint32 r0)
 	*r2_n &= ~r0;
 }
 
-Eq_n (* g_ptr9B78)[] = &g_aA554; // 00009B78
+ptr32 g_ptr9B78 = 42324; // 00009B78
 // 00009B7C: void SysCtlPeripheralEnable(Register uint32 r0)
 // Called from:
 //      PDCInit
 //      OSRAMInit
 void SysCtlPeripheralEnable(uint32 r0)
 {
-	ui32 * r3_n = (ui32 *) (g_ptr9B94 + (r0 >> 28))[7];
+	ui32 * r3_n = (g_ptr9B94 + ((r0 >> 28) << 0x02))->ptr001C;
 	*r3_n = r0 & 0x0FFFFFFF | *r3_n;
 }
 
-Eq_n (* g_ptr9B94)[] = &g_aA554; // 00009B94
+ptr32 g_ptr9B94 = 42324; // 00009B94
 // 00009B98: void SysCtlPeripheralDisable(Register uint32 r0)
 void SysCtlPeripheralDisable(uint32 r0)
 {
-	ui32 * r2_n = (ui32 *) (g_ptr9BB0 + (r0 >> 28))[7];
+	ui32 * r2_n = (g_ptr9BB0 + ((r0 >> 28) << 0x02))->ptr001C;
 	*r2_n &= ~(r0 & 0x0FFFFFFF);
 }
 
-Eq_n (* g_ptr9BB0)[] = &g_aA554; // 00009BB0
+ptr32 g_ptr9BB0 = 42324; // 00009BB0
 // 00009BB4: void SysCtlPeripheralSleepEnable(Register uint32 r0)
 void SysCtlPeripheralSleepEnable(uint32 r0)
 {
-	ui32 * r3_n = (ui32 *) (g_ptr9BCC + (r0 >> 28))[0x0A];
+	ui32 * r3_n = (g_ptr9BCC + ((r0 >> 28) << 0x02))->ptr0028;
 	*r3_n = r0 & 0x0FFFFFFF | *r3_n;
 }
 
-Eq_n (* g_ptr9BCC)[] = &g_aA554; // 00009BCC
+ptr32 g_ptr9BCC = 42324; // 00009BCC
 // 00009BD0: void SysCtlPeripheralSleepDisable(Register uint32 r0)
 void SysCtlPeripheralSleepDisable(uint32 r0)
 {
-	ui32 * r2_n = (ui32 *) (g_ptr9BE8 + (r0 >> 28))[0x0A];
+	ui32 * r2_n = (g_ptr9BE8 + ((r0 >> 28) << 0x02))->ptr0028;
 	*r2_n &= ~(r0 & 0x0FFFFFFF);
 }
 
-Eq_n (* g_ptr9BE8)[] = &g_aA554; // 00009BE8
+ptr32 g_ptr9BE8 = 42324; // 00009BE8
 // 00009BEC: void SysCtlPeripheralDeepSleepEnable(Register uint32 r0)
 void SysCtlPeripheralDeepSleepEnable(uint32 r0)
 {
-	ui32 * r3_n = (ui32 *) (g_ptr9C04 + (r0 >> 28))[0x0D];
+	ui32 * r3_n = (g_ptr9C04 + ((r0 >> 28) << 0x02))->ptr0034;
 	*r3_n = r0 & 0x0FFFFFFF | *r3_n;
 }
 
-Eq_n (* g_ptr9C04)[] = &g_aA554; // 00009C04
+ptr32 g_ptr9C04 = 42324; // 00009C04
 // 00009C08: void SysCtlPeripheralDeepSleepDisable(Register uint32 r0)
 void SysCtlPeripheralDeepSleepDisable(uint32 r0)
 {
-	ui32 * r2_n = (ui32 *) (g_ptr9C20 + (r0 >> 28))[0x0D];
+	ui32 * r2_n = (g_ptr9C20 + ((r0 >> 28) << 0x02))->ptr0034;
 	*r2_n &= ~(r0 & 0x0FFFFFFF);
 }
 
-Eq_n (* g_ptr9C20)[] = &g_aA554; // 00009C20
+ptr32 g_ptr9C20 = 42324; // 00009C20
 // 00009C24: void SysCtlPeripheralClockGating(Register word32 r0)
 void SysCtlPeripheralClockGating(word32 r0)
 {
@@ -2612,7 +2612,7 @@ uint32 SysCtlClockGet()
 			r0_n = 0x00;
 			return r0_n;
 		}
-		r0_n = (uint32) (g_ptr9E58 + (uint32) SLICE(r3_n, ui4, 6))[0x0C];
+		r0_n = (g_ptr9E58 + ((uint32) SLICE(r3_n, ui4, 6) << 0x02))->dw0030;
 		break;
 	}
 	if (r3_n << 20 >= 0x00)
@@ -2630,7 +2630,7 @@ uint32 SysCtlClockGet()
 }
 
 ui32 * g_ptr9E54 = &g_dw400FE060; // 00009E54
-Eq_n (* g_ptr9E58)[] = &g_aA554; // 00009E58
+ptr32 g_ptr9E58 = 42324; // 00009E58
 ui32 * g_ptr9E5C = &g_dw400FE064; // 00009E5C
 uint32 g_dw9E60 = 3750000; // 00009E60
 uint32 g_dw9E64 = 15000000; // 00009E64

@@ -142,12 +142,12 @@ l0000000000015458:
 				a0_n = gp->ptrF880;
 				if (qwLoc01A8.dw0004 == 0)
 				{
-					a3_n = (char *) "IPv4";
+					a3_n = "IPv4";
 					a4_n = null;
 				}
 				else
 				{
-					a3_n = (char *) "IPv6";
+					a3_n = "IPv6";
 					a4_n = null;
 				}
 				goto l0000000000015B8C;
@@ -248,9 +248,9 @@ l00000000000155E4:
 				{
 					a0_n = gp->ptrF880;
 					if (qwLoc01A8.dw0004 == 0)
-						a3_n = (char *) "IPv4";
+						a3_n = "IPv4";
 					else
-						a3_n = (char *) "IPv6";
+						a3_n = "IPv6";
 					a4_n = s4_n;
 l0000000000015B8C:
 					__fprintf_chk(a0_n, 1, "ipcalc: bad %s prefix: %s\n", a3_n, a4_n);
@@ -1553,7 +1553,7 @@ l0000000000017768:
 						char * a3_n;
 						if (s2_n == 0x0080)
 						{
-							a3_n = (char *) "";
+							a3_n = "";
 l0000000000017740:
 							snprintf(&a2->qw0038 + 5, (size_t) 64, "%s", a3_n);
 							if (a3 << 0x31 < 0x00)

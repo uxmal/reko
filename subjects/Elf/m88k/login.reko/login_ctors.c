@@ -4,7 +4,7 @@
 
 #include "login.h"
 
-word32 g_a56BF8[] = // 00056BF8
+<anonymous> * g_a56BF8[] = // 00056BF8
 	{
 	};
 word32 g_dw56BFC = 0x00; // 00056BFC

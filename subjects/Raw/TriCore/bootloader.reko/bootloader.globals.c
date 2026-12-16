@@ -17,6 +17,7 @@ Eq_n g_t80000000;
 word32 g_dw807FFFFF; // 807FFFFF
 <anonymous> g_tC00000A8; // C00000A8
 word32 g_aC0000294[];
+Eq_n g_aC000121C[];
 word32 g_dwC0001F60; // C0001F60
 word32 g_dwC0001F80; // C0001F80
 word32 g_dwC0001FA8; // C0001FA8

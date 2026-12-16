@@ -1277,7 +1277,7 @@ l00004840:
 			r9_r8_n->dw0068 = (word32) r9_r8_n->w0050 * 0x02;
 			r9_r8_n->ptr0078[(word32) (r9_r8_n->w0084 + ~0x00)] = 0x00;
 			fn0000DB44();
-			struct Eq_n * r1_r0_n = (int32) r9_r8_n->w00C4 * 0x0C + 58788;
+			struct Eq_n * r1_r0_n = (struct Eq_n *) &((Eq_n[]) 58788 + (int32) r9_r8_n->w00C4)->w0000;
 			r9_r8_n->w00C0 = r1_r0_n->w0002;
 			r9_r8_n->w00CC = r1_r0_n->w0000;
 			r9_r8_n->w00D0 = r1_r0_n->w0004;
@@ -3098,7 +3098,7 @@ l00006292:
 										r9_r8_n->dw0068 = (word32) r9_r8_n->w0050 * 0x02;
 										r9_r8_n->ptr0078[(word32) (r9_r8_n->w0084 + ~0x00)] = r0_n;
 										fn0000DB44();
-										struct Eq_n * r1_r0_n = (int32) r9_r8_n->w00C4 * 0x0C + 58788;
+										struct Eq_n * r1_r0_n = (struct Eq_n *) &((Eq_n[]) 58788 + (int32) r9_r8_n->w00C4)->w0000;
 										r9_r8_n->w00C0 = r1_r0_n->w0002;
 										r9_r8_n->w00CC = r1_r0_n->w0000;
 										r9_r8_n->w00D0 = r1_r0_n->w0004;
@@ -4256,10 +4256,10 @@ l0000A77A:
 					ci16 r0_n = r11_r10_n->w1668;
 					int32 r3_r2_n = (int32) r0_n;
 					struct Eq_n * r5_r4_n = (struct Eq_n *) (r2_r1_n + r3_r2_n);
-					ci16 r2_n = (r2_r1_n + (word32) (r5_r4_n->t0002).u0)->t0002.w0000;
+					Eq_n r2_n = (r2_r1_n + (word32) (r5_r4_n->t0002).u0)->t0002.w0000;
 					word16 r10_n = (word16) r11_r10_n;
-					Eq_n r2_n = r2_n + 0x01;
-					if (r7_n >= r2_n + 0x01)
+					Eq_n r2_n = (word16) r2_n + 1;
+					if (r7_n >= (word16) r2_n + 1)
 					{
 						r2_n = r7_n;
 						++wLoc16_n;
@@ -4294,10 +4294,10 @@ l0000A77A:
 				{
 					ci16 r5_n = r9_r8_n->w1668;
 					struct Eq_n * r1_r0_n = (struct Eq_n *) (r2_r1_n + (int32) r5_n);
-					ci16 r4_n = (r2_r1_n + (word32) (r1_r0_n->t0002).u0)->t0002.w0000;
+					Eq_n r4_n = (r2_r1_n + (word32) (r1_r0_n->t0002).u0)->t0002.w0000;
 					word16 r8_n = (word16) r9_r8_n;
-					Eq_n r4_n = r4_n + 0x01;
-					if (r7_n >= r4_n + 0x01)
+					Eq_n r4_n = (word16) r4_n + 1;
+					if (r7_n >= (word16) r4_n + 1)
 					{
 						++wLoc16_n;
 						r4_n = r7_n;
@@ -4435,14 +4435,14 @@ l0000ABDE:
 				uint32 dwLoc16_n = (uint32) r7_n;
 l0000AC36:
 				word16 r11_n = *dwLoc06_n;
-				word16 wLoc16_n = (word16) dwLoc16_n;
+				Eq_n wLoc16_n = (word16) dwLoc16_n;
 				word16 wLoc2E_n = r11_n;
 				if (r11_n == 0x00)
 				{
 l0000ACB8:
 					dwLoc06_n += -1;
 					dwLoc04_n = SEQ(wLoc02_n, SLICE(dwLoc06_n, word16, 16));
-					dwLoc16_n = SEQ(SLICE(dwLoc16_n + -1, word16, 16), wLoc16_n + ~0x00);
+					dwLoc16_n = SEQ(SLICE(dwLoc16_n + -1, word16, 16), (word16) wLoc16_n + 0x0000FFFF);
 					dwLoc0E_n = SEQ(wLoc0E_n, wLoc0C_n);
 					if (wLoc16_n == 0x01)
 						goto l0000ACD6;
@@ -4461,12 +4461,13 @@ l0000ACB8:
 						if (r3_n <= r0_n)
 						{
 							struct Eq_n * r9_r8_n = (struct Eq_n *) (r2_r1_n + (int32) r0_n);
-							word16 r0_n = r9_r8_n->w0002;
+							Eq_n r0_n;
+							r0_n.u0 = r9_r8_n->t0002.u0;
 							if (r0_n != wLoc16_n)
 							{
 								uint32 r3_r2_n = dwLoc16_n - (word32) r0_n;
 								r3_r2.u1->dw23F8 = fn0000D358((word16) r3_r2_n, SLICE(r3_r2_n, word16, 16), r9_r8_n->t0000.u0, 0x00) + (r3_r2.u1)->dw23F8;
-								r9_r8_n->w0002 = wLoc16_n;
+								r9_r8_n->t0002.u0 = (int16) wLoc16_n;
 							}
 							wLoc2E_n += ~0x00;
 							r11_r10_n = SEQ(SLICE((char *) r11_r10_n - 2, word16, 16), r10_n + ~0x01);
@@ -4492,7 +4493,7 @@ l0000ACD6:
 				Eq_n r1_n = (Eq_n) r7_r6_n->t0002.w0000;
 				if (r1_n != 0x00)
 				{
-					uint16 * r11_r10_n = (int32) r1_n * 0x02 + (fp + -110);
+					uint16 * r11_r10_n = fp + -110 + (int32) r1_n;
 					uint16 r2_n = *r11_r10_n;
 					*r11_r10_n = r2_n + 0x01;
 					ui16 r3_n = 0x00;

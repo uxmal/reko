@@ -5,6 +5,7 @@
 #include "BYTEOPS.h"
 
 struct Eq_n * g_ptr0000; // 00000000
+Eq_n g_a0001[];
 Eq_n g_t0004;
 word32 g_a0008[];
 ui32 g_a0010[];

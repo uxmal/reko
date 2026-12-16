@@ -6,6 +6,9 @@
 
 ui16 g_w0103 = 0x5A00; // 0103
 word16 g_w0108 = 5888; // 0108
+ui16 g_a0227[] = // 0227
+	{
+	};
 char g_b02A3 = 'd'; // 02A3
 // 0387: void fn0387()
 // Called from:
@@ -362,12 +365,12 @@ void fn063E(byte b, Eq_n c, byte d, Eq_n e)
 		{
 			word16 de_n;
 			word16 hl_n;
-			C_n = fn1348(&g_t1676, (uint16) g_b167A * 0x02 + 0x0227, out de_n, out hl_n);
+			C_n = fn1348(&g_t1676, g_a0227 + (uint16) g_b167A, out de_n, out hl_n);
 			if (C_n)
 				break;
 			struct Eq_n * de_n;
 			word16 hl_n;
-			fn1348(&g_t1676, (uint16) g_b167A * 0x02 + 0x0227, out de_n, out hl_n);
+			fn1348(&g_t1676, g_a0227 + (uint16) g_b167A, out de_n, out hl_n);
 			de_n->wFFFF = hl_n;
 			g_b167B = 0x01;
 			++g_b167C;
@@ -952,7 +955,7 @@ void fn0DCB()
 void fn0E63(byte c)
 {
 	g_b16A6 = c;
-	union Eq_n * hl_n = (uint16) fn0C93() * 0x02 + 0x152C;
+	union Eq_n * hl_n = &g_a152C->u0 + (uint16) fn0C93() * 0x02;
 	g_t1521.u1 = hl_n->u1;
 	while (true)
 	{
@@ -1341,6 +1344,9 @@ Eq_n g_t1521 = // 1521
 		0x00
 	};
 byte g_b1529 = 0x00; // 1529
+Eq_n g_a152C[] = // 152C
+	{
+	};
 // 156F: void fn156F()
 // Called from:
 //      fn140B

@@ -11,6 +11,9 @@ word32 xNextFreeByte = 0x00; // 200007F0
 byte g_b200007F4 = 0x00; // 200007F4
 word32 xFlashQueue = 0x00; // 200007F8
 word32 pxCurrentCoRoutine = 0x00; // 200007FC
+Eq_n g_a20000800[] = // 20000800
+	{
+	};
 word32 pxDelayedCoRoutineList = 0x00; // 20000864
 word32 pxOverflowDelayedCoRoutineList = 0x00; // 20000868
 word32 uxTopCoRoutineReadyPriority = 0x00; // 2000086C

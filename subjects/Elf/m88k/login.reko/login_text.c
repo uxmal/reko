@@ -107,12 +107,12 @@ void fn00002740()
 		r25_n = 0x01;
 		do
 			++r25_n;
-		while (g_a56BF8[r25_n] != 0x00);
+		while (*((char *) g_a56BF8 + r25_n * 0x04) != 0x00);
 	}
 	else
 		r25_n = 0x01;
 	ui32 r25_n = r25_n - 0x01;
-	<anonymous> ** r24_n = r25_n * 0x04 + 355320;
+	<anonymous> ** r24_n = (<anonymous> **) ((char *) g_a56BF8 + r25_n * 0x04);
 	ui32 r25_n = r25_n - 0x01;
 	if (r25_n != 0x00)
 	{
@@ -186,7 +186,7 @@ word32 fn000028D0(char * r3, char * r4, union Eq_n * r5, char * r6, char * r7, c
 	{
 		r20_n->dw601C = r2_n;
 		syslog(0x03, "auth_open: %m", r4);
-		r3_n = (char *) "unable to initialize BSD authentication";
+		r3_n = "unable to initialize BSD authentication";
 l00003B90:
 		err(0x01, r3_n, 0x00);
 	}
@@ -676,7 +676,7 @@ l00003D24:
 								if (r2_n == null)
 								{
 									environ = r2_n;
-									r3_n = (char *) "calloc";
+									r3_n = "calloc";
 									goto l00003B90;
 								}
 								environ = r2_n;
@@ -941,9 +941,9 @@ l000035D4:
 								struct Eq_n * r20_n;
 								char * r2_n;
 								if (__bit<word32,byte>(auth_getstate(r20_n->dw601C), 0x00))
-									r2_n = (char *) "Sorry -- your account has expired.";
+									r2_n = "Sorry -- your account has expired.";
 								else
-									r2_n = (char *) "approval failure";
+									r2_n = "approval failure";
 								puts(r2_n);
 								word32 r20_n;
 								word32 r22_n;
@@ -991,7 +991,7 @@ l00003214:
 						if (r20_n->dw601C == 0x00)
 						{
 l00003234:
-							r25_n = (char *) "Login incorrect";
+							r25_n = "Login incorrect";
 							goto l00003238;
 						}
 						char * r2_n = auth_getvalue(0x00010000, 0x000151C8);

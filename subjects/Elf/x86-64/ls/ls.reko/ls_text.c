@@ -4,12 +4,12 @@
 
 #include "ls.h"
 
-// 00000000004028C0: void fn00000000004028C0(Register (ptr64 (ptr64 char)) rsi, Register Eq_n edi, Register (ptr32 Eq_n) fs)
-void fn00000000004028C0(char ** rsi, Eq_n edi, struct Eq_n * fs)
+// 00000000004028C0: void fn00000000004028C0(Register (arr (ptr64 char)) rsi, Register Eq_n edi, Register (ptr32 Eq_n) fs)
+void fn00000000004028C0(char * rsi[], Eq_n edi, struct Eq_n * fs)
 {
 	Eq_n tLoc02D8;
 	Eq_n tLoc0378;
-	fn000000000040D6A0(*rsi);
+	fn000000000040D6A0(rsi[0]);
 	setlocale(6, "");
 	bindtextdomain("coreutils", "/usr/share/locale");
 	textdomain("coreutils");
@@ -116,12 +116,12 @@ l0000000000402B30:
 					char * rsi_n;
 					if (eax_n != 0x01)
 					{
-						rsi_n = (char *) "dir";
+						rsi_n = "dir";
 						if (eax_n != 0x02)
-							rsi_n = (char *) "vdir";
+							rsi_n = "vdir";
 					}
 					else
-						rsi_n = (char *) "ls";
+						rsi_n = "ls";
 					fn0000000000410B30(0x00, rcx_n, "GNU coreutils", rsi_n, stdout);
 					exit(0);
 				case ~0x81:
@@ -980,7 +980,7 @@ l00000000004033A0:
 					r12_n.u4 = (uint64) r12d_n;
 					if (r13d_n > 0x00)
 					{
-						word64 * rbp_n = (word64 *) ((char *) rsi + (int64) r12d_n * 0x08);
+						word64 * rbp_n = rsi + (int64) r12d_n;
 						Eq_n r12d_n;
 						do
 						{
@@ -2971,7 +2971,7 @@ word64 fn0000000000406A80(Eq_n ecx, Eq_n rdx, Eq_n rsi, Eq_n rdi, struct Eq_n * 
 		{
 			char * rax_n = __mempcpy_chk(&qwLoc0138, rsi, rax_n - rsi, 0x0105);
 			int64 rcx_n = (int64) *((word32) rdx + 16);
-			strcpy(stpcpy(rax_n, rcx_n + 0x0061A760 + rcx_n * 0xA0), rax_n + 2);
+			strcpy(stpcpy(rax_n, &(rcx_n + 0x0061A760 + rcx_n)->b0000), rax_n + 2);
 			rbx_n = &qwLoc0138;
 		}
 	}
@@ -3047,7 +3047,7 @@ l0000000000406BF7:
 			Eq_n tLoc1278;
 			if (g_b61B114 != 0x00)
 			{
-				char * r9_n = (char *) "?";
+				char * r9_n = "?";
 				if (*((word32) rdi + 0x00B0) != 0x00)
 				{
 					uint64 rdi_n = (uint64) *((word32) rdi + 24);
@@ -3077,7 +3077,7 @@ l0000000000406BF7:
 			{
 l0000000000406C8F:
 				char * qwLoc12D0_n = qwLoc12D0;
-				char * rax_n = (char *) "?";
+				char * rax_n = "?";
 				if (*((word32) rdi + 0x00B0) != 0x00)
 					rax_n = fn000000000040CD70(*((word32) rdi + 32), &tLoc1278);
 				__sprintf_chk(rbp_n, 1, ~0x00, "%s %*s ", &tLoc12A8, g_dw61B170, rax_n);
@@ -3156,7 +3156,7 @@ l0000000000406E9C:
 						if (*((word32) rdi + 0x00B0) == 0x00)
 						{
 l0000000000406F80:
-							r9_n = (char *) "?";
+							r9_n = "?";
 							goto l0000000000406F86;
 						}
 						Eq_n r13_n;
@@ -3348,7 +3348,7 @@ void fn0000000000407870(Eq_n rsi, Eq_n rdi, struct Eq_n * fs)
 	Eq_n tLoc02B8;
 	if (g_b61B114 != 0x00)
 	{
-		char * rcx_n = (char *) "?";
+		char * rcx_n = "?";
 		if (*((word32) rdi + 0x00B0) != 0x00)
 		{
 			uint64 rdi_n = (uint64) *((word32) rdi + 24);
@@ -3447,7 +3447,7 @@ void fn00000000004079F0(Eq_n r12, struct Eq_n * fs)
 		case 0x02:
 			uint64 rax_n = fn0000000000405ED0(0x01, fs);
 			uint128 rdx_rax_n = (uint128) g_t61B1B0.u3;
-			struct Eq_n * r15_n = g_t61B028.u3 - 24 + rax_n * 0x18;
+			struct Eq_n * r15_n = (struct Eq_n *) (g_t61B028.u3 - 24 + rax_n);
 			Eq_n rdx_n = (uint64) (rdx_rax_n % rax_n != 0x00) + rdx_rax_n /u rax_n;
 			if (rdx_n != 0x00)
 			{
@@ -3496,7 +3496,7 @@ void fn00000000004079F0(Eq_n r12, struct Eq_n * fs)
 			break;
 		case 0x03:
 			uint64 rax_n = fn0000000000405ED0(0x00, fs);
-			struct Eq_n * r14_n = g_t61B028.u3 - 24 + rax_n * 0x18;
+			struct Eq_n * r14_n = (struct Eq_n *) (g_t61B028.u3 - 24 + rax_n);
 			Eq_n rbx_n;
 			rbx_n.u3 = *g_t61B1A8.u3;
 			Eq_n rax_n = fn0000000000405D50(rbx_n, r12, fs);
@@ -5479,10 +5479,10 @@ struct Eq_n * fn000000000040BD70(Eq_n rcx, ui32 edx, Eq_n rsi, Eq_n rdi, Eq_n r8
 	if (rax_n >= 0x11)
 	{
 		r11_n.u0 = 0x01;
-		r15_n = (char *) ".";
+		r15_n = ".";
 	}
 	if (strlen(r13_n) >= 0x11)
-		r13_n = (char *) "";
+		r13_n = "";
 	byte * qwLocD0_n = &rsi.u2->u1.b0288;
 	Eq_n r10_n;
 	Eq_n ecx_n;
@@ -6025,7 +6025,7 @@ Eq_n fn000000000040C9B0(Eq_n edi)
 			goto l000000000040C9D5;
 		rbx_n.u4 = rbx_n.u4[8];
 	}
-	char * r12_n = (char *) "";
+	char * r12_n = "";
 	struct passwd * rax_n = getpwuid(edi);
 	Eq_n rdi_n;
 	rdi_n.u0 = 0x11;
@@ -6067,7 +6067,7 @@ Eq_n fn000000000040CB40(Eq_n edi)
 			goto l000000000040CB65;
 		rbx_n.u4 = rbx_n.u4[8];
 	}
-	char * r12_n = (char *) "";
+	char * r12_n = "";
 	char ** rax_n = getgrgid(edi);
 	Eq_n rdi_n;
 	rdi_n.u0 = 0x11;
@@ -6745,22 +6745,22 @@ char * fn000000000040D7B0(up32 esi, char * rdi, struct Eq_n * fs, union Eq_n & e
 		{
 			if ((rax_n->b0001 & 223) == 0x54 && ((rax_n->b0002 & 223) == 0x46 && (rax_n->b0003 == 0x2D && (rax_n->b0004 == 0x38 && rax_n->b0005 == 0x00))))
 			{
-				rbx_n = (char *) "\xE2\x80\x99";
+				rbx_n = "\xE2\x80\x99";
 				if (*rax_n == 0x60)
-					rbx_n = (char *) "\xE2\x80\x98";
+					rbx_n = "\xE2\x80\x98";
 				goto l000000000040D7D7;
 			}
 		}
 		else if (dl_n == 0x47 && ((rax_n->b0001 & 223) == 66 && (rax_n->b0002 == 0x31 && (rax_n->b0003 == 0x38 && (rax_n->b0004 == 0x30 && (rax_n->b0005 == 0x33 && (rax_n->b0006 == 0x30 && rax_n->b0007 == 0x00)))))))
 		{
-			rbx_n = (char *) "\xA1\ae";
+			rbx_n = "\xA1\ae";
 			if (*rax_n != 0x60)
-				rbx_n = (char *) "\xA1\xAF";
+				rbx_n = "\xA1\xAF";
 			goto l000000000040D7D7;
 		}
-		rbx_n = (char *) "\"";
+		rbx_n = "\"";
 		if (esi != 0x07)
-			rbx_n = (char *) "'";
+			rbx_n = "'";
 		goto l000000000040D7D7;
 	}
 	else
@@ -6807,7 +6807,7 @@ uint8 * fn000000000040D8A0(Eq_n rcx, Eq_n rdx, uint8 * rsi, Eq_n rdi, up32 r8d, 
 		bLocC5_n = 0x01;
 		bLocD8_n = 0x00;
 		r14_n.u0 = 0x01;
-		qwLoc98_n = (char (*)[]) "'";
+		qwLoc98_n = "'";
 		rbx_n = null;
 		dwLocC4_n = 0x02;
 		break;
@@ -6819,14 +6819,14 @@ uint8 * fn000000000040D8A0(Eq_n rcx, Eq_n rdx, uint8 * rsi, Eq_n rdi, up32 r8d, 
 				rdi.u4->t0000.u0 = 0x27;
 				bLocD8_n = 0x00;
 				r14_n.u0 = 0x01;
-				qwLoc98_n = (char (*)[]) "'";
+				qwLoc98_n = "'";
 				rbx_n = (uint8 *) 0x01;
 			}
 			else
 			{
 				bLocD8_n = 0x00;
 				r14_n.u0 = 0x01;
-				qwLoc98_n = (char (*)[]) "'";
+				qwLoc98_n = "'";
 				rbx_n = (uint8 *) 0x01;
 			}
 		}
@@ -6834,7 +6834,7 @@ uint8 * fn000000000040D8A0(Eq_n rcx, Eq_n rdx, uint8 * rsi, Eq_n rdi, up32 r8d, 
 		{
 			bLocD8_n = 0x00;
 			r14_n.u0 = 0x01;
-			qwLoc98_n = (char (*)[]) "'";
+			qwLoc98_n = "'";
 			rbx_n = null;
 		}
 		break;
@@ -6846,14 +6846,14 @@ uint8 * fn000000000040D8A0(Eq_n rcx, Eq_n rdx, uint8 * rsi, Eq_n rdi, up32 r8d, 
 				rdi.u4->t0000.u0 = 0x22;
 				bLocD8_n = 0x01;
 				r14_n.u0 = 0x01;
-				qwLoc98_n = (char (*)[]) "\"";
+				qwLoc98_n = "\"";
 				rbx_n = (uint8 *) 0x01;
 			}
 			else
 			{
 				bLocD8_n = 0x01;
 				r14_n.u0 = 0x01;
-				qwLoc98_n = (char (*)[]) "\"";
+				qwLoc98_n = "\"";
 				rbx_n = (uint8 *) 0x01;
 			}
 		}
@@ -6861,7 +6861,7 @@ uint8 * fn000000000040D8A0(Eq_n rcx, Eq_n rdx, uint8 * rsi, Eq_n rdi, up32 r8d, 
 		{
 			bLocD8_n = 0x01;
 			r14_n.u0 = 0x01;
-			qwLoc98_n = (char (*)[]) "\"";
+			qwLoc98_n = "\"";
 			rbx_n = null;
 		}
 		break;
@@ -6869,7 +6869,7 @@ uint8 * fn000000000040D8A0(Eq_n rcx, Eq_n rdx, uint8 * rsi, Eq_n rdi, up32 r8d, 
 		bLocC5_n = 0x01;
 		bLocD8_n = 0x01;
 		r14_n.u0 = 0x01;
-		qwLoc98_n = (char (*)[]) "\"";
+		qwLoc98_n = "\"";
 		rbx_n = null;
 		dwLocC4_n = 0x03;
 		break;
@@ -7465,10 +7465,10 @@ Eq_n fn000000000040E450(struct Eq_n * rcx, Eq_n rdx, Eq_n rsi, Eq_n edi, struct 
 			if (r12_n == 6399456)
 			{
 				Eq_n rax_n = fn0000000000410C90(0x00, r14_n << 0x04);
-				word64 rsi_n = g_qw61A5E0;
+				Eq_n rsi_n = (Eq_n) g_t61A5E0.qw0000;
 				word64 rdi_n = g_qw61A5E8;
 				g_t61A5D8.u3 = (size_t) rax_n;
-				rax_n.u4->t0000.u1 = rsi_n;
+				rax_n.u4->t0000.u1 = (word64) rsi_n;
 				rax_n.u4[8] = (struct Eq_n) rdi_n;
 				r12_n = rax_n;
 			}
@@ -9695,16 +9695,16 @@ void fn00000000004112D0(up32 edi, int32 esi)
 	{
 		if (edi < 0x02)
 		{
-			rsi_n = (char *) "%s%s argument '%s' too large";
+			rsi_n = "%s%s argument '%s' too large";
 			if (edi != 0x01)
 				goto l000000000041132F;
 		}
 		else
-			rsi_n = (char *) "invalid suffix in %s%s argument '%s'";
+			rsi_n = "invalid suffix in %s%s argument '%s'";
 	}
 	else
 	{
-		rsi_n = (char *) "invalid %s%s argument '%s'";
+		rsi_n = "invalid %s%s argument '%s'";
 		if (edi != 0x04)
 			goto l000000000041132F;
 	}
@@ -10163,7 +10163,7 @@ char * fn0000000000411900(struct Eq_n * fs, union Eq_n & ecxOut)
 	struct Eq_n * r14_n = g_ptr61B358;
 	char * rbx_n = rax_n;
 	if (rax_n == null)
-		rbx_n = (char *) "";
+		rbx_n = "";
 	if (r14_n != null)
 	{
 l000000000041196A:
@@ -10183,7 +10183,7 @@ l000000000041196A:
 			r14_n = rbp_n + 1 + strlen(rbp_n);
 		}
 		if (*rbx_n == 0x00)
-			rbx_n = (char *) "ASCII";
+			rbx_n = "ASCII";
 		if ((rax_n ^ fs->qw0028) != 0x00)
 			__stack_chk_fail();
 		else

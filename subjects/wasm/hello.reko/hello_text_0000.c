@@ -11994,7 +11994,7 @@ l000DFCAC:
 					}
 					Eq_n v1157_n;
 					v1157_n.u2 = loc13_n.u17->dw001C;
-					union Eq_n * v1157_n = (v1157_n << 0x02) + 0x4794;
+					union Eq_n * v1157_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v1157_n)->u0;
 					if (loc13_n == v1157_n->u2)
 					{
 						v1157_n->u2 = (int8 *) loc51;
@@ -12668,7 +12668,7 @@ l000E1D8C:
 						goto l000E1F7B;
 					Eq_n v1157_n;
 					v1157_n.u2 = v1157_n.u17->dw001C;
-					union Eq_n * v1157_n = (v1157_n << 0x02) + 0x4794;
+					union Eq_n * v1157_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v1157_n)->u0;
 					bool v1159_n = v1157_n == v1157_n->u2;
 					if (v1159_n)
 					{
@@ -13326,7 +13326,7 @@ l000E05D2:
 	}
 	Eq_n v1157_n;
 	v1157_n.u2 = loc56.u17->dw001C;
-	union Eq_n * v1157_n = (v1157_n << 0x02) + 0x4794;
+	union Eq_n * v1157_n = (union Eq_n *) &((Eq_n[]) 0x4794 + v1157_n)->u0;
 	if (loc56 == v1157_n->u2)
 	{
 		v1157_n->u2 = (int8 *) loc55;

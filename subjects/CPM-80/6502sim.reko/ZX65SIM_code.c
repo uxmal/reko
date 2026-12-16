@@ -382,7 +382,7 @@ bool fn01FF(byte f, byte b, byte d, struct Eq_n * ix, byte & fOut, word16 & bcOu
 	} while (c_n != 0x01);
 	struct Eq_n * de_n = (struct Eq_n *) <invalid>;
 	byte d_n = SLICE(de_n, byte, 8);
-	byte f_n = fn027F(f_n, 0x00, (uint16) (SLICE(bc, byte, 8) << 0x03) + 0x0C72, out d_n);
+	byte f_n = fn027F(f_n, 0x00, &g_a0C72->b0000 + (uint16) (SLICE(bc, byte, 8) << 0x03), out d_n);
 	byte * iy_n = iy_n;
 	byte b_n;
 	for (b_n = 0x05; b_n != 0x00; --b_n)
@@ -1247,6 +1247,9 @@ byte g_b0B06 = 0x20; // 0B06
 byte g_b0B1D = 0x20; // 0B1D
 byte g_b0B30 = 0x20; // 0B30
 byte g_b0B41 = 0x20; // 0B41
+Eq_n g_a0C72[] = // 0C72
+	{
+	};
 word16 g_w0DA0 = 0x309B; // 0DA0
 // 0DA2: void fn0DA2()
 // Called from:

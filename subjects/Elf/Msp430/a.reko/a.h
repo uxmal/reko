@@ -243,7 +243,7 @@ Eq_280: (union "Eq_280" (byte u0) (word16 u1))
 	T_281 (in r6Out @ 000042FE : Eq_280)
 	T_293 (in out r6_71 @ 0000430A : word16)
 	T_1771 (in r6 @ 00004CDA : Eq_280)
-Eq_285: (union "Eq_285" (byte u0) ((ptr16 Eq_3942) u1))
+Eq_285: (union "Eq_285" (byte u0) ((ptr16 Eq_3957) u1))
 	T_285 (in r15_53 @ 000042FE : Eq_285)
 	T_290 (in Mem62[0x021C<p16>:word16] @ 00004302 : word16)
 	T_296 (in r15_68 @ 0000430A : Eq_285)
@@ -1008,7 +1008,7 @@ Eq_3695: (fn cui16 (Eq_212))
 	T_3696 (in signature of __swpb : void)
 Eq_3924: (struct "Eq_3924" 0010 (0 word16 w0000))
 	T_3924
-Eq_3926: (struct "Eq_3926" 0010 (2 (ptr16 Eq_1515) ptr0002))
+Eq_3926: (struct "Eq_3926" 0010 (0 (ptr16 Eq_1515) ptr0000))
 	T_3926
 Eq_3928: (struct "Eq_3928" 0010 (0 word16 w0000))
 	T_3928
@@ -1025,6 +1025,40 @@ Eq_3938: (struct "Eq_3938" 0010 (0 word16 w0000))
 Eq_3940: (struct "Eq_3940" 0010 (0 (ptr16 Eq_1563) ptr0000))
 	T_3940
 Eq_3942: (struct "Eq_3942"
+		(0 word16 w0000)
+		(2 word16 w0002)
+		(4 ptr16 ptr0004)
+		(6 word16 w0006)
+		(8 (ptr16 word16) ptr0008)
+		(A (ptr16 word16) ptr000A)
+		(C word16 w000C))
+	T_3942
+Eq_3943: (struct "Eq_3943" 0010
+		(0 word16 w0000)
+		(2 word16 w0002)
+		(4 ptr16 ptr0004)
+		(6 word16 w0006)
+		(8 (ptr16 word16) ptr0008)
+		(A (ptr16 word16) ptr000A)
+		(C word16 w000C))
+	T_3943
+Eq_3945: (struct "Eq_3945" (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3945
+Eq_3946: (struct "Eq_3946" 0010 (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3946
+Eq_3948: (struct "Eq_3948" (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3948
+Eq_3949: (struct "Eq_3949" 0010 (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3949
+Eq_3951: (struct "Eq_3951" (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3951
+Eq_3952: (struct "Eq_3952" 0010 (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3952
+Eq_3954: (struct "Eq_3954" (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3954
+Eq_3955: (struct "Eq_3955" 0010 (0 word16 w0000) (4 (ptr16 Eq_672) ptr0004))
+	T_3955
+Eq_3957: (struct "Eq_3957"
 		(0 (ptr16 byte) ptr0000)
 		(2 (ptr16 byte) ptr0002)
 		(4 (ptr16 byte) ptr0004)
@@ -1036,7 +1070,7 @@ Eq_3942: (struct "Eq_3942"
 		(2C uint16 w002C)
 		(2E ci16 w002E)
 		(30 ci16 w0030))
-	T_3942
+	T_3957
 // Type Variables ////////////
 globals_t: (in globals : (ptr16 (struct "Globals")))
   Class: Eq_1
@@ -3774,17 +3808,17 @@ T_676: (in 0x10<16> @ 00004560 : word16)
   OrigDataType: ui16
 T_677: (in v28_111 * 0x10<16> @ 00004560 : word16)
   Class: Eq_677
-  DataType: ui16
-  OrigDataType: ui16
+  DataType: int16
+  OrigDataType: int16
 T_678: (in 0x222<16> @ 00004560 : word16)
   Class: Eq_678
-  DataType: word16
-  OrigDataType: word16
+  DataType: (ptr16 (arr Eq_3955))
+  OrigDataType: (ptr16 (struct (0 T_3956 t0000)))
 T_679: (in v28_111 * 0x10<16> + 0x222<16> @ 00004560 : word16)
   Class: Eq_673
   DataType: (ptr16 Eq_673)
   OrigDataType: ui16
-T_680: (in vListInsertEnd(&r15_44->w0008, v28_111 * 0x10<16> + 0x222<16>) @ 00004560 : void)
+T_680: (in vListInsertEnd(&r15_44->w0008, &g_w0222 + v28_111 * 8<16>) @ 00004560 : void)
   Class: Eq_680
   DataType: void
   OrigDataType: void
@@ -5133,17 +5167,17 @@ T_1014: (in 0x10<16> @ 000047C4 : word16)
   OrigDataType: ui16
 T_1015: (in v18_148 * 0x10<16> @ 000047C4 : word16)
   Class: Eq_1015
-  DataType: ui16
-  OrigDataType: ui16
+  DataType: int16
+  OrigDataType: int16
 T_1016: (in 0x222<16> @ 000047C4 : word16)
   Class: Eq_1016
-  DataType: word16
-  OrigDataType: word16
+  DataType: (ptr16 (arr Eq_3952))
+  OrigDataType: (ptr16 (struct (0 T_3953 t0000)))
 T_1017: (in v18_148 * 0x10<16> + 0x222<16> @ 000047C4 : word16)
   Class: Eq_673
   DataType: (ptr16 Eq_673)
   OrigDataType: ui16
-T_1018: (in vListInsertEnd(r10_137, v18_148 * 0x10<16> + 0x222<16>) @ 000047C4 : void)
+T_1018: (in vListInsertEnd(r10_137, &g_w0222 + v18_148 * 8<16>) @ 000047C4 : void)
   Class: Eq_680
   DataType: void
   OrigDataType: void
@@ -5801,17 +5835,17 @@ T_1181: (in 0x10<16> @ 000048BA : word16)
   OrigDataType: ui16
 T_1182: (in v25_83 * 0x10<16> @ 000048BA : word16)
   Class: Eq_1182
-  DataType: ui16
-  OrigDataType: ui16
+  DataType: int16
+  OrigDataType: int16
 T_1183: (in 0x222<16> @ 000048BA : word16)
   Class: Eq_1183
-  DataType: word16
-  OrigDataType: word16
+  DataType: (ptr16 (arr Eq_3949))
+  OrigDataType: (ptr16 (struct (0 T_3950 t0000)))
 T_1184: (in v25_83 * 0x10<16> + 0x222<16> @ 000048BA : word16)
   Class: Eq_673
   DataType: (ptr16 Eq_673)
   OrigDataType: ui16
-T_1185: (in vListInsertEnd(r10_58, v25_83 * 0x10<16> + 0x222<16>) @ 000048BA : void)
+T_1185: (in vListInsertEnd(r10_58, &g_w0222 + v25_83 * 8<16>) @ 000048BA : void)
   Class: Eq_680
   DataType: void
   OrigDataType: void
@@ -6109,12 +6143,12 @@ T_1258: (in 0x10<16> @ 0000497C : word16)
   OrigDataType: ui16
 T_1259: (in v14_49 * 0x10<16> @ 0000497C : word16)
   Class: Eq_1259
-  DataType: ui16
-  OrigDataType: ui16
+  DataType: int16
+  OrigDataType: int16
 T_1260: (in 0x222<16> @ 0000497C : word16)
   Class: Eq_1260
-  DataType: word16
-  OrigDataType: word16
+  DataType: (ptr16 (arr Eq_3946))
+  OrigDataType: (ptr16 (struct (0 T_3947 t0000)))
 T_1261: (in v14_49 * 0x10<16> + 0x222<16> @ 0000497C : word16)
   Class: Eq_673
   DataType: (ptr16 Eq_673)
@@ -6504,17 +6538,17 @@ T_1355: (in 0x10<16> @ 00004A24 : word16)
   OrigDataType: ui16
 T_1356: (in r11_20 * 0x10<16> @ 00004A24 : word16)
   Class: Eq_1356
-  DataType: ui16
-  OrigDataType: ui16
+  DataType: int16
+  OrigDataType: int16
 T_1357: (in 0x222<16> @ 00004A24 : word16)
   Class: Eq_1357
-  DataType: word16
-  OrigDataType: word16
+  DataType: (ptr16 (arr Eq_3943))
+  OrigDataType: (ptr16 (struct (0 T_3944 t0000)))
 T_1358: (in r11_20 * 0x10<16> + 0x222<16> @ 00004A24 : word16)
   Class: Eq_1354
   DataType: (ptr16 Eq_1354)
   OrigDataType: ui16
-T_1359: (in vListInitialise(r11_20 * 0x10<16> + 0x222<16>) @ 00004A24 : void)
+T_1359: (in vListInitialise(&g_w0222 + r11_20 * 8<16>) @ 00004A24 : void)
   Class: Eq_1359
   DataType: void
   OrigDataType: void
@@ -16888,6 +16922,80 @@ T_3941:
 T_3942:
   Class: Eq_3942
   DataType: Eq_3942
+  OrigDataType: (struct
+		(0 T_1599 t0000)
+		(2 T_1572 t0002)
+		(4 T_1576 t0004)
+		(6 T_1580 t0006)
+		(8 T_1584 t0008)
+		(A T_1588 t000A)
+		(C T_1592 t000C))
+T_3943:
+  Class: Eq_3943
+  DataType: Eq_3943
+  OrigDataType: (struct 0010
+		(0 T_1599 t0000)
+		(2 T_1572 t0002)
+		(4 T_1576 t0004)
+		(6 T_1580 t0006)
+		(8 T_1584 t0008)
+		(A T_1588 t000A)
+		(C T_1592 t000C))
+T_3944:
+  Class: Eq_3944
+  DataType: (arr Eq_3943)
+  OrigDataType: (arr T_3943)
+T_3945:
+  Class: Eq_3945
+  DataType: Eq_3945
+  OrigDataType: (struct (0 T_1637 t0000) (4 T_672 t0004))
+T_3946:
+  Class: Eq_3946
+  DataType: Eq_3946
+  OrigDataType: (struct 0010 (0 T_1637 t0000) (4 T_672 t0004))
+T_3947:
+  Class: Eq_3947
+  DataType: (arr Eq_3946)
+  OrigDataType: (arr T_3946)
+T_3948:
+  Class: Eq_3948
+  DataType: Eq_3948
+  OrigDataType: (struct (0 T_1637 t0000) (4 T_672 t0004))
+T_3949:
+  Class: Eq_3949
+  DataType: Eq_3949
+  OrigDataType: (struct 0010 (0 T_1637 t0000) (4 T_672 t0004))
+T_3950:
+  Class: Eq_3950
+  DataType: (arr Eq_3949)
+  OrigDataType: (arr T_3949)
+T_3951:
+  Class: Eq_3951
+  DataType: Eq_3951
+  OrigDataType: (struct (0 T_1637 t0000) (4 T_672 t0004))
+T_3952:
+  Class: Eq_3952
+  DataType: Eq_3952
+  OrigDataType: (struct 0010 (0 T_1637 t0000) (4 T_672 t0004))
+T_3953:
+  Class: Eq_3953
+  DataType: (arr Eq_3952)
+  OrigDataType: (arr T_3952)
+T_3954:
+  Class: Eq_3954
+  DataType: Eq_3954
+  OrigDataType: (struct (0 T_1637 t0000) (4 T_672 t0004))
+T_3955:
+  Class: Eq_3955
+  DataType: Eq_3955
+  OrigDataType: (struct 0010 (0 T_1637 t0000) (4 T_672 t0004))
+T_3956:
+  Class: Eq_3956
+  DataType: (arr Eq_3955)
+  OrigDataType: (arr T_3955)
+T_3957:
+  Class: Eq_3957
+  DataType: Eq_3957
   OrigDataType: 
 */
 typedef struct Eq_50;
@@ -17023,7 +17131,7 @@ typedef union Eq_280 {
 
 typedef union Eq_285 {
 	byte u0;
-	struct Eq_3942 * u1;
+	struct Eq_3957 * u1;
 } Eq_285;
 
 typedef union Eq_306 {
@@ -17427,7 +17535,7 @@ typedef struct Eq_3924 {	// size: 16 10
 } Eq_3924;
 
 typedef struct Eq_3926 {	// size: 16 10
-	struct Eq_1515 * ptr0002;	// 2
+	struct Eq_1515 * ptr0000;	// 0
 } Eq_3926;
 
 typedef struct Eq_3928 {	// size: 16 10
@@ -17460,6 +17568,66 @@ typedef struct Eq_3940 {	// size: 16 10
 } Eq_3940;
 
 typedef struct Eq_3942 {
+	word16 w0000;	// 0
+	word16 w0002;	// 2
+	ptr16 ptr0004;	// 4
+	word16 w0006;	// 6
+	word16 * ptr0008;	// 8
+	word16 * ptr000A;	// A
+	word16 w000C;	// C
+} Eq_3942;
+
+typedef struct Eq_3943 {	// size: 16 10
+	word16 w0000;	// 0
+	word16 w0002;	// 2
+	ptr16 ptr0004;	// 4
+	word16 w0006;	// 6
+	word16 * ptr0008;	// 8
+	word16 * ptr000A;	// A
+	word16 w000C;	// C
+} Eq_3943;
+
+typedef struct Eq_3945 {
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3945;
+
+typedef struct Eq_3946 {	// size: 16 10
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3946;
+
+typedef struct Eq_3948 {
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3948;
+
+typedef struct Eq_3949 {	// size: 16 10
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3949;
+
+typedef struct Eq_3951 {
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3951;
+
+typedef struct Eq_3952 {	// size: 16 10
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3952;
+
+typedef struct Eq_3954 {
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3954;
+
+typedef struct Eq_3955 {	// size: 16 10
+	word16 w0000;	// 0
+	struct Eq_672 * ptr0004;	// 4
+} Eq_3955;
+
+typedef struct Eq_3957 {
 	byte * ptr0000;	// 0
 	byte * ptr0002;	// 2
 	byte * ptr0004;	// 4
@@ -17471,5 +17639,5 @@ typedef struct Eq_3942 {
 	uint16 w002C;	// 2C
 	ci16 w002E;	// 2E
 	ci16 w0030;	// 30
-} Eq_3942;
+} Eq_3957;
 

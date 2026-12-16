@@ -4,7 +4,7 @@
 
 #include "CompactRISC.h"
 
-Eq_n g_aE5AC[];
+Eq_n g_aE5A4[];
 cu16 g_aF2B8[];
 word16 g_aF2F4[];
 byte g_aF32E[];

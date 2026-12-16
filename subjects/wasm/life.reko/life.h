@@ -4,7 +4,7 @@
 
 /*
 // Equivalence classes ////////////
-Eq_1: (struct "Globals")
+Eq_1: (struct "Globals" (10 (arr Eq_111) a0010))
 	globals_t (in globals : (ptr32 (struct "Globals")))
 Eq_11: (union "Eq_11" (ui32 u0) (ptr32 u1))
 	T_11 (in arg0 * 0x2710<32> + 0x10<32> @ 000C006C : word32)
@@ -15,6 +15,12 @@ Eq_91: (union "Eq_91" (ui32 u0) (ptr32 u1))
 Eq_95: (union "Eq_95" (bool u0) (word32 u1))
 	T_95 (in v17_24 == 0x64<32> @ 000C014F : bool)
 	T_96 (in 0<32> @ 000C014F : word32)
+Eq_108: (struct "Eq_108" 0064 (0 (arr byte) a0000))
+	T_108
+Eq_111: (struct "Eq_111" 2710 (0 (arr byte) a0000))
+	T_111
+Eq_114: (struct "Eq_114" 2710 (0 (arr Eq_108) a0000))
+	T_114
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
   Class: Eq_1
@@ -78,12 +84,12 @@ T_15: (in 0x2710<32> @ 000C007B : word32)
   OrigDataType: ui32
 T_16: (in (1<32> - arg0) * 0x2710<32> @ 000C007B : word32)
   Class: Eq_16
-  DataType: ui32
-  OrigDataType: ui32
+  DataType: int32
+  OrigDataType: int32
 T_17: (in 0x10<32> @ 000C007B : word32)
   Class: Eq_17
-  DataType: word32
-  OrigDataType: word32
+  DataType: (ptr32 (arr Eq_111))
+  OrigDataType: (ptr32 (struct (0 T_112 t0000)))
 T_18: (in (1<32> - arg0) * 0x2710<32> + 0x10<32> @ 000C007B : word32)
   Class: Eq_18
   DataType: (ptr32 (arr byte))
@@ -162,20 +168,20 @@ T_36: (in loc13_102 @ 000C00AA : word32)
   OrigDataType: word32
 T_37: (in arg0 * 0x2710<32> @ 000C00B4 : word32)
   Class: Eq_37
-  DataType: ui32
-  OrigDataType: ui32
+  DataType: int32
+  OrigDataType: int32
 T_38: (in 0x10<32> @ 000C00B4 : word32)
   Class: Eq_38
-  DataType: word32
-  OrigDataType: word32
+  DataType: (ptr32 (arr Eq_114))
+  OrigDataType: (ptr32 (struct (0 T_115 t0000)))
 T_39: (in arg0 * 0x2710<32> + 0x10<32> @ 000C00B4 : word32)
   Class: Eq_39
-  DataType: ui32
+  DataType: (ptr32 (arr Eq_108))
   OrigDataType: ui32
-T_40: (in v16_45 @ 000C00B4 : ui32)
+T_40: (in v16_45 @ 000C00B4 : (arr Eq_108))
   Class: Eq_39
-  DataType: ui32
-  OrigDataType: ui32
+  DataType: (ptr32 (arr Eq_108))
+  OrigDataType: (ptr32 (struct (0 T_109 t0000)))
 T_41: (in 1<32> @ 000C00C8 : word32)
   Class: Eq_41
   DataType: word32
@@ -204,7 +210,7 @@ T_47: (in v16_34 % 0x64<32> * 0x64<32> @ 000C00BD : word32)
   Class: Eq_47
   DataType: ui32
   OrigDataType: ui32
-T_48: (in v16_45 + (v16_34 % 0x64<32>) * 0x64<32> @ 000C00BD : word32)
+T_48: (in v16_45 + (v16_34 %s 0x64<32>) * 0x64<32> @ 000C00BD : word32)
   Class: Eq_48
   DataType: (ptr32 (arr byte))
   OrigDataType: ui32
@@ -250,8 +256,8 @@ T_58: (in 0x64<32> @ 000C00F2 : word32)
   OrigDataType: ui32
 T_59: (in v16_30 * 0x64<32> @ 000C00F2 : word32)
   Class: Eq_59
-  DataType: ui32
-  OrigDataType: ui32
+  DataType: int32
+  OrigDataType: int32
 T_60: (in v16_45 + v16_30 * 0x64<32> @ 000C00F2 : word32)
   Class: Eq_60
   DataType: (ptr32 (arr byte))
@@ -440,8 +446,45 @@ T_106:
   Class: Eq_106
   DataType: (arr byte)
   OrigDataType: (arr T_105)
+T_107:
+  Class: Eq_107
+  DataType: (arr byte)
+  OrigDataType: (struct (0 (arr T_101) a0000))
+T_108:
+  Class: Eq_108
+  DataType: Eq_108
+  OrigDataType: (struct 0064 (0 (arr T_101) a0000))
+T_109:
+  Class: Eq_109
+  DataType: (arr Eq_108)
+  OrigDataType: (arr T_108)
+T_110:
+  Class: Eq_110
+  DataType: (arr byte)
+  OrigDataType: (struct (0 (arr T_105) a0000))
+T_111:
+  Class: Eq_111
+  DataType: Eq_111
+  OrigDataType: (struct 2710 (0 (arr T_105) a0000))
+T_112:
+  Class: Eq_112
+  DataType: (arr Eq_111)
+  OrigDataType: (arr T_111)
+T_113:
+  Class: Eq_113
+  DataType: (arr Eq_108)
+  OrigDataType: (struct (0 T_109 t0000))
+T_114:
+  Class: Eq_114
+  DataType: Eq_114
+  OrigDataType: (struct 2710 (0 T_109 t0000))
+T_115:
+  Class: Eq_115
+  DataType: (arr Eq_114)
+  OrigDataType: (arr T_114)
 */
 typedef struct Globals {
+	Eq_111 a0010[];	// 10
 } Eq_1;
 
 typedef union Eq_11 {
@@ -458,4 +501,16 @@ typedef union Eq_95 {
 	bool u0;
 	word32 u1;
 } Eq_95;
+
+typedef struct Eq_108 {	// size: 100 64
+	byte a0000[];	// 0
+} Eq_108;
+
+typedef struct Eq_111 {	// size: 10000 2710
+	byte a0000[];	// 0
+} Eq_111;
+
+typedef struct Eq_114 {	// size: 10000 2710
+	Eq_108 a0000[];	// 0
+} Eq_114;
 

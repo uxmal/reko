@@ -70,7 +70,7 @@ Eq_n g_t432544 = // 00432544
 		0x00
 	};
 word32 g_dw432548 = 0x00; // 00432548
-uint32 g_a432550[] = // 00432550
+Eq_n g_a432550[] = // 00432550
 	{
 	};
 Eq_n g_t432554 = // 00432554
@@ -93,7 +93,7 @@ word32 unmask_done = 0x00; // 00432988
 word32 dummy = 0x00; // 00432990
 word32 g_dw4329A0 = 0x00; // 004329A0
 word32 ofl_head = 0x00; // 004329A8
-word32 (* ___environ)[] = null; // 00432DD0
+struct Eq_n * (* ___environ)[] = null; // 00432DD0
 word32 g_dw432DE4 = 0x00; // 00432DE4
 word32 g_dw432DEC = 0x00; // 00432DEC
 up32 g_dw432DF0 = 0x00; // 00432DF0
