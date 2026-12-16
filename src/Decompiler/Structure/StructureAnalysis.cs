@@ -1078,6 +1078,20 @@ are added during loop refinement, which we discuss next.
                         {
                             loopStm = new AbsynWhile(exp, s.Statements);
                         }
+                        else if (ContainsContinue(s.Statements))
+                        {
+                            // #1356: A continue inside a do-while jumps to the loop
+                            // condition at the bottom, whereas edges virtualized as
+                            // continue target the loop header. Emit while (true) with
+                            // an explicit break at the bottom to preserve semantics.
+                            var loop = new AbsynWhile(Constant.True(), s.Statements);
+                            loop.Body.Add(new AbsynIf(
+                                exp.Invert(),
+                                new List<AbsynStatement> {
+                                    new AbsynBreak()
+                                }));
+                            loopStm = loop;
+                        }
                         else
                         {
                             loopStm = new AbsynDoWhile(s.Statements, exp);
@@ -1133,6 +1147,27 @@ are added during loop refinement, which we discuss next.
             // traversed.
             EnqueueUnresolvedLoop(n, loopNodes);
             return didReduce;
+        }
+
+        private static bool ContainsContinue(List<AbsynStatement> stmts)
+        {
+            foreach (var stm in stmts)
+            {
+                switch (stm)
+                {
+                case AbsynContinue:
+                    return true;
+                case AbsynIf ifStm:
+                    if (ContainsContinue(ifStm.Then) || ContainsContinue(ifStm.Else))
+                        return true;
+                    break;
+                case AbsynSwitch swStm:
+                    if (ContainsContinue(swStm.Statements))
+                        return true;
+                    break;
+                }
+            }
+            return false;
         }
 #if NILZ
 3.6 Loop Refinement 

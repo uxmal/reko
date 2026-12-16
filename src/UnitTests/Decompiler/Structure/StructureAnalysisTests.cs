@@ -1035,7 +1035,7 @@ failed:
             m.Return(r1);
             
             var sExp =
-@"    do
+@"    while (true)
     {
         foo(r1);
         if (r1 != 0x03)
@@ -1050,7 +1050,9 @@ failed:
             bloo();
         }
         baz(r1);
-    } while (r1 == 0x02);
+        if (r1 != 0x02)
+            break;
+    }
     return r1;
 ";
             RunTest(sExp, m.Procedure);
@@ -1640,6 +1642,156 @@ inner_done:
     return r2;
 ";
 
+            RunTest(sExp, m.Procedure);
+        }
+
+        [Test(Description = "Issue #1356: branch to header inside a do-while candidate must not emit continue in a do-while loop.")]
+        public void StrAnls_Issue1356_DoWhileBranchToHeader()
+        {
+            var r1 = m.Reg32("r1", 1);
+            var r2 = m.Reg32("r2", 2);
+            var r3 = m.Reg32("r3", 3);
+
+            m.Label("head");
+            m.SideEffect(m.Fn("printf", Sz("hi")));
+            m.BranchIf(m.Eq0(r1), "latch");
+
+            m.Label("smth");
+            m.SideEffect(m.Fn("printf", Sz("a")));
+            m.BranchIf(m.Ne0(r2), "head");
+
+            m.Label("heh");
+            m.SideEffect(m.Fn("printf", Sz("heh")));
+
+            m.Label("latch");
+            m.SideEffect(m.Fn("printf", Sz("aye")));
+            m.BranchIf(m.Eq0(r3), "head");
+
+            m.Label("done");
+            m.Return(m.Int32(0));
+
+            var sExp =
+@"    while (true)
+    {
+        printf(""hi"");
+        if (r1 != 0x00)
+        {
+            printf(""a"");
+            if (r2 != 0x00)
+                continue;
+            printf(""heh"");
+        }
+        printf(""aye"");
+        if (r3 != 0x00)
+            break;
+    }
+    return 0;
+";
+            RunTest(sExp, m.Procedure);
+        }
+
+        [Test]
+        public void StrAnls_DoWhile_ContinueWithNonReturnFollow()
+        {
+            var r1 = m.Reg32("r1", 1);
+            var r2 = m.Reg32("r2", 2);
+            var r3 = m.Reg32("r3", 3);
+
+            m.Label("head");
+            m.SideEffect(m.Fn("step"));
+            m.BranchIf(m.Eq0(r1), "latch");
+
+            m.Label("check");
+            m.SideEffect(m.Fn("work"));
+            m.BranchIf(m.Ne0(r2), "head");
+
+            m.Label("after_check");
+            m.SideEffect(m.Fn("more"));
+
+            m.Label("latch");
+            m.SideEffect(m.Fn("tail"));
+            m.BranchIf(m.Eq0(r3), "head");
+
+            m.Label("done");
+            m.SideEffect(m.Fn("finalize"));
+            m.Return(m.Int32(1));
+
+            var sExp =
+@"    while (true)
+    {
+        step();
+        if (r1 != 0x00)
+        {
+            work();
+            if (r2 != 0x00)
+                continue;
+            more();
+        }
+        tail();
+        if (r3 != 0x00)
+            break;
+    }
+    finalize();
+    return 1;
+";
+            RunTest(sExp, m.Procedure);
+        }
+
+        [Test]
+        public void StrAnls_DoWhile_NestedLoopWithContinue()
+        {
+            var r1 = m.Reg32("r1", 1);
+            var r2 = m.Reg32("r2", 2);
+            var r3 = m.Reg32("r3", 3);
+            var r4 = m.Reg32("r4", 4);
+
+            m.Label("outer_head");
+            m.SideEffect(m.Fn("outer_start"));
+
+            m.Label("inner_head");
+            m.SideEffect(m.Fn("inner_start"));
+            m.BranchIf(m.Eq0(r1), "inner_latch");
+
+            m.Label("inner_branch");
+            m.SideEffect(m.Fn("inner_a"));
+            m.BranchIf(m.Ne0(r2), "inner_head");
+
+            m.Label("inner_b");
+            m.SideEffect(m.Fn("inner_b"));
+
+            m.Label("inner_latch");
+            m.SideEffect(m.Fn("inner_end"));
+            m.BranchIf(m.Eq0(r3), "inner_head");
+
+            m.Label("outer_latch");
+            m.SideEffect(m.Fn("outer_end"));
+            m.BranchIf(m.Eq0(r4), "outer_head");
+
+            m.Label("done");
+            m.Return(m.Int32(0));
+
+            var sExp =
+@"    do
+    {
+        outer_start();
+        while (true)
+        {
+            inner_start();
+            if (r1 != 0x00)
+            {
+                inner_a();
+                if (r2 != 0x00)
+                    continue;
+                inner_b();
+            }
+            inner_end();
+            if (r3 != 0x00)
+                break;
+        }
+        outer_end();
+    } while (r4 == 0x00);
+    return 0;
+";
             RunTest(sExp, m.Procedure);
         }
     }

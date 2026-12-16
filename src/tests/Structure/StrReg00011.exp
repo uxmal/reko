@@ -60,8 +60,7 @@ define Reg00011Mock
 	++Mem0[0x8416<16>:word16];
 	word16 loc02_26 = Mem0[0x53BA<16>:word16];
 	word16 ds;
-	word16 ax_80;
-	do
+	while (true)
 	{
 		word16 ax_36;
 		word16 cx_37;
@@ -85,9 +84,11 @@ define Reg00011Mock
 			if (Mem0[0x8410<16>:word16] == 0<16>)
 				continue;
 		}
-		ax_80 = Mem0[0x840E<16>:word16];
+		word16 ax_80 = Mem0[0x840E<16>:word16];
 		Mem0[0x8414<16>:word16] |= ax_80;
-	} while (ax_80 != 0<16>);
+		if (ax_80 == 0<16>)
+			break;
+	}
 	word16 ax_88 = fn1B96_0540(loc02_26, ds);
 	word16 v19_89 = Mem0[0x8416<16>:word16] - 1<16>;
 	Mem0[0x8416<16>:word16] = v19_89;
