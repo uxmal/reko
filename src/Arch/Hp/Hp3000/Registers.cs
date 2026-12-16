@@ -19,9 +19,11 @@
 #endregion
 
 using Reko.Core;
+using Reko.Core.Machine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -31,24 +33,33 @@ public static class Registers
 {
     public static RegisterStorage SBank { get; }
     public static RegisterStorage DB { get; }
+    public static RegisterStorage PB { get; }
     public static RegisterStorage DL { get; }
     public static RegisterStorage Z { get; }
     public static RegisterStorage Status { get; }
     public static RegisterStorage Index { get; }
     public static RegisterStorage Q { get; }
     public static RegisterStorage S { get; }
-    public static RegisterStorage P { get; internal set; }
+
+    /// <summary>
+    /// Program counter
+    /// </summary>
+    public static RegisterStorage P { get; }
+    public static RegisterBank RegisterBank { get; }
 
     static Registers()
     {
         var factory = new StorageFactory();
         SBank = factory.Reg16("SBank");
         DB = factory.Reg16("DB");
+        PB = factory.Reg16("PB");
         DL = factory.Reg16("DL");
         Z = factory.Reg16("Z");
         Status = factory.Reg16("Status");
         Index = factory.Reg16("Index");
         Q = factory.Reg16("Q");
         S = factory.Reg16("S");
+        P = factory.Reg16("P");
+        RegisterBank = factory.MakeRegisterBank();
     }
 }

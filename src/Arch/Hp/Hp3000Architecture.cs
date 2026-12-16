@@ -34,7 +34,7 @@ namespace Reko.Arch.Hp;
 public class Hp3000Architecture : ProcessorArchitecture
 {
     public Hp3000Architecture(IServiceProvider services, string archId, Dictionary<string, object> options) 
-        : base(services, archId, options, new([]))
+        : base(services, archId, options, Registers.RegisterBank)
     {
         Endianness = EndianServices.Big;
     }

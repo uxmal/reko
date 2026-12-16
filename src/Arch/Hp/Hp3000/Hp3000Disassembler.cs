@@ -32,7 +32,7 @@ namespace Reko.Arch.Hp.Hp3000;
 public class Hp3000Disassembler : DisassemblerBase<Hp3000Instruction, Mnemonic>
 {
     private static readonly MaskDecoder<Hp3000Disassembler, Mnemonic, Hp3000Instruction> rootDecoder;
-    private static readonly Decoder<Hp3000Disassembler, Mnemonic, Hp3000Instruction>[] mpopcode;
+    private static readonly OpInfo[] mpopcode;
     private static readonly Bitfield bf0_5 = new Bitfield(0, 5);
     private static readonly Bitfield bf0_6 = new Bitfield(0, 6);
     private static readonly Bitfield bf0_7 = new Bitfield(0, 7);
@@ -108,7 +108,7 @@ public class Hp3000Disassembler : DisassemblerBase<Hp3000Instruction, Mnemonic>
         return (u, d) =>
         {
             var op = field.Read(u);
-            //setter(d, mpopcode[op]);
+            setter(d, mpopcode[op].Mnemonic);
             return true;
         };
     }
@@ -280,89 +280,89 @@ public class Hp3000Disassembler : DisassemblerBase<Hp3000Instruction, Mnemonic>
         var invalid = Instr(Mnemonic.Invalid, InstrClass.Invalid, 0);
         var nyi = Instr(Mnemonic.nyi, InstrClass.Invalid, 0);
         mpopcode = [
-            Instr(Mnemonic.nop, 0),
-            Instr(Mnemonic.delb, -1),
-            Instr(Mnemonic.ddel, -2),
-            Instr(Mnemonic.zrox, 0),
+            new (Mnemonic.nop, 0),
+            new (Mnemonic.delb, -1),
+            new (Mnemonic.ddel, -2),
+            new (Mnemonic.zrox, 0),
 
-            Instr(Mnemonic.incx, 0),
-            Instr(Mnemonic.decx, 0),
-            Instr(Mnemonic.zero, 1),
-            Instr(Mnemonic.dzro, 2),
+            new (Mnemonic.incx, 0),
+            new (Mnemonic.decx, 0),
+            new (Mnemonic.zero, 1),
+            new (Mnemonic.dzro, 2),
 
             // 0o010
-            Instr(Mnemonic.dcmp, -4),
-            Instr(Mnemonic.dadd, -2),
-            Instr(Mnemonic.dsub, -2),
-            Instr(Mnemonic.mpyl, 0),
+            new (Mnemonic.dcmp, -4),
+            new (Mnemonic.dadd, -2),
+            new (Mnemonic.dsub, -2),
+            new (Mnemonic.mpyl, 0),
 
-            Instr(Mnemonic.divl, -1),
-            Instr(Mnemonic.dneg, 0),
-            Instr(Mnemonic.dxch, 0),
-            Instr(Mnemonic.cmp, -2),
+            new (Mnemonic.divl, -1),
+            new (Mnemonic.dneg, 0),
+            new (Mnemonic.dxch, 0),
+            new (Mnemonic.cmp, -2),
 
             // 0o020
-            Instr(Mnemonic.add, -1),
-            Instr(Mnemonic.sub, -1),
-            Instr(Mnemonic.mpy, -1),
-            Instr(Mnemonic.div, 0),
+            new (Mnemonic.add, -1),
+            new (Mnemonic.sub, -1),
+            new (Mnemonic.mpy, -1),
+            new (Mnemonic.div, 0),
 
-            Instr(Mnemonic.neg, 0),
-            Instr(Mnemonic.test, 0),
-            Instr(Mnemonic.stbx, 0),
-            Instr(Mnemonic.dtst, 0),
+            new (Mnemonic.neg, 0),
+            new (Mnemonic.test, 0),
+            new (Mnemonic.stbx, 0),
+            new (Mnemonic.dtst, 0),
 
             // 0o030
-            Instr(Mnemonic.dflt, 0),
-            Instr(Mnemonic.btst, 0),
-            Instr(Mnemonic.xch, 0),
-            Instr(Mnemonic.inca, 0),
+            new (Mnemonic.dflt, 0),
+            new (Mnemonic.btst, 0),
+            new (Mnemonic.xch, 0),
+            new (Mnemonic.inca, 0),
 
-            Instr(Mnemonic.deca, 0),
-            Instr(Mnemonic.xax, 0),
-            Instr(Mnemonic.adax, -1),
-            Instr(Mnemonic.adxa, 0),
+            new (Mnemonic.deca, 0),
+            new (Mnemonic.xax, 0),
+            new (Mnemonic.adax, -1),
+            new (Mnemonic.adxa, 0),
 
             // 0o040
-            Instr(Mnemonic.del, -1),
-            Instr(Mnemonic.zrob, 0),
-            Instr(Mnemonic.ldbx, 0),
-            Instr(Mnemonic.stax, -1),
+            new (Mnemonic.del, -1),
+            new (Mnemonic.zrob, 0),
+            new (Mnemonic.ldbx, 0),
+            new (Mnemonic.stax, -1),
 
-            Instr(Mnemonic.ldxb, 0),
-            Instr(Mnemonic.dup, 1),
-            Instr(Mnemonic.ddup, 2),
-            Instr(Mnemonic.flt, 1),
+            new (Mnemonic.ldxb, 0),
+            new (Mnemonic.dup, 1),
+            new (Mnemonic.ddup, 2),
+            new (Mnemonic.flt, 1),
 
             // 0o050
-            Instr(Mnemonic.fcmp, -4),
-            Instr(Mnemonic.fadd, -2),
-            Instr(Mnemonic.fsub, -2),
-            Instr(Mnemonic.fmpy, -2),
-            Instr(Mnemonic.fdiv, -2),
-            Instr(Mnemonic.fneg, 0),
-            Instr(Mnemonic.cab, 0),
-            Instr(Mnemonic.lcmp, -2),
+            new (Mnemonic.fcmp, -4),
+            new (Mnemonic.fadd, -2),
+            new (Mnemonic.fsub, -2),
+            new (Mnemonic.fmpy, -2),
+            new (Mnemonic.fdiv, -2),
+            new (Mnemonic.fneg, 0),
+            new (Mnemonic.cab, 0),
+            new (Mnemonic.lcmp, -2),
 
             // 0o060
-            Instr(Mnemonic.ladd, -1),
-            Instr(Mnemonic.lsub, -1),
-            Instr(Mnemonic.lmpy, -1),
-            Instr(Mnemonic.ldiv, -1),
-            Instr(Mnemonic.not, 0),
-            Instr(Mnemonic.or, -1),
-            Instr(Mnemonic.xor, -1),
-            Instr(Mnemonic.and, -1),
+            new (Mnemonic.ladd, -1),
+            new (Mnemonic.lsub, -1),
+            new (Mnemonic.lmpy, -1),
+            new (Mnemonic.ldiv, -1),
+            new (Mnemonic.not, 0),
+            new (Mnemonic.or, -1),
+            new (Mnemonic.xor, -1),
+            new (Mnemonic.and, -1),
 
             // 0o070
-            Instr(Mnemonic.fixr, 0),
-            Instr(Mnemonic.fixt, 0),
-            Instr(Mnemonic.nyi, 0),
-            Instr(Mnemonic.incb, 0),
-            Instr(Mnemonic.decb, 0),
-            Instr(Mnemonic.xbx, 0),
-            Instr(Mnemonic.adbx, 0),
-            Instr(Mnemonic.adxb, 0)
+            new (Mnemonic.fixr, 0),
+            new (Mnemonic.fixt, 0),
+            new (Mnemonic.nyi, 0),
+            new (Mnemonic.incb, 0),
+            new (Mnemonic.decb, 0),
+            new (Mnemonic.xbx, 0),
+            new (Mnemonic.adbx, 0),
+            new (Mnemonic.adxb, 0)
         ];
         var decode01 = Sparse(6, 5, "  01", invalid,
             (0x00, Instr(Mnemonic.asl, 0, X11, imm0_6)),
@@ -478,8 +478,7 @@ public class Hp3000Disassembler : DisassemblerBase<Hp3000Instruction, Mnemonic>
             invalid,
             Instr(Mnemonic.ori, imm0_8),
             Instr(Mnemonic.xori, imm0_8),
-            Instr(Mnemonic.andi, imm0_8),
-            Instr(Mnemonic.adds, imm0_8));
+            Instr(Mnemonic.andi, imm0_8));
 
         rootDecoder = Mask(12, 4, "HP3000",
             Instr(
@@ -523,5 +522,17 @@ public class Hp3000Disassembler : DisassemblerBase<Hp3000Instruction, Mnemonic>
                 Instr(Mnemonic.stb, -1, X11, I10, mode_disp9),
                 Instr(Mnemonic.std, -1, X11, I10, mode_disp9)),
             Instr(Mnemonic.lra, 0, X11, I10, mode_disp));
+    }
+
+    private struct OpInfo
+    {
+        public int StackDelta;
+        public Mnemonic Mnemonic;
+
+        public OpInfo(Mnemonic mnemonic, int stackDelta)
+        {
+            Mnemonic = mnemonic;
+            StackDelta = stackDelta;
+        }
     }
 }

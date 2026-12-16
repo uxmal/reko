@@ -18,15 +18,6 @@
  */
 #endregion
 
-using Reko.Core.Hll.C;
-using Reko.Core.Machine;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
-
 namespace Reko.Arch.Hp.Hp3000;
 
 public enum Mnemonic
@@ -148,4 +139,65 @@ public enum Mnemonic
     adax,
     ldxb,
     stor,
+
+    std,
+    addm,
+    adds,
+    adxi,
+    andi,
+    bcc,
+    br,
+    cmpm,
+    decm,
+    exit,
+    incm,
+    ldb,
+    ldd,
+    ldpn,
+    ldpp,
+    ldx,
+    llbl,
+    lra,
+    mpym,
+    mtba,
+    mtbx,
+    ori,
+    pcal,
+    sbxi,
+    scal,
+    stb,
+    subm,
+    subs,
+    sxit,
+    tba,
+    tbx,
+    xori,
+    move,
+    mvb,
+
+    mds,
+    cmpb,
+    mabs,
+    mfds,
+    mtds,
+    mvbl,
+    mvbw,
+    mvlb,
+    scu,
+    scw,
+    dmul,
+    ddiv,
+
+    llsh,
+    ixit,
+    ldea,
+    @lock,
+    lsea,
+    pcn,
+    plda,
+    psta,
+    rsw,
+    sdea,
+    ssea,
+    unlk,
 }
