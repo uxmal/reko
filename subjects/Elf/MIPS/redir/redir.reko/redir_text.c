@@ -1299,7 +1299,7 @@ word32 client_check_reply_http(struct Eq_n * r4)
 	{
 		r4->ptr17C4 = client_copy_reply;
 		struct Eq_n * dwLoc18_n;
-		do
+		while (true)
 		{
 			if (dwLoc14_n <= 0x00)
 			{
@@ -1318,7 +1318,9 @@ word32 client_check_reply_http(struct Eq_n * r4)
 			dwLoc18_n = (struct Eq_n *) (dwLoc18_n + 1);
 			dwLoc14_n = (word32) dwLoc14_n.u0 - 2;
 			dwLoc18_n = (struct Eq_n *) &dwLoc18_n->b0001;
-		} while (dwLoc14_n < 2 || dwLoc18_n->b0001 != 0x0A && dwLoc18_n->b0001 != 0x0D || dwLoc18_n->b0002 != 0x0A && dwLoc18_n->b0002 != 0x0D);
+			if (dwLoc14_n >= 2 && (dwLoc18_n->b0001 == 0x0A || dwLoc18_n->b0001 == 0x0D) && (dwLoc18_n->b0002 == 0x0A || dwLoc18_n->b0002 == 0x0D))
+				break;
+		}
 		if (dwLoc14_n > 0x02)
 		{
 			r4->ptr1788 = (struct Eq_n *) (&dwLoc18_n->b0002 + 1);

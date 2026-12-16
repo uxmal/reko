@@ -1434,7 +1434,7 @@ l00001A33:
 		}
 	}
 	byte * r0_n;
-	do
+	while (true)
 	{
 		struct Eq_n * sp_n = sp_n - 0x04;
 		sp_n->dw0000 = g_dw42F4;
@@ -1458,7 +1458,9 @@ l00001A33:
 		sp_n->tFFF8.u2 = fp->tFFFC.u2;
 		r0_n = fn00001B34(ap, fp, out r10, out ap, out fp);
 		sp_n = (struct Eq_n *) <invalid>;
-	} while (r0_n == null);
+		if (r0_n != null)
+			break;
+	}
 	*r0_n = 0x00;
 	g_ptr9DAC = (union Eq_n *) &g_u9D8C;
 	sp_n->tFFFC.u2 = fp->tFFFC.u2;
@@ -1673,7 +1675,7 @@ l00001C53:
 		}
 	}
 	Eq_n r0_n;
-	do
+	while (true)
 	{
 		struct Eq_n * sp_n = sp_n - 0x04;
 		sp_n->dw0000 = g_dw431C;
@@ -1709,7 +1711,9 @@ l00001C53:
 		sp_n->tFFF8.u2 = fp->tFFFC.u2;
 		r0_n = fn00001D6C(ap, fp, out r10, out ap, out fp);
 		sp_n = (struct Eq_n *) <invalid>;
-	} while (r0_n == 0x00);
+		if (r0_n != 0x00)
+			break;
+	}
 	r0_n.u3->b0000 = 0x00;
 	sp_n->tFFFC.u2 = fp->tFFFC.u2;
 	struct Eq_n * sp_n = (struct Eq_n *) <invalid>;

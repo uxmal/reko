@@ -7862,7 +7862,7 @@ l000112D8:
 					Eq_n r2_n;
 					r2_n.u0 = 0x00;
 					Eq_n r3_n;
-					do
+					while (true)
 					{
 						Eq_n r3_n;
 						if ((r1_n[4] & 0x3087F000) != 0x00)
@@ -7998,7 +7998,9 @@ l000115DC:
 						if ((r3_n & 0x0A000000) == 0x00)
 							continue;
 						r1_n = (struct Eq_n *) <invalid>;
-					} while (fn00008C74(-22) == 0x00);
+						if (fn00008C74(-22) != 0x00)
+							break;
+					}
 					r3_n.u0 = 0x0A000000;
 l00011728:
 					g_t134E0.u2 = (struct Eq_n *) r3_n;

@@ -3646,7 +3646,7 @@ Eq_n fn000026FC(Eq_n r4, Eq_n r5, word32 r6, word32 r7, struct Eq_n * fp, struct
 	union Eq_n * fp_n = sp - 4;
 	word32 * sp_n = sp - 292;
 	Eq_n r5_n;
-	do
+	while (true)
 	{
 		++r6_n.u2;
 		r5_n.u1 = (word32) *r6_n.u1;
@@ -3825,7 +3825,9 @@ l000028B5:
 			fp_n->u0.dwFEFC += fp_n->u0.dwFEF0;
 		if ((&fp_n->u0)[4] == 0)
 			goto l00002968;
-	} while (fp_n->u0.dwFEEC != 0);
+		if (fp_n->u0.dwFEEC == 0)
+			break;
+	}
 l00002972:
 	*sp_n = (word32) r7_n;
 	struct Eq_n * sp_n = (struct Eq_n *) (sp_n + 1);
@@ -5295,6 +5297,7 @@ word32 (* g_ptr4336)[] = &g_aF892; // 00004336
 //      fn000039E8
 Eq_n fn00004B2C(Eq_n r4, Eq_n r5, Eq_n r6, word32 r7, word32 fp, struct Eq_n * sp, union Eq_n & r5Out, union Eq_n & r6Out, union Eq_n & r7Out, word32 & fpOut, ptr32 & spOut)
 {
+	union Eq_n * fp_n;
 	sp->dwFFFC = fp;
 	sp->tFFF0.u1 = (byte *) r4;
 	sp->tFFEC.u1 = (byte *) r5;
@@ -5332,15 +5335,13 @@ l00004B7E:
 			}
 			else
 			{
-				Eq_n r7_n;
-				Eq_n r1_n;
-				union Eq_n * fp_n;
-				Eq_n r6_n;
 				struct Eq_n * sp_n;
-				do
+				while (true)
 				{
+					Eq_n r7_n;
 					r4.u1 = r7_n.u2[4];
-					r1_n = fp_n->u0.dwFFFC - r4;
+					Eq_n r1_n = fp_n->u0.dwFFFC - r4;
+					Eq_n r6_n;
 					if (r1_n > 0)
 					{
 						Eq_n r5_n;
@@ -5404,7 +5405,9 @@ l00004CA9:
 					r7_n = r7_n;
 					fp_n = fp_n;
 					r6_n = r6;
-				} while (fn00004ED8(r1_n, r6_n, r7_n, fp_n, sp_n, out r5, out r6, out r7_n, out fp_n) == -1);
+					if (fn00004ED8(r1_n, r6_n, r7_n, fp_n, sp_n, out r5, out r6, out r7_n, out fp_n) != -1)
+						break;
+				}
 				sp_n->dwFF00 = (ui32) (&fp_n->u0)[3];
 				sp_n->dwFEFC = r6 + (&fp_n->u0)[3] + -1;
 				fp_n->u0.dwFFF8 = (int32) fn0000556C(sp_n - 260);
@@ -5845,7 +5848,7 @@ Eq_n fn00005130(Eq_n r4, Eq_n r5, Eq_n r6, Eq_n r7, Eq_n fp, struct Eq_n * sp, u
 	while (true)
 	{
 		r4_n.u0 = 0;
-		do
+		while (true)
 		{
 			if (!__bit<word32,word32>(*r7_n.u1, 0x00))
 			{
@@ -5884,7 +5887,9 @@ Eq_n fn00005130(Eq_n r4, Eq_n r5, Eq_n r6, Eq_n r7, Eq_n fp, struct Eq_n * sp, u
 			if (r7_n == g_t121F0.u1 || r0_n == 0x000121E4)
 				goto l00005309;
 			r4_n = (word32) r4_n + 1;
-		} while (r4_n <= 1);
+			if (r4_n > 1)
+				break;
+		}
 		r7_n.u1 = g_t121F8.u1;
 		struct Eq_n * sp_n = sp_n - 4;
 		sp_n->t0000.u0 = 0;

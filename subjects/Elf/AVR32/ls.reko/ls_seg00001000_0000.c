@@ -3034,7 +3034,7 @@ void fn0000511C(Eq_n r2, ui32 r10, word32 r11, Eq_n r12, struct Eq_n * pc)
 		Eq_n r1_r0_n;
 		Eq_n r0_n;
 		Eq_n r12_n;
-		do
+		while (true)
 		{
 			word32 r12_n = (word32) sp_n.u4[16];
 			sp_n.u4[0x0C].a0000[0].u1 = 0x00;
@@ -3158,7 +3158,9 @@ l00005296:
 			r11_n = fn00003168(sp_n.u4[8], sp_n.u5->dw0000, pc);
 			r1_r0_n = r1_r0_n;
 			Eq_n r1_r0_n = r1_r0_n;
-		} while (sp_n.u4[0x0C].a0000[0] == 0x4B);
+			if (sp_n.u4[0x0C].a0000[0] != 0x4B)
+				break;
+		}
 		r6_n.u6->ptr00E8();
 		ui32 VNZC_n;
 		if (!(VNZC_n & 0x02))
@@ -5491,7 +5493,7 @@ ui32 fn00008144(struct Eq_n * r12, Eq_n r11, Eq_n r10, word32 r9, Eq_n r8, union
 							++r5_n;
 							r11.u0 = (word32) r5_n->b0000;
 							word32 r8_n = (word32) SLICE(r8, bool, 1);
-							do
+							while (true)
 							{
 								struct Eq_n * r7_n = r5_n;
 								if (r8_n != 0x00 && (byte) r11 == 0x5C)
@@ -5650,7 +5652,9 @@ l000085DC:
 								r11.u0 = (word32) r7_n->b0000;
 								r5_n = r7_n + 1;
 l0000862A:
-							} while ((byte) r11 != 0x5D);
+								if ((byte) r11 == 0x5D)
+									break;
+							}
 							if (r0_n == 0x00)
 								goto l000087A8;
 						}
@@ -10572,8 +10576,7 @@ l0000BF94:
 	{
 		struct Eq_n * r4_n = null;
 		struct Eq_n * dwLoc90_n = null;
-		word32 r12_n;
-		do
+		while (true)
 		{
 			byte * r9_n = r12_n->ptr0010;
 			word32 r12_n;
@@ -10632,6 +10635,7 @@ l0000BF94:
 					break;
 				}
 			}
+			word32 r12_n;
 			do
 			{
 				byte * r9_n = r12_n->ptr0010;
@@ -10643,7 +10647,9 @@ l0000BF94:
 				else
 					r6_n->ptr014C();
 			} while (r12_n != ~0x00 && r12_n != 0x0A);
-		} while (r12_n != ~0x00);
+			if (r12_n == ~0x00)
+				break;
+		}
 		r6_n->ptr0128();
 		if (r4_n != null)
 		{

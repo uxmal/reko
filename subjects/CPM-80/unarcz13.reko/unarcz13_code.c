@@ -992,8 +992,8 @@ bool fn05C2()
 	cu8 * de_n = (cu8 *) 0x179A;
 	byte * hl_n = (byte *) 0x1779;
 	byte * ix_n = (byte *) 5997;
-	cu8 b_n;
-	for (b_n = 11; b_n != 0x00; --b_n)
+	cu8 b_n = 11;
+	while (true)
 	{
 		cu8 a_n = *de_n;
 		cu8 a_n = a_n + 0x7F;
@@ -1023,6 +1023,9 @@ l05ED:
 				return (SZPC_n & 0x40) != 0x00;
 		}
 		++hl_n;
+		--b_n;
+		if (b_n == 0x00)
+			break;
 	}
 	word16 hl_n;
 	return fn0F2A(0x00, 0x15, hl_n, out hl_n) != 0x00;

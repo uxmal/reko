@@ -2161,11 +2161,10 @@ void xEventGroupSetBits(struct Eq_n * r0, ui32 r1, word32 cpsr)
 	if (&r0->dw0000 + 3 != r0_n)
 	{
 		ui32 r7_n = 0x00;
-		struct Eq_n * r4_n;
-		do
+		while (true)
 		{
 			ui32 r3_n = r0_n->dw0000;
-			r4_n = r0_n->ptr0004;
+			struct Eq_n * r4_n = r0_n->ptr0004;
 			if ((r3_n & 0x04000000) == 0x00)
 			{
 				if ((r3_n & 0x00FFFFFF & r1_n) != 0x00)
@@ -2184,7 +2183,9 @@ l000018B2:
 			if ((r3_n & 0x00FFFFFF & ~r1_n) == 0x00)
 				goto l000018B2;
 			r0_n = r4_n;
-		} while (&r0->dw0000 + 3 != r4_n);
+			if (&r0->dw0000 + 3 == r4_n)
+				break;
+		}
 		r7_n = ~r7_n;
 	}
 	else

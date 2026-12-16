@@ -1959,7 +1959,7 @@ void fn0000000000405200(Eq_n rdi, Eq_n rsi)
 	Eq_n rbx_n = rdi;
 	if (rdi < rsi)
 	{
-		do
+		while (true)
 		{
 			uint64 rcx_n = g_qw61B0D8;
 			if (rcx_n == 0x00)
@@ -2000,7 +2000,9 @@ l0000000000405266:
 			}
 			*((char *) rdi_n + 40) = (FILE *) (rdx_n + 1);
 			*rdx_n = 0x20;
-		} while (rsi > rbx_n);
+			if (rsi <= rbx_n)
+				break;
+		}
 	}
 }
 
@@ -2058,7 +2060,7 @@ Eq_n fn00000000004052D0(struct Eq_n * rcx, struct Eq_n * rdx, Eq_n rsi, FILE * r
 		{
 			Eq_n rbx_n = qwLoc2070_n;
 			r12.u0 = 0x00;
-			do
+			while (true)
 			{
 l0000000000405440:
 				word32 eax_n = (word32) r15_n.u4->t0000.u0;
@@ -2130,7 +2132,9 @@ l0000000000405460:
 				r15_n.u4 = r15_n + 0x01;
 				++r12.u4;
 				rbx_n.u4 = rbx_n + 0x01;
-			} while (r15_n < r13_n);
+				if (r15_n >= r13_n)
+					break;
+			}
 l0000000000405502:
 			rbx_n = rbx_n - qwLoc2070_n;
 		}
@@ -4305,7 +4309,7 @@ Eq_n fn0000000000409E50(Eq_n rdi, char * rsi[], void * rdx, Eq_n rcx)
 		qwLoc50_n.u0 = ~0x00;
 		Eq_n rbx_n;
 		rbx_n.u1 = 0x00;
-		do
+		while (true)
 		{
 			if (strncmp(r14_n, rdi, (int32) rax_n) == 0x00)
 			{
@@ -4334,7 +4338,9 @@ Eq_n fn0000000000409E50(Eq_n rdi, char * rsi[], void * rdx, Eq_n rcx)
 			rbx_n = (word64) rbx_n.u1 + 1;
 			rbp_n += rcx;
 			r14_n = rsi[rbx_n];
-		} while (r14_n != null);
+			if (r14_n == null)
+				break;
+		}
 		rax_n.u0 = ~0x01;
 		if (bLoc41_n != 0x00)
 			return rax_n;
@@ -4376,31 +4382,36 @@ Eq_n fn000000000040A000(Eq_n rdx, void * rsi, Eq_n rdi[], struct Eq_n * fs, unio
 	uint64 rbx_n = 0x00;
 	Eq_n r12_n;
 	r12_n.u3 = rdi[0].u3;
-	while (r12_n != 0x00)
+	if (r12_n != 0x00)
 	{
-		if (rbx_n != 0x00 && memcmp(r14_n, rbp_n, rdx) == 0x00)
+		while (true)
 		{
+			if (rbx_n != 0x00 && memcmp(r14_n, rbp_n, rdx) == 0x00)
+			{
+				word64 r8_n;
+				word64 r9_n;
+				__fprintf_chk(stderr, 1, ", %s", fn000000000040EC10(r12_n, fs, out r8_n, out r9_n));
+				++rbx_n;
+				rbp_n += rdx;
+				rdx_n.u0 = 0x00415E52;
+				rsi_n = (FILE *) 0x01;
+				r12_n.u3 = rdi[rbx_n * 0x02].u3;
+				if (r12_n == 0x00)
+					break;
+				continue;
+			}
 			word64 r8_n;
 			word64 r9_n;
-			__fprintf_chk(stderr, 1, ", %s", fn000000000040EC10(r12_n, fs, out r8_n, out r9_n));
+			__fprintf_chk(stderr, 1, "\n  - %s", fn000000000040EC10(r12_n, fs, out r8_n, out r9_n));
 			++rbx_n;
-			rbp_n += rdx;
-			rdx_n.u0 = 0x00415E52;
+			r14_n = rbp_n;
+			rdx_n.u0 = 0x00415E4A;
 			rsi_n = (FILE *) 0x01;
+			rbp_n += rdx;
 			r12_n.u3 = rdi[rbx_n * 0x02].u3;
 			if (r12_n == 0x00)
 				break;
-			continue;
 		}
-		word64 r8_n;
-		word64 r9_n;
-		__fprintf_chk(stderr, 1, "\n  - %s", fn000000000040EC10(r12_n, fs, out r8_n, out r9_n));
-		++rbx_n;
-		r14_n = rbp_n;
-		rdx_n.u0 = 0x00415E4A;
-		rsi_n = (FILE *) 0x01;
-		rbp_n += rdx;
-		r12_n.u3 = rdi[rbx_n * 0x02].u3;
 	}
 	FILE * rdi_n = stderr;
 	byte * rax_n = (byte *) *((char *) rdi_n + 40);
@@ -4667,7 +4678,7 @@ void fn000000000040A730(byte ** rdi)
 		return;
 	byte * rax_n = null;
 	uip64 r8_n = 0x00;
-	do
+	while (true)
 	{
 		if ((byte) r8_n == 0x00)
 		{
@@ -4707,7 +4718,9 @@ l000000000040A768:
 		++rdx_n;
 		*rdi = (byte **) rdx_n;
 		cl_n = *rdx_n;
-	} while (cl_n != 0x00);
+		if (cl_n == 0x00)
+			break;
+	}
 }
 
 // 000000000040AB30: void fn000000000040AB30(Register (ptr64 Eq_n) rdi)
@@ -10236,99 +10249,104 @@ l0000000000411A19:
 l0000000000411AB0:
 					byte * rax_n = rax_n->ptr0008;
 					Eq_n edi_n;
-					while (rax_n >= rax_n->ptr0010)
+					if (rax_n >= rax_n->ptr0010)
 					{
-						Eq_n eax_n = __uflow(rax_n);
-						edi_n = eax_n;
-						if (eax_n == ~0x00)
-							break;
-l0000000000411AC9:
-						if (edi_n == 0x20 || edi_n <= 0x0A)
-							continue;
-						if (edi_n == 0x23)
+						while (true)
 						{
-							int32 eax_n;
+							Eq_n eax_n = __uflow(rax_n);
+							edi_n = eax_n;
+							if (eax_n == ~0x00)
+								break;
+l0000000000411AC9:
+							if (edi_n == 0x20 || edi_n <= 0x0A)
+								continue;
+							if (edi_n == 0x23)
+							{
+								int32 eax_n;
+								do
+								{
+									byte * rax_n = rax_n->ptr0008;
+									if (rax_n < rax_n->ptr0010)
+									{
+										rax_n->ptr0008 = rax_n + 1;
+										eax_n = (word32) *rax_n;
+									}
+									else
+										eax_n = __uflow(rax_n);
+								} while (eax_n != 0x0A && eax_n != ~0x00);
+								if (eax_n != ~0x00)
+									goto l0000000000411AB0;
+								fn0000000000411D30(rax_n);
+								if (qwLocD0_n == 0x00)
+									goto l0000000000411C28;
+								(&r14_n->b0000)[qwLocD0_n] = 0x00;
+								goto l0000000000411C2E;
+							}
+							ungetc(edi_n, rax_n);
+							char bLocB8;
+							char bLoc78;
+							if (fscanf(rax_n, "%50s %50s", &bLocB8, &bLoc78) <= 0x01)
+								break;
+							Eq_n rdx_n = &bLocB8;
+							uint32 eax_n;
+							bui8 al_n;
 							do
 							{
-								byte * rax_n = rax_n->ptr0008;
-								if (rax_n < rax_n->ptr0010)
-								{
-									rax_n->ptr0008 = rax_n + 1;
-									eax_n = (word32) *rax_n;
-								}
-								else
-									eax_n = __uflow(rax_n);
-							} while (eax_n != 0x0A && eax_n != ~0x00);
-							if (eax_n != ~0x00)
-								goto l0000000000411AB0;
-							fn0000000000411D30(rax_n);
+								ui32 ecx_n = rdx_n.u1->u1;
+								uint64 rax_n = (uint64) (ecx_n - 0x01010101 & ~ecx_n & 0x80808080);
+								rdx_n.u0 = (word32) rdx_n + 4;
+								eax_n = (word32) rax_n;
+								al_n = (byte) rax_n;
+							} while (eax_n == 0x00);
+							Eq_n r10_n = &bLoc78;
+							if ((eax_n & 0x8080) == 0x00)
+								al_n = (byte) (eax_n >> 0x10);
+							if ((eax_n & 0x8080) == 0x00)
+								rdx_n.u0 = rdx_n + 2;
+							int64 rdx_n = rdx_n - 0x03 - (word64) (al_n * 0x02 < 0x00) - &bLocB8;
+							uint32 eax_n;
+							bui8 al_n;
+							do
+							{
+								ui32 ecx_n = r10_n.u1->u1;
+								uint64 rax_n = (uint64) (ecx_n - 0x01010101 & ~ecx_n & 0x80808080);
+								r10_n.u0 = (word32) r10_n + 4;
+								eax_n = (word32) rax_n;
+								al_n = (byte) rax_n;
+							} while (eax_n == 0x00);
+							if ((eax_n & 0x8080) == 0x00)
+								al_n = (byte) (eax_n >> 0x10);
+							if ((eax_n & 0x8080) == 0x00)
+								r10_n.u0 = r10_n + 2;
+							int64 r10_n = r10_n - 0x03 - (word64) (al_n * 0x02 < 0x00) - &bLoc78;
+							int64 rax_n = r10_n + rdx_n;
+							struct Eq_n * r13_n;
 							if (qwLocD0_n == 0x00)
-								goto l0000000000411C28;
-							(&r14_n->b0000)[qwLocD0_n] = 0x00;
-							goto l0000000000411C2E;
+							{
+								qwLocD0_n = rax_n + 2;
+								r13_n = malloc(rax_n + 3);
+							}
+							else
+							{
+								int64 rax_n = rax_n + qwLocD0_n;
+								qwLocD0_n = rax_n + 2;
+								r13_n = realloc(r14_n, rax_n + 3);
+							}
+							if (r13_n == null)
+							{
+								free(r14_n);
+								fn0000000000411D30(rax_n);
+								r14_n = (struct Eq_n *) g_str416919;
+								goto l0000000000411C2E;
+							}
+							int64 r14_n = qwLocD0_n - r10_n;
+							strcpy(&r13_n->b0000 + ((~0x01 - rdx_n) + r14_n), &bLocB8);
+							strcpy(r13_n - 1 + r14_n, &bLoc78);
+							r14_n = r13_n;
+							rax_n = rax_n->ptr0008;
+							if (rax_n < rax_n->ptr0010)
+								break;
 						}
-						ungetc(edi_n, rax_n);
-						char bLocB8;
-						char bLoc78;
-						if (fscanf(rax_n, "%50s %50s", &bLocB8, &bLoc78) <= 0x01)
-							break;
-						Eq_n rdx_n = &bLocB8;
-						uint32 eax_n;
-						bui8 al_n;
-						do
-						{
-							ui32 ecx_n = rdx_n.u1->u1;
-							uint64 rax_n = (uint64) (ecx_n - 0x01010101 & ~ecx_n & 0x80808080);
-							rdx_n.u0 = (word32) rdx_n + 4;
-							eax_n = (word32) rax_n;
-							al_n = (byte) rax_n;
-						} while (eax_n == 0x00);
-						Eq_n r10_n = &bLoc78;
-						if ((eax_n & 0x8080) == 0x00)
-							al_n = (byte) (eax_n >> 0x10);
-						if ((eax_n & 0x8080) == 0x00)
-							rdx_n.u0 = rdx_n + 2;
-						int64 rdx_n = rdx_n - 0x03 - (word64) (al_n * 0x02 < 0x00) - &bLocB8;
-						uint32 eax_n;
-						bui8 al_n;
-						do
-						{
-							ui32 ecx_n = r10_n.u1->u1;
-							uint64 rax_n = (uint64) (ecx_n - 0x01010101 & ~ecx_n & 0x80808080);
-							r10_n.u0 = (word32) r10_n + 4;
-							eax_n = (word32) rax_n;
-							al_n = (byte) rax_n;
-						} while (eax_n == 0x00);
-						if ((eax_n & 0x8080) == 0x00)
-							al_n = (byte) (eax_n >> 0x10);
-						if ((eax_n & 0x8080) == 0x00)
-							r10_n.u0 = r10_n + 2;
-						int64 r10_n = r10_n - 0x03 - (word64) (al_n * 0x02 < 0x00) - &bLoc78;
-						int64 rax_n = r10_n + rdx_n;
-						struct Eq_n * r13_n;
-						if (qwLocD0_n == 0x00)
-						{
-							qwLocD0_n = rax_n + 2;
-							r13_n = malloc(rax_n + 3);
-						}
-						else
-						{
-							int64 rax_n = rax_n + qwLocD0_n;
-							qwLocD0_n = rax_n + 2;
-							r13_n = realloc(r14_n, rax_n + 3);
-						}
-						if (r13_n == null)
-						{
-							free(r14_n);
-							fn0000000000411D30(rax_n);
-							r14_n = (struct Eq_n *) g_str416919;
-							goto l0000000000411C2E;
-						}
-						int64 r14_n = qwLocD0_n - r10_n;
-						strcpy(&r13_n->b0000 + ((~0x01 - rdx_n) + r14_n), &bLocB8);
-						strcpy(r13_n - 1 + r14_n, &bLoc78);
-						r14_n = r13_n;
-						rax_n = rax_n->ptr0008;
 					}
 					rax_n->ptr0008 = rax_n + 1;
 					edi_n = (word32) *rax_n;

@@ -3845,9 +3845,8 @@ Eq_n fn0800-33CD(Eq_n ds, Eq_n ptrArg02, cui16 wArg06, Eq_n dwArg08, word16 & cx
 //      fn0800-33CD
 word16 fn0800-3479(Eq_n ds, Eq_n ptrArg02, cui16 wArg06, word16 & cxOut, union Eq_n & dxOut)
 {
-	word16 ax_n;
 	word16 cx_n;
-	do
+	while (true)
 	{
 		word16 cx_n;
 		word16 dx_n;
@@ -3867,14 +3866,16 @@ word16 fn0800-3479(Eq_n ds, Eq_n ptrArg02, cui16 wArg06, word16 & cxOut, union E
 		if (ax_n == 0x00)
 			continue;
 		Eq_n cmpResult_n = memcmp(*((word32) ds + 0x00004641), *((word32) ds + 2621), 0x03);
-		ax_n = 0x00;
+		word16 ax_n = 0x00;
 		cx_n = 0x03 - __find_first_difference__(*((word32) ds + 0x00004641), *((word32) ds + 2621));
 		if (cmpResult_n != 0x00)
 		{
 			cup16 ax_n = 0x00 - (word16) (cmpResult_n < 0x00);
 			ax_n = ax_n - ~0x00 - (word16) (ax_n < 0x00);
 		}
-	} while (ax_n == 0x00 || (CONVERT(Mem72[ds:17976:byte], int8, int16) & wArg06) != wArg06);
+		if (ax_n != 0x00 && (CONVERT(Mem72[ds:17976:byte], int8, int16) & wArg06) == wArg06)
+			break;
+	}
 	if (ptrArg02 != 0x00)
 	{
 		Eq_n size_n = strlen(*((word32) ds + 0x00004641)) + 1;
@@ -9316,8 +9317,7 @@ void fn0800-867A(word16 wArg04, Eq_n psegArg06, Eq_n wArg08, Eq_n psegArg0A)
 	byte ah_n = SLICE(ax_n, byte, 8);
 	<unknown>* si_n = &si_n->b000A + 1;
 	uint8 al_n = __addc<byte,word32>(al_n, al_n, 0x02) * 0x02;
-	bool v48_n;
-	do
+	while (true)
 	{
 		uint8 al_n = al_n * 0x02;
 		bool v33_n = al_n == 0x00;
@@ -9528,14 +9528,16 @@ l0800_n:
 		ds_n = ax_n;
 		ah_n = SLICE(ax_n, byte, 8);
 		al_n = al_n * 0x02;
-		v48_n = al_n * 0x02 >= 0x00;
+		bool v48_n = al_n * 0x02 >= 0x00;
 		if (al_n * 0x02 == 0x00)
 		{
 			al_n = ax_n->*(si_n & 0x0F) *8 0x02 + (byte) (al_n * 0x02 < 0x00);
 			si_n = (si_n & 0x0F) + 1;
 			v48_n = al_n >= 0x00;
 		}
-	} while (!v48_n);
+		if (v48_n)
+			break;
+	}
 }
 
 // 0800:87EF: Register word16 fn0800-87EF(Sequence segptr32 ds_si)
@@ -13725,7 +13727,7 @@ Eq_n fn0800_AAB3(Eq_n dx, Eq_n ds, Eq_n ptrArg02, Eq_n wArg06, Eq_n ptrArg08, by
 	Eq_n ptrArg08_n = ptrArg08;
 	Eq_n di_n;
 	Eq_n ax_n;
-	do
+	while (true)
 	{
 		word16 wArg08_n = (word16) ptrArg08_n;
 		word16 wArg0A_n = SLICE(ptrArg08_n, word16, 16);
@@ -13788,7 +13790,9 @@ Eq_n fn0800_AAB3(Eq_n dx, Eq_n ds, Eq_n ptrArg02, Eq_n wArg06, Eq_n ptrArg08, by
 		ax_n = fn0800-8F50(ds, (int16) ptrArg02.u5->t0004.u0, ptrArg08_n, di_n, out ch_n);
 		dx = ax_n;
 		ptrArg08_n = SEQ(wArg0A_n, ax_n.u3 + wArg08_n);
-	} while (ax_n == di_n);
+		if (ax_n != di_n)
+			break;
+	}
 	wArg06.u3 += di_n - ax_n;
 l0800_AB3D:
 	ptrArg02.u5->t0002.u1.u2 = (uint16) (ptrArg02.u5->t0002.u1.u2 | 0x20);
@@ -14876,7 +14880,7 @@ l0800_B7BD:
 		Eq_n dx_n = wArg04 + Mem193[ds:20200:word16];
 		Eq_n wLoc0E_n = dx_n;
 		Eq_n wLoc06_n = dx_n;
-		do
+		while (true)
 		{
 			struct Eq_n Eq_n::* sp_n = sp_n - 2;
 			(ss->*sp_n).t0000.u2 = (uint16) wArg06;
@@ -14938,7 +14942,9 @@ l0800_B7BD:
 					wLoc0A_n = v62_n;
 				} while (wLoc06_n < v62_n);
 			}
-		} while (wLoc06_n < wLoc0A_n);
+			if (wLoc06_n >= wLoc0A_n)
+				break;
+		}
 		struct Eq_n Eq_n::* sp_n = sp_n - 2;
 		(ss->*sp_n).t0000.u2 = (uint16) wArg06;
 		(ss->*sp_n).tFFFE.u2 = (uint16) wArg04;
@@ -15080,7 +15086,7 @@ Eq_n fn0800_B97F(Eq_n ds, Eq_n wArg02, Eq_n ptrArg04, Eq_n wArg08)
 			Eq_n cx_n = ax_n;
 			Eq_n si_n = wArg04;
 			di_n = wArg04;
-			do
+			while (true)
 			{
 				byte al_n = (byte) (wArg06->*si_n);
 				si_n = (word16) si_n + 1;
@@ -15102,7 +15108,9 @@ Eq_n fn0800_B97F(Eq_n ds, Eq_n wArg02, Eq_n ptrArg04, Eq_n wArg08)
 					continue;
 				}
 				--cx_n;
-			} while (cx_n != 0x00);
+				if (cx_n == 0x00)
+					break;
+			}
 			<unknown> Eq_n::* fp;
 			byte ch_n;
 			fn0800-8F50(ds, wArg02, fp - 5, 0x01, out ch_n);
@@ -15806,8 +15814,7 @@ Eq_n fn0800_C632(Eq_n ds, Eq_n wArg02, Eq_n dwArg04, Eq_n wArg08, union Eq_n & d
 			{
 				int8 * ptrLoc06_n = (int8 *) (fp - 0x90);
 				word16 wLoc06_n;
-				cup16 dx_n;
-				do
+				while (true)
 				{
 					word16 wLoc04_n = SLICE(ptrLoc06_n, word16, 16);
 					word16 wLoc0E_n = (word16) ptrLoc0E_n;
@@ -15845,7 +15852,7 @@ Eq_n fn0800_C632(Eq_n ds, Eq_n wArg02, Eq_n dwArg04, Eq_n wArg08, union Eq_n & d
 					*ptrLoc06_n = al_n;
 					wLoc06_n = (word16) ptrLoc06_n;
 					word16 wLoc04_n = SLICE(ptrLoc06_n, word16, 16);
-					dx_n = wLoc06_n + 0x01 - (fp - 0x90);
+					cup16 dx_n = wLoc06_n + 0x01 - (fp - 0x90);
 					bx = 0x00;
 					ptrLoc06_n = SEQ(wLoc04_n, wLoc06_n + 0x01);
 					if (false)
@@ -15853,7 +15860,9 @@ Eq_n fn0800_C632(Eq_n ds, Eq_n wArg02, Eq_n dwArg04, Eq_n wArg08, union Eq_n & d
 					if (false)
 						break;
 					ptrLoc06_n = SEQ(wLoc04_n, wLoc06_n + 0x01);
-				} while (dx_n < 0x80);
+					if (dx_n >= 0x80)
+						break;
+				}
 				si_n = wLoc06_n + 0x01 - (fp - 0x90);
 				word16 cx_n;
 				word16 dx_n;

@@ -796,7 +796,7 @@ Eq_n _read(struct Eq_n * ds, int16 wArg02, Eq_n wArg04, cu16 wArg06)
 			Eq_n cx_n = ax_n;
 			Eq_n si_n = wArg04;
 			di_n = wArg04;
-			do
+			while (true)
 			{
 				byte al_n = (byte) (ds->*si_n);
 				si_n = (word16) si_n + 1;
@@ -817,7 +817,9 @@ Eq_n _read(struct Eq_n * ds, int16 wArg02, Eq_n wArg04, cu16 wArg06)
 					continue;
 				}
 				--cx_n;
-			} while (cx_n != 0x00);
+				if (cx_n == 0x00)
+					break;
+			}
 			mp16 fp;
 			__read(ds, wArg02, fp - 3, 0x01);
 			byte bLoc03;
