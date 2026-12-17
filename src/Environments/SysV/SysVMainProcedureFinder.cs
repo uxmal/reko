@@ -194,6 +194,8 @@ public class SysVMainProcedureFinder
         {
             if (!this.program.ImportReferences.TryGetValue(addrThunk, out var reference))
                 return null;
+            if (reference.SymbolType != SymbolType.ExternalProcedure)
+                return null;
             return reference.ResolveImportedProcedure(
                 this,
                 program.Platform,

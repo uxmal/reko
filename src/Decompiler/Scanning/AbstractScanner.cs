@@ -662,6 +662,11 @@ namespace Reko.Scanning
             {
                 if (program.ImportReferences.TryGetValue(addrImportThunk, out var impref))
                 {
+                    if (impref.SymbolType == SymbolType.Procedure ||
+                        (impref.SymbolType != SymbolType.ExternalProcedure && impref.ModuleName is null))
+                    {
+                        return null;
+                    }
                     var global = impref.ResolveImport(
                         dynamicLinker,
                         program.Platform,
@@ -689,6 +694,8 @@ namespace Reko.Scanning
             {
                 if (program.ImportReferences.TryGetValue(addrImportThunk, out var impref))
                 {
+                    if (impref.SymbolType != SymbolType.ExternalProcedure)
+                        return null;
                     var extProc = impref.ResolveImportedProcedure(
                         dynamicLinker,
                         program.Platform,

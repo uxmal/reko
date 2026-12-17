@@ -1217,5 +1217,52 @@ fn00001200_exit:
             Assert.AreEqual(1, program.Procedures.Count);
             Assert.AreEqual("(fn void ())", program.Procedures.Values.First().Signature.ToString());
         }
+
+        [Test]
+        public void Scanner_GetImportedProcedure_IgnoresLocalDataReference()
+        {
+            Given_Program(Address.Ptr32(0x00100000), new byte[100]);
+            Given_Project();
+            var addrGot = Address.Ptr32(0x00100040);
+            program.ImportReferences.Add(
+                addrGot,
+                new NamedImportReference(addrGot, null, "str", SymbolType.Data));
+            program.EnvironmentMetadata.ImportedGlobals["str"] = PrimitiveType.Word32;
+
+            var listener = new FakeDecompilerEventListener();
+            var scanner = new Scanner(
+                this.program,
+                project.LoadedMetadata,
+                new DynamicLinker(project, program, listener),
+                this.sc,
+                listener);
+
+            Assert.IsNull(scanner.GetImport(addrGot, Address.Ptr32(0x00100010)));
+            Assert.IsNull(scanner.GetImportedProcedure(arch, addrGot, Address.Ptr32(0x00100010)));
+            Assert.IsNull(listener.LastDiagnostic);
+        }
+
+        [Test]
+        public void Scanner_GetImportedProcedure_IgnoresLocalProcedureReference()
+        {
+            Given_Program(Address.Ptr32(0x00100000), new byte[100]);
+            Given_Project();
+            var addrGot = Address.Ptr32(0x00100040);
+            program.ImportReferences.Add(
+                addrGot,
+                new NamedImportReference(addrGot, null, "main", SymbolType.Procedure));
+
+            var listener = new FakeDecompilerEventListener();
+            var scanner = new Scanner(
+                this.program,
+                project.LoadedMetadata,
+                new DynamicLinker(project, program, listener),
+                this.sc,
+                listener);
+
+            Assert.IsNull(scanner.GetImport(addrGot, Address.Ptr32(0x00100010)));
+            Assert.IsNull(scanner.GetImportedProcedure(arch, addrGot, Address.Ptr32(0x00100010)));
+            Assert.IsNull(listener.LastDiagnostic);
+        }
     }
 }
