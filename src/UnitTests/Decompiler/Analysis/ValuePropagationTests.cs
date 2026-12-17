@@ -1745,5 +1745,47 @@ SsaProcedureBuilder_exit:
 
             AssertStringsEqual(sExpected, m.Ssa);
         }
+
+        [Test]
+        public void VpResolveImportedAddress()
+        {
+            var sExp =
+            #region Expected
+@"r1_1: orig: r1_1
+    def:  r1_1 = 0x00040000<p32>
+r2_2: orig: r2_2
+    def:  r2_2 = Mem3[0x00040000<p32>:word32]
+Mem2: orig: Mem0
+Mem3: orig: Mem0
+    uses: r2_2 = Mem3[0x00040000<p32>:word32]
+// SsaProcedureBuilder
+// Return size: 0
+define SsaProcedureBuilder
+SsaProcedureBuilder_entry:
+	// succ:  l1
+l1:
+	r1_1 = 0x00040000<p32>
+	r2_2 = Mem3[0x00040000<p32>:word32]
+	return
+	// succ:  SsaProcedureBuilder_exit
+SsaProcedureBuilder_exit:
+";
+            #endregion
+
+            var r1_1 = m.Reg32("r1_1", 1);
+            var r2_2 = m.Reg32("r2_2", 2);
+            m.Assign(r1_1, m.Mem32(Address.Ptr32(0x00031234)));
+            m.Assign(r2_2, m.Mem32(r1_1));
+            m.Return();
+
+            dynamicLinker.Setup(i => i.ResolveToImportedValue(
+                It.IsNotNull<Statement>(),
+                It.Is<Constant>(c => c.ToUInt32() == 0x00031234)))
+                .Returns(Constant.Create(PrimitiveType.Ptr32, 0x00040000));
+
+            RunValuePropagator();
+
+            AssertStringsEqual(sExp, m.Ssa);
+        }
     }
 }

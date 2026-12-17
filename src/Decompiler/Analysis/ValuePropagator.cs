@@ -415,15 +415,23 @@ public class ValuePropagator : IAnalysis<SsaState>
         private (Expression, bool) ReplaceIndirectCallToImport(Expression e)
         {
             if (dynamicLinker is not null && 
-                e is MemoryAccess mem && 
-                mem.EffectiveAddress is Constant c)
+                e is MemoryAccess mem)
             {
-                var stm = evalCtx.Statement!;
-                var pc = dynamicLinker.ResolveToImportedValue(stm, c);
-                if (pc is not null)
+                Constant? c = mem.EffectiveAddress switch
                 {
-                    trace.Verbose("VP: Const: {0} was replaced with ", c, pc);
-                    return (pc, true);
+                    Constant cEa => cEa,
+                    Address addr when !addr.Selector.HasValue => addr.ToConstant(),
+                    _ => null
+                };
+                if (c is not null)
+                {
+                    var stm = evalCtx.Statement!;
+                    var pc = dynamicLinker.ResolveToImportedValue(stm, c);
+                    if (pc is not null)
+                    {
+                        trace.Verbose("VP: Const: {0} was replaced with ", c, pc);
+                        return (pc, true);
+                    }
                 }
             }
             return (e, false);

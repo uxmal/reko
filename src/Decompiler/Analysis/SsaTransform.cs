@@ -1218,26 +1218,32 @@ namespace Reko.Analysis
             }
 
             var ea = access.EffectiveAddress.Accept(this);
+            Constant? c;
             if (ea is BinaryExpression bin &&
                 bin.Left is Identifier id && 
-                bin.Right is Constant c)
+                bin.Right is Constant cRight)
             {
                 var sid = ssa.Identifiers[id];
                 if (sid.GetDefiningExpression() is Constant cOther)
                 {
                     //$HEURKAPETE
                     // Replace id + c  where id = cOther with c
-                    c = bin.Operator.ApplyConstants(bin.DataType, cOther, c);
+                    c = bin.Operator.ApplyConstants(bin.DataType, cOther, cRight);
                     sid.Uses.Remove(stmCur);
+                    ea = c;
                 }
                 else
                 {
-                    c = null!;
+                    c = null;
                 }
+            }
+            else if (ea is Address addr && !addr.Selector.HasValue)
+            {
+                c = addr.ToConstant();
             }
             else
             {
-                c = (ea as Constant)!;
+                c = ea as Constant;
             }
 
             if (c is not null &&
@@ -1247,7 +1253,6 @@ namespace Reko.Analysis
                 var e = dynamicLinker.ResolveToImportedValue(stmCur, c);
                 if (e is not null)
                     return e;
-                ea = c;
             }
             var memId = UpdateMemoryIdentifierRead(access.MemoryId);
             return m.Mem(memId, access.DataType, ea);

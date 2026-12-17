@@ -4936,5 +4936,42 @@ SsaCaptureMemBeforeCallsWithNoSignature_exit:
 
             AssertProcedureCode(sExp);
         }
+
+        [Test]
+        public void SsaResolveImportedAddress()
+        {
+            var sExp =
+            #region Expected
+@"SsaResolveImportedAddress_entry:
+	def Mem0
+l1:
+	r1_1 = 0x00040000<p32>
+	r2_3 = Mem0[0x00039999<p32>:word32]
+	return
+SsaResolveImportedAddress_exit:
+";
+            #endregion
+
+            dynamicLinker.Setup(i => i.ResolveToImportedValue(
+                It.IsAny<Statement>(),
+                It.Is<Constant>(c => c.ToUInt32() == 0x00031234)))
+                .Returns(Constant.Create(PrimitiveType.Ptr32, 0x00040000));
+
+            var proc = Given_Procedure(nameof(SsaResolveImportedAddress), m =>
+            {
+                var r1 = m.Reg32("r1", 1);
+                var r2 = m.Reg32("r2", 2);
+                m.Assign(r1, m.Mem32(Address.Ptr32(0x00031234)));
+                m.Assign(r2, m.Mem32(Address.Ptr32(0x00039999)));
+                m.Return();
+            });
+
+            When_RunSsaTransform();
+
+            AssertProcedureCode(sExp);
+            var ass = (Assignment) proc.ControlGraph.Blocks.Single(b => b.Id == "l1").Statements[1].Instruction;
+            var mem = (MemoryAccess) ass.Src;
+            Assert.IsInstanceOf<Address>(mem.EffectiveAddress);
+        }
     }
 }

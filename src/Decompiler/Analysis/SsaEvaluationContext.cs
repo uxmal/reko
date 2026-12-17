@@ -93,13 +93,20 @@ namespace Reko.Analysis
         /// <inheritdoc/>
         public Expression GetValue(MemoryAccess access, IMemory memory)
         {
-            if (access.EffectiveAddress is Constant c &&
-                // Search imported procedures only in Global Memory
-                access.MemoryId.Storage == MemoryStorage.Instance)
+            if (access.MemoryId.Storage == MemoryStorage.Instance)
             {
-                var pc = dynamicLinker.ResolveToImportedValue(this.Statement!, c);
-                if (pc is not null)
-                    return pc;
+                Constant? c = access.EffectiveAddress switch
+                {
+                    Constant cEa => cEa,
+                    Address addr when !addr.Selector.HasValue => addr.ToConstant(),
+                    _ => null
+                };
+                if (c is not null)
+                {
+                    var pc = dynamicLinker.ResolveToImportedValue(this.Statement!, c);
+                    if (pc is not null)
+                        return pc;
+                }
             }
             return access;
         }
