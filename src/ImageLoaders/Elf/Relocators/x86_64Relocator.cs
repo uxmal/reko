@@ -90,6 +90,10 @@ namespace Reko.ImageLoaders.Elf.Relocators
             case x86_64Rt.R_X86_64_GLOB_DAT:    // S
             case x86_64Rt.R_X86_64_JUMP_SLOT:   // S
                 var addrPfn = addr;
+                if (symbol.SectionIndex != ElfSection.SHN_UNDEF)
+                {
+                    ctx.WriteUInt64(addrPfn, ctx.S);
+                }
                 ctx.AddImportReference(symbol, addr);
                 ctx.AddGotSymbol(symbol, addrPfn);
                 return (addrPfn, null);

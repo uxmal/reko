@@ -91,15 +91,15 @@ namespace Reko.UnitTests.ImageLoaders.Elf.Relocators
             return rel;
         }
 
-        protected ImageWriter Given_section(string name, uint uAddress, int len)
+        protected ImageWriter Given_section(string name, ulong uAddress, int len)
         {
-            var addr = Address.Ptr32(uAddress);
+            var addr = loader.CreateAddress(uAddress);
             var mem = new ByteMemoryArea(addr, new byte[len]);
             var writer = new LeImageWriter(mem, 0);
             var section = new ElfSection
             {
                 Name = name,
-                VirtualAddress = Address.Ptr32(uAddress)
+                VirtualAddress = addr
             };
             loader.BinaryImage.AddSection(section);
             var seg = new ImageSegment(section.Name, mem, AccessMode.ReadWriteExecute);
@@ -107,7 +107,7 @@ namespace Reko.UnitTests.ImageLoaders.Elf.Relocators
             return writer;
         }
 
-        protected ElfSymbol Given_symbol(int index, string name, ElfSymbolType type, uint iSection, uint uAddr)
+        protected ElfSymbol Given_symbol(int index, string name, ElfSymbolType type, uint iSection, ulong uAddr)
         {
             var sym = new ElfSymbol(name)
             {
