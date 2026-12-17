@@ -275,10 +275,9 @@ namespace Reko.Analysis
 
         private static FunctionType? GetSignature(Expression callee)
         {
-            if (callee is ProcedureConstant pc &&
-                pc.Procedure is ProcedureBase proc)
+            if (callee is ProcedureConstant pc)
             {
-                return proc.Signature;
+                return pc.Signature;
             }
             else
             {

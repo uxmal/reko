@@ -199,5 +199,30 @@ namespace Reko.UnitTests.Decompiler.Analysis
             AssertIntervals(expected);
 
         }
+
+        [Test]
+        public void Efif_VarargsApplicationCall_UsesProcedureConstantSignature()
+        {
+            var ptrChar = Ptr32(PrimitiveType.Char);
+            var ptrReal32 = Ptr32(PrimitiveType.Real32);
+            var origSig = FunctionType.Create(
+                new Identifier("", PrimitiveType.Int32, null!),
+                new Identifier("format", ptrChar, null!));
+            origSig.IsVariadic = true;
+            var expandedSig = FunctionType.Create(
+                new Identifier("", PrimitiveType.Int32, null!),
+                new Identifier("format", ptrChar, null!),
+                new Identifier("arg1", ptrReal32, null!));
+            var scanf = new ExternalProcedure("__isoc99_scanf", origSig);
+            var pcScanf = new ProcedureConstant(PrimitiveType.Ptr32, expandedSig, scanf);
+
+            m.SideEffect(m.Fn(pcScanf, m.Word32(0x4007F0), m.IAdd(fp, m.Word32(0xFFFFFFE4))));
+
+            RunEscapedFrameIntervalsFinder();
+
+            var expected = @"
+[[-28, -24], real32]";
+            AssertIntervals(expected);
+        }
     }
 }
