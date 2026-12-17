@@ -576,5 +576,50 @@ DataTypes:
                 m.AddUseToExitBlock(r3);
             });
         }
+
+        [Category(Categories.UnitTests)]
+        [Test]
+        public void UrfReturnAddressSlotNotArgument()
+        {
+            var sExp = @"
+Used: [Stack +0004, [0..31]]
+DataTypes:
+  Stack +0004: word32
+";
+            RunTest(sExp, m =>
+            {
+                m.Frame.ReturnAddressSize = 4;
+                m.Procedure.Signature.ReturnAddressOnStack = 4;
+                var fp = m.Frame.FramePointer;
+                var r1 = m.Reg32("r1", 1);
+                var r2 = m.Reg32("r2", 2);
+                m.Assign(r1, m.Mem32(fp));
+                m.Assign(r2, m.Mem32(m.IAdd(fp, 4)));
+                m.MStore(m.Word32(0x2000), r1);
+                m.MStore(m.Word32(0x2004), r2);
+                m.Return();
+            });
+        }
+
+        [Category(Categories.UnitTests)]
+        [Test]
+        public void UrfZeroReturnAddressSizeAllowsStackOffsetZero()
+        {
+            var sExp = @"
+Used: [Stack +0000, [0..31]]
+DataTypes:
+  Stack +0000: word32
+";
+            RunTest(sExp, m =>
+            {
+                m.Frame.ReturnAddressSize = 0;
+                m.Procedure.Signature.ReturnAddressOnStack = 0;
+                var fp = m.Frame.FramePointer;
+                var r1 = m.Reg32("r1", 1);
+                m.Assign(r1, m.Mem32(fp));
+                m.MStore(m.Word32(0x2000), r1);
+                m.Return();
+            });
+        }
     }
 }

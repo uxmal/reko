@@ -1,12 +1,12 @@
-// void fn00400000(Stack word32 dwArg00, Stack word32 dwArg04)
+// void fn00400000(Stack word32 dwArg04)
 // stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  Stack +0000:[0..31] Stack +0004:[0..31]
+// MayUse:  Stack +0004:[0..31]
 // LiveOut:
 // Trashed: SCZOP eax ecx edx
 // Preserved: esp
 // fn00400000
 // Return size: 0
-void fn00400000(word32 dwArg00, word32 dwArg04)
+void fn00400000(word32 dwArg04)
 fn00400000_entry:
 	// succ:  l00400000
 l00400000:

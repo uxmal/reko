@@ -316,8 +316,9 @@ ret
                 Fragments.Regressions.Reg00001.Text,
                 Address.Ptr32(0x00100000));
             var sExp =
-@"void fn00100000(word32 dwArg00, word32 dwArg04)
+@"void fn00100000(word32 dwArg04)
 {
+	word32 dwArg00;
 	Mem12[0x02000000<p32>:word32] = fn0010000C(dwArg00, dwArg04);
 }
 ===

@@ -129,7 +129,8 @@ namespace Reko.Analysis
             return stg switch
             {
                 RegisterStorage _ => true,
-                StackStorage stk => proc.Architecture.IsStackArgumentOffset(stk.StackOffset),
+                StackStorage stk => proc.Architecture.IsStackArgumentOffset(
+                    stk.StackOffset - (proc.Frame.ReturnAddressSize ?? proc.Signature.ReturnAddressOnStack)),
                 SequenceStorage _ => true,
                 FpuStackStorage _ => true,
                 _ => false
