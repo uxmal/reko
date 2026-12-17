@@ -4973,5 +4973,118 @@ SsaResolveImportedAddress_exit:
             var mem = (MemoryAccess) ass.Src;
             Assert.IsInstanceOf<Address>(mem.EffectiveAddress);
         }
+
+        [Test]
+        public void SsaHellNode_DoNotCaptureReturnAddress()
+        {
+            var sExp =
+            #region Expected
+@"SsaHellNode_DoNotCaptureReturnAddress_entry:
+	def fp
+	def r1
+	def r3
+	def Mem0
+	def dwArg00
+	goto l1
+direct:
+	r2_11 = dwArg00
+	return
+indirect:
+	call r3 (retsize: 4;)
+		uses: Mem:Mem0,r1:r1,r3:r3,r63:fp - 4<32>
+		defs: r1:r1_8,r2:r2_9,r3:r3_10,r63:r63_7
+	return
+l1:
+	r63_2 = fp
+	r63_3 = fp - 4<32>
+	branch r1 == 0<32> indirect
+	goto direct
+SsaHellNode_DoNotCaptureReturnAddress_exit:
+";
+            #endregion
+
+            var proc = Given_Procedure(nameof(SsaHellNode_DoNotCaptureReturnAddress), m =>
+            {
+                m.Frame.ReturnAddressSize = 4;
+                m.Procedure.Signature.ReturnAddressOnStack = 4;
+                var fp = m.Frame.FramePointer;
+                var sp = m.Register(m.Architecture.StackRegister);
+                var r1 = m.Reg32("r1", 1);
+                var r2 = m.Reg32("r2", 2);
+                var r3 = m.Reg32("r3", 3);
+                m.Assign(sp, fp);
+                m.Assign(sp, m.ISub(sp, 4));
+                m.BranchIf(m.Eq0(r1), "indirect");
+                m.Label("direct");
+                m.Assign(r2, m.Mem32(fp));
+                m.Return();
+                m.Label("indirect");
+                m.Call(r3, 4);
+                m.Return();
+            });
+
+            var program = pb.BuildProgram();
+            var listener = new FakeDecompilerEventListener();
+            var context = new AnalysisContext(
+                program, new HashSet<Procedure> { proc }, dynamicLinker.Object, sc, listener);
+            this.sst = new SsaTransform(program, proc, context.SccProcedures, dynamicLinker.Object, programFlow);
+            var ssa = sst.Transform();
+            var vp = new ValuePropagator(context);
+            vp.Transform(ssa);
+            sst.RenameFrameAccesses = true;
+            sst.Transform();
+            vp.Transform(ssa);
+            sst.Transform();
+            ssa.Validate(s => Assert.Fail(s));
+
+            AssertProcedureCode(sExp);
+        }
+
+        [Test]
+        public void SsaHellNode_DoNotCaptureBelowSp()
+        {
+            var sExp =
+            #region Expected
+@"SsaHellNode_DoNotCaptureBelowSp_entry:
+	def fp
+	def r3
+l1:
+	r63_2 = fp
+	r63_3 = fp - 4<32>
+	wLoc06_8 = 0x1234<16>
+	call r3 (retsize: 4;)
+		uses: Mem:Mem4,r3:r3,r63:fp - 4<32>
+		defs: r3:r3_7,r63:r63_6
+	return
+SsaHellNode_DoNotCaptureBelowSp_exit:
+";
+            #endregion
+
+            var proc = Given_Procedure(nameof(SsaHellNode_DoNotCaptureBelowSp), m =>
+            {
+                var fp = m.Frame.FramePointer;
+                var sp = m.Register(m.Architecture.StackRegister);
+                var r3 = m.Reg32("r3", 3);
+                m.Assign(sp, fp);
+                m.Assign(sp, m.ISub(sp, 4));
+                m.MStore(m.ISub(sp, 2), m.Word16(0x1234));
+                m.Call(r3, 4);
+                m.Return();
+            });
+
+            var program = pb.BuildProgram();
+            var listener = new FakeDecompilerEventListener();
+            var context = new AnalysisContext(
+                program, new HashSet<Procedure> { proc }, dynamicLinker.Object, sc, listener);
+            this.sst = new SsaTransform(program, proc, context.SccProcedures, dynamicLinker.Object, programFlow);
+            var ssa = sst.Transform();
+            var vp = new ValuePropagator(context);
+            vp.Transform(ssa);
+            sst.RenameFrameAccesses = true;
+            sst.Transform();
+            ssa.Validate(s => Assert.Fail(s));
+
+            AssertProcedureCode(sExp);
+        }
     }
 }

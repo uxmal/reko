@@ -813,13 +813,16 @@ namespace Reko.Analysis
             // If the guess is wrong, the user can correct it with a 
             // decompilation directive.
 
+            int callerRetSize = frame.ReturnAddressSize ?? ssa.Procedure.Signature.ReturnAddressOnStack;
             var ids = GuessParameterIdentifiers(ci, stmCur)
                 .Concat(ssa.Procedure.EntryBlock.Statements
                     .Select(s => s.Instruction)
                     .OfType<DefInstruction>()
                     .Select(d => d.Identifier)
                     .Where(i => ssa.Identifiers[i].Uses.Count > 0 &&
-                           i.Storage is not MemoryStorage)) // Don't capture the old memory storage.
+                           i.Storage is not MemoryStorage && // Don't capture the old memory storage.
+                           (i.Storage is not StackStorage stkEntry ||
+                            arch.IsStackArgumentOffset(stkEntry.StackOffset - callerRetSize))))
                 // Stack pointers should be added to uses list.
                 // They are required for reconstruction of signature of
                 // indirect calls by IndirectCallRewriter
@@ -841,7 +844,7 @@ namespace Reko.Analysis
                     !existingUses.Contains(calleeStg) &&
                     (calleeStg is RegisterStorage ||
                      calleeStg is StackStorage stack &&
-                     arch.IsStackArgumentOffset(stack.StackOffset) ||
+                     arch.IsStackArgumentOffset(stack.StackOffset - ci.CallSite.SizeOfReturnAddressOnStack) ||
                      calleeStg is MemoryStorage))
                 {
                     idNew = NewUse(id, stmCur, true);
