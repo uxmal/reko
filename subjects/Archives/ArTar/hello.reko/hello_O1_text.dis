@@ -119,7 +119,7 @@ word32 lib_rsqrt(word32 xmm0)
 // Preserved: rsp
 lib_rsqrt_entry:
 l00000000000011A6:
-	branch xmm0 <u 0.0F l00000000000011C3
+	branch xmm0 < 0.0F l00000000000011C3
 l00000000000011AF:
 	return Mem0[0x000000000000207C<p64>:real32] /32 fsqrt(xmm0)
 l00000000000011C3:

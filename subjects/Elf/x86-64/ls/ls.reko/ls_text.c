@@ -4899,10 +4899,10 @@ byte fn000000000040ADB0(word64 * rdi)
 	struct Eq_n * rax_n = *rdi;
 	if (rax_n == &g_t415EE0)
 		return 0x01;
-	if (rax_n->t0008.u0 > g_t415EF4.u0 && (g_t415EF8.u0 > (rax_n->t0008).u0 && ((rax_n->t000C).u0 > g_t415EFC.u0 && (rax_n->t0000).u0 >= g_t415F00.u0)))
+	if (rax_n->r0008 > 0.1F && (0.9F > rax_n->r0008 && (rax_n->r000C > 1.1F && rax_n->r0000 >= 0.0F)))
 	{
-		Eq_n v15_n = rax_n->t0000.u0 + g_t415EF4.u0;
-		if (rax_n->t0004.u0 > v15_n && (g_t415F04.u0 >= (rax_n->t0004).u0 && (rax_n->t0008).u0 > v15_n))
+		real32 v15_n = rax_n->r0000 + 0.1F;
+		if (rax_n->r0004 > v15_n && (1.0F >= rax_n->r0004 && rax_n->r0008 > v15_n))
 			return 0x01;
 	}
 	*rdi = &g_t415EE0;
@@ -5047,15 +5047,15 @@ l000000000040B548:
 			real32 v37_n = (real32) (rdi >> 0x01 | (uint64) (r15d_n & 0x01));
 			xmm0_n = SEQ(SLICE(xmm0_n, word96, 32), v37_n + v37_n);
 		}
-		Eq_n v29_n = (real32) xmm0_n / rbp_n->r0008;
-		if (v29_n >= g_t415F08.u0)
+		real32 v29_n = (real32) xmm0_n / rbp_n->r0008;
+		if (v29_n >= 1.8446744e+19F)
 		{
 l000000000040B540:
 			rax_n->t0010.u3 = (size_t) 0x00;
 			goto l000000000040B548;
 		}
-		if (v29_n >= g_t415F0C.u0)
-			r15_n = (int64) (v29_n - g_t415F0C.u0) ^ 0x8000000000000000;
+		if (v29_n >= 9.223372e+18F)
+			r15_n = (int64) (v29_n - 9.223372e+18F) ^ 0x8000000000000000;
 		else
 			r15_n.u0 = (int64) v29_n;
 	}
@@ -5173,11 +5173,11 @@ byte fn000000000040B710(struct Eq_n * rdi, Eq_n rsi)
 			real32 v32_n = (real32) (rsi >> 0x01 | (uint64) (esi_n & 0x01));
 			xmm0_n = SEQ(SLICE(xmm0, word96, 32), v32_n + v32_n);
 		}
-		Eq_n v18_n = (real32) xmm0_n / rbp_n->r0008;
-		if (v18_n >= g_t415F08.u0)
+		real32 v18_n = (real32) xmm0_n / rbp_n->r0008;
+		if (v18_n >= 1.8446744e+19F)
 			return 0x00;
-		if (v18_n >= g_t415F0C.u0)
-			rsi = (int64) (v18_n - g_t415F0C.u0) ^ 0x8000000000000000;
+		if (v18_n >= 9.223372e+18F)
+			rsi = (int64) (v18_n - 9.223372e+18F) ^ 0x8000000000000000;
 		else
 			rsi.u0 = (int64) v18_n;
 	}
@@ -5333,13 +5333,13 @@ l000000000040BB2E:
 		word128 xmm0_n = SEQ(v43_n, v42_n);
 		if (rdx_n->b0010 == 0x00)
 			xmm0_n = SEQ(v43_n, v42_n * rdx_n->r0008);
-		if ((real32) xmm0_n >= g_t415F08.u0)
+		if ((real32) xmm0_n >= 1.8446744e+19F)
 			goto l000000000040BB2E;
 		Eq_n rsi_n;
-		if ((real32) xmm0_n < g_t415F0C.u0)
+		if ((real32) xmm0_n < 9.223372e+18F)
 			rsi_n.u0 = (int64) (real32) xmm0_n;
 		else
-			rsi_n = (int64) ((real32) xmm0_n - g_t415F0C.u0) ^ 0x8000000000000000;
+			rsi_n = (int64) ((real32) xmm0_n - 9.223372e+18F) ^ 0x8000000000000000;
 		if (fn000000000040B710(rdi, rsi_n) == 0x00)
 			goto l000000000040BB2E;
 		if (fn000000000040ACB0(rdi, rsi, &tLoc20, 0x00) == 0x00)
@@ -5447,10 +5447,10 @@ uint64 fn000000000040BB90(struct Eq_n * rdi, Eq_n rsi)
 		if (rax_n->b0010 == 0x00)
 			xmm0_n = SEQ(v38_n, v37_n * rax_n->r0008);
 		Eq_n rsi_n;
-		if ((real32) xmm0_n < g_t415F0C.u0)
+		if ((real32) xmm0_n < 9.223372e+18F)
 			rsi_n.u0 = (int64) (real32) xmm0_n;
 		else
-			rsi_n = (int64) ((real32) xmm0_n - g_t415F0C.u0) ^ 0x8000000000000000;
+			rsi_n = (int64) ((real32) xmm0_n - 9.223372e+18F) ^ 0x8000000000000000;
 		if (fn000000000040B710(rdi, rsi_n) == 0x00)
 		{
 			struct Eq_n * rdi_n = rdi->ptr0048;
@@ -5766,42 +5766,40 @@ l000000000040BE59:
 	}
 	else
 	{
-		rLoc1_n += (real64) g_t415F08.u0;
+		rLoc1_n += (real64) 1.8446744e+19F;
 		rLoc2_n = (real64) rcx;
 		if (rcx >= 0x00)
 			goto l000000000040BE7D;
 	}
-	rLoc2_n += (real64) g_t415F08.u0;
+	rLoc2_n += (real64) 1.8446744e+19F;
 l000000000040BE7D:
 	real64 rLoc3_n = (real64) r8;
 	if (r8 < 0x00)
-		rLoc3_n += (real64) g_t415F08.u0;
-	Eq_n rLoc1_n = rLoc1_n * (rLoc2_n / rLoc3_n);
+		rLoc3_n += (real64) 1.8446744e+19F;
+	real64 rLoc1_n = rLoc1_n * (rLoc2_n / rLoc3_n);
 	Eq_n r15_n;
 	Eq_n r14_n;
 	if ((bLocC8_n & 0x10) != 0x00)
 	{
-		Eq_n rLoc2_n;
-		rLoc2_n.u0 = (real64) v24_n;
+		real64 rLoc2_n = (real64) v24_n;
 		ebx_n = 0x00;
-		Eq_n rLoc3_n = rLoc2_n;
+		real64 rLoc3_n = rLoc2_n;
 		while (true)
 		{
 			ui32 ebx_n = ebx_n + 0x01;
 			ebx_n = ebx_n;
-			Eq_n rLoc4_n = rLoc3_n *64 rLoc2_n;
+			real64 rLoc4_n = rLoc3_n * rLoc2_n;
 			if (rLoc1_n < rLoc4_n || ebx_n == 0x08)
 				break;
 			rLoc3_n = rLoc4_n;
 		}
-		Eq_n rLoc1_n = rLoc1_n /64 rLoc3_n;
-		Eq_n rLoc1_n;
+		real64 rLoc1_n = rLoc1_n / rLoc3_n;
+		real64 rLoc1_n;
 		if ((edx & 0x03) != 0x01)
 		{
 			if ((real64) g_r415F90 > rLoc1_n)
 			{
-				Eq_n rLoc2_n;
-				rLoc2_n.u0 = (real64) g_t415F0C.u0;
+				real64 rLoc2_n = (real64) 9.223372e+18F;
 				int64 rax_n;
 				if (rLoc1_n < rLoc2_n)
 				{
@@ -5820,22 +5818,20 @@ l000000000040BE7D:
 				uint64 rdx_n = 0x00;
 				if ((edx & 0x03) == 0x00)
 				{
-					Eq_n rLoc2_n;
-					rLoc2_n.u0 = (real64) rax_n;
+					real64 rLoc2_n = (real64) rax_n;
 					if (rax_n < 0x00)
-						rLoc2_n += (real64) g_t415F08.u0;
+						rLoc2_n += (real64) 1.8446744e+19F;
 					rdx_n = 0x01;
 					uint64 rcx_n = (uint64) PARITY_EVEN(rLoc2_n - rLoc1_n);
 					if (rLoc2_n == rLoc1_n)
 						rdx_n = rcx_n;
 				}
 				int64 rax_n = rax_n + rdx_n;
-				Eq_n rLoc2_n;
-				rLoc2_n.u0 = (real64) rax_n;
+				real64 rLoc2_n = (real64) rax_n;
 				if (rax_n >= 0x00)
 					rLoc1_n = rLoc2_n;
 				else
-					rLoc1_n = rLoc2_n + (real64) g_t415F08.u0;
+					rLoc1_n = rLoc2_n + (real64) 1.8446744e+19F;
 			}
 			else
 				rLoc1_n = rLoc1_n;
@@ -5848,11 +5844,10 @@ l000000000040BE7D:
 		r14_n = r11_n.u4 + 1;
 		if (rax_n > (r11_n.u4 + 2) + (uint64) ((edx & 0x20) == 0x00) || (bLocC8_n & 0x08) != 0x00 && *((rsi - 1) + rax_n) == 0x30)
 		{
-			Eq_n rLoc1_n = rLoc1_n *64 (real64) 10.0F;
+			real64 rLoc1_n = rLoc1_n * (real64) 10.0F;
 			if ((edx & 0x03) != 0x01 && (real64) g_r415F90 > rLoc1_n)
 			{
-				Eq_n rLoc2_n;
-				rLoc2_n.u0 = (real64) g_t415F0C.u0;
+				real64 rLoc2_n = (real64) 9.223372e+18F;
 				int64 rax_n;
 				if (rLoc1_n < rLoc2_n)
 				{
@@ -5871,21 +5866,20 @@ l000000000040BE7D:
 				uint64 rdx_n = 0x00;
 				if ((edx & 0x03) == 0x00)
 				{
-					Eq_n rLoc2_n;
-					rLoc2_n.u0 = (real64) rax_n;
+					real64 rLoc2_n = (real64) rax_n;
 					if (rax_n < 0x00)
-						rLoc2_n += (real64) g_t415F08.u0;
+						rLoc2_n += (real64) 1.8446744e+19F;
 					rdx_n = 0x01;
 					uint64 rcx_n = (uint64) PARITY_EVEN(rLoc2_n - rLoc1_n);
 					if (rLoc2_n == rLoc1_n)
 						rdx_n = rcx_n;
 				}
 				Eq_n rax_n = rax_n + rdx_n;
-				rLoc1_n.u0 = (real64) rax_n;
+				rLoc1_n = (real64) rax_n;
 				if (rax_n < 0x00)
-					rLoc1_n += (real64) g_t415F08.u0;
+					rLoc1_n += (real64) 1.8446744e+19F;
 			}
-			__sprintf_chk(rsi, 1, ~0x00, "%.0Lf", (real80) (rLoc1_n /64 (real64) 10.0F));
+			__sprintf_chk(rsi, 1, ~0x00, "%.0Lf", (real80) (rLoc1_n / (real64) 10.0F));
 			r14_n.u0 = 0x00;
 			r15_n = strlen(rsi);
 		}
@@ -5894,8 +5888,7 @@ l000000000040BE7D:
 	{
 		if ((edx & 0x03) != 0x01 && (real64) g_r415F90 > rLoc1_n)
 		{
-			Eq_n rLoc2_n;
-			rLoc2_n.u0 = (real64) g_t415F0C.u0;
+			real64 rLoc2_n = (real64) 9.223372e+18F;
 			int64 rax_n;
 			if (rLoc1_n < rLoc2_n)
 			{
@@ -5914,19 +5907,18 @@ l000000000040BE7D:
 			uint64 rdx_n = 0x00;
 			if ((edx & 0x03) == 0x00)
 			{
-				Eq_n rLoc2_n;
-				rLoc2_n.u0 = (real64) rax_n;
+				real64 rLoc2_n = (real64) rax_n;
 				if (rax_n < 0x00)
-					rLoc2_n += (real64) g_t415F08.u0;
+					rLoc2_n += (real64) 1.8446744e+19F;
 				rdx_n = 0x01;
 				uint64 rcx_n = (uint64) PARITY_EVEN(rLoc2_n - rLoc1_n);
 				if (rLoc2_n == rLoc1_n)
 					rdx_n = rcx_n;
 			}
 			Eq_n rax_n = rax_n + rdx_n;
-			rLoc1_n.u0 = (real64) rax_n;
+			rLoc1_n = (real64) rax_n;
 			if (rax_n < 0x00)
-				rLoc1_n += (real64) g_t415F08.u0;
+				rLoc1_n += (real64) 1.8446744e+19F;
 		}
 		__sprintf_chk(rsi, 1, ~0x00, "%.0Lf", (real80) rLoc1_n);
 		r14_n.u0 = 0x00;

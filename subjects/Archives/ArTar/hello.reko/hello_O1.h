@@ -75,7 +75,7 @@ Eq_72: (fn void ((ptr64 void)))
 Eq_78: (fn void ())
 	T_78 (in register_tm_clones @ 0000000000001160 : ptr64)
 	T_79 (in signature of register_tm_clones @ 00000000000010E0 : void)
-Eq_81: (union "Eq_81" (real32 u0) (real64 u1) (up32 u2))
+Eq_81: (union "Eq_81" (real32 u0) (real64 u1))
 	T_81 (in xmm0 @ 0000000000001160 : Eq_81)
 	T_98 (in (1.5F - ((xmm0 *32 0.5F) * eax_12) * eax_12) * eax_12 @ 00000000000011A5 : real32)
 	T_99 (in xmm0 @ 00000000000011A5 : Eq_81)
@@ -522,11 +522,11 @@ T_98: (in (1.5F - ((xmm0 *32 0.5F) * eax_12) * eax_12) * eax_12 @ 00000000000011
 T_99: (in xmm0 @ 00000000000011A5 : Eq_81)
   Class: Eq_81
   DataType: Eq_81
-  OrigDataType: (union (real32 u0) (real64 u2) (up32 u1))
+  OrigDataType: (union (real32 u0) (real64 u1))
 T_100: (in 0.0F @ 00000000000011AD : real32)
   Class: Eq_81
   DataType: real32
-  OrigDataType: (union (real32 u0) (up32 u1))
+  OrigDataType: real32
 T_101: (in xmm0 < 0.0F @ 00000000000011AD : bool)
   Class: Eq_101
   DataType: bool
@@ -962,7 +962,6 @@ typedef void (Eq_78)();
 typedef union Eq_81 {
 	real32 u0;
 	real64 u1;
-	up32 u2;
 } Eq_81;
 
 typedef real32 (Eq_102)(Eq_81);

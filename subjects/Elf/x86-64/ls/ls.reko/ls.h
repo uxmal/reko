@@ -248,13 +248,13 @@ Eq_1: (struct "Globals"
 		(415E54 (str char) str415E54)
 		(415E6A Eq_9340 t415E6A)
 		(415EE0 Eq_9556 t415EE0)
-		(415EF4 Eq_9562 t415EF4)
-		(415EF8 Eq_9562 t415EF8)
-		(415EFC Eq_9578 t415EFC)
-		(415F00 Eq_9584 t415F00)
-		(415F04 Eq_9562 t415F04)
-		(415F08 Eq_9853 t415F08)
-		(415F0C Eq_9853 t415F0C)
+		(415EF4 real32 r415EF4)
+		(415EF8 real32 r415EF8)
+		(415EFC real32 r415EFC)
+		(415F00 real32 r415F00)
+		(415F04 real32 r415F04)
+		(415F08 real32 r415F08)
+		(415F0C real32 r415F0C)
 		(415F24 (str char) str415F24)
 		(415F2E (str char) str415F2E)
 		(415F3E (str char) str415F3E)
@@ -2630,15 +2630,15 @@ Eq_893: (union "Eq_893" (int64 u0) (uint64 u1))
 	T_9780 (in r15_10 @ 000000000040B407 : Eq_893)
 	T_9831 (in 0<64> @ 000000000040B47A : word64)
 	T_9857 (in CONVERT(v29_121, real32, int64) @ 000000000040B568 : int64)
-	T_9862 (in (int64) (v29_121 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040B4BA : word64)
+	T_9862 (in (int64) (v29_121 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040B4BA : word64)
 	T_10019 (in rsi @ 000000000040B6E0 : Eq_893)
 	T_10039 (in 0<64> @ 000000000040B72D : word64)
 	T_10061 (in CONVERT(v18_44, real32, int64) @ 000000000040B880 : int64)
-	T_10066 (in (int64) (v18_44 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040B76D : word64)
-	T_10467 (in (int64) ((real32) xmm0_185 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040BADF : word64)
+	T_10066 (in (int64) (v18_44 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040B76D : word64)
+	T_10467 (in (int64) ((real32) xmm0_185 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040BADF : word64)
 	T_10468 (in rsi_205 @ 000000000040BADF : Eq_893)
 	T_10470 (in CONVERT(SLICE(xmm0_185, real32, 0), real32, int64) @ 000000000040BA37 : int64)
-	T_10704 (in (int64) ((real32) xmm0_186 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040BD27 : word64)
+	T_10704 (in (int64) ((real32) xmm0_186 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040BD27 : word64)
 	T_10705 (in rsi_202 @ 000000000040BD27 : Eq_893)
 	T_10707 (in CONVERT(SLICE(xmm0_186, real32, 0), real32, int64) @ 000000000040BC73 : int64)
 Eq_894: (struct "Eq_894" (8 real32 r0008) (10 byte b0010))
@@ -5389,39 +5389,12 @@ Eq_9495: (struct "Eq_9495" 0008)
 	T_9495 (in rax_28 + 0<64> @ 000000000040AD02 : word64)
 Eq_9541: (struct "Eq_9541" 0008)
 	T_9541 (in rax_60 + 0<64> @ 000000000040AD74 : word64)
-Eq_9556: (struct "Eq_9556" (0 Eq_9584 t0000) (4 Eq_9562 t0004) (8 Eq_9562 t0008) (C Eq_9578 t000C))
+Eq_9556: (struct "Eq_9556" (0 real32 r0000) (4 real32 r0004) (8 real32 r0008) (C real32 r000C))
 	T_9556 (in Mem0[rdi + 0<64>:word64] @ 000000000040ADB0 : word64)
 	T_9557 (in rax_6 @ 000000000040ADB0 : (ptr64 Eq_9556))
 	T_9558 (in 0x415EE0<64> @ 000000000040ADB9 : word64)
 	T_9566 (in 0x415EE0<64> @ 000000000040AE20 : word64)
 	T_9569 (in Mem51[rdi + 0<64>:word64] @ 000000000040AE20 : word64)
-Eq_9562: (union "Eq_9562" (real32 u0) (up32 u1))
-	T_9562 (in Mem0[rax_6 + 8<i64>:real32] @ 000000000040ADC7 : real32)
-	T_9564 (in Mem0[0x0000000000415EF4<p64>:real32] @ 000000000040ADC7 : real32)
-	T_9572 (in Mem0[0x0000000000415EF8<p64>:real32] @ 000000000040ADD4 : real32)
-	T_9574 (in Mem0[rax_6 + 8<i64>:real32] @ 000000000040ADD4 : real32)
-	T_9591 (in Mem0[0x0000000000415EF4<p64>:real32] @ 000000000040ADF1 : real32)
-	T_9592 (in rax_6->t0000.u0 + g_t415EF4.u0 @ 000000000040ADF1 : real32)
-	T_9593 (in v15_31 @ 000000000040ADF1 : Eq_9562)
-	T_9596 (in Mem0[rax_6 + 4<i64>:real32] @ 000000000040AE01 : real32)
-	T_9599 (in Mem0[0x0000000000415F04<p64>:real32] @ 000000000040AE0E : real32)
-	T_9601 (in Mem0[rax_6 + 4<i64>:real32] @ 000000000040AE0E : real32)
-	T_9604 (in Mem0[rax_6 + 8<i64>:real32] @ 000000000040AE18 : real32)
-Eq_9573: (union "Eq_9573" (real32 u0) (up32 u1))
-	T_9573 (in rax_6 + 8<i64> @ 000000000040ADD4 : word64)
-Eq_9578: (union "Eq_9578" (real32 u0) (up32 u1))
-	T_9578 (in Mem0[rax_6 + 12<i64>:real32] @ 000000000040ADE2 : real32)
-	T_9580 (in Mem0[0x0000000000415EFC<p64>:real32] @ 000000000040ADE2 : real32)
-Eq_9584: (union "Eq_9584" (real32 u0) (up32 u1))
-	T_9584 (in Mem0[rax_6 + 0<64>:real32] @ 000000000040ADEF : real32)
-	T_9586 (in Mem0[0x0000000000415F00<p64>:real32] @ 000000000040ADEF : real32)
-	T_9590 (in Mem0[rax_6 + 0<64>:real32] @ 000000000040ADF1 : real32)
-Eq_9589: (union "Eq_9589" (real32 u0) (up32 u1))
-	T_9589 (in rax_6 + 0<64> @ 000000000040ADF1 : word64)
-Eq_9600: (union "Eq_9600" (real32 u0) (up32 u1))
-	T_9600 (in rax_6 + 4<i64> @ 000000000040AE0E : word64)
-Eq_9603: (union "Eq_9603" (real32 u0) (up32 u1))
-	T_9603 (in rax_6 + 8<i64> @ 000000000040AE18 : word64)
 Eq_9689: (union "Eq_9689" (int64 u0) (uint64 u1))
 	T_9689 (in Mem68[rdi + 24<i64>:word64] @ 000000000040AEAF : word64)
 	T_9691 (in rdi->t0018.u0 + 1<64> @ 000000000040AEAF : word64)
@@ -5482,37 +5455,6 @@ Eq_9825: (fn Eq_14 (Eq_893))
 	T_9825 (in fn000000000040ABC0 @ 000000000040B4C3 : ptr64)
 	T_9826 (in signature of fn000000000040ABC0 @ 000000000040ABC0 : void)
 	T_10031 (in fn000000000040ABC0 @ 000000000040B773 : ptr64)
-Eq_9853: (union "Eq_9853" (real32 u0) (up32 u1))
-	T_9853 (in v29_121 @ 000000000040B49D : Eq_9853)
-	T_9855 (in Mem76[0x0000000000415F0C<p64>:real32] @ 000000000040B49D : real32)
-	T_9858 (in Mem76[0x0000000000415F0C<p64>:real32] @ 000000000040B4BA : real32)
-	T_9911 (in (real32) xmm0_116 / rbp_32->r0008 @ 000000000040B485 : real32)
-	T_9913 (in Mem76[0x0000000000415F08<p64>:real32] @ 000000000040B490 : real32)
-	T_10058 (in v18_44 @ 000000000040B750 : Eq_9853)
-	T_10059 (in Mem12[0x0000000000415F0C<p64>:real32] @ 000000000040B750 : real32)
-	T_10062 (in Mem12[0x0000000000415F0C<p64>:real32] @ 000000000040B76D : real32)
-	T_10232 (in (real32) xmm0_39 / rbp_16->r0008 @ 000000000040B738 : real32)
-	T_10233 (in Mem12[0x0000000000415F08<p64>:real32] @ 000000000040B743 : real32)
-	T_10451 (in SLICE(xmm0_185, real32, 0) @ 000000000040BA24 : real32)
-	T_10452 (in Mem14[0x0000000000415F08<p64>:real32] @ 000000000040BA24 : real32)
-	T_10459 (in SLICE(xmm0_185, real32, 0) @ 000000000040BA31 : real32)
-	T_10460 (in Mem14[0x0000000000415F0C<p64>:real32] @ 000000000040BA31 : real32)
-	T_10463 (in Mem14[0x0000000000415F0C<p64>:real32] @ 000000000040BADF : real32)
-	T_10671 (in SLICE(xmm0_186, real32, 0) @ 000000000040BC6D : real32)
-	T_10672 (in Mem54[0x0000000000415F0C<p64>:real32] @ 000000000040BC6D : real32)
-	T_10700 (in Mem54[0x0000000000415F0C<p64>:real32] @ 000000000040BD27 : real32)
-	T_10806 (in Mem606[0x0000000000415F08<p64>:real32] @ 000000000040C5F0 : real32)
-	T_10816 (in Mem634[0x0000000000415F08<p64>:real32] @ 000000000040C608 : real32)
-	T_10823 (in Mem640[0x0000000000415F08<p64>:real32] @ 000000000040C5E0 : real32)
-	T_10947 (in Mem640[0x0000000000415F0C<p64>:real32] @ 000000000040BEF3 : real32)
-	T_10998 (in Mem936[0x0000000000415F08<p64>:real32] @ 000000000040C77D : real32)
-	T_11060 (in Mem967[0x0000000000415F08<p64>:real32] @ 000000000040C75E : real32)
-	T_11234 (in Mem1008[0x0000000000415F0C<p64>:real32] @ 000000000040C00F : real32)
-	T_11276 (in Mem1120[0x0000000000415F08<p64>:real32] @ 000000000040C79E : real32)
-	T_11313 (in Mem1155[0x0000000000415F08<p64>:real32] @ 000000000040C093 : real32)
-	T_11480 (in Mem640[0x0000000000415F0C<p64>:real32] @ 000000000040C408 : real32)
-	T_11522 (in Mem734[0x0000000000415F08<p64>:real32] @ 000000000040C772 : real32)
-	T_11544 (in Mem769[0x0000000000415F08<p64>:real32] @ 000000000040C487 : real32)
 Eq_9943: (struct "Eq_9943" (8 (ptr64 Eq_9943) ptr0008))
 	T_9943 (in rdi_65 @ 000000000040B67B : (ptr64 Eq_9943))
 	T_9946 (in Mem14[rdi_65 + 8<i64>:word64] @ 000000000040B67B : word64)
@@ -5608,16 +5550,10 @@ Eq_10246: (struct "Eq_10246" 0008)
 Eq_10322: (struct "Eq_10322" (0 Eq_14 t0000) (8 (ptr64 Eq_9432) ptr0008))
 	T_10322 (in Mem14[&tLoc20 + 0<64>:word64] @ 000000000040B96A : word64)
 	T_10323 (in r12_274 @ 000000000040B96A : (ptr64 Eq_10322))
-Eq_10477: (union "Eq_10477" (real32 u0) (up32 u1))
-	T_10477 (in SLICE(xmm1_163, real32, 0) @ 000000000040BA08 : real32)
-	T_10481 (in rdx_120->r0008 * (real32) xmm0_139 @ 000000000040BA08 : real32)
 Eq_10483: (fn byte ((ptr64 Eq_903), Eq_893))
 	T_10483 (in fn000000000040B710 @ 000000000040BA46 : ptr64)
 	T_10484 (in signature of fn000000000040B710 @ 000000000040B710 : void)
 	T_10728 (in fn000000000040B710 @ 000000000040BC87 : ptr64)
-Eq_10494: (union "Eq_10494" (real32 u0) (up32 u1))
-	T_10494 (in SLICE(xmm0_102, real32, 0) @ 000000000040B968 : real32)
-	T_10499 (in (real32) xmm1_92 * rdx_72->r0008 @ 000000000040B968 : real32)
 Eq_10502: (fn word32 ((ptr64 Eq_903), Eq_14, (ptr64 uint64)))
 	T_10502 (in fn000000000040B8F0 @ 000000000040BB5D : ptr64)
 	T_10503 (in signature of fn000000000040B8F0 @ 000000000040B8F0 : void)
@@ -5631,12 +5567,6 @@ Eq_10560: (union "Eq_10560" (int64 u0) (uint64 u1))
 	T_10560 (in rax_49 - 1<64> @ 000000000040BCF4 : word64)
 Eq_10575: (union "Eq_10575" (int64 u0) (uint64 u1))
 	T_10575 (in rax_49 - 1<64> @ 000000000040BBE5 : word64)
-Eq_10683: (union "Eq_10683" (real32 u0) (up32 u1))
-	T_10683 (in (real32) xmm1_96 * rdx_76->r0000 @ 000000000040BC07 : real32)
-	T_10684 (in SLICE(xmm0_106, real32, 0) @ 000000000040BC07 : real32)
-Eq_10696: (union "Eq_10696" (real32 u0) (up32 u1))
-	T_10696 (in rax_124->r0000 * (real32) xmm0_142 @ 000000000040BC54 : real32)
-	T_10697 (in SLICE(xmm1_166, real32, 0) @ 000000000040BC54 : real32)
 Eq_10718: (fn void ((ptr64 Eq_9432)))
 	T_10718 (in free @ 000000000040BCA7 : ptr64)
 	T_10719 (in signature of free : void)
@@ -5697,22 +5627,6 @@ Eq_10797: (union "Eq_10797" (int64 u0) (uint64 u1))
 	T_11413 (in 1<u64> @ 000000000040C56F : uint64)
 	T_11422 (in 1<u64> @ 000000000040C596 : uint64)
 	T_11455 (in rdx_589 >> 3<64> @ 000000000040C5D3 : word64)
-Eq_10827: (union "Eq_10827" (real64 u0) (up64 u1))
-	T_10827 (in rLoc1_1691 * (rLoc2_1694 / rLoc3_1703) @ 000000000040BE9B : real64)
-	T_10828 (in rLoc1_1716 @ 000000000040BE9B : Eq_10827)
-	T_10837 (in CONVERT(v24_62, int32, real64) @ 000000000040BEA3 : real64)
-	T_10838 (in rLoc2_1765 @ 000000000040BEA3 : Eq_10827)
-	T_10841 (in rLoc3_1766 @ 000000000040BEA9 : Eq_10827)
-	T_10845 (in rLoc3_1766 *64 rLoc2_1765 @ 000000000040BEB9 : real64)
-	T_10846 (in rLoc4_1770 @ 000000000040BEB9 : Eq_10827)
-	T_11478 (in CONVERT(Mem640[0x0000000000415F90<p64>:real80], real80, real64) @ 000000000040C1C7 : real64)
-	T_11481 (in CONVERT(Mem640[0x0000000000415F0C<p64>:real32], real32, real64) @ 000000000040C408 : real64)
-	T_11482 (in rLoc2_1722 @ 000000000040C408 : Eq_10827)
-	T_11518 (in CONVERT(rax_695, word64, real64) @ 000000000040C450 : real64)
-	T_11519 (in rLoc2_1740 @ 000000000040C450 : Eq_10827)
-	T_11524 (in rLoc2_1740 + (real64) g_t415F08.u0 @ 000000000040C772 : real64)
-	T_11541 (in CONVERT(rax_765, word64, real64) @ 000000000040C47D : real64)
-	T_11546 (in rLoc1_1716 + (real64) g_t415F08.u0 @ 000000000040C487 : real64)
 Eq_10866: (union "Eq_10866" (int32 u0) (uint32 u1))
 	T_10866 (in SLICE(rdx_rax_134 /u rax_114, word32, 0) @ 000000000040C11A : word32)
 	T_10867 (in edi_189 @ 000000000040C11A : Eq_10866)
@@ -5737,19 +5651,6 @@ Eq_10875: (union "Eq_10875" (int32 u0) (uint32 u1))
 	T_11092 (in 0<32> @ 000000000040C7FF : word32)
 	T_11094 (in 0<32> @ 000000000040C7DD : word32)
 	T_11547 (in 0<32> @ 000000000040C308 : word32)
-Eq_10925: (union "Eq_10925" (real64 u0) (up64 u1))
-	T_10925 (in rLoc1_1716 /64 rLoc3_1766 @ 000000000040BED4 : real64)
-	T_10926 (in rLoc1_1783 @ 000000000040BED4 : Eq_10925)
-	T_10942 (in rLoc1_1788 @ 000000000040BF70 : Eq_10925)
-	T_10945 (in CONVERT(Mem640[0x0000000000415F90<p64>:real80], real80, real64) @ 000000000040BEED : real64)
-	T_10948 (in CONVERT(Mem640[0x0000000000415F0C<p64>:real32], real32, real64) @ 000000000040BEF3 : real64)
-	T_10949 (in rLoc2_1792 @ 000000000040BEF3 : Eq_10925)
-	T_10990 (in CONVERT(rax_964, word64, real64) @ 000000000040BF60 : real64)
-	T_10991 (in rLoc2_1814 @ 000000000040BF60 : Eq_10925)
-	T_10994 (in CONVERT(rax_901, word64, real64) @ 000000000040BF3B : real64)
-	T_10995 (in rLoc2_1808 @ 000000000040BF3B : Eq_10925)
-	T_11000 (in rLoc2_1808 + (real64) g_t415F08.u0 @ 000000000040C77D : real64)
-	T_11062 (in rLoc2_1814 + (real64) g_t415F08.u0 @ 000000000040C75E : real64)
 Eq_10951: (fn Eq_10953 ())
 	T_10951 (in __fstcw @ 000000000040C660 : ptr32)
 	T_10952 (in signature of __fstcw : void)
@@ -5813,17 +5714,6 @@ Eq_11080: (union "Eq_11080" (int64 u0) (ptr64 u1) (size_t u2))
 	T_11080 (in 2<i64> @ 000000000040BFC9 : int64)
 Eq_11081: (union "Eq_11081" (int64 u0) (ptr64 u1) (size_t u2))
 	T_11081 (in r11_70 + 2<i64> @ 000000000040BFC9 : word64)
-Eq_11099: (union "Eq_11099" (real64 u0) (up64 u1))
-	T_11099 (in rLoc1_1783 *64 (real64) 10.0F @ 000000000040BFF5 : real64)
-	T_11100 (in rLoc1_1858 @ 000000000040BFF5 : Eq_11099)
-	T_11232 (in CONVERT(Mem1008[0x0000000000415F90<p64>:real80], real80, real64) @ 000000000040C009 : real64)
-	T_11235 (in CONVERT(Mem1008[0x0000000000415F0C<p64>:real32], real32, real64) @ 000000000040C00F : real64)
-	T_11236 (in rLoc2_1860 @ 000000000040C00F : Eq_11099)
-	T_11272 (in CONVERT(rax_1081, word64, real64) @ 000000000040C059 : real64)
-	T_11273 (in rLoc2_1878 @ 000000000040C059 : Eq_11099)
-	T_11278 (in rLoc2_1878 + (real64) g_t415F08.u0 @ 000000000040C79E : real64)
-	T_11310 (in CONVERT(rax_1151, word64, real64) @ 000000000040C08D : real64)
-	T_11315 (in rLoc1_1858 + (real64) g_t415F08.u0 @ 000000000040C093 : real64)
 Eq_11117: (fn Eq_14 ((ptr64 char)))
 	T_11117 (in strlen @ 000000000040C328 : ptr64)
 	T_11118 (in signature of strlen : void)
@@ -45498,17 +45388,17 @@ T_9561: (in rax_6 + 8<i64> @ 000000000040ADC7 : word64)
   OrigDataType: word64
 T_9562: (in Mem0[rax_6 + 8<i64>:real32] @ 000000000040ADC7 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_9563: (in 0x0000000000415EF4<p64> @ 000000000040ADC7 : ptr64)
   Class: Eq_9563
-  DataType: (ptr64 Eq_9562)
+  DataType: (ptr64 real32)
   OrigDataType: (ptr64 (struct (0 T_9562 t0000)))
 T_9564: (in Mem0[0x0000000000415EF4<p64>:real32] @ 000000000040ADC7 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9565: (in rax_6->t0008.u0 <= g_t415EF4.u0 @ 000000000040ADC7 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9565: (in rax_6->r0008 <= 0.1F @ 000000000040ADC7 : bool)
   Class: Eq_9565
   DataType: bool
   OrigDataType: bool
@@ -45534,21 +45424,21 @@ T_9570: (in 0<8> @ 000000000040AE29 : byte)
   OrigDataType: byte
 T_9571: (in 0x0000000000415EF8<p64> @ 000000000040ADD4 : ptr64)
   Class: Eq_9571
-  DataType: (ptr64 Eq_9562)
+  DataType: (ptr64 real32)
   OrigDataType: (ptr64 (struct (0 T_9572 t0000)))
 T_9572: (in Mem0[0x0000000000415EF8<p64>:real32] @ 000000000040ADD4 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_9573: (in rax_6 + 8<i64> @ 000000000040ADD4 : word64)
   Class: Eq_9573
-  DataType: (ptr64 Eq_9573)
-  OrigDataType: (ptr64 (union (real32 u0) (up32 u1)))
+  DataType: (ptr64 real32)
+  OrigDataType: (ptr64 real32)
 T_9574: (in Mem0[rax_6 + 8<i64>:real32] @ 000000000040ADD4 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9575: (in g_t415EF8.u0 <= (rax_6->t0008).u0 @ 000000000040ADD4 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9575: (in 0.9F <= rax_6->r0008 @ 000000000040ADD4 : bool)
   Class: Eq_9575
   DataType: bool
   OrigDataType: bool
@@ -45562,17 +45452,17 @@ T_9577: (in rax_6 + 12<i64> @ 000000000040ADE2 : word64)
   OrigDataType: ptr64
 T_9578: (in Mem0[rax_6 + 12<i64>:real32] @ 000000000040ADE2 : real32)
   Class: Eq_9578
-  DataType: Eq_9578
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_9579: (in 0x0000000000415EFC<p64> @ 000000000040ADE2 : ptr64)
   Class: Eq_9579
-  DataType: (ptr64 Eq_9578)
+  DataType: (ptr64 real32)
   OrigDataType: (ptr64 (struct (0 T_9580 t0000)))
 T_9580: (in Mem0[0x0000000000415EFC<p64>:real32] @ 000000000040ADE2 : real32)
   Class: Eq_9578
-  DataType: Eq_9578
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9581: (in rax_6->t000C.u0 <= g_t415EFC.u0 @ 000000000040ADE2 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9581: (in rax_6->r000C <= 1.1F @ 000000000040ADE2 : bool)
   Class: Eq_9581
   DataType: bool
   OrigDataType: bool
@@ -45586,17 +45476,17 @@ T_9583: (in rax_6 + 0<64> @ 000000000040ADEF : word64)
   OrigDataType: ptr64
 T_9584: (in Mem0[rax_6 + 0<64>:real32] @ 000000000040ADEF : real32)
   Class: Eq_9584
-  DataType: Eq_9584
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_9585: (in 0x0000000000415F00<p64> @ 000000000040ADEF : ptr64)
   Class: Eq_9585
-  DataType: (ptr64 Eq_9584)
+  DataType: (ptr64 real32)
   OrigDataType: (ptr64 (struct (0 T_9586 t0000)))
 T_9586: (in Mem0[0x0000000000415F00<p64>:real32] @ 000000000040ADEF : real32)
   Class: Eq_9584
-  DataType: Eq_9584
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9587: (in rax_6->t0000.u0 < g_t415F00.u0 @ 000000000040ADEF : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9587: (in rax_6->r0000 < 0.0F @ 000000000040ADEF : bool)
   Class: Eq_9587
   DataType: bool
   OrigDataType: bool
@@ -45606,24 +45496,24 @@ T_9588: (in 0<64> @ 000000000040ADF1 : word64)
   OrigDataType: word64
 T_9589: (in rax_6 + 0<64> @ 000000000040ADF1 : word64)
   Class: Eq_9589
-  DataType: (ptr64 Eq_9589)
-  OrigDataType: (ptr64 (union (real32 u0) (up32 u1)))
+  DataType: (ptr64 real32)
+  OrigDataType: (ptr64 real32)
 T_9590: (in Mem0[rax_6 + 0<64>:real32] @ 000000000040ADF1 : real32)
   Class: Eq_9584
-  DataType: Eq_9584
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_9591: (in Mem0[0x0000000000415EF4<p64>:real32] @ 000000000040ADF1 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9592: (in rax_6->t0000.u0 + g_t415EF4.u0 @ 000000000040ADF1 : real32)
-  Class: Eq_9562
-  DataType: Eq_9562
+  DataType: real32
   OrigDataType: real32
-T_9593: (in v15_31 @ 000000000040ADF1 : Eq_9562)
+T_9592: (in rax_6->r0000 + 0.1F @ 000000000040ADF1 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
+T_9593: (in v15_31 @ 000000000040ADF1 : real32)
+  Class: Eq_9562
+  DataType: real32
+  OrigDataType: real32
 T_9594: (in 4<i64> @ 000000000040AE01 : int64)
   Class: Eq_9594
   DataType: int64
@@ -45634,41 +45524,41 @@ T_9595: (in rax_6 + 4<i64> @ 000000000040AE01 : word64)
   OrigDataType: ptr64
 T_9596: (in Mem0[rax_6 + 4<i64>:real32] @ 000000000040AE01 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9597: (in rax_6->t0004.u0 <= v15_31 @ 000000000040AE01 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9597: (in rax_6->r0004 <= v15_31 @ 000000000040AE01 : bool)
   Class: Eq_9597
   DataType: bool
   OrigDataType: bool
 T_9598: (in 0x0000000000415F04<p64> @ 000000000040AE0E : ptr64)
   Class: Eq_9598
-  DataType: (ptr64 Eq_9562)
+  DataType: (ptr64 real32)
   OrigDataType: (ptr64 (struct (0 T_9599 t0000)))
 T_9599: (in Mem0[0x0000000000415F04<p64>:real32] @ 000000000040AE0E : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_9600: (in rax_6 + 4<i64> @ 000000000040AE0E : word64)
   Class: Eq_9600
-  DataType: (ptr64 Eq_9600)
-  OrigDataType: (ptr64 (union (real32 u0) (up32 u1)))
+  DataType: (ptr64 real32)
+  OrigDataType: (ptr64 real32)
 T_9601: (in Mem0[rax_6 + 4<i64>:real32] @ 000000000040AE0E : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9602: (in g_t415F04.u0 < (rax_6->t0004).u0 @ 000000000040AE0E : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9602: (in 1.0F < rax_6->r0004 @ 000000000040AE0E : bool)
   Class: Eq_9602
   DataType: bool
   OrigDataType: bool
 T_9603: (in rax_6 + 8<i64> @ 000000000040AE18 : word64)
   Class: Eq_9603
-  DataType: (ptr64 Eq_9603)
-  OrigDataType: (ptr64 (union (real32 u0) (up32 u1)))
+  DataType: (ptr64 real32)
+  OrigDataType: (ptr64 real32)
 T_9604: (in Mem0[rax_6 + 8<i64>:real32] @ 000000000040AE18 : real32)
   Class: Eq_9562
-  DataType: Eq_9562
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9605: (in rax_6->t0008.u0 > v15_31 @ 000000000040AE18 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9605: (in rax_6->r0008 > v15_31 @ 000000000040AE18 : bool)
   Class: Eq_9605
   DataType: bool
   OrigDataType: bool
@@ -46680,19 +46570,19 @@ T_9852: (in Mem164[rax_52 + 16<i64>:word64] @ 000000000040B540 : word64)
   Class: Eq_14
   DataType: Eq_14
   OrigDataType: word64
-T_9853: (in v29_121 @ 000000000040B49D : Eq_9853)
+T_9853: (in v29_121 @ 000000000040B49D : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_9854: (in 0x0000000000415F0C<p64> @ 000000000040B49D : ptr64)
   Class: Eq_9854
-  DataType: (ptr64 Eq_9853)
+  DataType: (ptr64 real32)
   OrigDataType: (ptr64 (struct (0 T_9853 t0000)))
 T_9855: (in Mem76[0x0000000000415F0C<p64>:real32] @ 000000000040B49D : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9856: (in v29_121 < g_t415F0C.u0 @ 000000000040B49D : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9856: (in v29_121 < 9.223372e+18F @ 000000000040B49D : bool)
   Class: Eq_9856
   DataType: bool
   OrigDataType: bool
@@ -46702,9 +46592,9 @@ T_9857: (in CONVERT(v29_121, real32, int64) @ 000000000040B568 : int64)
   OrigDataType: int64
 T_9858: (in Mem76[0x0000000000415F0C<p64>:real32] @ 000000000040B4BA : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9859: (in v29_121 - g_t415F0C.u0 @ 000000000040B4BA : real32)
+  DataType: real32
+  OrigDataType: real32
+T_9859: (in v29_121 - 9.223372e+18F @ 000000000040B4BA : real32)
   Class: Eq_9859
   DataType: real32
   OrigDataType: real32
@@ -46716,7 +46606,7 @@ T_9861: (in 0x8000000000000000<64> @ 000000000040B4BA : word64)
   Class: Eq_9861
   DataType: word64
   OrigDataType: word64
-T_9862: (in (int64) (v29_121 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040B4BA : word64)
+T_9862: (in (int64) (v29_121 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040B4BA : word64)
   Class: Eq_893
   DataType: Eq_893
   OrigDataType: ui64
@@ -46914,17 +46804,17 @@ T_9910: (in Mem76[rbp_32 + 8<i64>:real32] @ 000000000040B485 : real32)
   OrigDataType: real32
 T_9911: (in (real32) xmm0_116 / rbp_32->r0008 @ 000000000040B485 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
+  DataType: real32
   OrigDataType: real32
 T_9912: (in 0x0000000000415F08<p64> @ 000000000040B490 : ptr64)
   Class: Eq_9912
-  DataType: (ptr64 Eq_9853)
+  DataType: (ptr64 real32)
   OrigDataType: (ptr64 (struct (0 T_9853 t0000)))
 T_9913: (in Mem76[0x0000000000415F08<p64>:real32] @ 000000000040B490 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_9914: (in v29_121 >= g_t415F08.u0 @ 000000000040B490 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_9914: (in v29_121 >= 1.8446744e+19F @ 000000000040B490 : bool)
   Class: Eq_9914
   DataType: bool
   OrigDataType: bool
@@ -47509,15 +47399,15 @@ T_10057: (in 0<8> @ 000000000040B87C : byte)
   Class: Eq_10017
   DataType: byte
   OrigDataType: byte
-T_10058: (in v18_44 @ 000000000040B750 : Eq_9853)
+T_10058: (in v18_44 @ 000000000040B750 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10059: (in Mem12[0x0000000000415F0C<p64>:real32] @ 000000000040B750 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10060: (in v18_44 < g_t415F0C.u0 @ 000000000040B750 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_10060: (in v18_44 < 9.223372e+18F @ 000000000040B750 : bool)
   Class: Eq_10060
   DataType: bool
   OrigDataType: bool
@@ -47527,9 +47417,9 @@ T_10061: (in CONVERT(v18_44, real32, int64) @ 000000000040B880 : int64)
   OrigDataType: int64
 T_10062: (in Mem12[0x0000000000415F0C<p64>:real32] @ 000000000040B76D : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10063: (in v18_44 - g_t415F0C.u0 @ 000000000040B76D : real32)
+  DataType: real32
+  OrigDataType: real32
+T_10063: (in v18_44 - 9.223372e+18F @ 000000000040B76D : real32)
   Class: Eq_10063
   DataType: real32
   OrigDataType: real32
@@ -47541,7 +47431,7 @@ T_10065: (in 0x8000000000000000<64> @ 000000000040B76D : word64)
   Class: Eq_10065
   DataType: word64
   OrigDataType: word64
-T_10066: (in (int64) (v18_44 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040B76D : word64)
+T_10066: (in (int64) (v18_44 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040B76D : word64)
   Class: Eq_893
   DataType: Eq_893
   OrigDataType: ui64
@@ -48207,13 +48097,13 @@ T_10231: (in Mem12[rbp_16 + 8<i64>:real32] @ 000000000040B738 : real32)
   OrigDataType: real32
 T_10232: (in (real32) xmm0_39 / rbp_16->r0008 @ 000000000040B738 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
+  DataType: real32
   OrigDataType: real32
 T_10233: (in Mem12[0x0000000000415F08<p64>:real32] @ 000000000040B743 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10234: (in v18_44 >= g_t415F08.u0 @ 000000000040B743 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_10234: (in v18_44 >= 1.8446744e+19F @ 000000000040B743 : bool)
   Class: Eq_10234
   DataType: bool
   OrigDataType: bool
@@ -49083,13 +48973,13 @@ T_10450: (in rdx_120->b0010 != 0<8> @ 000000000040BA17 : bool)
   OrigDataType: bool
 T_10451: (in SLICE(xmm0_185, real32, 0) @ 000000000040BA24 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10452: (in Mem14[0x0000000000415F08<p64>:real32] @ 000000000040BA24 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10453: (in (real32) xmm0_185 >= g_t415F08.u0 @ 000000000040BA24 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_10453: (in (real32) xmm0_185 >= 1.8446744e+19F @ 000000000040BA24 : bool)
   Class: Eq_10453
   DataType: bool
   OrigDataType: bool
@@ -49115,13 +49005,13 @@ T_10458: (in SEQ(v43_184, v42_183 * Mem14[rdx_120 + 8<i64>:real32]) @ 0000000000
   OrigDataType: word128
 T_10459: (in SLICE(xmm0_185, real32, 0) @ 000000000040BA31 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10460: (in Mem14[0x0000000000415F0C<p64>:real32] @ 000000000040BA31 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10461: (in (real32) xmm0_185 >= g_t415F0C.u0 @ 000000000040BA31 : bool)
+  DataType: real32
+  OrigDataType: real32
+T_10461: (in (real32) xmm0_185 >= 9.223372e+18F @ 000000000040BA31 : bool)
   Class: Eq_10461
   DataType: bool
   OrigDataType: bool
@@ -49131,9 +49021,9 @@ T_10462: (in SLICE(xmm0_185, real32, 0) @ 000000000040BADF : real32)
   OrigDataType: real32
 T_10463: (in Mem14[0x0000000000415F0C<p64>:real32] @ 000000000040BADF : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10464: (in (real32) xmm0_185 - g_t415F0C.u0 @ 000000000040BADF : real32)
+  DataType: real32
+  OrigDataType: real32
+T_10464: (in (real32) xmm0_185 - 9.223372e+18F @ 000000000040BADF : real32)
   Class: Eq_10464
   DataType: real32
   OrigDataType: real32
@@ -49145,7 +49035,7 @@ T_10466: (in 0x8000000000000000<64> @ 000000000040BADF : word64)
   Class: Eq_10466
   DataType: word64
   OrigDataType: word64
-T_10467: (in (int64) ((real32) xmm0_185 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040BADF : word64)
+T_10467: (in (int64) ((real32) xmm0_185 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040BADF : word64)
   Class: Eq_893
   DataType: Eq_893
   OrigDataType: ui64
@@ -49187,8 +49077,8 @@ T_10476: (in fn000000000040ACB0(rdi, rsi, &tLoc20, 0<32>) == 0<64> @ 00000000004
   OrigDataType: bool
 T_10477: (in SLICE(xmm1_163, real32, 0) @ 000000000040BA08 : real32)
   Class: Eq_10477
-  DataType: Eq_10477
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10478: (in rdx_120 + 8<i64> @ 000000000040BA08 : word64)
   Class: Eq_10478
   DataType: (ptr64 real32)
@@ -49203,8 +49093,8 @@ T_10480: (in SLICE(xmm0_139, real32, 0) @ 000000000040BA08 : real32)
   OrigDataType: real32
 T_10481: (in rdx_120->r0008 * (real32) xmm0_139 @ 000000000040BA08 : real32)
   Class: Eq_10477
-  DataType: Eq_10477
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10482: (in (real32) xmm1_163 <= rdx_120->r0008 * (real32) xmm0_139 @ 000000000040BA08 : bool)
   Class: Eq_10482
   DataType: bool
@@ -49255,8 +49145,8 @@ T_10493: (in rax_144 < 0<64> @ 000000000040B9F3 : bool)
   OrigDataType: bool
 T_10494: (in SLICE(xmm0_102, real32, 0) @ 000000000040B968 : real32)
   Class: Eq_10494
-  DataType: Eq_10494
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10495: (in SLICE(xmm1_92, real32, 0) @ 000000000040B968 : real32)
   Class: Eq_10495
   DataType: real32
@@ -49275,8 +49165,8 @@ T_10498: (in Mem14[rdx_72 + 8<i64>:real32] @ 000000000040B968 : real32)
   OrigDataType: real32
 T_10499: (in (real32) xmm1_92 * rdx_72->r0008 @ 000000000040B968 : real32)
   Class: Eq_10494
-  DataType: Eq_10494
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10500: (in (real32) xmm0_102 > (real32) xmm1_92 * rdx_72->r0008 @ 000000000040B968 : bool)
   Class: Eq_10500
   DataType: bool
@@ -49963,13 +49853,13 @@ T_10670: (in rax_124->b0010 != 0<8> @ 000000000040BC5F : bool)
   OrigDataType: bool
 T_10671: (in SLICE(xmm0_186, real32, 0) @ 000000000040BC6D : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10672: (in Mem54[0x0000000000415F0C<p64>:real32] @ 000000000040BC6D : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10673: (in (real32) xmm0_186 >= g_t415F0C.u0 @ 000000000040BC6D : bool)
+  DataType: real32
+  OrigDataType: real32
+T_10673: (in (real32) xmm0_186 >= 9.223372e+18F @ 000000000040BC6D : bool)
   Class: Eq_10673
   DataType: bool
   OrigDataType: bool
@@ -50011,12 +49901,12 @@ T_10682: (in Mem54[rdx_76 + 0<64>:real32] @ 000000000040BC07 : real32)
   OrigDataType: real32
 T_10683: (in (real32) xmm1_96 * rdx_76->r0000 @ 000000000040BC07 : real32)
   Class: Eq_10683
-  DataType: Eq_10683
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10684: (in SLICE(xmm0_106, real32, 0) @ 000000000040BC07 : real32)
   Class: Eq_10683
-  DataType: Eq_10683
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10685: (in (real32) xmm1_96 * rdx_76->r0000 > (real32) xmm0_106 @ 000000000040BC07 : bool)
   Class: Eq_10685
   DataType: bool
@@ -50063,12 +49953,12 @@ T_10695: (in SLICE(xmm0_142, real32, 0) @ 000000000040BC54 : real32)
   OrigDataType: real32
 T_10696: (in rax_124->r0000 * (real32) xmm0_142 @ 000000000040BC54 : real32)
   Class: Eq_10696
-  DataType: Eq_10696
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10697: (in SLICE(xmm1_166, real32, 0) @ 000000000040BC54 : real32)
   Class: Eq_10696
-  DataType: Eq_10696
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10698: (in rax_124->r0000 * (real32) xmm0_142 <= (real32) xmm1_166 @ 000000000040BC54 : bool)
   Class: Eq_10698
   DataType: bool
@@ -50079,9 +49969,9 @@ T_10699: (in SLICE(xmm0_186, real32, 0) @ 000000000040BD27 : real32)
   OrigDataType: real32
 T_10700: (in Mem54[0x0000000000415F0C<p64>:real32] @ 000000000040BD27 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
-T_10701: (in (real32) xmm0_186 - g_t415F0C.u0 @ 000000000040BD27 : real32)
+  DataType: real32
+  OrigDataType: real32
+T_10701: (in (real32) xmm0_186 - 9.223372e+18F @ 000000000040BD27 : real32)
   Class: Eq_10701
   DataType: real32
   OrigDataType: real32
@@ -50093,7 +49983,7 @@ T_10703: (in 0x8000000000000000<64> @ 000000000040BD27 : word64)
   Class: Eq_10703
   DataType: word64
   OrigDataType: word64
-T_10704: (in (int64) ((real32) xmm0_186 - g_t415F0C.u0) ^ 0x8000000000000000<64> @ 000000000040BD27 : word64)
+T_10704: (in (int64) ((real32) xmm0_186 - 9.223372e+18F) ^ 0x8000000000000000<64> @ 000000000040BD27 : word64)
   Class: Eq_893
   DataType: Eq_893
   OrigDataType: ui64
@@ -50503,13 +50393,13 @@ T_10805: (in rdi < 0<64> @ 000000000040BE65 : bool)
   OrigDataType: bool
 T_10806: (in Mem606[0x0000000000415F08<p64>:real32] @ 000000000040C5F0 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10807: (in CONVERT(Mem606[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C5F0 : real64)
   Class: Eq_10807
   DataType: real64
   OrigDataType: real64
-T_10808: (in rLoc1_1691 + (real64) g_t415F08.u0 @ 000000000040C5F0 : real64)
+T_10808: (in rLoc1_1691 + (real64) 1.8446744e+19F @ 000000000040C5F0 : real64)
   Class: Eq_10802
   DataType: real64
   OrigDataType: real64
@@ -50543,13 +50433,13 @@ T_10815: (in rcx < 0<64> @ 000000000040BE77 : bool)
   OrigDataType: bool
 T_10816: (in Mem634[0x0000000000415F08<p64>:real32] @ 000000000040C608 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10817: (in CONVERT(Mem634[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C608 : real64)
   Class: Eq_10817
   DataType: real64
   OrigDataType: real64
-T_10818: (in rLoc2_1694 + (real64) g_t415F08.u0 @ 000000000040C608 : real64)
+T_10818: (in rLoc2_1694 + (real64) 1.8446744e+19F @ 000000000040C608 : real64)
   Class: Eq_10809
   DataType: real64
   OrigDataType: real64
@@ -50571,13 +50461,13 @@ T_10822: (in r8 < 0<64> @ 000000000040BE8E : bool)
   OrigDataType: bool
 T_10823: (in Mem640[0x0000000000415F08<p64>:real32] @ 000000000040C5E0 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10824: (in CONVERT(Mem640[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C5E0 : real64)
   Class: Eq_10824
   DataType: real64
   OrigDataType: real64
-T_10825: (in rLoc3_1703 + (real64) g_t415F08.u0 @ 000000000040C5E0 : real64)
+T_10825: (in rLoc3_1703 + (real64) 1.8446744e+19F @ 000000000040C5E0 : real64)
   Class: Eq_10819
   DataType: real64
   OrigDataType: real64
@@ -50587,12 +50477,12 @@ T_10826: (in rLoc2_1694 / rLoc3_1703 @ 000000000040BE9B : real64)
   OrigDataType: real64
 T_10827: (in rLoc1_1691 * (rLoc2_1694 / rLoc3_1703) @ 000000000040BE9B : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
-T_10828: (in rLoc1_1716 @ 000000000040BE9B : Eq_10827)
+T_10828: (in rLoc1_1716 @ 000000000040BE9B : real64)
   Class: Eq_10827
-  DataType: Eq_10827
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_10829: (in 0x10<8> @ 000000000040BE9D : byte)
   Class: Eq_10829
   DataType: byte
@@ -50627,11 +50517,11 @@ T_10836: (in (edx & 3<32>) == 1<32> @ 000000000040C1BD : bool)
   OrigDataType: bool
 T_10837: (in CONVERT(v24_62, int32, real64) @ 000000000040BEA3 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
-T_10838: (in rLoc2_1765 @ 000000000040BEA3 : Eq_10827)
+T_10838: (in rLoc2_1765 @ 000000000040BEA3 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
 T_10839: (in 0<32> @ 000000000040BEA7 : word32)
   Class: Eq_10839
@@ -50641,10 +50531,10 @@ T_10840: (in ebx_1345 @ 000000000040BEA7 : ui32)
   Class: Eq_10839
   DataType: ui32
   OrigDataType: ui32
-T_10841: (in rLoc3_1766 @ 000000000040BEA9 : Eq_10827)
+T_10841: (in rLoc3_1766 @ 000000000040BEA9 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_10842: (in 1<32> @ 000000000040BEB6 : word32)
   Class: Eq_10842
   DataType: word32
@@ -50657,14 +50547,14 @@ T_10844: (in ebx_822 @ 000000000040BEB6 : ui32)
   Class: Eq_10839
   DataType: ui32
   OrigDataType: word32
-T_10845: (in rLoc3_1766 *64 rLoc2_1765 @ 000000000040BEB9 : real64)
+T_10845: (in rLoc3_1766 * rLoc2_1765 @ 000000000040BEB9 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
-T_10846: (in rLoc4_1770 @ 000000000040BEB9 : Eq_10827)
+T_10846: (in rLoc4_1770 @ 000000000040BEB9 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_10847: (in rLoc1_1716 < rLoc4_1770 @ 000000000040BEBF : bool)
   Class: Eq_10847
   DataType: bool
@@ -50977,14 +50867,14 @@ T_10924: (in ebx_822 != 8<32> @ 000000000040BEC4 : bool)
   Class: Eq_10924
   DataType: bool
   OrigDataType: bool
-T_10925: (in rLoc1_1716 /64 rLoc3_1766 @ 000000000040BED4 : real64)
+T_10925: (in rLoc1_1716 / rLoc3_1766 @ 000000000040BED4 : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
-T_10926: (in rLoc1_1783 @ 000000000040BED4 : Eq_10925)
+T_10926: (in rLoc1_1783 @ 000000000040BED4 : real64)
   Class: Eq_10925
-  DataType: Eq_10925
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_10927: (in edx & 3<32> @ 000000000040BEDD : word32)
   Class: Eq_10927
   DataType: ui32
@@ -51045,10 +50935,10 @@ T_10941: (in rsi_209 > rax_236 @ 000000000040C16E : bool)
   Class: Eq_10941
   DataType: bool
   OrigDataType: bool
-T_10942: (in rLoc1_1788 @ 000000000040BF70 : Eq_10925)
+T_10942: (in rLoc1_1788 @ 000000000040BF70 : real64)
   Class: Eq_10925
-  DataType: Eq_10925
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_10943: (in 0x0000000000415F90<p64> @ 000000000040BEED : ptr64)
   Class: Eq_10943
   DataType: (ptr64 real80)
@@ -51059,7 +50949,7 @@ T_10944: (in Mem640[0x0000000000415F90<p64>:real80] @ 000000000040BEED : real80)
   OrigDataType: real80
 T_10945: (in CONVERT(Mem640[0x0000000000415F90<p64>:real80], real80, real64) @ 000000000040BEED : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
 T_10946: (in (real64) g_r415F90 <= rLoc1_1783 @ 000000000040BEED : bool)
   Class: Eq_10946
@@ -51067,16 +50957,16 @@ T_10946: (in (real64) g_r415F90 <= rLoc1_1783 @ 000000000040BEED : bool)
   OrigDataType: bool
 T_10947: (in Mem640[0x0000000000415F0C<p64>:real32] @ 000000000040BEF3 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10948: (in CONVERT(Mem640[0x0000000000415F0C<p64>:real32], real32, real64) @ 000000000040BEF3 : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
-T_10949: (in rLoc2_1792 @ 000000000040BEF3 : Eq_10925)
+T_10949: (in rLoc2_1792 @ 000000000040BEF3 : real64)
   Class: Eq_10925
-  DataType: Eq_10925
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_10950: (in rLoc1_1783 >= rLoc2_1792 @ 000000000040BEFD : bool)
   Class: Eq_10950
   DataType: bool
@@ -51239,11 +51129,11 @@ T_10989: (in rax_964 @ 000000000040BF55 : int64)
   OrigDataType: int64
 T_10990: (in CONVERT(rax_964, word64, real64) @ 000000000040BF60 : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
-T_10991: (in rLoc2_1814 @ 000000000040BF60 : Eq_10925)
+T_10991: (in rLoc2_1814 @ 000000000040BF60 : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
 T_10992: (in 0<64> @ 000000000040BF64 : word64)
   Class: Eq_10988
@@ -51255,11 +51145,11 @@ T_10993: (in rax_964 < 0<64> @ 000000000040BF64 : bool)
   OrigDataType: bool
 T_10994: (in CONVERT(rax_901, word64, real64) @ 000000000040BF3B : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
-T_10995: (in rLoc2_1808 @ 000000000040BF3B : Eq_10925)
+T_10995: (in rLoc2_1808 @ 000000000040BF3B : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
 T_10996: (in 0<64> @ 000000000040BF3F : word64)
   Class: Eq_10970
@@ -51271,15 +51161,15 @@ T_10997: (in rax_901 < 0<64> @ 000000000040BF3F : bool)
   OrigDataType: bool
 T_10998: (in Mem936[0x0000000000415F08<p64>:real32] @ 000000000040C77D : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_10999: (in CONVERT(Mem936[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C77D : real64)
   Class: Eq_10999
   DataType: real64
   OrigDataType: real64
-T_11000: (in rLoc2_1808 + (real64) g_t415F08.u0 @ 000000000040C77D : real64)
+T_11000: (in rLoc2_1808 + (real64) 1.8446744e+19F @ 000000000040C77D : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
 T_11001: (in 1<u64> @ 000000000040BF47 : uint64)
   Class: Eq_10987
@@ -51519,15 +51409,15 @@ T_11059: (in 0<32> @ 000000000040C525 : word32)
   OrigDataType: word32
 T_11060: (in Mem967[0x0000000000415F08<p64>:real32] @ 000000000040C75E : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_11061: (in CONVERT(Mem967[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C75E : real64)
   Class: Eq_11061
   DataType: real64
   OrigDataType: real64
-T_11062: (in rLoc2_1814 + (real64) g_t415F08.u0 @ 000000000040C75E : real64)
+T_11062: (in rLoc2_1814 + (real64) 1.8446744e+19F @ 000000000040C75E : real64)
   Class: Eq_10925
-  DataType: Eq_10925
+  DataType: real64
   OrigDataType: real64
 T_11063: (in __sprintf_chk @ 000000000040BF99 : ptr64)
   Class: Eq_11063
@@ -51673,14 +51563,14 @@ T_11098: (in CONVERT(Mem1008[0x0000000000415F84<p64>:real32], real32, real64) @ 
   Class: Eq_11098
   DataType: real64
   OrigDataType: real64
-T_11099: (in rLoc1_1783 *64 (real64) 10.0F @ 000000000040BFF5 : real64)
+T_11099: (in rLoc1_1783 * (real64) 10.0F @ 000000000040BFF5 : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
-T_11100: (in rLoc1_1858 @ 000000000040BFF5 : Eq_11099)
+T_11100: (in rLoc1_1858 @ 000000000040BFF5 : real64)
   Class: Eq_11099
-  DataType: Eq_11099
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_11101: (in edx & 3<32> @ 000000000040BFFB : word32)
   Class: Eq_11101
   DataType: ui32
@@ -52169,15 +52059,15 @@ T_11222: (in CONVERT(Mem1167[0x0000000000415F84<p64>:real32], real32, real64) @ 
   Class: Eq_11222
   DataType: real64
   OrigDataType: real64
-T_11223: (in rLoc1_1858 /64 (real64) 10.0F @ 000000000040C0C4 : real64)
+T_11223: (in rLoc1_1858 / (real64) 10.0F @ 000000000040C0C4 : real64)
   Class: Eq_11223
   DataType: real64
   OrigDataType: real64
-T_11224: (in CONVERT(rLoc1_1858 /64 CONVERT(Mem1167[0x0000000000415F84<p64>:real32], real32, real64), real64, real80) @ 000000000040C0C4 : real80)
+T_11224: (in CONVERT(rLoc1_1858 / CONVERT(Mem1167[0x0000000000415F84<p64>:real32], real32, real64), real64, real80) @ 000000000040C0C4 : real80)
   Class: Eq_11217
   DataType: real80
   OrigDataType: real80
-T_11225: (in __sprintf_chk(rsi, 1<i32>, 0xFFFFFFFFFFFFFFFF<64>, "%.0Lf", (real80) (rLoc1_1858 /64 (real64) 10.0F)) @ 000000000040C0C4 : int32)
+T_11225: (in __sprintf_chk(rsi, 1<i32>, 0xFFFFFFFFFFFFFFFF<64>, "%.0Lf", (real80) (rLoc1_1858 / (real64) 10.0F)) @ 000000000040C0C4 : int32)
   Class: Eq_11225
   DataType: int32
   OrigDataType: int32
@@ -52207,7 +52097,7 @@ T_11231: (in Mem1008[0x0000000000415F90<p64>:real80] @ 000000000040C009 : real80
   OrigDataType: real80
 T_11232: (in CONVERT(Mem1008[0x0000000000415F90<p64>:real80], real80, real64) @ 000000000040C009 : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
 T_11233: (in (real64) g_r415F90 <= rLoc1_1858 @ 000000000040C009 : bool)
   Class: Eq_11233
@@ -52215,16 +52105,16 @@ T_11233: (in (real64) g_r415F90 <= rLoc1_1858 @ 000000000040C009 : bool)
   OrigDataType: bool
 T_11234: (in Mem1008[0x0000000000415F0C<p64>:real32] @ 000000000040C00F : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_11235: (in CONVERT(Mem1008[0x0000000000415F0C<p64>:real32], real32, real64) @ 000000000040C00F : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
-T_11236: (in rLoc2_1860 @ 000000000040C00F : Eq_11099)
+T_11236: (in rLoc2_1860 @ 000000000040C00F : real64)
   Class: Eq_11099
-  DataType: Eq_11099
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_11237: (in rLoc1_1858 >= rLoc2_1860 @ 000000000040C019 : bool)
   Class: Eq_11237
   DataType: bool
@@ -52367,11 +52257,11 @@ T_11271: (in CONVERT(rLoc1_1858, real64, int64) @ 000000000040C040 : int64)
   OrigDataType: int64
 T_11272: (in CONVERT(rax_1081, word64, real64) @ 000000000040C059 : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
-T_11273: (in rLoc2_1878 @ 000000000040C059 : Eq_11099)
+T_11273: (in rLoc2_1878 @ 000000000040C059 : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
 T_11274: (in 0<64> @ 000000000040C05D : word64)
   Class: Eq_11255
@@ -52383,15 +52273,15 @@ T_11275: (in rax_1081 < 0<64> @ 000000000040C05D : bool)
   OrigDataType: bool
 T_11276: (in Mem1120[0x0000000000415F08<p64>:real32] @ 000000000040C79E : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_11277: (in CONVERT(Mem1120[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C79E : real64)
   Class: Eq_11277
   DataType: real64
   OrigDataType: real64
-T_11278: (in rLoc2_1878 + (real64) g_t415F08.u0 @ 000000000040C79E : real64)
+T_11278: (in rLoc2_1878 + (real64) 1.8446744e+19F @ 000000000040C79E : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
 T_11279: (in 1<u64> @ 000000000040C065 : uint64)
   Class: Eq_11279
@@ -52519,7 +52409,7 @@ T_11309: (in rax_1151 @ 000000000040C082 : Eq_11308)
   OrigDataType: (union (int64 u1) (uint64 u0))
 T_11310: (in CONVERT(rax_1151, word64, real64) @ 000000000040C08D : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
 T_11311: (in 0<64> @ 000000000040C091 : word64)
   Class: Eq_11308
@@ -52531,15 +52421,15 @@ T_11312: (in rax_1151 >= 0<64> @ 000000000040C091 : bool)
   OrigDataType: bool
 T_11313: (in Mem1155[0x0000000000415F08<p64>:real32] @ 000000000040C093 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_11314: (in CONVERT(Mem1155[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C093 : real64)
   Class: Eq_11314
   DataType: real64
   OrigDataType: real64
-T_11315: (in rLoc1_1858 + (real64) g_t415F08.u0 @ 000000000040C093 : real64)
+T_11315: (in rLoc1_1858 + (real64) 1.8446744e+19F @ 000000000040C093 : real64)
   Class: Eq_11099
-  DataType: Eq_11099
+  DataType: real64
   OrigDataType: real64
 T_11316: (in 0<u64> @ 000000000040C04A : uint64)
   Class: Eq_11279
@@ -53191,7 +53081,7 @@ T_11477: (in Mem640[0x0000000000415F90<p64>:real80] @ 000000000040C1C7 : real80)
   OrigDataType: real80
 T_11478: (in CONVERT(Mem640[0x0000000000415F90<p64>:real80], real80, real64) @ 000000000040C1C7 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
 T_11479: (in (real64) g_r415F90 > rLoc1_1716 @ 000000000040C1C7 : bool)
   Class: Eq_11479
@@ -53199,16 +53089,16 @@ T_11479: (in (real64) g_r415F90 > rLoc1_1716 @ 000000000040C1C7 : bool)
   OrigDataType: bool
 T_11480: (in Mem640[0x0000000000415F0C<p64>:real32] @ 000000000040C408 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_11481: (in CONVERT(Mem640[0x0000000000415F0C<p64>:real32], real32, real64) @ 000000000040C408 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
-T_11482: (in rLoc2_1722 @ 000000000040C408 : Eq_10827)
+T_11482: (in rLoc2_1722 @ 000000000040C408 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
-  OrigDataType: (union (real64 u0) (up64 u1))
+  DataType: real64
+  OrigDataType: real64
 T_11483: (in rLoc1_1716 >= rLoc2_1722 @ 000000000040C412 : bool)
   Class: Eq_11483
   DataType: bool
@@ -53351,11 +53241,11 @@ T_11517: (in CONVERT(rLoc1_1716, real64, int64) @ 000000000040C439 : int64)
   OrigDataType: int64
 T_11518: (in CONVERT(rax_695, word64, real64) @ 000000000040C450 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
-T_11519: (in rLoc2_1740 @ 000000000040C450 : Eq_10827)
+T_11519: (in rLoc2_1740 @ 000000000040C450 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
 T_11520: (in 0<64> @ 000000000040C454 : word64)
   Class: Eq_11501
@@ -53367,15 +53257,15 @@ T_11521: (in rax_695 < 0<64> @ 000000000040C454 : bool)
   OrigDataType: bool
 T_11522: (in Mem734[0x0000000000415F08<p64>:real32] @ 000000000040C772 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_11523: (in CONVERT(Mem734[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C772 : real64)
   Class: Eq_11523
   DataType: real64
   OrigDataType: real64
-T_11524: (in rLoc2_1740 + (real64) g_t415F08.u0 @ 000000000040C772 : real64)
+T_11524: (in rLoc2_1740 + (real64) 1.8446744e+19F @ 000000000040C772 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
 T_11525: (in 1<u64> @ 000000000040C45C : uint64)
   Class: Eq_11525
@@ -53443,7 +53333,7 @@ T_11540: (in rax_765 @ 000000000040C472 : Eq_11539)
   OrigDataType: (union (int64 u1) (uint64 u0))
 T_11541: (in CONVERT(rax_765, word64, real64) @ 000000000040C47D : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
 T_11542: (in 0<64> @ 000000000040C481 : word64)
   Class: Eq_11539
@@ -53455,15 +53345,15 @@ T_11543: (in rax_765 >= 0<64> @ 000000000040C481 : bool)
   OrigDataType: bool
 T_11544: (in Mem769[0x0000000000415F08<p64>:real32] @ 000000000040C487 : real32)
   Class: Eq_9853
-  DataType: Eq_9853
-  OrigDataType: (union (real32 u0) (up32 u1))
+  DataType: real32
+  OrigDataType: real32
 T_11545: (in CONVERT(Mem769[0x0000000000415F08<p64>:real32], real32, real64) @ 000000000040C487 : real64)
   Class: Eq_11545
   DataType: real64
   OrigDataType: real64
-T_11546: (in rLoc1_1716 + (real64) g_t415F08.u0 @ 000000000040C487 : real64)
+T_11546: (in rLoc1_1716 + (real64) 1.8446744e+19F @ 000000000040C487 : real64)
   Class: Eq_10827
-  DataType: Eq_10827
+  DataType: real64
   OrigDataType: real64
 T_11547: (in 0<32> @ 000000000040C308 : word32)
   Class: Eq_10875
@@ -78923,13 +78813,13 @@ struct Globals {
 	char str415E54[];	// 415E54
 	Eq_9340 t415E6A;	// 415E6A
 	Eq_9556 t415EE0;	// 415EE0
-	Eq_9562 t415EF4;	// 415EF4
-	Eq_9562 t415EF8;	// 415EF8
-	Eq_9578 t415EFC;	// 415EFC
-	Eq_9584 t415F00;	// 415F00
-	Eq_9562 t415F04;	// 415F04
-	Eq_9853 t415F08;	// 415F08
-	Eq_9853 t415F0C;	// 415F0C
+	real32 r415EF4;	// 415EF4
+	real32 r415EF8;	// 415EF8
+	real32 r415EFC;	// 415EFC
+	real32 r415F00;	// 415F00
+	real32 r415F04;	// 415F04
+	real32 r415F08;	// 415F08
+	real32 r415F0C;	// 415F0C
 	char str415F24[];	// 415F24
 	char str415F2E[];	// 415F2E
 	char str415F3E[];	// 415F3E
@@ -81170,46 +81060,11 @@ typedef struct Eq_9541 {	// size: 8 8
 } Eq_9541;
 
 typedef struct Eq_9556 {
-	Eq_9584 t0000;	// 0
-	Eq_9562 t0004;	// 4
-	Eq_9562 t0008;	// 8
-	Eq_9578 t000C;	// C
+	real32 r0000;	// 0
+	real32 r0004;	// 4
+	real32 r0008;	// 8
+	real32 r000C;	// C
 } Eq_9556;
-
-typedef union Eq_9562 {
-	real32 u0;
-	up32 u1;
-} Eq_9562;
-
-typedef union Eq_9573 {
-	real32 u0;
-	up32 u1;
-} Eq_9573;
-
-typedef union Eq_9578 {
-	real32 u0;
-	up32 u1;
-} Eq_9578;
-
-typedef union Eq_9584 {
-	real32 u0;
-	up32 u1;
-} Eq_9584;
-
-typedef union Eq_9589 {
-	real32 u0;
-	up32 u1;
-} Eq_9589;
-
-typedef union Eq_9600 {
-	real32 u0;
-	up32 u1;
-} Eq_9600;
-
-typedef union Eq_9603 {
-	real32 u0;
-	up32 u1;
-} Eq_9603;
 
 typedef union Eq_9689 {
 	int64 u0;
@@ -81234,11 +81089,6 @@ typedef byte (Eq_9807)(word64 *);
 typedef void (Eq_9815)(Eq_9779 *);
 
 typedef Eq_14 (Eq_9825)(Eq_893);
-
-typedef union Eq_9853 {
-	real32 u0;
-	up32 u1;
-} Eq_9853;
 
 typedef struct Eq_9943 {
 	struct Eq_9943 * ptr0008;	// 8
@@ -81351,17 +81201,7 @@ typedef struct Eq_10322 {
 	struct Eq_9432 * ptr0008;	// 8
 } Eq_10322;
 
-typedef union Eq_10477 {
-	real32 u0;
-	up32 u1;
-} Eq_10477;
-
 typedef byte (Eq_10483)(Eq_903 *, Eq_893);
-
-typedef union Eq_10494 {
-	real32 u0;
-	up32 u1;
-} Eq_10494;
 
 typedef word32 (Eq_10502)(Eq_903 *, Eq_14, uint64 *);
 
@@ -81384,16 +81224,6 @@ typedef union Eq_10575 {
 	int64 u0;
 	uint64 u1;
 } Eq_10575;
-
-typedef union Eq_10683 {
-	real32 u0;
-	up32 u1;
-} Eq_10683;
-
-typedef union Eq_10696 {
-	real32 u0;
-	up32 u1;
-} Eq_10696;
 
 typedef void (Eq_10718)(Eq_9432 *);
 
@@ -81429,11 +81259,6 @@ typedef union Eq_10797 {
 	uint64 u1;
 } Eq_10797;
 
-typedef union Eq_10827 {
-	real64 u0;
-	up64 u1;
-} Eq_10827;
-
 typedef union Eq_10866 {
 	int32 u0;
 	uint32 u1;
@@ -81443,11 +81268,6 @@ typedef union Eq_10875 {
 	int32 u0;
 	uint32 u1;
 } Eq_10875;
-
-typedef union Eq_10925 {
-	real64 u0;
-	up64 u1;
-} Eq_10925;
 
 typedef Eq_10953 (Eq_10951)();
 
@@ -81491,11 +81311,6 @@ typedef union Eq_11081 {
 	ptr64 u1;
 	size_t u2;
 } Eq_11081;
-
-typedef union Eq_11099 {
-	real64 u0;
-	up64 u1;
-} Eq_11099;
 
 typedef Eq_14 (Eq_11117)(char *);
 

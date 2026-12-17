@@ -1602,9 +1602,9 @@ Eq_2612: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5152) ai_addr)
+		(14 (ptr64 (struct "sockaddr")) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5153) ai_next))
+		(1C (ptr64 (struct "addrinfo" 0020)) ai_next))
 	T_2612 (in hints @ 0000000000016A30 : (ptr64 (struct "addrinfo" 0020)))
 	T_2615 (in &tLoc68 @ 0000000000016A30 : (ptr64 (struct "addrinfo" 0020)))
 Eq_2613: (struct "addrinfo" 0020
@@ -1613,9 +1613,9 @@ Eq_2613: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5154) ai_addr)
+		(14 (ptr64 (struct "sockaddr")) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5155) ai_next))
+		(1C (ptr64 (struct "addrinfo" 0020)) ai_next))
 	T_2613 (in res @ 0000000000016A30 : (ptr64 (ptr64 (struct "addrinfo" 0020))))
 	T_2617 (in &ptrLoc70 @ 0000000000016A30 : (ptr64 (ptr64 (struct "addrinfo" 0020))))
 Eq_2616: (struct "addrinfo" 0020
@@ -1647,9 +1647,9 @@ Eq_2626: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5156) ai_addr)
+		(14 (ptr64 Eq_5152) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5157) ai_next)
+		(1C (ptr64 Eq_5153) ai_next)
 		(28 (ptr64 Eq_2626) ptr0028))
 	T_2626 (in Mem32[&ptrLoc70 + 0<64>:word64] @ 0000000000016A34 : word64)
 	T_2627 (in s0_35 @ 0000000000016A34 : (ptr64 Eq_2626))
@@ -1916,7 +1916,7 @@ Eq_3771: (fn (ptr64 char) (int32, (ptr64 word64), (ptr64 char), Eq_295))
 Eq_3789: (fn (ptr64 char) ((ptr64 char)))
 	T_3789 (in __strdup @ 0000000000017658 : ptr64)
 	T_3790 (in signature of __strdup : void)
-Eq_3815: (union "Eq_3815" (char u0) (word64 u1) (Eq_5158 u2))
+Eq_3815: (union "Eq_3815" (char u0) (word64 u1) (Eq_5154 u2))
 	T_3815 (in &qwLoc0178 @ 0000000000017688 : (ptr64 word64))
 	T_3816 (in s8_102 @ 0000000000017688 : (ptr64 Eq_3815))
 	T_3993 (in s8_102 + 1<i64> @ 0000000000017884 : word64)
@@ -2193,35 +2193,35 @@ Eq_5153: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
+		(14 (ptr64 Eq_5155) ai_addr)
+		(18 (ptr64 char) ai_canonname)
+		(1C (ptr64 Eq_5156) ai_next))
+	T_5153
+Eq_5154: (struct "Eq_5154" 0001 (-1 byte bFFFF) (0 byte b0000))
+	T_5154
+Eq_5155: (struct "sockaddr")
+	T_5155
+Eq_5156: (struct "addrinfo" 0020
+		(0 int32 ai_flags)
+		(4 int32 ai_family)
+		(8 int32 ai_socktype)
+		(C int32 ai_protocol)
+		(10 socklen_t ai_addrlen)
+		(14 (ptr64 Eq_5157) ai_addr)
+		(18 (ptr64 char) ai_canonname)
+		(1C (ptr64 Eq_5158) ai_next))
+	T_5156
+Eq_5157: (struct "sockaddr")
+	T_5157
+Eq_5158: (struct "addrinfo" 0020
+		(0 int32 ai_flags)
+		(4 int32 ai_family)
+		(8 int32 ai_socktype)
+		(C int32 ai_protocol)
+		(10 socklen_t ai_addrlen)
 		(14 (ptr64 Eq_5159) ai_addr)
 		(18 (ptr64 char) ai_canonname)
 		(1C (ptr64 Eq_5160) ai_next))
-	T_5153
-Eq_5154: (struct "sockaddr")
-	T_5154
-Eq_5155: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5161) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5162) ai_next))
-	T_5155
-Eq_5156: (struct "sockaddr")
-	T_5156
-Eq_5157: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5163) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5164) ai_next))
-	T_5157
-Eq_5158: (struct "Eq_5158" 0001 (-1 byte bFFFF) (0 byte b0000))
 	T_5158
 Eq_5159: (struct "sockaddr")
 	T_5159
@@ -2231,9 +2231,9 @@ Eq_5160: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5165) ai_addr)
+		(14 (ptr64 Eq_5161) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5166) ai_next))
+		(1C (ptr64 Eq_5162) ai_next))
 	T_5160
 Eq_5161: (struct "sockaddr")
 	T_5161
@@ -2243,9 +2243,9 @@ Eq_5162: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5167) ai_addr)
+		(14 (ptr64 Eq_5163) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5168) ai_next))
+		(1C (ptr64 Eq_5164) ai_next))
 	T_5162
 Eq_5163: (struct "sockaddr")
 	T_5163
@@ -2255,9 +2255,9 @@ Eq_5164: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5169) ai_addr)
+		(14 (ptr64 Eq_5165) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5170) ai_next))
+		(1C (ptr64 Eq_5166) ai_next))
 	T_5164
 Eq_5165: (struct "sockaddr")
 	T_5165
@@ -2267,9 +2267,9 @@ Eq_5166: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5171) ai_addr)
+		(14 (ptr64 Eq_5167) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5172) ai_next))
+		(1C (ptr64 Eq_5168) ai_next))
 	T_5166
 Eq_5167: (struct "sockaddr")
 	T_5167
@@ -2279,9 +2279,9 @@ Eq_5168: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5173) ai_addr)
+		(14 (ptr64 Eq_5169) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5174) ai_next))
+		(1C (ptr64 Eq_5170) ai_next))
 	T_5168
 Eq_5169: (struct "sockaddr")
 	T_5169
@@ -2291,9 +2291,9 @@ Eq_5170: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5175) ai_addr)
+		(14 (ptr64 Eq_5171) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5176) ai_next))
+		(1C (ptr64 Eq_5172) ai_next))
 	T_5170
 Eq_5171: (struct "sockaddr")
 	T_5171
@@ -2303,9 +2303,9 @@ Eq_5172: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5177) ai_addr)
+		(14 (ptr64 Eq_5173) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5178) ai_next))
+		(1C (ptr64 Eq_5174) ai_next))
 	T_5172
 Eq_5173: (struct "sockaddr")
 	T_5173
@@ -2315,9 +2315,9 @@ Eq_5174: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5179) ai_addr)
+		(14 (ptr64 Eq_5175) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5180) ai_next))
+		(1C (ptr64 Eq_5176) ai_next))
 	T_5174
 Eq_5175: (struct "sockaddr")
 	T_5175
@@ -2327,9 +2327,9 @@ Eq_5176: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5181) ai_addr)
+		(14 (ptr64 Eq_5177) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5182) ai_next))
+		(1C (ptr64 Eq_5178) ai_next))
 	T_5176
 Eq_5177: (struct "sockaddr")
 	T_5177
@@ -2339,9 +2339,9 @@ Eq_5178: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5183) ai_addr)
+		(14 (ptr64 Eq_5179) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5184) ai_next))
+		(1C (ptr64 Eq_5180) ai_next))
 	T_5178
 Eq_5179: (struct "sockaddr")
 	T_5179
@@ -2351,9 +2351,9 @@ Eq_5180: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5185) ai_addr)
+		(14 (ptr64 Eq_5181) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5186) ai_next))
+		(1C (ptr64 Eq_5182) ai_next))
 	T_5180
 Eq_5181: (struct "sockaddr")
 	T_5181
@@ -2363,9 +2363,9 @@ Eq_5182: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5187) ai_addr)
+		(14 (ptr64 Eq_5183) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5188) ai_next))
+		(1C (ptr64 Eq_5184) ai_next))
 	T_5182
 Eq_5183: (struct "sockaddr")
 	T_5183
@@ -2375,9 +2375,9 @@ Eq_5184: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5189) ai_addr)
+		(14 (ptr64 Eq_5185) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5190) ai_next))
+		(1C (ptr64 Eq_5186) ai_next))
 	T_5184
 Eq_5185: (struct "sockaddr")
 	T_5185
@@ -2387,9 +2387,9 @@ Eq_5186: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5191) ai_addr)
+		(14 (ptr64 Eq_5187) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5192) ai_next))
+		(1C (ptr64 Eq_5188) ai_next))
 	T_5186
 Eq_5187: (struct "sockaddr")
 	T_5187
@@ -2399,9 +2399,9 @@ Eq_5188: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5193) ai_addr)
+		(14 (ptr64 Eq_5189) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5194) ai_next))
+		(1C (ptr64 Eq_5190) ai_next))
 	T_5188
 Eq_5189: (struct "sockaddr")
 	T_5189
@@ -2411,9 +2411,9 @@ Eq_5190: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5195) ai_addr)
+		(14 (ptr64 Eq_5191) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5196) ai_next))
+		(1C (ptr64 Eq_5192) ai_next))
 	T_5190
 Eq_5191: (struct "sockaddr")
 	T_5191
@@ -2423,9 +2423,9 @@ Eq_5192: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5197) ai_addr)
+		(14 (ptr64 Eq_5193) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5198) ai_next))
+		(1C (ptr64 Eq_5194) ai_next))
 	T_5192
 Eq_5193: (struct "sockaddr")
 	T_5193
@@ -2435,9 +2435,9 @@ Eq_5194: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5199) ai_addr)
+		(14 (ptr64 Eq_5195) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5200) ai_next))
+		(1C (ptr64 Eq_5196) ai_next))
 	T_5194
 Eq_5195: (struct "sockaddr")
 	T_5195
@@ -2447,9 +2447,9 @@ Eq_5196: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5201) ai_addr)
+		(14 (ptr64 Eq_5197) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5202) ai_next))
+		(1C (ptr64 Eq_5198) ai_next))
 	T_5196
 Eq_5197: (struct "sockaddr")
 	T_5197
@@ -2459,9 +2459,9 @@ Eq_5198: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5203) ai_addr)
+		(14 (ptr64 Eq_5199) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5204) ai_next))
+		(1C (ptr64 Eq_5200) ai_next))
 	T_5198
 Eq_5199: (struct "sockaddr")
 	T_5199
@@ -2471,9 +2471,9 @@ Eq_5200: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5205) ai_addr)
+		(14 (ptr64 Eq_5201) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5206) ai_next))
+		(1C (ptr64 Eq_5202) ai_next))
 	T_5200
 Eq_5201: (struct "sockaddr")
 	T_5201
@@ -2483,9 +2483,9 @@ Eq_5202: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5207) ai_addr)
+		(14 (ptr64 Eq_5203) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5208) ai_next))
+		(1C (ptr64 Eq_5204) ai_next))
 	T_5202
 Eq_5203: (struct "sockaddr")
 	T_5203
@@ -2495,9 +2495,9 @@ Eq_5204: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5209) ai_addr)
+		(14 (ptr64 Eq_5205) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5210) ai_next))
+		(1C (ptr64 Eq_5206) ai_next))
 	T_5204
 Eq_5205: (struct "sockaddr")
 	T_5205
@@ -2507,9 +2507,9 @@ Eq_5206: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5211) ai_addr)
+		(14 (ptr64 Eq_5207) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5212) ai_next))
+		(1C (ptr64 Eq_5208) ai_next))
 	T_5206
 Eq_5207: (struct "sockaddr")
 	T_5207
@@ -2519,9 +2519,9 @@ Eq_5208: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5213) ai_addr)
+		(14 (ptr64 Eq_5209) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5214) ai_next))
+		(1C (ptr64 Eq_5210) ai_next))
 	T_5208
 Eq_5209: (struct "sockaddr")
 	T_5209
@@ -2531,9 +2531,9 @@ Eq_5210: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5215) ai_addr)
+		(14 (ptr64 Eq_5211) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5216) ai_next))
+		(1C (ptr64 Eq_5212) ai_next))
 	T_5210
 Eq_5211: (struct "sockaddr")
 	T_5211
@@ -2543,9 +2543,9 @@ Eq_5212: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5217) ai_addr)
+		(14 (ptr64 Eq_5213) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5218) ai_next))
+		(1C (ptr64 Eq_5214) ai_next))
 	T_5212
 Eq_5213: (struct "sockaddr")
 	T_5213
@@ -2555,9 +2555,9 @@ Eq_5214: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5219) ai_addr)
+		(14 (ptr64 Eq_5215) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5220) ai_next))
+		(1C (ptr64 Eq_5216) ai_next))
 	T_5214
 Eq_5215: (struct "sockaddr")
 	T_5215
@@ -2567,9 +2567,9 @@ Eq_5216: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5221) ai_addr)
+		(14 (ptr64 Eq_5217) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5222) ai_next))
+		(1C (ptr64 Eq_5218) ai_next))
 	T_5216
 Eq_5217: (struct "sockaddr")
 	T_5217
@@ -2579,9 +2579,9 @@ Eq_5218: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5223) ai_addr)
+		(14 (ptr64 Eq_5219) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5224) ai_next))
+		(1C (ptr64 Eq_5220) ai_next))
 	T_5218
 Eq_5219: (struct "sockaddr")
 	T_5219
@@ -2591,9 +2591,9 @@ Eq_5220: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5225) ai_addr)
+		(14 (ptr64 Eq_5221) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5226) ai_next))
+		(1C (ptr64 Eq_5222) ai_next))
 	T_5220
 Eq_5221: (struct "sockaddr")
 	T_5221
@@ -2603,9 +2603,9 @@ Eq_5222: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5227) ai_addr)
+		(14 (ptr64 Eq_5223) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5228) ai_next))
+		(1C (ptr64 Eq_5224) ai_next))
 	T_5222
 Eq_5223: (struct "sockaddr")
 	T_5223
@@ -2615,9 +2615,9 @@ Eq_5224: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5229) ai_addr)
+		(14 (ptr64 Eq_5225) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5230) ai_next))
+		(1C (ptr64 Eq_5226) ai_next))
 	T_5224
 Eq_5225: (struct "sockaddr")
 	T_5225
@@ -2627,9 +2627,9 @@ Eq_5226: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5231) ai_addr)
+		(14 (ptr64 Eq_5227) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5232) ai_next))
+		(1C (ptr64 Eq_5228) ai_next))
 	T_5226
 Eq_5227: (struct "sockaddr")
 	T_5227
@@ -2639,9 +2639,9 @@ Eq_5228: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5233) ai_addr)
+		(14 (ptr64 Eq_5229) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5234) ai_next))
+		(1C (ptr64 Eq_5230) ai_next))
 	T_5228
 Eq_5229: (struct "sockaddr")
 	T_5229
@@ -2651,9 +2651,9 @@ Eq_5230: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5235) ai_addr)
+		(14 (ptr64 Eq_5231) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5236) ai_next))
+		(1C (ptr64 Eq_5232) ai_next))
 	T_5230
 Eq_5231: (struct "sockaddr")
 	T_5231
@@ -2663,9 +2663,9 @@ Eq_5232: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5237) ai_addr)
+		(14 (ptr64 Eq_5233) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5238) ai_next))
+		(1C (ptr64 Eq_5234) ai_next))
 	T_5232
 Eq_5233: (struct "sockaddr")
 	T_5233
@@ -2675,9 +2675,9 @@ Eq_5234: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5239) ai_addr)
+		(14 (ptr64 Eq_5235) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5240) ai_next))
+		(1C (ptr64 Eq_5236) ai_next))
 	T_5234
 Eq_5235: (struct "sockaddr")
 	T_5235
@@ -2687,9 +2687,9 @@ Eq_5236: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5241) ai_addr)
+		(14 (ptr64 Eq_5237) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5242) ai_next))
+		(1C (ptr64 Eq_5238) ai_next))
 	T_5236
 Eq_5237: (struct "sockaddr")
 	T_5237
@@ -2699,9 +2699,9 @@ Eq_5238: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5243) ai_addr)
+		(14 (ptr64 Eq_5239) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5244) ai_next))
+		(1C (ptr64 Eq_5240) ai_next))
 	T_5238
 Eq_5239: (struct "sockaddr")
 	T_5239
@@ -2711,9 +2711,9 @@ Eq_5240: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5245) ai_addr)
+		(14 (ptr64 Eq_5241) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5246) ai_next))
+		(1C (ptr64 Eq_5242) ai_next))
 	T_5240
 Eq_5241: (struct "sockaddr")
 	T_5241
@@ -2723,9 +2723,9 @@ Eq_5242: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5247) ai_addr)
+		(14 (ptr64 Eq_5243) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5248) ai_next))
+		(1C (ptr64 Eq_5244) ai_next))
 	T_5242
 Eq_5243: (struct "sockaddr")
 	T_5243
@@ -2735,9 +2735,9 @@ Eq_5244: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5249) ai_addr)
+		(14 (ptr64 Eq_5245) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5250) ai_next))
+		(1C (ptr64 Eq_5246) ai_next))
 	T_5244
 Eq_5245: (struct "sockaddr")
 	T_5245
@@ -2747,9 +2747,9 @@ Eq_5246: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5251) ai_addr)
+		(14 (ptr64 Eq_5247) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5252) ai_next))
+		(1C (ptr64 Eq_5248) ai_next))
 	T_5246
 Eq_5247: (struct "sockaddr")
 	T_5247
@@ -2759,9 +2759,9 @@ Eq_5248: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5253) ai_addr)
+		(14 (ptr64 Eq_5249) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5254) ai_next))
+		(1C (ptr64 Eq_5250) ai_next))
 	T_5248
 Eq_5249: (struct "sockaddr")
 	T_5249
@@ -2771,9 +2771,9 @@ Eq_5250: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5255) ai_addr)
+		(14 (ptr64 Eq_5251) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5256) ai_next))
+		(1C (ptr64 Eq_5252) ai_next))
 	T_5250
 Eq_5251: (struct "sockaddr")
 	T_5251
@@ -2783,1210 +2783,10 @@ Eq_5252: (struct "addrinfo" 0020
 		(8 int32 ai_socktype)
 		(C int32 ai_protocol)
 		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5257) ai_addr)
+		(14 (ptr64 (struct "sockaddr")) ai_addr)
 		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5258) ai_next))
+		(1C (ptr64 (struct "addrinfo" 0020)) ai_next))
 	T_5252
-Eq_5253: (struct "sockaddr")
-	T_5253
-Eq_5254: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5259) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5260) ai_next))
-	T_5254
-Eq_5255: (struct "sockaddr")
-	T_5255
-Eq_5256: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5261) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5262) ai_next))
-	T_5256
-Eq_5257: (struct "sockaddr")
-	T_5257
-Eq_5258: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5263) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5264) ai_next))
-	T_5258
-Eq_5259: (struct "sockaddr")
-	T_5259
-Eq_5260: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5265) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5266) ai_next))
-	T_5260
-Eq_5261: (struct "sockaddr")
-	T_5261
-Eq_5262: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5267) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5268) ai_next))
-	T_5262
-Eq_5263: (struct "sockaddr")
-	T_5263
-Eq_5264: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5269) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5270) ai_next))
-	T_5264
-Eq_5265: (struct "sockaddr")
-	T_5265
-Eq_5266: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5271) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5272) ai_next))
-	T_5266
-Eq_5267: (struct "sockaddr")
-	T_5267
-Eq_5268: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5273) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5274) ai_next))
-	T_5268
-Eq_5269: (struct "sockaddr")
-	T_5269
-Eq_5270: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5275) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5276) ai_next))
-	T_5270
-Eq_5271: (struct "sockaddr")
-	T_5271
-Eq_5272: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5277) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5278) ai_next))
-	T_5272
-Eq_5273: (struct "sockaddr")
-	T_5273
-Eq_5274: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5279) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5280) ai_next))
-	T_5274
-Eq_5275: (struct "sockaddr")
-	T_5275
-Eq_5276: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5281) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5282) ai_next))
-	T_5276
-Eq_5277: (struct "sockaddr")
-	T_5277
-Eq_5278: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5283) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5284) ai_next))
-	T_5278
-Eq_5279: (struct "sockaddr")
-	T_5279
-Eq_5280: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5285) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5286) ai_next))
-	T_5280
-Eq_5281: (struct "sockaddr")
-	T_5281
-Eq_5282: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5287) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5288) ai_next))
-	T_5282
-Eq_5283: (struct "sockaddr")
-	T_5283
-Eq_5284: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5289) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5290) ai_next))
-	T_5284
-Eq_5285: (struct "sockaddr")
-	T_5285
-Eq_5286: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5291) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5292) ai_next))
-	T_5286
-Eq_5287: (struct "sockaddr")
-	T_5287
-Eq_5288: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5293) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5294) ai_next))
-	T_5288
-Eq_5289: (struct "sockaddr")
-	T_5289
-Eq_5290: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5295) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5296) ai_next))
-	T_5290
-Eq_5291: (struct "sockaddr")
-	T_5291
-Eq_5292: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5297) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5298) ai_next))
-	T_5292
-Eq_5293: (struct "sockaddr")
-	T_5293
-Eq_5294: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5299) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5300) ai_next))
-	T_5294
-Eq_5295: (struct "sockaddr")
-	T_5295
-Eq_5296: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5301) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5302) ai_next))
-	T_5296
-Eq_5297: (struct "sockaddr")
-	T_5297
-Eq_5298: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5303) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5304) ai_next))
-	T_5298
-Eq_5299: (struct "sockaddr")
-	T_5299
-Eq_5300: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5305) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5306) ai_next))
-	T_5300
-Eq_5301: (struct "sockaddr")
-	T_5301
-Eq_5302: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5307) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5308) ai_next))
-	T_5302
-Eq_5303: (struct "sockaddr")
-	T_5303
-Eq_5304: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5309) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5310) ai_next))
-	T_5304
-Eq_5305: (struct "sockaddr")
-	T_5305
-Eq_5306: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5311) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5312) ai_next))
-	T_5306
-Eq_5307: (struct "sockaddr")
-	T_5307
-Eq_5308: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5313) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5314) ai_next))
-	T_5308
-Eq_5309: (struct "sockaddr")
-	T_5309
-Eq_5310: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5315) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5316) ai_next))
-	T_5310
-Eq_5311: (struct "sockaddr")
-	T_5311
-Eq_5312: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5317) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5318) ai_next))
-	T_5312
-Eq_5313: (struct "sockaddr")
-	T_5313
-Eq_5314: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5319) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5320) ai_next))
-	T_5314
-Eq_5315: (struct "sockaddr")
-	T_5315
-Eq_5316: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5321) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5322) ai_next))
-	T_5316
-Eq_5317: (struct "sockaddr")
-	T_5317
-Eq_5318: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5323) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5324) ai_next))
-	T_5318
-Eq_5319: (struct "sockaddr")
-	T_5319
-Eq_5320: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5325) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5326) ai_next))
-	T_5320
-Eq_5321: (struct "sockaddr")
-	T_5321
-Eq_5322: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5327) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5328) ai_next))
-	T_5322
-Eq_5323: (struct "sockaddr")
-	T_5323
-Eq_5324: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5329) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5330) ai_next))
-	T_5324
-Eq_5325: (struct "sockaddr")
-	T_5325
-Eq_5326: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5331) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5332) ai_next))
-	T_5326
-Eq_5327: (struct "sockaddr")
-	T_5327
-Eq_5328: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5333) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5334) ai_next))
-	T_5328
-Eq_5329: (struct "sockaddr")
-	T_5329
-Eq_5330: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5335) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5336) ai_next))
-	T_5330
-Eq_5331: (struct "sockaddr")
-	T_5331
-Eq_5332: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5337) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5338) ai_next))
-	T_5332
-Eq_5333: (struct "sockaddr")
-	T_5333
-Eq_5334: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5339) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5340) ai_next))
-	T_5334
-Eq_5335: (struct "sockaddr")
-	T_5335
-Eq_5336: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5341) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5342) ai_next))
-	T_5336
-Eq_5337: (struct "sockaddr")
-	T_5337
-Eq_5338: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5343) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5344) ai_next))
-	T_5338
-Eq_5339: (struct "sockaddr")
-	T_5339
-Eq_5340: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5345) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5346) ai_next))
-	T_5340
-Eq_5341: (struct "sockaddr")
-	T_5341
-Eq_5342: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5347) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5348) ai_next))
-	T_5342
-Eq_5343: (struct "sockaddr")
-	T_5343
-Eq_5344: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5349) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5350) ai_next))
-	T_5344
-Eq_5345: (struct "sockaddr")
-	T_5345
-Eq_5346: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5351) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5352) ai_next))
-	T_5346
-Eq_5347: (struct "sockaddr")
-	T_5347
-Eq_5348: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5353) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5354) ai_next))
-	T_5348
-Eq_5349: (struct "sockaddr")
-	T_5349
-Eq_5350: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5355) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5356) ai_next))
-	T_5350
-Eq_5351: (struct "sockaddr")
-	T_5351
-Eq_5352: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5357) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5358) ai_next))
-	T_5352
-Eq_5353: (struct "sockaddr")
-	T_5353
-Eq_5354: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5359) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5360) ai_next))
-	T_5354
-Eq_5355: (struct "sockaddr")
-	T_5355
-Eq_5356: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5361) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5362) ai_next))
-	T_5356
-Eq_5357: (struct "sockaddr")
-	T_5357
-Eq_5358: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5363) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5364) ai_next))
-	T_5358
-Eq_5359: (struct "sockaddr")
-	T_5359
-Eq_5360: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5365) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5366) ai_next))
-	T_5360
-Eq_5361: (struct "sockaddr")
-	T_5361
-Eq_5362: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5367) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5368) ai_next))
-	T_5362
-Eq_5363: (struct "sockaddr")
-	T_5363
-Eq_5364: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5369) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5370) ai_next))
-	T_5364
-Eq_5365: (struct "sockaddr")
-	T_5365
-Eq_5366: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5371) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5372) ai_next))
-	T_5366
-Eq_5367: (struct "sockaddr")
-	T_5367
-Eq_5368: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5373) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5374) ai_next))
-	T_5368
-Eq_5369: (struct "sockaddr")
-	T_5369
-Eq_5370: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5375) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5376) ai_next))
-	T_5370
-Eq_5371: (struct "sockaddr")
-	T_5371
-Eq_5372: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5377) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5378) ai_next))
-	T_5372
-Eq_5373: (struct "sockaddr")
-	T_5373
-Eq_5374: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5379) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5380) ai_next))
-	T_5374
-Eq_5375: (struct "sockaddr")
-	T_5375
-Eq_5376: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5381) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5382) ai_next))
-	T_5376
-Eq_5377: (struct "sockaddr")
-	T_5377
-Eq_5378: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5383) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5384) ai_next))
-	T_5378
-Eq_5379: (struct "sockaddr")
-	T_5379
-Eq_5380: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5385) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5386) ai_next))
-	T_5380
-Eq_5381: (struct "sockaddr")
-	T_5381
-Eq_5382: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5387) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5388) ai_next))
-	T_5382
-Eq_5383: (struct "sockaddr")
-	T_5383
-Eq_5384: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5389) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5390) ai_next))
-	T_5384
-Eq_5385: (struct "sockaddr")
-	T_5385
-Eq_5386: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5391) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5392) ai_next))
-	T_5386
-Eq_5387: (struct "sockaddr")
-	T_5387
-Eq_5388: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5393) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5394) ai_next))
-	T_5388
-Eq_5389: (struct "sockaddr")
-	T_5389
-Eq_5390: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5395) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5396) ai_next))
-	T_5390
-Eq_5391: (struct "sockaddr")
-	T_5391
-Eq_5392: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5397) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5398) ai_next))
-	T_5392
-Eq_5393: (struct "sockaddr")
-	T_5393
-Eq_5394: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5399) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5400) ai_next))
-	T_5394
-Eq_5395: (struct "sockaddr")
-	T_5395
-Eq_5396: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5401) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5402) ai_next))
-	T_5396
-Eq_5397: (struct "sockaddr")
-	T_5397
-Eq_5398: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5403) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5404) ai_next))
-	T_5398
-Eq_5399: (struct "sockaddr")
-	T_5399
-Eq_5400: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5405) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5406) ai_next))
-	T_5400
-Eq_5401: (struct "sockaddr")
-	T_5401
-Eq_5402: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5407) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5408) ai_next))
-	T_5402
-Eq_5403: (struct "sockaddr")
-	T_5403
-Eq_5404: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5409) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5410) ai_next))
-	T_5404
-Eq_5405: (struct "sockaddr")
-	T_5405
-Eq_5406: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5411) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5412) ai_next))
-	T_5406
-Eq_5407: (struct "sockaddr")
-	T_5407
-Eq_5408: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5413) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5414) ai_next))
-	T_5408
-Eq_5409: (struct "sockaddr")
-	T_5409
-Eq_5410: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5415) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5416) ai_next))
-	T_5410
-Eq_5411: (struct "sockaddr")
-	T_5411
-Eq_5412: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5417) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5418) ai_next))
-	T_5412
-Eq_5413: (struct "sockaddr")
-	T_5413
-Eq_5414: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5419) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5420) ai_next))
-	T_5414
-Eq_5415: (struct "sockaddr")
-	T_5415
-Eq_5416: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5421) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5422) ai_next))
-	T_5416
-Eq_5417: (struct "sockaddr")
-	T_5417
-Eq_5418: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5423) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5424) ai_next))
-	T_5418
-Eq_5419: (struct "sockaddr")
-	T_5419
-Eq_5420: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5425) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5426) ai_next))
-	T_5420
-Eq_5421: (struct "sockaddr")
-	T_5421
-Eq_5422: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5427) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5428) ai_next))
-	T_5422
-Eq_5423: (struct "sockaddr")
-	T_5423
-Eq_5424: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5429) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5430) ai_next))
-	T_5424
-Eq_5425: (struct "sockaddr")
-	T_5425
-Eq_5426: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5431) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5432) ai_next))
-	T_5426
-Eq_5427: (struct "sockaddr")
-	T_5427
-Eq_5428: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5433) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5434) ai_next))
-	T_5428
-Eq_5429: (struct "sockaddr")
-	T_5429
-Eq_5430: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5435) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5436) ai_next))
-	T_5430
-Eq_5431: (struct "sockaddr")
-	T_5431
-Eq_5432: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5437) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5438) ai_next))
-	T_5432
-Eq_5433: (struct "sockaddr")
-	T_5433
-Eq_5434: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5439) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5440) ai_next))
-	T_5434
-Eq_5435: (struct "sockaddr")
-	T_5435
-Eq_5436: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5441) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5442) ai_next))
-	T_5436
-Eq_5437: (struct "sockaddr")
-	T_5437
-Eq_5438: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5443) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5444) ai_next))
-	T_5438
-Eq_5439: (struct "sockaddr")
-	T_5439
-Eq_5440: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5445) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5446) ai_next))
-	T_5440
-Eq_5441: (struct "sockaddr")
-	T_5441
-Eq_5442: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5447) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5448) ai_next))
-	T_5442
-Eq_5443: (struct "sockaddr")
-	T_5443
-Eq_5444: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5449) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5450) ai_next))
-	T_5444
-Eq_5445: (struct "sockaddr")
-	T_5445
-Eq_5446: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 Eq_5451) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 Eq_5452) ai_next))
-	T_5446
-Eq_5447: (struct "sockaddr")
-	T_5447
-Eq_5448: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 (struct "sockaddr")) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 (struct "addrinfo" 0020)) ai_next))
-	T_5448
-Eq_5449: (struct "sockaddr")
-	T_5449
-Eq_5450: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 (struct "sockaddr")) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 (struct "addrinfo" 0020)) ai_next))
-	T_5450
-Eq_5451: (struct "sockaddr")
-	T_5451
-Eq_5452: (struct "addrinfo" 0020
-		(0 int32 ai_flags)
-		(4 int32 ai_family)
-		(8 int32 ai_socktype)
-		(C int32 ai_protocol)
-		(10 socklen_t ai_addrlen)
-		(14 (ptr64 (struct "sockaddr")) ai_addr)
-		(18 (ptr64 char) ai_canonname)
-		(1C (ptr64 (struct "addrinfo" 0020)) ai_next))
-	T_5452
 // Type Variables ////////////
 globals_t: (in globals : (ptr64 (struct "Globals")))
   Class: Eq_1
@@ -19300,7 +18100,7 @@ T_3815: (in &qwLoc0178 @ 0000000000017688 : (ptr64 word64))
 T_3816: (in s8_102 @ 0000000000017688 : (ptr64 Eq_3815))
   Class: Eq_3815
   DataType: (ptr64 Eq_3815)
-  OrigDataType: (ptr64 (union (word64 u0) ((struct "Eq_5158" 0001) u1)))
+  OrigDataType: (ptr64 (union (word64 u0) ((struct "Eq_5154" 0001) u1)))
 T_3817: (in &qwLoc0198 @ 000000000001768C : (ptr64 word64))
   Class: Eq_3817
   DataType: (ptr64 Eq_3817)
@@ -25045,806 +23845,6 @@ T_5252:
   Class: Eq_5252
   DataType: Eq_5252
   OrigDataType: 
-T_5253:
-  Class: Eq_5253
-  DataType: Eq_5253
-  OrigDataType: 
-T_5254:
-  Class: Eq_5254
-  DataType: Eq_5254
-  OrigDataType: 
-T_5255:
-  Class: Eq_5255
-  DataType: Eq_5255
-  OrigDataType: 
-T_5256:
-  Class: Eq_5256
-  DataType: Eq_5256
-  OrigDataType: 
-T_5257:
-  Class: Eq_5257
-  DataType: Eq_5257
-  OrigDataType: 
-T_5258:
-  Class: Eq_5258
-  DataType: Eq_5258
-  OrigDataType: 
-T_5259:
-  Class: Eq_5259
-  DataType: Eq_5259
-  OrigDataType: 
-T_5260:
-  Class: Eq_5260
-  DataType: Eq_5260
-  OrigDataType: 
-T_5261:
-  Class: Eq_5261
-  DataType: Eq_5261
-  OrigDataType: 
-T_5262:
-  Class: Eq_5262
-  DataType: Eq_5262
-  OrigDataType: 
-T_5263:
-  Class: Eq_5263
-  DataType: Eq_5263
-  OrigDataType: 
-T_5264:
-  Class: Eq_5264
-  DataType: Eq_5264
-  OrigDataType: 
-T_5265:
-  Class: Eq_5265
-  DataType: Eq_5265
-  OrigDataType: 
-T_5266:
-  Class: Eq_5266
-  DataType: Eq_5266
-  OrigDataType: 
-T_5267:
-  Class: Eq_5267
-  DataType: Eq_5267
-  OrigDataType: 
-T_5268:
-  Class: Eq_5268
-  DataType: Eq_5268
-  OrigDataType: 
-T_5269:
-  Class: Eq_5269
-  DataType: Eq_5269
-  OrigDataType: 
-T_5270:
-  Class: Eq_5270
-  DataType: Eq_5270
-  OrigDataType: 
-T_5271:
-  Class: Eq_5271
-  DataType: Eq_5271
-  OrigDataType: 
-T_5272:
-  Class: Eq_5272
-  DataType: Eq_5272
-  OrigDataType: 
-T_5273:
-  Class: Eq_5273
-  DataType: Eq_5273
-  OrigDataType: 
-T_5274:
-  Class: Eq_5274
-  DataType: Eq_5274
-  OrigDataType: 
-T_5275:
-  Class: Eq_5275
-  DataType: Eq_5275
-  OrigDataType: 
-T_5276:
-  Class: Eq_5276
-  DataType: Eq_5276
-  OrigDataType: 
-T_5277:
-  Class: Eq_5277
-  DataType: Eq_5277
-  OrigDataType: 
-T_5278:
-  Class: Eq_5278
-  DataType: Eq_5278
-  OrigDataType: 
-T_5279:
-  Class: Eq_5279
-  DataType: Eq_5279
-  OrigDataType: 
-T_5280:
-  Class: Eq_5280
-  DataType: Eq_5280
-  OrigDataType: 
-T_5281:
-  Class: Eq_5281
-  DataType: Eq_5281
-  OrigDataType: 
-T_5282:
-  Class: Eq_5282
-  DataType: Eq_5282
-  OrigDataType: 
-T_5283:
-  Class: Eq_5283
-  DataType: Eq_5283
-  OrigDataType: 
-T_5284:
-  Class: Eq_5284
-  DataType: Eq_5284
-  OrigDataType: 
-T_5285:
-  Class: Eq_5285
-  DataType: Eq_5285
-  OrigDataType: 
-T_5286:
-  Class: Eq_5286
-  DataType: Eq_5286
-  OrigDataType: 
-T_5287:
-  Class: Eq_5287
-  DataType: Eq_5287
-  OrigDataType: 
-T_5288:
-  Class: Eq_5288
-  DataType: Eq_5288
-  OrigDataType: 
-T_5289:
-  Class: Eq_5289
-  DataType: Eq_5289
-  OrigDataType: 
-T_5290:
-  Class: Eq_5290
-  DataType: Eq_5290
-  OrigDataType: 
-T_5291:
-  Class: Eq_5291
-  DataType: Eq_5291
-  OrigDataType: 
-T_5292:
-  Class: Eq_5292
-  DataType: Eq_5292
-  OrigDataType: 
-T_5293:
-  Class: Eq_5293
-  DataType: Eq_5293
-  OrigDataType: 
-T_5294:
-  Class: Eq_5294
-  DataType: Eq_5294
-  OrigDataType: 
-T_5295:
-  Class: Eq_5295
-  DataType: Eq_5295
-  OrigDataType: 
-T_5296:
-  Class: Eq_5296
-  DataType: Eq_5296
-  OrigDataType: 
-T_5297:
-  Class: Eq_5297
-  DataType: Eq_5297
-  OrigDataType: 
-T_5298:
-  Class: Eq_5298
-  DataType: Eq_5298
-  OrigDataType: 
-T_5299:
-  Class: Eq_5299
-  DataType: Eq_5299
-  OrigDataType: 
-T_5300:
-  Class: Eq_5300
-  DataType: Eq_5300
-  OrigDataType: 
-T_5301:
-  Class: Eq_5301
-  DataType: Eq_5301
-  OrigDataType: 
-T_5302:
-  Class: Eq_5302
-  DataType: Eq_5302
-  OrigDataType: 
-T_5303:
-  Class: Eq_5303
-  DataType: Eq_5303
-  OrigDataType: 
-T_5304:
-  Class: Eq_5304
-  DataType: Eq_5304
-  OrigDataType: 
-T_5305:
-  Class: Eq_5305
-  DataType: Eq_5305
-  OrigDataType: 
-T_5306:
-  Class: Eq_5306
-  DataType: Eq_5306
-  OrigDataType: 
-T_5307:
-  Class: Eq_5307
-  DataType: Eq_5307
-  OrigDataType: 
-T_5308:
-  Class: Eq_5308
-  DataType: Eq_5308
-  OrigDataType: 
-T_5309:
-  Class: Eq_5309
-  DataType: Eq_5309
-  OrigDataType: 
-T_5310:
-  Class: Eq_5310
-  DataType: Eq_5310
-  OrigDataType: 
-T_5311:
-  Class: Eq_5311
-  DataType: Eq_5311
-  OrigDataType: 
-T_5312:
-  Class: Eq_5312
-  DataType: Eq_5312
-  OrigDataType: 
-T_5313:
-  Class: Eq_5313
-  DataType: Eq_5313
-  OrigDataType: 
-T_5314:
-  Class: Eq_5314
-  DataType: Eq_5314
-  OrigDataType: 
-T_5315:
-  Class: Eq_5315
-  DataType: Eq_5315
-  OrigDataType: 
-T_5316:
-  Class: Eq_5316
-  DataType: Eq_5316
-  OrigDataType: 
-T_5317:
-  Class: Eq_5317
-  DataType: Eq_5317
-  OrigDataType: 
-T_5318:
-  Class: Eq_5318
-  DataType: Eq_5318
-  OrigDataType: 
-T_5319:
-  Class: Eq_5319
-  DataType: Eq_5319
-  OrigDataType: 
-T_5320:
-  Class: Eq_5320
-  DataType: Eq_5320
-  OrigDataType: 
-T_5321:
-  Class: Eq_5321
-  DataType: Eq_5321
-  OrigDataType: 
-T_5322:
-  Class: Eq_5322
-  DataType: Eq_5322
-  OrigDataType: 
-T_5323:
-  Class: Eq_5323
-  DataType: Eq_5323
-  OrigDataType: 
-T_5324:
-  Class: Eq_5324
-  DataType: Eq_5324
-  OrigDataType: 
-T_5325:
-  Class: Eq_5325
-  DataType: Eq_5325
-  OrigDataType: 
-T_5326:
-  Class: Eq_5326
-  DataType: Eq_5326
-  OrigDataType: 
-T_5327:
-  Class: Eq_5327
-  DataType: Eq_5327
-  OrigDataType: 
-T_5328:
-  Class: Eq_5328
-  DataType: Eq_5328
-  OrigDataType: 
-T_5329:
-  Class: Eq_5329
-  DataType: Eq_5329
-  OrigDataType: 
-T_5330:
-  Class: Eq_5330
-  DataType: Eq_5330
-  OrigDataType: 
-T_5331:
-  Class: Eq_5331
-  DataType: Eq_5331
-  OrigDataType: 
-T_5332:
-  Class: Eq_5332
-  DataType: Eq_5332
-  OrigDataType: 
-T_5333:
-  Class: Eq_5333
-  DataType: Eq_5333
-  OrigDataType: 
-T_5334:
-  Class: Eq_5334
-  DataType: Eq_5334
-  OrigDataType: 
-T_5335:
-  Class: Eq_5335
-  DataType: Eq_5335
-  OrigDataType: 
-T_5336:
-  Class: Eq_5336
-  DataType: Eq_5336
-  OrigDataType: 
-T_5337:
-  Class: Eq_5337
-  DataType: Eq_5337
-  OrigDataType: 
-T_5338:
-  Class: Eq_5338
-  DataType: Eq_5338
-  OrigDataType: 
-T_5339:
-  Class: Eq_5339
-  DataType: Eq_5339
-  OrigDataType: 
-T_5340:
-  Class: Eq_5340
-  DataType: Eq_5340
-  OrigDataType: 
-T_5341:
-  Class: Eq_5341
-  DataType: Eq_5341
-  OrigDataType: 
-T_5342:
-  Class: Eq_5342
-  DataType: Eq_5342
-  OrigDataType: 
-T_5343:
-  Class: Eq_5343
-  DataType: Eq_5343
-  OrigDataType: 
-T_5344:
-  Class: Eq_5344
-  DataType: Eq_5344
-  OrigDataType: 
-T_5345:
-  Class: Eq_5345
-  DataType: Eq_5345
-  OrigDataType: 
-T_5346:
-  Class: Eq_5346
-  DataType: Eq_5346
-  OrigDataType: 
-T_5347:
-  Class: Eq_5347
-  DataType: Eq_5347
-  OrigDataType: 
-T_5348:
-  Class: Eq_5348
-  DataType: Eq_5348
-  OrigDataType: 
-T_5349:
-  Class: Eq_5349
-  DataType: Eq_5349
-  OrigDataType: 
-T_5350:
-  Class: Eq_5350
-  DataType: Eq_5350
-  OrigDataType: 
-T_5351:
-  Class: Eq_5351
-  DataType: Eq_5351
-  OrigDataType: 
-T_5352:
-  Class: Eq_5352
-  DataType: Eq_5352
-  OrigDataType: 
-T_5353:
-  Class: Eq_5353
-  DataType: Eq_5353
-  OrigDataType: 
-T_5354:
-  Class: Eq_5354
-  DataType: Eq_5354
-  OrigDataType: 
-T_5355:
-  Class: Eq_5355
-  DataType: Eq_5355
-  OrigDataType: 
-T_5356:
-  Class: Eq_5356
-  DataType: Eq_5356
-  OrigDataType: 
-T_5357:
-  Class: Eq_5357
-  DataType: Eq_5357
-  OrigDataType: 
-T_5358:
-  Class: Eq_5358
-  DataType: Eq_5358
-  OrigDataType: 
-T_5359:
-  Class: Eq_5359
-  DataType: Eq_5359
-  OrigDataType: 
-T_5360:
-  Class: Eq_5360
-  DataType: Eq_5360
-  OrigDataType: 
-T_5361:
-  Class: Eq_5361
-  DataType: Eq_5361
-  OrigDataType: 
-T_5362:
-  Class: Eq_5362
-  DataType: Eq_5362
-  OrigDataType: 
-T_5363:
-  Class: Eq_5363
-  DataType: Eq_5363
-  OrigDataType: 
-T_5364:
-  Class: Eq_5364
-  DataType: Eq_5364
-  OrigDataType: 
-T_5365:
-  Class: Eq_5365
-  DataType: Eq_5365
-  OrigDataType: 
-T_5366:
-  Class: Eq_5366
-  DataType: Eq_5366
-  OrigDataType: 
-T_5367:
-  Class: Eq_5367
-  DataType: Eq_5367
-  OrigDataType: 
-T_5368:
-  Class: Eq_5368
-  DataType: Eq_5368
-  OrigDataType: 
-T_5369:
-  Class: Eq_5369
-  DataType: Eq_5369
-  OrigDataType: 
-T_5370:
-  Class: Eq_5370
-  DataType: Eq_5370
-  OrigDataType: 
-T_5371:
-  Class: Eq_5371
-  DataType: Eq_5371
-  OrigDataType: 
-T_5372:
-  Class: Eq_5372
-  DataType: Eq_5372
-  OrigDataType: 
-T_5373:
-  Class: Eq_5373
-  DataType: Eq_5373
-  OrigDataType: 
-T_5374:
-  Class: Eq_5374
-  DataType: Eq_5374
-  OrigDataType: 
-T_5375:
-  Class: Eq_5375
-  DataType: Eq_5375
-  OrigDataType: 
-T_5376:
-  Class: Eq_5376
-  DataType: Eq_5376
-  OrigDataType: 
-T_5377:
-  Class: Eq_5377
-  DataType: Eq_5377
-  OrigDataType: 
-T_5378:
-  Class: Eq_5378
-  DataType: Eq_5378
-  OrigDataType: 
-T_5379:
-  Class: Eq_5379
-  DataType: Eq_5379
-  OrigDataType: 
-T_5380:
-  Class: Eq_5380
-  DataType: Eq_5380
-  OrigDataType: 
-T_5381:
-  Class: Eq_5381
-  DataType: Eq_5381
-  OrigDataType: 
-T_5382:
-  Class: Eq_5382
-  DataType: Eq_5382
-  OrigDataType: 
-T_5383:
-  Class: Eq_5383
-  DataType: Eq_5383
-  OrigDataType: 
-T_5384:
-  Class: Eq_5384
-  DataType: Eq_5384
-  OrigDataType: 
-T_5385:
-  Class: Eq_5385
-  DataType: Eq_5385
-  OrigDataType: 
-T_5386:
-  Class: Eq_5386
-  DataType: Eq_5386
-  OrigDataType: 
-T_5387:
-  Class: Eq_5387
-  DataType: Eq_5387
-  OrigDataType: 
-T_5388:
-  Class: Eq_5388
-  DataType: Eq_5388
-  OrigDataType: 
-T_5389:
-  Class: Eq_5389
-  DataType: Eq_5389
-  OrigDataType: 
-T_5390:
-  Class: Eq_5390
-  DataType: Eq_5390
-  OrigDataType: 
-T_5391:
-  Class: Eq_5391
-  DataType: Eq_5391
-  OrigDataType: 
-T_5392:
-  Class: Eq_5392
-  DataType: Eq_5392
-  OrigDataType: 
-T_5393:
-  Class: Eq_5393
-  DataType: Eq_5393
-  OrigDataType: 
-T_5394:
-  Class: Eq_5394
-  DataType: Eq_5394
-  OrigDataType: 
-T_5395:
-  Class: Eq_5395
-  DataType: Eq_5395
-  OrigDataType: 
-T_5396:
-  Class: Eq_5396
-  DataType: Eq_5396
-  OrigDataType: 
-T_5397:
-  Class: Eq_5397
-  DataType: Eq_5397
-  OrigDataType: 
-T_5398:
-  Class: Eq_5398
-  DataType: Eq_5398
-  OrigDataType: 
-T_5399:
-  Class: Eq_5399
-  DataType: Eq_5399
-  OrigDataType: 
-T_5400:
-  Class: Eq_5400
-  DataType: Eq_5400
-  OrigDataType: 
-T_5401:
-  Class: Eq_5401
-  DataType: Eq_5401
-  OrigDataType: 
-T_5402:
-  Class: Eq_5402
-  DataType: Eq_5402
-  OrigDataType: 
-T_5403:
-  Class: Eq_5403
-  DataType: Eq_5403
-  OrigDataType: 
-T_5404:
-  Class: Eq_5404
-  DataType: Eq_5404
-  OrigDataType: 
-T_5405:
-  Class: Eq_5405
-  DataType: Eq_5405
-  OrigDataType: 
-T_5406:
-  Class: Eq_5406
-  DataType: Eq_5406
-  OrigDataType: 
-T_5407:
-  Class: Eq_5407
-  DataType: Eq_5407
-  OrigDataType: 
-T_5408:
-  Class: Eq_5408
-  DataType: Eq_5408
-  OrigDataType: 
-T_5409:
-  Class: Eq_5409
-  DataType: Eq_5409
-  OrigDataType: 
-T_5410:
-  Class: Eq_5410
-  DataType: Eq_5410
-  OrigDataType: 
-T_5411:
-  Class: Eq_5411
-  DataType: Eq_5411
-  OrigDataType: 
-T_5412:
-  Class: Eq_5412
-  DataType: Eq_5412
-  OrigDataType: 
-T_5413:
-  Class: Eq_5413
-  DataType: Eq_5413
-  OrigDataType: 
-T_5414:
-  Class: Eq_5414
-  DataType: Eq_5414
-  OrigDataType: 
-T_5415:
-  Class: Eq_5415
-  DataType: Eq_5415
-  OrigDataType: 
-T_5416:
-  Class: Eq_5416
-  DataType: Eq_5416
-  OrigDataType: 
-T_5417:
-  Class: Eq_5417
-  DataType: Eq_5417
-  OrigDataType: 
-T_5418:
-  Class: Eq_5418
-  DataType: Eq_5418
-  OrigDataType: 
-T_5419:
-  Class: Eq_5419
-  DataType: Eq_5419
-  OrigDataType: 
-T_5420:
-  Class: Eq_5420
-  DataType: Eq_5420
-  OrigDataType: 
-T_5421:
-  Class: Eq_5421
-  DataType: Eq_5421
-  OrigDataType: 
-T_5422:
-  Class: Eq_5422
-  DataType: Eq_5422
-  OrigDataType: 
-T_5423:
-  Class: Eq_5423
-  DataType: Eq_5423
-  OrigDataType: 
-T_5424:
-  Class: Eq_5424
-  DataType: Eq_5424
-  OrigDataType: 
-T_5425:
-  Class: Eq_5425
-  DataType: Eq_5425
-  OrigDataType: 
-T_5426:
-  Class: Eq_5426
-  DataType: Eq_5426
-  OrigDataType: 
-T_5427:
-  Class: Eq_5427
-  DataType: Eq_5427
-  OrigDataType: 
-T_5428:
-  Class: Eq_5428
-  DataType: Eq_5428
-  OrigDataType: 
-T_5429:
-  Class: Eq_5429
-  DataType: Eq_5429
-  OrigDataType: 
-T_5430:
-  Class: Eq_5430
-  DataType: Eq_5430
-  OrigDataType: 
-T_5431:
-  Class: Eq_5431
-  DataType: Eq_5431
-  OrigDataType: 
-T_5432:
-  Class: Eq_5432
-  DataType: Eq_5432
-  OrigDataType: 
-T_5433:
-  Class: Eq_5433
-  DataType: Eq_5433
-  OrigDataType: 
-T_5434:
-  Class: Eq_5434
-  DataType: Eq_5434
-  OrigDataType: 
-T_5435:
-  Class: Eq_5435
-  DataType: Eq_5435
-  OrigDataType: 
-T_5436:
-  Class: Eq_5436
-  DataType: Eq_5436
-  OrigDataType: 
-T_5437:
-  Class: Eq_5437
-  DataType: Eq_5437
-  OrigDataType: 
-T_5438:
-  Class: Eq_5438
-  DataType: Eq_5438
-  OrigDataType: 
-T_5439:
-  Class: Eq_5439
-  DataType: Eq_5439
-  OrigDataType: 
-T_5440:
-  Class: Eq_5440
-  DataType: Eq_5440
-  OrigDataType: 
-T_5441:
-  Class: Eq_5441
-  DataType: Eq_5441
-  OrigDataType: 
-T_5442:
-  Class: Eq_5442
-  DataType: Eq_5442
-  OrigDataType: 
-T_5443:
-  Class: Eq_5443
-  DataType: Eq_5443
-  OrigDataType: 
-T_5444:
-  Class: Eq_5444
-  DataType: Eq_5444
-  OrigDataType: 
-T_5445:
-  Class: Eq_5445
-  DataType: Eq_5445
-  OrigDataType: 
-T_5446:
-  Class: Eq_5446
-  DataType: Eq_5446
-  OrigDataType: 
-T_5447:
-  Class: Eq_5447
-  DataType: Eq_5447
-  OrigDataType: 
-T_5448:
-  Class: Eq_5448
-  DataType: Eq_5448
-  OrigDataType: 
-T_5449:
-  Class: Eq_5449
-  DataType: Eq_5449
-  OrigDataType: 
-T_5450:
-  Class: Eq_5450
-  DataType: Eq_5450
-  OrigDataType: 
-T_5451:
-  Class: Eq_5451
-  DataType: Eq_5451
-  OrigDataType: 
-T_5452:
-  Class: Eq_5452
-  DataType: Eq_5452
-  OrigDataType: 
 */
 typedef struct Globals {
 	char bFFDE;	// FFFFFFFFFFFFFFDE
@@ -26962,7 +24962,8 @@ struct addrinfo {	// size: 32 20
 
 typedef Eq_2618 (Eq_2608)(char *, char *, addrinfo *, addrinfo * *);
 
-typedef struct addrinfo {	// size: 32 20
+typedef struct sockaddr;
+struct addrinfo {	// size: 32 20
 	int32 ai_flags;	// 0
 	int32 ai_family;	// 4
 	int32 ai_socktype;	// 8
@@ -26973,7 +24974,8 @@ typedef struct addrinfo {	// size: 32 20
 	struct addrinfo * ai_next;	// 1C
 } Eq_2612;
 
-typedef struct addrinfo {	// size: 32 20
+typedef struct sockaddr;
+struct addrinfo {	// size: 32 20
 	int32 ai_flags;	// 0
 	int32 ai_family;	// 4
 	int32 ai_socktype;	// 8
@@ -27247,7 +25249,7 @@ typedef char * (Eq_3789)(char *);
 typedef union Eq_3815 {
 	char u0;
 	word64 u1;
-	Eq_5158 u2;
+	Eq_5154 u2;
 } Eq_3815;
 
 typedef union Eq_3817 {
@@ -27562,37 +25564,37 @@ typedef struct addrinfo {	// size: 32 20
 	struct addrinfo * ai_next;	// 1C
 } Eq_5153;
 
-typedef struct sockaddr {
-} Eq_5154;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5155;
-
-typedef struct sockaddr {
-} Eq_5156;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5157;
-
-typedef struct Eq_5158 {	// size: 1 1
+typedef struct Eq_5154 {	// size: 1 1
 	byte bFFFF;	// FFFFFFFFFFFFFFFF
 	byte b0000;	// 0
+} Eq_5154;
+
+typedef struct sockaddr {
+} Eq_5155;
+
+typedef struct addrinfo {	// size: 32 20
+	int32 ai_flags;	// 0
+	int32 ai_family;	// 4
+	int32 ai_socktype;	// 8
+	int32 ai_protocol;	// C
+	socklen_t ai_addrlen;	// 10
+	struct sockaddr * ai_addr;	// 14
+	char * ai_canonname;	// 18
+	struct addrinfo * ai_next;	// 1C
+} Eq_5156;
+
+typedef struct sockaddr {
+} Eq_5157;
+
+typedef struct addrinfo {	// size: 32 20
+	int32 ai_flags;	// 0
+	int32 ai_family;	// 4
+	int32 ai_socktype;	// 8
+	int32 ai_protocol;	// C
+	socklen_t ai_addrlen;	// 10
+	struct sockaddr * ai_addr;	// 14
+	char * ai_canonname;	// 18
+	struct addrinfo * ai_next;	// 1C
 } Eq_5158;
 
 typedef struct sockaddr {
@@ -28242,7 +26244,9 @@ typedef struct addrinfo {	// size: 32 20
 typedef struct sockaddr {
 } Eq_5251;
 
-typedef struct addrinfo {	// size: 32 20
+typedef struct sockaddr;
+struct addrinfo;
+struct addrinfo {	// size: 32 20
 	int32 ai_flags;	// 0
 	int32 ai_family;	// 4
 	int32 ai_socktype;	// 8
@@ -28252,1410 +26256,4 @@ typedef struct addrinfo {	// size: 32 20
 	char * ai_canonname;	// 18
 	struct addrinfo * ai_next;	// 1C
 } Eq_5252;
-
-typedef struct sockaddr {
-} Eq_5253;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5254;
-
-typedef struct sockaddr {
-} Eq_5255;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5256;
-
-typedef struct sockaddr {
-} Eq_5257;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5258;
-
-typedef struct sockaddr {
-} Eq_5259;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5260;
-
-typedef struct sockaddr {
-} Eq_5261;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5262;
-
-typedef struct sockaddr {
-} Eq_5263;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5264;
-
-typedef struct sockaddr {
-} Eq_5265;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5266;
-
-typedef struct sockaddr {
-} Eq_5267;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5268;
-
-typedef struct sockaddr {
-} Eq_5269;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5270;
-
-typedef struct sockaddr {
-} Eq_5271;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5272;
-
-typedef struct sockaddr {
-} Eq_5273;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5274;
-
-typedef struct sockaddr {
-} Eq_5275;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5276;
-
-typedef struct sockaddr {
-} Eq_5277;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5278;
-
-typedef struct sockaddr {
-} Eq_5279;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5280;
-
-typedef struct sockaddr {
-} Eq_5281;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5282;
-
-typedef struct sockaddr {
-} Eq_5283;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5284;
-
-typedef struct sockaddr {
-} Eq_5285;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5286;
-
-typedef struct sockaddr {
-} Eq_5287;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5288;
-
-typedef struct sockaddr {
-} Eq_5289;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5290;
-
-typedef struct sockaddr {
-} Eq_5291;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5292;
-
-typedef struct sockaddr {
-} Eq_5293;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5294;
-
-typedef struct sockaddr {
-} Eq_5295;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5296;
-
-typedef struct sockaddr {
-} Eq_5297;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5298;
-
-typedef struct sockaddr {
-} Eq_5299;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5300;
-
-typedef struct sockaddr {
-} Eq_5301;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5302;
-
-typedef struct sockaddr {
-} Eq_5303;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5304;
-
-typedef struct sockaddr {
-} Eq_5305;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5306;
-
-typedef struct sockaddr {
-} Eq_5307;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5308;
-
-typedef struct sockaddr {
-} Eq_5309;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5310;
-
-typedef struct sockaddr {
-} Eq_5311;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5312;
-
-typedef struct sockaddr {
-} Eq_5313;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5314;
-
-typedef struct sockaddr {
-} Eq_5315;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5316;
-
-typedef struct sockaddr {
-} Eq_5317;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5318;
-
-typedef struct sockaddr {
-} Eq_5319;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5320;
-
-typedef struct sockaddr {
-} Eq_5321;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5322;
-
-typedef struct sockaddr {
-} Eq_5323;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5324;
-
-typedef struct sockaddr {
-} Eq_5325;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5326;
-
-typedef struct sockaddr {
-} Eq_5327;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5328;
-
-typedef struct sockaddr {
-} Eq_5329;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5330;
-
-typedef struct sockaddr {
-} Eq_5331;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5332;
-
-typedef struct sockaddr {
-} Eq_5333;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5334;
-
-typedef struct sockaddr {
-} Eq_5335;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5336;
-
-typedef struct sockaddr {
-} Eq_5337;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5338;
-
-typedef struct sockaddr {
-} Eq_5339;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5340;
-
-typedef struct sockaddr {
-} Eq_5341;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5342;
-
-typedef struct sockaddr {
-} Eq_5343;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5344;
-
-typedef struct sockaddr {
-} Eq_5345;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5346;
-
-typedef struct sockaddr {
-} Eq_5347;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5348;
-
-typedef struct sockaddr {
-} Eq_5349;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5350;
-
-typedef struct sockaddr {
-} Eq_5351;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5352;
-
-typedef struct sockaddr {
-} Eq_5353;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5354;
-
-typedef struct sockaddr {
-} Eq_5355;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5356;
-
-typedef struct sockaddr {
-} Eq_5357;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5358;
-
-typedef struct sockaddr {
-} Eq_5359;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5360;
-
-typedef struct sockaddr {
-} Eq_5361;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5362;
-
-typedef struct sockaddr {
-} Eq_5363;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5364;
-
-typedef struct sockaddr {
-} Eq_5365;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5366;
-
-typedef struct sockaddr {
-} Eq_5367;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5368;
-
-typedef struct sockaddr {
-} Eq_5369;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5370;
-
-typedef struct sockaddr {
-} Eq_5371;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5372;
-
-typedef struct sockaddr {
-} Eq_5373;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5374;
-
-typedef struct sockaddr {
-} Eq_5375;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5376;
-
-typedef struct sockaddr {
-} Eq_5377;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5378;
-
-typedef struct sockaddr {
-} Eq_5379;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5380;
-
-typedef struct sockaddr {
-} Eq_5381;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5382;
-
-typedef struct sockaddr {
-} Eq_5383;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5384;
-
-typedef struct sockaddr {
-} Eq_5385;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5386;
-
-typedef struct sockaddr {
-} Eq_5387;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5388;
-
-typedef struct sockaddr {
-} Eq_5389;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5390;
-
-typedef struct sockaddr {
-} Eq_5391;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5392;
-
-typedef struct sockaddr {
-} Eq_5393;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5394;
-
-typedef struct sockaddr {
-} Eq_5395;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5396;
-
-typedef struct sockaddr {
-} Eq_5397;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5398;
-
-typedef struct sockaddr {
-} Eq_5399;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5400;
-
-typedef struct sockaddr {
-} Eq_5401;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5402;
-
-typedef struct sockaddr {
-} Eq_5403;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5404;
-
-typedef struct sockaddr {
-} Eq_5405;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5406;
-
-typedef struct sockaddr {
-} Eq_5407;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5408;
-
-typedef struct sockaddr {
-} Eq_5409;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5410;
-
-typedef struct sockaddr {
-} Eq_5411;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5412;
-
-typedef struct sockaddr {
-} Eq_5413;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5414;
-
-typedef struct sockaddr {
-} Eq_5415;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5416;
-
-typedef struct sockaddr {
-} Eq_5417;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5418;
-
-typedef struct sockaddr {
-} Eq_5419;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5420;
-
-typedef struct sockaddr {
-} Eq_5421;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5422;
-
-typedef struct sockaddr {
-} Eq_5423;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5424;
-
-typedef struct sockaddr {
-} Eq_5425;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5426;
-
-typedef struct sockaddr {
-} Eq_5427;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5428;
-
-typedef struct sockaddr {
-} Eq_5429;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5430;
-
-typedef struct sockaddr {
-} Eq_5431;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5432;
-
-typedef struct sockaddr {
-} Eq_5433;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5434;
-
-typedef struct sockaddr {
-} Eq_5435;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5436;
-
-typedef struct sockaddr {
-} Eq_5437;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5438;
-
-typedef struct sockaddr {
-} Eq_5439;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5440;
-
-typedef struct sockaddr {
-} Eq_5441;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5442;
-
-typedef struct sockaddr {
-} Eq_5443;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5444;
-
-typedef struct sockaddr {
-} Eq_5445;
-
-typedef struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5446;
-
-typedef struct sockaddr {
-} Eq_5447;
-
-typedef struct sockaddr;
-struct addrinfo;
-struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5448;
-
-typedef struct sockaddr {
-} Eq_5449;
-
-typedef struct sockaddr;
-struct addrinfo;
-struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5450;
-
-typedef struct sockaddr {
-} Eq_5451;
-
-typedef struct sockaddr;
-struct addrinfo;
-struct addrinfo {	// size: 32 20
-	int32 ai_flags;	// 0
-	int32 ai_family;	// 4
-	int32 ai_socktype;	// 8
-	int32 ai_protocol;	// C
-	socklen_t ai_addrlen;	// 10
-	struct sockaddr * ai_addr;	// 14
-	char * ai_canonname;	// 18
-	struct addrinfo * ai_next;	// 1C
-} Eq_5452;
 
