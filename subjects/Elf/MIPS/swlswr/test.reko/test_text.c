@@ -4,18 +4,17 @@
 
 #include "test.h"
 
-// 00000610: void __start(Register word32 r2, Stack word32 dwArg00)
-void __start(word32 r2, word32 dwArg00)
+// 00000610: void __start(Register (ptr32 Eq_n) r2, Stack int32 dwArg00, Stack (ptr32 char) ptrArg04)
+void __start(void (* r2)(), int32 dwArg00, char * ptrArg04)
 {
 	Eq_n fp;
-	word32 r4_n = main_GOT;
+	int32 (* r4_n)(int32 r4, char ** r5, char ** r6) = main_GOT;
 	struct Eq_n * sp_n = (fp & -8) + -32;
-	word32 r7_n = __libc_csu_init_GOT;
-	word32 r8_n = __libc_csu_fini_GOT;
-	sp_n->dw0010 = r8_n;
-	sp_n->dw0014 = r2;
+	void (* r7_n)() = __libc_csu_init_GOT;
+	sp_n->ptr0010 = __libc_csu_fini_GOT;
+	sp_n->ptr0014 = r2;
 	sp_n->ptr0018 = sp_n;
-	__libc_start_main_GOT();
+	__libc_start_main(r4_n, dwArg00, &ptrArg04, r7_n, sp_n->ptr0010, sp_n->ptr0014, sp_n->ptr0018);
 	while (true)
 		;
 }

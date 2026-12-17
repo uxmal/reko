@@ -7,16 +7,18 @@
 Eq_1: (struct "Globals"
 		(FFFFFFFFFFFFFFFF code tFFFF)
 		(0 code t0000)
+		(6F4 code t06F4)
+		(7D4 code t07D4)
+		(970 code t0970)
 		(A58 word32 _IO_stdin_used)
 		(10A60 (ptr32 code) ptr10A60)
 		(10A68 (arr (ptr32 code)) a10A68)
 		(10A98 (ptr32 code) main_GOT)
 		(10A9C (ptr32 code) __libc_csu_init_GOT)
 		(10AA0 (ptr32 code) __libc_csu_fini_GOT)
-		(10AA4 Eq_47 t10AA4)
+		(10AA4 Eq_58 t10AA4)
 		(10AAC (ptr32 (ptr32 void)) ptr10AAC)
 		(10AB0 int32 dw10AB0)
-		(10AB4 ptr32 ptr10AB4)
 		(10AB8 (ptr32 code) _init_GOT)
 		(10ABC (ptr32 (ptr32 code)) ptr10ABC)
 		(10AD0 (ptr32 code) calloc_GOT)
@@ -28,88 +30,111 @@ Eq_1: (struct "Globals"
 		(10AE8 (ptr32 code) __cxa_finalize_GOT)
 		(10AEC (ptr32 void) ptr10AEC)
 		(10AF0 byte b10AF0)
-		(10AF4 Eq_84 dtor_idx.6258))
+		(10AF4 Eq_95 dtor_idx.6258))
 	globals_t (in globals : (ptr32 (struct "Globals")))
-Eq_15: (fn void ())
-	T_15 (in __gmon_start__ @ 000005B0 : ptr32)
-Eq_23: (union "Eq_23" (ui32 u0) (ptr32 u1))
-	T_23 (in fp @ 00000640 : Eq_23)
-Eq_27: (struct "Eq_27" (10 word32 dw0010) (14 word32 dw0014) (18 (ptr32 Eq_27) ptr0018))
-	T_27 (in (fp & -8<i32>) + -32<i32> @ 00000640 : word32)
-	T_28 (in sp_17 @ 00000640 : (ptr32 Eq_27))
-	T_43 (in Mem23[sp_17 + 24<i32>:word32] @ 00000654 : word32)
-Eq_47: (union "Eq_47" (int32 u0) (ptr32 u1))
-	T_47 (in Mem0[0x10AA4<32>:word32] @ 00000688 : word32)
-	T_48 (in 0x00010A84<p32> @ 00000688 : ptr32)
-	T_56 (in Mem0[0x10AA4<32>:word32] @ 000006C4 : word32)
-Eq_57: (union "Eq_57" (int32 u0) (ptr32 u1))
-	T_57 (in 0x00010A84<p32> @ 000006C4 : ptr32)
-Eq_60: (union "Eq_60" (int32 u0) (uint32 u1))
-	T_60 (in g_t10AA4.u0 - 0x00010A84<p32> >> 2<8> @ 000006C4 : word32)
-	T_61 (in r5_12 @ 000006C4 : Eq_60)
-Eq_63: (union "Eq_63" (int32 u0) (uint32 u1))
-	T_63 (in r5_12 >> 0x1F<8> @ 000006D4 : word32)
-Eq_64: (union "Eq_64" (int32 u0) (uint32 u1))
-	T_64 (in (r5_12 >>u 0x1F<8>) + r5_12 @ 000006D4 : word32)
-Eq_84: (union "Eq_84" (int32 u0) (uint32 u1))
-	T_84 (in Mem19[0x00010AF4<p32>:word32] @ 0000075C : word32)
-	T_85 (in r2_40 @ 0000075C : Eq_84)
-	T_93 (in (g_dw10AB0 - 0x00010A68<p32> >> 2<8>) + -1<i32> @ 00000764 : word32)
-	T_94 (in r16_42 @ 00000764 : Eq_84)
-	T_113 (in r2_40 + 1<i32> @ 00000774 : word32)
-	T_114 (in r2_47 @ 00000774 : Eq_84)
-	T_116 (in Mem50[0x00010AF4<p32>:word32] @ 0000077C : word32)
-	T_126 (in Mem50[0x00010AF4<p32>:word32] @ 00000790 : word32)
-	T_252
-Eq_88: (union "Eq_88" (int32 u0) (ptr32 u1))
-	T_88 (in 0x00010A68<p32> @ 00000764 : ptr32)
-Eq_96: (fn void ((ptr32 void)))
-	T_96 (in __cxa_finalize @ 00000738 : ptr32)
-	T_97 (in signature of __cxa_finalize : void)
-Eq_106: (fn void ())
-	T_106 (in deregister_tm_clones @ 000007A8 : ptr32)
-	T_107 (in signature of deregister_tm_clones @ 00000670 : void)
-Eq_112: (union "Eq_112" (int32 u0) (up32 u1))
-	T_112 (in 1<i32> @ 00000774 : int32)
-Eq_128: (fn void ())
-	T_128 (in register_tm_clones @ 000007E8 : ptr32)
-	T_129 (in signature of register_tm_clones @ 000006A8 : void)
-Eq_131: (fn (ptr32 void) ((ptr32 word32), int32, Eq_135))
-	T_131 (in memset @ 00000830 : ptr32)
-	T_132 (in signature of memset : void)
-Eq_135: size_t
-	T_135 (in num @ 00000830 : size_t)
-	T_140 (in SLICE(5<i32>, size_t, 0) @ 00000830 : size_t)
-	T_144 (in num @ 0000084C : size_t)
-	T_145 (in size @ 0000084C : size_t)
-	T_147 (in SLICE(1<i32>, size_t, 0) @ 0000084C : size_t)
-	T_149 (in SLICE(5<i32>, size_t, 0) @ 0000084C : size_t)
-Eq_150: (struct "Eq_150" (0 Eq_155 t0000) (1 word32 dw0001) (4 byte b0004))
-	T_150 (in calloc((size_t) 1<i32>, (size_t) 5<i32>) @ 0000084C : (ptr32 void))
-	T_151 (in r2_38 @ 0000084C : (ptr32 Eq_150))
-	T_179 (in Mem58[&dwLoc14 + 1<i32>:word32] @ 0000089C : word32)
-	T_184 (in r2_43 @ 0000085C : (ptr32 Eq_150))
-	T_185 (in r2_52 @ 00000880 : (ptr32 Eq_150))
-	T_186 (in r2_57 @ 00000894 : (ptr32 Eq_150))
-Eq_155: (union "Eq_155" (byte u0) (word32 u1))
-	T_155 (in Mem42[&dwLoc14 + 0<32>:word32] @ 00000868 : word32)
-	T_158 (in Mem45[r2_38 + 0<32>:word32] @ 00000868 : word32)
-	T_163 (in 0xC<8> @ 0000087C : byte)
-	T_166 (in Mem51[r2_38 + 0<32>:byte] @ 0000087C : byte)
-Eq_176: (struct "Eq_176" (0 word32 dw0000) (1 (ptr32 Eq_150) ptr0001))
-	T_176 (in &dwLoc14 @ 0000089C : (ptr32 word32))
-Eq_190: (fn void ())
-	T_190 (in _init @ 000008FC : ptr32)
-	T_191 (in signature of _init @ 00000588 : void)
-Eq_229: (struct "Eq_229" (-7FF0 (ptr32 code) ptr8010))
-	T_229 (in r28 @ 000009B4 : (ptr32 Eq_229))
-Eq_234: (struct "Eq_234" (-7FF0 (ptr32 code) ptr8010))
-	T_234 (in r28 @ 000009D8 : (ptr32 Eq_234))
-Eq_239: (struct "Eq_239" (-7FF0 (ptr32 code) ptr8010))
-	T_239 (in r28 @ 000009E8 : (ptr32 Eq_239))
-Eq_244: (fn void ())
-	T_244 (in _fini @ 00000A0C : ptr32)
-	T_245 (in signature of _fini @ 00000A10 : void)
+Eq_8: (fn void ())
+	T_8 (in __gmon_start__ @ 000005B0 : ptr32)
+Eq_11: (fn void ())
+	T_11 (in r2 @ 000005B0 : (ptr32 Eq_11))
+	T_33 (in Mem22[sp_17 + 20<i32>:word32] @ 00000650 : word32)
+	T_44 (in rtld_fini @ 0000065C : (ptr32 (fn void ())))
+	T_52 (in Mem23[sp_17 + 20<i32>:(ptr32 (fn void ()))] @ 0000065C : (ptr32 (fn void ())))
+Eq_15: (fn int32 (int32, (ptr32 (ptr32 char)), (ptr32 (ptr32 char))))
+	T_15 (in Mem0[0x00010A98<p32>:word32] @ 0000062C : word32)
+	T_16 (in r4_12 @ 0000062C : (ptr32 Eq_15))
+	T_39 (in main @ 0000065C : (ptr32 (fn int32 (int32, (ptr32 (ptr32 char)), (ptr32 (ptr32 char))))))
+Eq_17: (union "Eq_17" (ui32 u0) (ptr32 u1))
+	T_17 (in fp @ 00000640 : Eq_17)
+Eq_21: (struct "Eq_21" (10 (ptr32 Eq_27) ptr0010) (14 (ptr32 Eq_11) ptr0014) (18 (ptr32 Eq_21) ptr0018))
+	T_21 (in (fp & -8<i32>) + -32<i32> @ 00000640 : word32)
+	T_22 (in sp_17 @ 00000640 : (ptr32 Eq_21))
+	T_36 (in Mem23[sp_17 + 24<i32>:word32] @ 00000654 : word32)
+	T_45 (in stack_end @ 0000065C : (ptr32 void))
+	T_55 (in Mem23[sp_17 + 24<i32>:(ptr32 void)] @ 0000065C : (ptr32 void))
+Eq_24: (fn void ())
+	T_24 (in Mem0[0x00010A9C<p32>:word32] @ 00000644 : word32)
+	T_25 (in r7_18 @ 00000644 : (ptr32 Eq_24))
+	T_42 (in init @ 0000065C : (ptr32 (fn void ())))
+Eq_27: (fn void ())
+	T_27 (in Mem0[0x00010AA0<p32>:word32] @ 0000064C : word32)
+	T_30 (in Mem20[sp_17 + 16<i32>:word32] @ 0000064C : word32)
+	T_43 (in fini @ 0000065C : (ptr32 (fn void ())))
+	T_49 (in Mem23[sp_17 + 16<i32>:(ptr32 (fn void ()))] @ 0000065C : (ptr32 (fn void ())))
+Eq_37: (fn int32 ((ptr32 Eq_15), int32, (ptr32 (ptr32 char)), (ptr32 Eq_24), (ptr32 Eq_27), (ptr32 Eq_11), (ptr32 Eq_21)))
+	T_37 (in __libc_start_main @ 0000065C : ptr32)
+	T_38 (in signature of __libc_start_main : void)
+Eq_58: (union "Eq_58" (int32 u0) (ptr32 u1))
+	T_58 (in Mem0[0x10AA4<32>:word32] @ 00000688 : word32)
+	T_59 (in 0x00010A84<p32> @ 00000688 : ptr32)
+	T_67 (in Mem0[0x10AA4<32>:word32] @ 000006C4 : word32)
+Eq_68: (union "Eq_68" (int32 u0) (ptr32 u1))
+	T_68 (in 0x00010A84<p32> @ 000006C4 : ptr32)
+Eq_71: (union "Eq_71" (int32 u0) (uint32 u1))
+	T_71 (in g_t10AA4.u0 - 0x00010A84<p32> >> 2<8> @ 000006C4 : word32)
+	T_72 (in r5_12 @ 000006C4 : Eq_71)
+Eq_74: (union "Eq_74" (int32 u0) (uint32 u1))
+	T_74 (in r5_12 >> 0x1F<8> @ 000006D4 : word32)
+Eq_75: (union "Eq_75" (int32 u0) (uint32 u1))
+	T_75 (in (r5_12 >>u 0x1F<8>) + r5_12 @ 000006D4 : word32)
+Eq_95: (union "Eq_95" (int32 u0) (uint32 u1))
+	T_95 (in Mem19[0x00010AF4<p32>:word32] @ 0000075C : word32)
+	T_96 (in r2_40 @ 0000075C : Eq_95)
+	T_104 (in (g_dw10AB0 - 0x00010A68<p32> >> 2<8>) + -1<i32> @ 00000764 : word32)
+	T_105 (in r16_42 @ 00000764 : Eq_95)
+	T_124 (in r2_40 + 1<i32> @ 00000774 : word32)
+	T_125 (in r2_47 @ 00000774 : Eq_95)
+	T_127 (in Mem50[0x00010AF4<p32>:word32] @ 0000077C : word32)
+	T_137 (in Mem50[0x00010AF4<p32>:word32] @ 00000790 : word32)
+	T_260
+Eq_99: (union "Eq_99" (int32 u0) (ptr32 u1))
+	T_99 (in 0x00010A68<p32> @ 00000764 : ptr32)
+Eq_107: (fn void ((ptr32 void)))
+	T_107 (in __cxa_finalize @ 00000738 : ptr32)
+	T_108 (in signature of __cxa_finalize : void)
+Eq_117: (fn void ())
+	T_117 (in deregister_tm_clones @ 000007A8 : ptr32)
+	T_118 (in signature of deregister_tm_clones @ 00000670 : void)
+Eq_123: (union "Eq_123" (int32 u0) (up32 u1))
+	T_123 (in 1<i32> @ 00000774 : int32)
+Eq_139: (fn void ())
+	T_139 (in register_tm_clones @ 000007E8 : ptr32)
+	T_140 (in signature of register_tm_clones @ 000006A8 : void)
+Eq_142: (fn (ptr32 void) ((ptr32 word32), int32, Eq_146))
+	T_142 (in memset @ 00000830 : ptr32)
+	T_143 (in signature of memset : void)
+Eq_146: size_t
+	T_146 (in num @ 00000830 : size_t)
+	T_151 (in SLICE(5<i32>, size_t, 0) @ 00000830 : size_t)
+	T_155 (in num @ 0000084C : size_t)
+	T_156 (in size @ 0000084C : size_t)
+	T_158 (in SLICE(1<i32>, size_t, 0) @ 0000084C : size_t)
+	T_160 (in SLICE(5<i32>, size_t, 0) @ 0000084C : size_t)
+Eq_161: (struct "Eq_161" (0 Eq_166 t0000) (1 word32 dw0001) (4 byte b0004))
+	T_161 (in calloc((size_t) 1<i32>, (size_t) 5<i32>) @ 0000084C : (ptr32 void))
+	T_162 (in r2_38 @ 0000084C : (ptr32 Eq_161))
+	T_190 (in Mem58[&dwLoc14 + 1<i32>:word32] @ 0000089C : word32)
+	T_195 (in r2_43 @ 0000085C : (ptr32 Eq_161))
+	T_196 (in r2_52 @ 00000880 : (ptr32 Eq_161))
+	T_197 (in r2_57 @ 00000894 : (ptr32 Eq_161))
+Eq_166: (union "Eq_166" (byte u0) (word32 u1))
+	T_166 (in Mem42[&dwLoc14 + 0<32>:word32] @ 00000868 : word32)
+	T_169 (in Mem45[r2_38 + 0<32>:word32] @ 00000868 : word32)
+	T_174 (in 0xC<8> @ 0000087C : byte)
+	T_177 (in Mem51[r2_38 + 0<32>:byte] @ 0000087C : byte)
+Eq_187: (struct "Eq_187" (0 word32 dw0000) (1 (ptr32 Eq_161) ptr0001))
+	T_187 (in &dwLoc14 @ 0000089C : (ptr32 word32))
+Eq_201: (fn void ())
+	T_201 (in _init @ 000008FC : ptr32)
+	T_202 (in signature of _init @ 00000588 : void)
+Eq_240: (struct "Eq_240" (-7FF0 (ptr32 code) ptr8010))
+	T_240 (in r28 @ 000009B4 : (ptr32 Eq_240))
+Eq_245: (struct "Eq_245" (-7FF0 (ptr32 code) ptr8010))
+	T_245 (in r28 @ 000009D8 : (ptr32 Eq_245))
+Eq_250: (struct "Eq_250" (-7FF0 (ptr32 code) ptr8010))
+	T_250 (in r28 @ 000009E8 : (ptr32 Eq_250))
+Eq_255: (fn void ())
+	T_255 (in _fini @ 00000A0C : ptr32)
+	T_256 (in signature of _fini @ 00000A10 : void)
 // Type Variables ////////////
 globals_t: (in globals : (ptr32 (struct "Globals")))
   Class: Eq_1
@@ -131,1020 +156,1054 @@ T_5: (in __gmon_start__ == 0<32> @ 000005A4 : bool)
   Class: Eq_5
   DataType: bool
   OrigDataType: bool
-T_6: (in 0x00010AB4<p32> @ 000005CC : ptr32)
+T_6: (in 2004<i32> @ 000005D4 : int32)
   Class: Eq_6
-  DataType: (ptr32 ptr32)
-  OrigDataType: (ptr32 (struct (0 T_7 t0000)))
-T_7: (in Mem10[0x00010AB4<p32>:word32] @ 000005CC : word32)
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_7: (in 2416<i32> @ 000005F8 : int32)
   Class: Eq_7
-  DataType: ptr32
-  OrigDataType: word32
-T_8: (in r25_16 @ 000005CC : ptr32)
-  Class: Eq_7
-  DataType: ptr32
-  OrigDataType: ptr32
-T_9: (in 2004<i32> @ 000005D4 : int32)
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_8: (in __gmon_start__ @ 000005B0 : ptr32)
+  Class: Eq_8
+  DataType: (ptr32 Eq_8)
+  OrigDataType: (ptr32 (fn T_10 ()))
+T_9: (in signature of __gmon_start__ : void)
   Class: Eq_9
-  DataType: int32
-  OrigDataType: int32
-T_10: (in r25_16 + 2004<i32> @ 000005D4 : word32)
+  DataType: Eq_9
+  OrigDataType: 
+T_10: (in __gmon_start__() @ 000005B0 : void)
   Class: Eq_10
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_11: (in Mem10[0x00010AB4<p32>:word32] @ 000005F0 : word32)
-  Class: Eq_7
-  DataType: ptr32
+  DataType: void
+  OrigDataType: void
+T_11: (in r2 @ 000005B0 : (ptr32 Eq_11))
+  Class: Eq_11
+  DataType: (ptr32 Eq_11)
   OrigDataType: word32
-T_12: (in r25_24 @ 000005F0 : ptr32)
-  Class: Eq_7
-  DataType: ptr32
-  OrigDataType: ptr32
-T_13: (in 2416<i32> @ 000005F8 : int32)
-  Class: Eq_13
+T_12: (in dwArg00 @ 000005B0 : int32)
+  Class: Eq_12
   DataType: int32
   OrigDataType: int32
-T_14: (in r25_24 + 2416<i32> @ 000005F8 : word32)
+T_13: (in ptrArg04 @ 000005B0 : (ptr32 char))
+  Class: Eq_13
+  DataType: (ptr32 char)
+  OrigDataType: (ptr32 char)
+T_14: (in 0x00010A98<p32> @ 0000062C : ptr32)
   Class: Eq_14
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_15: (in __gmon_start__ @ 000005B0 : ptr32)
+  DataType: (ptr32 (ptr32 Eq_15))
+  OrigDataType: (ptr32 (struct (0 T_15 t0000)))
+T_15: (in Mem0[0x00010A98<p32>:word32] @ 0000062C : word32)
   Class: Eq_15
   DataType: (ptr32 Eq_15)
-  OrigDataType: (ptr32 (fn T_17 ()))
-T_16: (in signature of __gmon_start__ : void)
-  Class: Eq_16
-  DataType: Eq_16
-  OrigDataType: 
-T_17: (in __gmon_start__() @ 000005B0 : void)
+  OrigDataType: word32
+T_16: (in r4_12 @ 0000062C : (ptr32 Eq_15))
+  Class: Eq_15
+  DataType: (ptr32 Eq_15)
+  OrigDataType: (ptr32 (fn int32 (int32, (ptr32 (ptr32 char)), (ptr32 (ptr32 char)))))
+T_17: (in fp @ 00000640 : Eq_17)
   Class: Eq_17
-  DataType: void
-  OrigDataType: void
-T_18: (in r2 @ 000005B0 : word32)
-  Class: Eq_18
-  DataType: word32
-  OrigDataType: word32
-T_19: (in dwArg00 @ 000005B0 : word32)
-  Class: Eq_19
-  DataType: word32
-  OrigDataType: word32
-T_20: (in 0x00010A98<p32> @ 0000062C : ptr32)
-  Class: Eq_20
-  DataType: (ptr32 word32)
-  OrigDataType: (ptr32 (struct (0 T_21 t0000)))
-T_21: (in Mem0[0x00010A98<p32>:word32] @ 0000062C : word32)
-  Class: Eq_21
-  DataType: word32
-  OrigDataType: word32
-T_22: (in r4_12 @ 0000062C : word32)
-  Class: Eq_21
-  DataType: word32
-  OrigDataType: word32
-T_23: (in fp @ 00000640 : Eq_23)
-  Class: Eq_23
-  DataType: Eq_23
+  DataType: Eq_17
   OrigDataType: (union (ui32 u1) (ptr32 u0))
-T_24: (in -8<i32> @ 00000640 : int32)
-  Class: Eq_24
-  DataType: int32
-  OrigDataType: int32
-T_25: (in fp & -8<i32> @ 00000640 : word32)
-  Class: Eq_25
-  DataType: ui32
-  OrigDataType: ui32
-T_26: (in -32<i32> @ 00000640 : int32)
-  Class: Eq_26
-  DataType: int32
-  OrigDataType: int32
-T_27: (in (fp & -8<i32>) + -32<i32> @ 00000640 : word32)
-  Class: Eq_27
-  DataType: (ptr32 Eq_27)
-  OrigDataType: ui32
-T_28: (in sp_17 @ 00000640 : (ptr32 Eq_27))
-  Class: Eq_27
-  DataType: (ptr32 Eq_27)
-  OrigDataType: (ptr32 (struct (10 T_37 t0010) (14 T_40 t0014) (18 T_43 t0018)))
-T_29: (in 0x00010A9C<p32> @ 00000644 : ptr32)
-  Class: Eq_29
-  DataType: (ptr32 word32)
-  OrigDataType: (ptr32 (struct (0 T_30 t0000)))
-T_30: (in Mem0[0x00010A9C<p32>:word32] @ 00000644 : word32)
-  Class: Eq_30
-  DataType: word32
-  OrigDataType: word32
-T_31: (in r7_18 @ 00000644 : word32)
-  Class: Eq_30
-  DataType: word32
-  OrigDataType: word32
-T_32: (in 0x00010AA0<p32> @ 00000648 : ptr32)
-  Class: Eq_32
-  DataType: (ptr32 word32)
-  OrigDataType: (ptr32 (struct (0 T_33 t0000)))
-T_33: (in Mem0[0x00010AA0<p32>:word32] @ 00000648 : word32)
-  Class: Eq_33
-  DataType: word32
-  OrigDataType: word32
-T_34: (in r8_19 @ 00000648 : word32)
-  Class: Eq_33
-  DataType: word32
-  OrigDataType: word32
-T_35: (in 16<i32> @ 0000064C : int32)
-  Class: Eq_35
-  DataType: int32
-  OrigDataType: int32
-T_36: (in sp_17 + 16<i32> @ 0000064C : word32)
-  Class: Eq_36
-  DataType: ui32
-  OrigDataType: ui32
-T_37: (in Mem20[sp_17 + 16<i32>:word32] @ 0000064C : word32)
-  Class: Eq_33
-  DataType: word32
-  OrigDataType: word32
-T_38: (in 20<i32> @ 00000650 : int32)
-  Class: Eq_38
-  DataType: int32
-  OrigDataType: int32
-T_39: (in sp_17 + 20<i32> @ 00000650 : word32)
-  Class: Eq_39
-  DataType: ptr32
-  OrigDataType: ptr32
-T_40: (in Mem22[sp_17 + 20<i32>:word32] @ 00000650 : word32)
+T_18: (in -8<i32> @ 00000640 : int32)
   Class: Eq_18
-  DataType: word32
-  OrigDataType: word32
-T_41: (in 24<i32> @ 00000654 : int32)
-  Class: Eq_41
   DataType: int32
   OrigDataType: int32
-T_42: (in sp_17 + 24<i32> @ 00000654 : word32)
-  Class: Eq_42
-  DataType: ptr32
-  OrigDataType: ptr32
-T_43: (in Mem23[sp_17 + 24<i32>:word32] @ 00000654 : word32)
+T_19: (in fp & -8<i32> @ 00000640 : word32)
+  Class: Eq_19
+  DataType: ui32
+  OrigDataType: ui32
+T_20: (in -32<i32> @ 00000640 : int32)
+  Class: Eq_20
+  DataType: int32
+  OrigDataType: int32
+T_21: (in (fp & -8<i32>) + -32<i32> @ 00000640 : word32)
+  Class: Eq_21
+  DataType: (ptr32 Eq_21)
+  OrigDataType: ui32
+T_22: (in sp_17 @ 00000640 : (ptr32 Eq_21))
+  Class: Eq_21
+  DataType: (ptr32 Eq_21)
+  OrigDataType: (ptr32 (struct (10 T_27 t0010) (14 T_11 t0014) (18 T_21 t0018)))
+T_23: (in 0x00010A9C<p32> @ 00000644 : ptr32)
+  Class: Eq_23
+  DataType: (ptr32 (ptr32 Eq_24))
+  OrigDataType: (ptr32 (struct (0 T_24 t0000)))
+T_24: (in Mem0[0x00010A9C<p32>:word32] @ 00000644 : word32)
+  Class: Eq_24
+  DataType: (ptr32 Eq_24)
+  OrigDataType: word32
+T_25: (in r7_18 @ 00000644 : (ptr32 Eq_24))
+  Class: Eq_24
+  DataType: (ptr32 Eq_24)
+  OrigDataType: (ptr32 (fn void ()))
+T_26: (in 0x00010AA0<p32> @ 0000064C : ptr32)
+  Class: Eq_26
+  DataType: (ptr32 (ptr32 Eq_27))
+  OrigDataType: (ptr32 (struct (0 T_27 t0000)))
+T_27: (in Mem0[0x00010AA0<p32>:word32] @ 0000064C : word32)
   Class: Eq_27
   DataType: (ptr32 Eq_27)
   OrigDataType: word32
-T_44: (in 0x00010ADC<p32> @ 0000065C : ptr32)
-  Class: Eq_44
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: (ptr32 (struct (0 T_45 t0000)))
-T_45: (in Mem23[0x00010ADC<p32>:word32] @ 0000065C : word32)
-  Class: Eq_45
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_46: (in 0x10AA4<32> @ 00000688 : word32)
-  Class: Eq_46
-  DataType: (ptr32 Eq_47)
-  OrigDataType: (ptr32 (struct (0 T_47 t0000)))
-T_47: (in Mem0[0x10AA4<32>:word32] @ 00000688 : word32)
-  Class: Eq_47
-  DataType: Eq_47
-  OrigDataType: word32
-T_48: (in 0x00010A84<p32> @ 00000688 : ptr32)
-  Class: Eq_47
-  DataType: ptr32
-  OrigDataType: ptr32
-T_49: (in g_t10AA4.u0 == 0x00010A84<p32> @ 00000688 : bool)
-  Class: Eq_49
-  DataType: bool
-  OrigDataType: bool
-T_50: (in r25_12 @ 00000690 : (ptr32 code))
-  Class: Eq_50
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_51: (in 0<32> @ 00000690 : word32)
-  Class: Eq_50
-  DataType: (ptr32 code)
-  OrigDataType: word32
-T_52: (in r25_12 == 0x00000000<p32> @ 00000690 : bool)
-  Class: Eq_52
-  DataType: bool
-  OrigDataType: bool
-T_53: (in 0x10AE4<32> @ 0000068C : word32)
-  Class: Eq_53
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: (ptr32 (struct (0 T_54 t0000)))
-T_54: (in Mem0[0x10AE4<32>:word32] @ 0000068C : word32)
-  Class: Eq_50
-  DataType: (ptr32 code)
-  OrigDataType: word32
-T_55: (in 0x10AA4<32> @ 000006C4 : word32)
-  Class: Eq_55
-  DataType: (ptr32 Eq_47)
-  OrigDataType: (ptr32 (struct (0 T_56 t0000)))
-T_56: (in Mem0[0x10AA4<32>:word32] @ 000006C4 : word32)
-  Class: Eq_47
-  DataType: Eq_47
-  OrigDataType: int32
-T_57: (in 0x00010A84<p32> @ 000006C4 : ptr32)
-  Class: Eq_57
-  DataType: int32
-  OrigDataType: (union (int32 u0) (ptr32 u1))
-T_58: (in g_t10AA4.u0 - 0x00010A84<p32> @ 000006C4 : word32)
-  Class: Eq_58
+T_28: (in 16<i32> @ 0000064C : int32)
+  Class: Eq_28
   DataType: int32
   OrigDataType: int32
-T_59: (in 2<8> @ 000006C4 : byte)
-  Class: Eq_59
-  DataType: byte
-  OrigDataType: byte
-T_60: (in g_t10AA4.u0 - 0x00010A84<p32> >> 2<8> @ 000006C4 : word32)
-  Class: Eq_60
-  DataType: Eq_60
-  OrigDataType: int32
-T_61: (in r5_12 @ 000006C4 : Eq_60)
-  Class: Eq_60
-  DataType: Eq_60
-  OrigDataType: (union (int32 u1) (uint32 u0))
-T_62: (in 0x1F<8> @ 000006D4 : byte)
-  Class: Eq_62
-  DataType: byte
-  OrigDataType: byte
-T_63: (in r5_12 >> 0x1F<8> @ 000006D4 : word32)
-  Class: Eq_63
-  DataType: Eq_63
-  OrigDataType: (union (int32 u1) (uint32 u0))
-T_64: (in (r5_12 >>u 0x1F<8>) + r5_12 @ 000006D4 : word32)
-  Class: Eq_64
-  DataType: Eq_64
-  OrigDataType: (union (int32 u1) (uint32 u0))
-T_65: (in 1<8> @ 000006D4 : byte)
-  Class: Eq_65
-  DataType: byte
-  OrigDataType: byte
-T_66: (in (r5_12 >> 0x1F<8>) + r5_12 >> 1<8> @ 000006D4 : word32)
-  Class: Eq_66
-  DataType: int32
-  OrigDataType: int32
-T_67: (in 0<32> @ 000006D4 : word32)
-  Class: Eq_66
-  DataType: int32
-  OrigDataType: word32
-T_68: (in (r5_12 >> 0x1F<8>) + r5_12 >> 1<8> == 0<32> @ 000006D4 : bool)
-  Class: Eq_68
-  DataType: bool
-  OrigDataType: bool
-T_69: (in 0x10AD4<32> @ 000006D8 : word32)
-  Class: Eq_69
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: (ptr32 (struct (0 T_70 t0000)))
-T_70: (in Mem0[0x10AD4<32>:word32] @ 000006D8 : word32)
-  Class: Eq_70
-  DataType: (ptr32 code)
-  OrigDataType: word32
-T_71: (in r25_17 @ 000006D8 : (ptr32 code))
-  Class: Eq_70
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_72: (in 0<32> @ 000006DC : word32)
-  Class: Eq_70
-  DataType: (ptr32 code)
-  OrigDataType: word32
-T_73: (in r25_17 == 0x00000000<p32> @ 000006DC : bool)
-  Class: Eq_73
-  DataType: bool
-  OrigDataType: bool
-T_74: (in 0x00010AF0<p32> @ 00000724 : ptr32)
-  Class: Eq_74
-  DataType: (ptr32 byte)
-  OrigDataType: (ptr32 (struct (0 T_75 t0000)))
-T_75: (in Mem19[0x00010AF0<p32>:byte] @ 00000724 : byte)
-  Class: Eq_75
-  DataType: byte
-  OrigDataType: byte
-T_76: (in 0<8> @ 00000724 : byte)
-  Class: Eq_75
-  DataType: byte
-  OrigDataType: byte
-T_77: (in g_b10AF0 != 0<8> @ 00000724 : byte)
-  Class: Eq_77
-  DataType: bool
-  OrigDataType: bool
-T_78: (in __cxa_finalize @ 0000072C : ptr32)
-  Class: Eq_78
-  DataType: word32
-  OrigDataType: 
-T_79: (in signature of __cxa_finalize : void)
-  Class: Eq_78
-  DataType: word32
-  OrigDataType: 
-T_80: (in d @ 0000072C : (ptr32 void))
-  Class: Eq_80
-  DataType: Eq_80
-  OrigDataType: 
-T_81: (in 0<32> @ 0000072C : word32)
-  Class: Eq_78
-  DataType: word32
-  OrigDataType: word32
-T_82: (in __cxa_finalize == 0<32> @ 0000072C : bool)
-  Class: Eq_82
-  DataType: bool
-  OrigDataType: bool
-T_83: (in 0x00010AF4<p32> @ 0000075C : ptr32)
-  Class: Eq_83
-  DataType: (ptr32 Eq_84)
-  OrigDataType: (ptr32 (struct (0 T_84 t0000)))
-T_84: (in Mem19[0x00010AF4<p32>:word32] @ 0000075C : word32)
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: word32
-T_85: (in r2_40 @ 0000075C : Eq_84)
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: up32
-T_86: (in 0x10AB0<32> @ 00000764 : word32)
-  Class: Eq_86
-  DataType: (ptr32 int32)
-  OrigDataType: (ptr32 (struct (0 T_87 t0000)))
-T_87: (in Mem19[0x10AB0<32>:word32] @ 00000764 : word32)
-  Class: Eq_87
-  DataType: int32
-  OrigDataType: int32
-T_88: (in 0x00010A68<p32> @ 00000764 : ptr32)
-  Class: Eq_88
-  DataType: int32
-  OrigDataType: (union (int32 u0) (ptr32 u1))
-T_89: (in g_dw10AB0 - 0x00010A68<p32> @ 00000764 : word32)
-  Class: Eq_89
-  DataType: int32
-  OrigDataType: int32
-T_90: (in 2<8> @ 00000764 : byte)
-  Class: Eq_90
-  DataType: byte
-  OrigDataType: byte
-T_91: (in g_dw10AB0 - 0x00010A68<p32> >> 2<8> @ 00000764 : word32)
-  Class: Eq_91
-  DataType: int32
-  OrigDataType: int32
-T_92: (in -1<i32> @ 00000764 : int32)
-  Class: Eq_92
-  DataType: int32
-  OrigDataType: int32
-T_93: (in (g_dw10AB0 - 0x00010A68<p32> >> 2<8>) + -1<i32> @ 00000764 : word32)
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: int32
-T_94: (in r16_42 @ 00000764 : Eq_84)
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: (union (int32 u0) (up32 u1))
-T_95: (in r2_40 >= r16_42 @ 0000076C : bool)
-  Class: Eq_95
-  DataType: bool
-  OrigDataType: bool
-T_96: (in __cxa_finalize @ 00000738 : ptr32)
-  Class: Eq_96
-  DataType: (ptr32 Eq_96)
-  OrigDataType: (ptr32 (fn T_103 (T_102)))
-T_97: (in signature of __cxa_finalize : void)
-  Class: Eq_96
-  DataType: (ptr32 Eq_96)
-  OrigDataType: 
-T_98: (in d @ 00000738 : (ptr32 void))
-  Class: Eq_98
-  DataType: (ptr32 void)
-  OrigDataType: 
-T_99: (in r2_24 @ 00000738 : (ptr32 (ptr32 void)))
-  Class: Eq_99
-  DataType: (ptr32 (ptr32 void))
-  OrigDataType: (ptr32 (struct (0 T_102 t0000)))
-T_100: (in 0<32> @ 00000738 : word32)
-  Class: Eq_100
-  DataType: word32
-  OrigDataType: word32
-T_101: (in r2_24 + 0<32> @ 00000738 : word32)
-  Class: Eq_101
-  DataType: word32
-  OrigDataType: word32
-T_102: (in Mem19[r2_24 + 0<32>:word32] @ 00000738 : word32)
-  Class: Eq_98
-  DataType: (ptr32 void)
-  OrigDataType: (ptr32 void)
-T_103: (in __cxa_finalize(*r2_24) @ 00000738 : void)
-  Class: Eq_103
-  DataType: void
-  OrigDataType: void
-T_104: (in 0x10AAC<32> @ 00000730 : word32)
-  Class: Eq_104
-  DataType: (ptr32 (ptr32 (ptr32 void)))
-  OrigDataType: (ptr32 (struct (0 T_105 t0000)))
-T_105: (in Mem19[0x10AAC<32>:word32] @ 00000730 : word32)
-  Class: Eq_99
-  DataType: (ptr32 (ptr32 void))
-  OrigDataType: word32
-T_106: (in deregister_tm_clones @ 000007A8 : ptr32)
-  Class: Eq_106
-  DataType: (ptr32 Eq_106)
-  OrigDataType: (ptr32 (fn T_108 ()))
-T_107: (in signature of deregister_tm_clones @ 00000670 : void)
-  Class: Eq_106
-  DataType: (ptr32 Eq_106)
-  OrigDataType: 
-T_108: (in deregister_tm_clones() @ 000007A8 : void)
-  Class: Eq_108
-  DataType: void
-  OrigDataType: void
-T_109: (in 1<8> @ 000007B4 : byte)
-  Class: Eq_75
-  DataType: byte
-  OrigDataType: byte
-T_110: (in 0x00010AF0<p32> @ 000007B4 : ptr32)
-  Class: Eq_110
-  DataType: (ptr32 byte)
-  OrigDataType: (ptr32 (struct (0 T_111 t0000)))
-T_111: (in Mem76[0x00010AF0<p32>:byte] @ 000007B4 : byte)
-  Class: Eq_75
-  DataType: byte
-  OrigDataType: byte
-T_112: (in 1<i32> @ 00000774 : int32)
-  Class: Eq_112
-  DataType: int32
-  OrigDataType: (union (int32 u0) (up32 u1))
-T_113: (in r2_40 + 1<i32> @ 00000774 : word32)
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: up32
-T_114: (in r2_47 @ 00000774 : Eq_84)
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: uint32
-T_115: (in 0x00010AF4<p32> @ 0000077C : ptr32)
-  Class: Eq_115
-  DataType: (ptr32 Eq_84)
-  OrigDataType: (ptr32 (struct (0 T_116 t0000)))
-T_116: (in Mem50[0x00010AF4<p32>:word32] @ 0000077C : word32)
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: word32
-T_117: (in 2<8> @ 00000780 : byte)
-  Class: Eq_117
-  DataType: byte
-  OrigDataType: byte
-T_118: (in r2_47 << 2<8> @ 00000780 : word32)
-  Class: Eq_118
-  DataType: int32
-  OrigDataType: int32
-T_119: (in 0x00010A68<p32> @ 00000780 : ptr32)
-  Class: Eq_119
-  DataType: (ptr32 (arr (ptr32 code)))
-  OrigDataType: (ptr32 (struct (0 T_255 t0000)))
-T_120: (in (r2_47 << 2<8>) + 0x00010A68<p32> @ 00000780 : word32)
-  Class: Eq_120
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: ui32
-T_121: (in r2_52 @ 00000780 : (ptr32 (ptr32 code)))
-  Class: Eq_120
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: (ptr32 (struct (0 T_124 t0000)))
-T_122: (in 0<32> @ 00000788 : word32)
-  Class: Eq_122
-  DataType: word32
-  OrigDataType: word32
-T_123: (in r2_52 + 0<32> @ 00000788 : word32)
-  Class: Eq_123
+T_29: (in sp_17 + 16<i32> @ 0000064C : word32)
+  Class: Eq_29
   DataType: ui32
   OrigDataType: ui32
-T_124: (in Mem50[r2_52 + 0<32>:word32] @ 00000788 : word32)
-  Class: Eq_124
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_125: (in 0x00010AF4<p32> @ 00000790 : ptr32)
-  Class: Eq_125
-  DataType: (ptr32 Eq_84)
-  OrigDataType: (ptr32 (struct (0 T_126 t0000)))
-T_126: (in Mem50[0x00010AF4<p32>:word32] @ 00000790 : word32)
-  Class: Eq_84
-  DataType: Eq_84
+T_30: (in Mem20[sp_17 + 16<i32>:word32] @ 0000064C : word32)
+  Class: Eq_27
+  DataType: (ptr32 Eq_27)
   OrigDataType: word32
-T_127: (in r2_40 < r16_42 @ 00000798 : bool)
-  Class: Eq_127
-  DataType: bool
-  OrigDataType: bool
-T_128: (in register_tm_clones @ 000007E8 : ptr32)
-  Class: Eq_128
-  DataType: (ptr32 Eq_128)
-  OrigDataType: (ptr32 (fn T_130 ()))
-T_129: (in signature of register_tm_clones @ 000006A8 : void)
-  Class: Eq_128
-  DataType: (ptr32 Eq_128)
+T_31: (in 20<i32> @ 00000650 : int32)
+  Class: Eq_31
+  DataType: int32
+  OrigDataType: int32
+T_32: (in sp_17 + 20<i32> @ 00000650 : word32)
+  Class: Eq_32
+  DataType: ptr32
+  OrigDataType: ptr32
+T_33: (in Mem22[sp_17 + 20<i32>:word32] @ 00000650 : word32)
+  Class: Eq_11
+  DataType: (ptr32 Eq_11)
+  OrigDataType: word32
+T_34: (in 24<i32> @ 00000654 : int32)
+  Class: Eq_34
+  DataType: int32
+  OrigDataType: int32
+T_35: (in sp_17 + 24<i32> @ 00000654 : word32)
+  Class: Eq_35
+  DataType: ptr32
+  OrigDataType: ptr32
+T_36: (in Mem23[sp_17 + 24<i32>:word32] @ 00000654 : word32)
+  Class: Eq_21
+  DataType: (ptr32 Eq_21)
+  OrigDataType: word32
+T_37: (in __libc_start_main @ 0000065C : ptr32)
+  Class: Eq_37
+  DataType: (ptr32 Eq_37)
+  OrigDataType: (ptr32 (fn T_56 (T_16, T_12, T_46, T_25, T_49, T_52, T_55)))
+T_38: (in signature of __libc_start_main : void)
+  Class: Eq_37
+  DataType: (ptr32 Eq_37)
   OrigDataType: 
-T_130: (in register_tm_clones() @ 000007E8 : void)
-  Class: Eq_130
-  DataType: void
-  OrigDataType: void
-T_131: (in memset @ 00000830 : ptr32)
-  Class: Eq_131
-  DataType: (ptr32 Eq_131)
-  OrigDataType: (ptr32 (fn T_141 (T_137, T_138, T_140)))
-T_132: (in signature of memset : void)
-  Class: Eq_131
-  DataType: (ptr32 Eq_131)
+T_39: (in main @ 0000065C : (ptr32 (fn int32 (int32, (ptr32 (ptr32 char)), (ptr32 (ptr32 char))))))
+  Class: Eq_15
+  DataType: (ptr32 Eq_15)
   OrigDataType: 
-T_133: (in r4 @ 00000830 : (ptr32 void))
-  Class: Eq_133
-  DataType: (ptr32 word32)
-  OrigDataType: 
-T_134: (in value @ 00000830 : int32)
-  Class: Eq_134
+T_40: (in argc @ 0000065C : int32)
+  Class: Eq_12
   DataType: int32
   OrigDataType: 
-T_135: (in num @ 00000830 : size_t)
-  Class: Eq_135
-  DataType: Eq_135
+T_41: (in ubp_av @ 0000065C : (ptr32 (ptr32 char)))
+  Class: Eq_41
+  DataType: (ptr32 (ptr32 char))
   OrigDataType: 
-T_136: (in dwLoc14 @ 00000830 : word32)
-  Class: Eq_136
-  DataType: word32
-  OrigDataType: word32
-T_137: (in &dwLoc14 @ 00000830 : (ptr32 word32))
-  Class: Eq_133
+T_42: (in init @ 0000065C : (ptr32 (fn void ())))
+  Class: Eq_24
+  DataType: (ptr32 Eq_24)
+  OrigDataType: 
+T_43: (in fini @ 0000065C : (ptr32 (fn void ())))
+  Class: Eq_27
+  DataType: (ptr32 Eq_27)
+  OrigDataType: 
+T_44: (in rtld_fini @ 0000065C : (ptr32 (fn void ())))
+  Class: Eq_11
+  DataType: (ptr32 Eq_11)
+  OrigDataType: 
+T_45: (in stack_end @ 0000065C : (ptr32 void))
+  Class: Eq_21
+  DataType: (ptr32 Eq_21)
+  OrigDataType: 
+T_46: (in &ptrArg04 @ 0000065C : (ptr32 (ptr32 char)))
+  Class: Eq_41
+  DataType: (ptr32 (ptr32 char))
+  OrigDataType: (ptr32 (ptr32 char))
+T_47: (in 16<i32> @ 0000065C : int32)
+  Class: Eq_47
+  DataType: int32
+  OrigDataType: int32
+T_48: (in sp_17 + 16<i32> @ 0000065C : word32)
+  Class: Eq_48
   DataType: (ptr32 word32)
   OrigDataType: (ptr32 word32)
-T_138: (in 0<32> @ 00000830 : word32)
-  Class: Eq_134
+T_49: (in Mem23[sp_17 + 16<i32>:(ptr32 (fn void ()))] @ 0000065C : (ptr32 (fn void ())))
+  Class: Eq_27
+  DataType: (ptr32 Eq_27)
+  OrigDataType: (ptr32 (fn void ()))
+T_50: (in 20<i32> @ 0000065C : int32)
+  Class: Eq_50
   DataType: int32
   OrigDataType: int32
-T_139: (in 5<i32> @ 00000830 : int32)
-  Class: Eq_139
+T_51: (in sp_17 + 20<i32> @ 0000065C : word32)
+  Class: Eq_51
+  DataType: (ptr32 word32)
+  OrigDataType: (ptr32 word32)
+T_52: (in Mem23[sp_17 + 20<i32>:(ptr32 (fn void ()))] @ 0000065C : (ptr32 (fn void ())))
+  Class: Eq_11
+  DataType: (ptr32 Eq_11)
+  OrigDataType: (ptr32 (fn void ()))
+T_53: (in 24<i32> @ 0000065C : int32)
+  Class: Eq_53
   DataType: int32
   OrigDataType: int32
-T_140: (in SLICE(5<i32>, size_t, 0) @ 00000830 : size_t)
-  Class: Eq_135
-  DataType: Eq_135
-  OrigDataType: size_t
-T_141: (in memset(&dwLoc14, 0<32>, (size_t) 5<i32>) @ 00000830 : (ptr32 void))
-  Class: Eq_141
+T_54: (in sp_17 + 24<i32> @ 0000065C : word32)
+  Class: Eq_54
+  DataType: (ptr32 word32)
+  OrigDataType: (ptr32 word32)
+T_55: (in Mem23[sp_17 + 24<i32>:(ptr32 void)] @ 0000065C : (ptr32 void))
+  Class: Eq_21
+  DataType: (ptr32 Eq_21)
+  OrigDataType: (ptr32 void)
+T_56: (in __libc_start_main(r4_12, dwArg00, &ptrArg04, r7_18, sp_17->ptr0010, sp_17->ptr0014, sp_17->ptr0018) @ 0000065C : int32)
+  Class: Eq_56
+  DataType: int32
+  OrigDataType: int32
+T_57: (in 0x10AA4<32> @ 00000688 : word32)
+  Class: Eq_57
+  DataType: (ptr32 Eq_58)
+  OrigDataType: (ptr32 (struct (0 T_58 t0000)))
+T_58: (in Mem0[0x10AA4<32>:word32] @ 00000688 : word32)
+  Class: Eq_58
+  DataType: Eq_58
+  OrigDataType: word32
+T_59: (in 0x00010A84<p32> @ 00000688 : ptr32)
+  Class: Eq_58
+  DataType: ptr32
+  OrigDataType: ptr32
+T_60: (in g_t10AA4.u0 == 0x00010A84<p32> @ 00000688 : bool)
+  Class: Eq_60
+  DataType: bool
+  OrigDataType: bool
+T_61: (in r25_12 @ 00000690 : (ptr32 code))
+  Class: Eq_61
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_62: (in 0<32> @ 00000690 : word32)
+  Class: Eq_61
+  DataType: (ptr32 code)
+  OrigDataType: word32
+T_63: (in r25_12 == 0x00000000<p32> @ 00000690 : bool)
+  Class: Eq_63
+  DataType: bool
+  OrigDataType: bool
+T_64: (in 0x10AE4<32> @ 0000068C : word32)
+  Class: Eq_64
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: (ptr32 (struct (0 T_65 t0000)))
+T_65: (in Mem0[0x10AE4<32>:word32] @ 0000068C : word32)
+  Class: Eq_61
+  DataType: (ptr32 code)
+  OrigDataType: word32
+T_66: (in 0x10AA4<32> @ 000006C4 : word32)
+  Class: Eq_66
+  DataType: (ptr32 Eq_58)
+  OrigDataType: (ptr32 (struct (0 T_67 t0000)))
+T_67: (in Mem0[0x10AA4<32>:word32] @ 000006C4 : word32)
+  Class: Eq_58
+  DataType: Eq_58
+  OrigDataType: int32
+T_68: (in 0x00010A84<p32> @ 000006C4 : ptr32)
+  Class: Eq_68
+  DataType: int32
+  OrigDataType: (union (int32 u0) (ptr32 u1))
+T_69: (in g_t10AA4.u0 - 0x00010A84<p32> @ 000006C4 : word32)
+  Class: Eq_69
+  DataType: int32
+  OrigDataType: int32
+T_70: (in 2<8> @ 000006C4 : byte)
+  Class: Eq_70
+  DataType: byte
+  OrigDataType: byte
+T_71: (in g_t10AA4.u0 - 0x00010A84<p32> >> 2<8> @ 000006C4 : word32)
+  Class: Eq_71
+  DataType: Eq_71
+  OrigDataType: int32
+T_72: (in r5_12 @ 000006C4 : Eq_71)
+  Class: Eq_71
+  DataType: Eq_71
+  OrigDataType: (union (int32 u1) (uint32 u0))
+T_73: (in 0x1F<8> @ 000006D4 : byte)
+  Class: Eq_73
+  DataType: byte
+  OrigDataType: byte
+T_74: (in r5_12 >> 0x1F<8> @ 000006D4 : word32)
+  Class: Eq_74
+  DataType: Eq_74
+  OrigDataType: (union (int32 u1) (uint32 u0))
+T_75: (in (r5_12 >>u 0x1F<8>) + r5_12 @ 000006D4 : word32)
+  Class: Eq_75
+  DataType: Eq_75
+  OrigDataType: (union (int32 u1) (uint32 u0))
+T_76: (in 1<8> @ 000006D4 : byte)
+  Class: Eq_76
+  DataType: byte
+  OrigDataType: byte
+T_77: (in (r5_12 >> 0x1F<8>) + r5_12 >> 1<8> @ 000006D4 : word32)
+  Class: Eq_77
+  DataType: int32
+  OrigDataType: int32
+T_78: (in 0<32> @ 000006D4 : word32)
+  Class: Eq_77
+  DataType: int32
+  OrigDataType: word32
+T_79: (in (r5_12 >> 0x1F<8>) + r5_12 >> 1<8> == 0<32> @ 000006D4 : bool)
+  Class: Eq_79
+  DataType: bool
+  OrigDataType: bool
+T_80: (in 0x10AD4<32> @ 000006D8 : word32)
+  Class: Eq_80
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: (ptr32 (struct (0 T_81 t0000)))
+T_81: (in Mem0[0x10AD4<32>:word32] @ 000006D8 : word32)
+  Class: Eq_81
+  DataType: (ptr32 code)
+  OrigDataType: word32
+T_82: (in r25_17 @ 000006D8 : (ptr32 code))
+  Class: Eq_81
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_83: (in 0<32> @ 000006DC : word32)
+  Class: Eq_81
+  DataType: (ptr32 code)
+  OrigDataType: word32
+T_84: (in r25_17 == 0x00000000<p32> @ 000006DC : bool)
+  Class: Eq_84
+  DataType: bool
+  OrigDataType: bool
+T_85: (in 0x00010AF0<p32> @ 00000724 : ptr32)
+  Class: Eq_85
+  DataType: (ptr32 byte)
+  OrigDataType: (ptr32 (struct (0 T_86 t0000)))
+T_86: (in Mem19[0x00010AF0<p32>:byte] @ 00000724 : byte)
+  Class: Eq_86
+  DataType: byte
+  OrigDataType: byte
+T_87: (in 0<8> @ 00000724 : byte)
+  Class: Eq_86
+  DataType: byte
+  OrigDataType: byte
+T_88: (in g_b10AF0 != 0<8> @ 00000724 : byte)
+  Class: Eq_88
+  DataType: bool
+  OrigDataType: bool
+T_89: (in __cxa_finalize @ 0000072C : ptr32)
+  Class: Eq_89
+  DataType: word32
+  OrigDataType: 
+T_90: (in signature of __cxa_finalize : void)
+  Class: Eq_89
+  DataType: word32
+  OrigDataType: 
+T_91: (in d @ 0000072C : (ptr32 void))
+  Class: Eq_91
+  DataType: Eq_91
+  OrigDataType: 
+T_92: (in 0<32> @ 0000072C : word32)
+  Class: Eq_89
+  DataType: word32
+  OrigDataType: word32
+T_93: (in __cxa_finalize == 0<32> @ 0000072C : bool)
+  Class: Eq_93
+  DataType: bool
+  OrigDataType: bool
+T_94: (in 0x00010AF4<p32> @ 0000075C : ptr32)
+  Class: Eq_94
+  DataType: (ptr32 Eq_95)
+  OrigDataType: (ptr32 (struct (0 T_95 t0000)))
+T_95: (in Mem19[0x00010AF4<p32>:word32] @ 0000075C : word32)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: word32
+T_96: (in r2_40 @ 0000075C : Eq_95)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: up32
+T_97: (in 0x10AB0<32> @ 00000764 : word32)
+  Class: Eq_97
+  DataType: (ptr32 int32)
+  OrigDataType: (ptr32 (struct (0 T_98 t0000)))
+T_98: (in Mem19[0x10AB0<32>:word32] @ 00000764 : word32)
+  Class: Eq_98
+  DataType: int32
+  OrigDataType: int32
+T_99: (in 0x00010A68<p32> @ 00000764 : ptr32)
+  Class: Eq_99
+  DataType: int32
+  OrigDataType: (union (int32 u0) (ptr32 u1))
+T_100: (in g_dw10AB0 - 0x00010A68<p32> @ 00000764 : word32)
+  Class: Eq_100
+  DataType: int32
+  OrigDataType: int32
+T_101: (in 2<8> @ 00000764 : byte)
+  Class: Eq_101
+  DataType: byte
+  OrigDataType: byte
+T_102: (in g_dw10AB0 - 0x00010A68<p32> >> 2<8> @ 00000764 : word32)
+  Class: Eq_102
+  DataType: int32
+  OrigDataType: int32
+T_103: (in -1<i32> @ 00000764 : int32)
+  Class: Eq_103
+  DataType: int32
+  OrigDataType: int32
+T_104: (in (g_dw10AB0 - 0x00010A68<p32> >> 2<8>) + -1<i32> @ 00000764 : word32)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: int32
+T_105: (in r16_42 @ 00000764 : Eq_95)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: (union (int32 u0) (up32 u1))
+T_106: (in r2_40 >= r16_42 @ 0000076C : bool)
+  Class: Eq_106
+  DataType: bool
+  OrigDataType: bool
+T_107: (in __cxa_finalize @ 00000738 : ptr32)
+  Class: Eq_107
+  DataType: (ptr32 Eq_107)
+  OrigDataType: (ptr32 (fn T_114 (T_113)))
+T_108: (in signature of __cxa_finalize : void)
+  Class: Eq_107
+  DataType: (ptr32 Eq_107)
+  OrigDataType: 
+T_109: (in d @ 00000738 : (ptr32 void))
+  Class: Eq_109
+  DataType: (ptr32 void)
+  OrigDataType: 
+T_110: (in r2_24 @ 00000738 : (ptr32 (ptr32 void)))
+  Class: Eq_110
+  DataType: (ptr32 (ptr32 void))
+  OrigDataType: (ptr32 (struct (0 T_113 t0000)))
+T_111: (in 0<32> @ 00000738 : word32)
+  Class: Eq_111
+  DataType: word32
+  OrigDataType: word32
+T_112: (in r2_24 + 0<32> @ 00000738 : word32)
+  Class: Eq_112
+  DataType: word32
+  OrigDataType: word32
+T_113: (in Mem19[r2_24 + 0<32>:word32] @ 00000738 : word32)
+  Class: Eq_109
   DataType: (ptr32 void)
   OrigDataType: (ptr32 void)
-T_142: (in calloc @ 0000084C : ptr32)
+T_114: (in __cxa_finalize(*r2_24) @ 00000738 : void)
+  Class: Eq_114
+  DataType: void
+  OrigDataType: void
+T_115: (in 0x10AAC<32> @ 00000730 : word32)
+  Class: Eq_115
+  DataType: (ptr32 (ptr32 (ptr32 void)))
+  OrigDataType: (ptr32 (struct (0 T_116 t0000)))
+T_116: (in Mem19[0x10AAC<32>:word32] @ 00000730 : word32)
+  Class: Eq_110
+  DataType: (ptr32 (ptr32 void))
+  OrigDataType: word32
+T_117: (in deregister_tm_clones @ 000007A8 : ptr32)
+  Class: Eq_117
+  DataType: (ptr32 Eq_117)
+  OrigDataType: (ptr32 (fn T_119 ()))
+T_118: (in signature of deregister_tm_clones @ 00000670 : void)
+  Class: Eq_117
+  DataType: (ptr32 Eq_117)
+  OrigDataType: 
+T_119: (in deregister_tm_clones() @ 000007A8 : void)
+  Class: Eq_119
+  DataType: void
+  OrigDataType: void
+T_120: (in 1<8> @ 000007B4 : byte)
+  Class: Eq_86
+  DataType: byte
+  OrigDataType: byte
+T_121: (in 0x00010AF0<p32> @ 000007B4 : ptr32)
+  Class: Eq_121
+  DataType: (ptr32 byte)
+  OrigDataType: (ptr32 (struct (0 T_122 t0000)))
+T_122: (in Mem76[0x00010AF0<p32>:byte] @ 000007B4 : byte)
+  Class: Eq_86
+  DataType: byte
+  OrigDataType: byte
+T_123: (in 1<i32> @ 00000774 : int32)
+  Class: Eq_123
+  DataType: int32
+  OrigDataType: (union (int32 u0) (up32 u1))
+T_124: (in r2_40 + 1<i32> @ 00000774 : word32)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: up32
+T_125: (in r2_47 @ 00000774 : Eq_95)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: uint32
+T_126: (in 0x00010AF4<p32> @ 0000077C : ptr32)
+  Class: Eq_126
+  DataType: (ptr32 Eq_95)
+  OrigDataType: (ptr32 (struct (0 T_127 t0000)))
+T_127: (in Mem50[0x00010AF4<p32>:word32] @ 0000077C : word32)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: word32
+T_128: (in 2<8> @ 00000780 : byte)
+  Class: Eq_128
+  DataType: byte
+  OrigDataType: byte
+T_129: (in r2_47 << 2<8> @ 00000780 : word32)
+  Class: Eq_129
+  DataType: int32
+  OrigDataType: int32
+T_130: (in 0x00010A68<p32> @ 00000780 : ptr32)
+  Class: Eq_130
+  DataType: (ptr32 (arr (ptr32 code)))
+  OrigDataType: (ptr32 (struct (0 T_263 t0000)))
+T_131: (in (r2_47 << 2<8>) + 0x00010A68<p32> @ 00000780 : word32)
+  Class: Eq_131
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: ui32
+T_132: (in r2_52 @ 00000780 : (ptr32 (ptr32 code)))
+  Class: Eq_131
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: (ptr32 (struct (0 T_135 t0000)))
+T_133: (in 0<32> @ 00000788 : word32)
+  Class: Eq_133
+  DataType: word32
+  OrigDataType: word32
+T_134: (in r2_52 + 0<32> @ 00000788 : word32)
+  Class: Eq_134
+  DataType: ui32
+  OrigDataType: ui32
+T_135: (in Mem50[r2_52 + 0<32>:word32] @ 00000788 : word32)
+  Class: Eq_135
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_136: (in 0x00010AF4<p32> @ 00000790 : ptr32)
+  Class: Eq_136
+  DataType: (ptr32 Eq_95)
+  OrigDataType: (ptr32 (struct (0 T_137 t0000)))
+T_137: (in Mem50[0x00010AF4<p32>:word32] @ 00000790 : word32)
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: word32
+T_138: (in r2_40 < r16_42 @ 00000798 : bool)
+  Class: Eq_138
+  DataType: bool
+  OrigDataType: bool
+T_139: (in register_tm_clones @ 000007E8 : ptr32)
+  Class: Eq_139
+  DataType: (ptr32 Eq_139)
+  OrigDataType: (ptr32 (fn T_141 ()))
+T_140: (in signature of register_tm_clones @ 000006A8 : void)
+  Class: Eq_139
+  DataType: (ptr32 Eq_139)
+  OrigDataType: 
+T_141: (in register_tm_clones() @ 000007E8 : void)
+  Class: Eq_141
+  DataType: void
+  OrigDataType: void
+T_142: (in memset @ 00000830 : ptr32)
   Class: Eq_142
+  DataType: (ptr32 Eq_142)
+  OrigDataType: (ptr32 (fn T_152 (T_148, T_149, T_151)))
+T_143: (in signature of memset : void)
+  Class: Eq_142
+  DataType: (ptr32 Eq_142)
+  OrigDataType: 
+T_144: (in r4 @ 00000830 : (ptr32 void))
+  Class: Eq_144
+  DataType: (ptr32 word32)
+  OrigDataType: 
+T_145: (in value @ 00000830 : int32)
+  Class: Eq_145
+  DataType: int32
+  OrigDataType: 
+T_146: (in num @ 00000830 : size_t)
+  Class: Eq_146
+  DataType: Eq_146
+  OrigDataType: 
+T_147: (in dwLoc14 @ 00000830 : word32)
+  Class: Eq_147
+  DataType: word32
+  OrigDataType: word32
+T_148: (in &dwLoc14 @ 00000830 : (ptr32 word32))
+  Class: Eq_144
+  DataType: (ptr32 word32)
+  OrigDataType: (ptr32 word32)
+T_149: (in 0<32> @ 00000830 : word32)
+  Class: Eq_145
+  DataType: int32
+  OrigDataType: int32
+T_150: (in 5<i32> @ 00000830 : int32)
+  Class: Eq_150
+  DataType: int32
+  OrigDataType: int32
+T_151: (in SLICE(5<i32>, size_t, 0) @ 00000830 : size_t)
+  Class: Eq_146
+  DataType: Eq_146
+  OrigDataType: size_t
+T_152: (in memset(&dwLoc14, 0<32>, (size_t) 5<i32>) @ 00000830 : (ptr32 void))
+  Class: Eq_152
+  DataType: (ptr32 void)
+  OrigDataType: (ptr32 void)
+T_153: (in calloc @ 0000084C : ptr32)
+  Class: Eq_153
   DataType: ptr32
   OrigDataType: ptr32
-T_143: (in signature of calloc : void)
-  Class: Eq_142
+T_154: (in signature of calloc : void)
+  Class: Eq_153
   DataType: ptr32
   OrigDataType: 
-T_144: (in num @ 0000084C : size_t)
-  Class: Eq_135
-  DataType: Eq_135
-  OrigDataType: 
-T_145: (in size @ 0000084C : size_t)
-  Class: Eq_135
-  DataType: Eq_135
-  OrigDataType: 
-T_146: (in 1<i32> @ 0000084C : int32)
+T_155: (in num @ 0000084C : size_t)
   Class: Eq_146
+  DataType: Eq_146
+  OrigDataType: 
+T_156: (in size @ 0000084C : size_t)
+  Class: Eq_146
+  DataType: Eq_146
+  OrigDataType: 
+T_157: (in 1<i32> @ 0000084C : int32)
+  Class: Eq_157
   DataType: int32
   OrigDataType: int32
-T_147: (in SLICE(1<i32>, size_t, 0) @ 0000084C : size_t)
-  Class: Eq_135
-  DataType: Eq_135
+T_158: (in SLICE(1<i32>, size_t, 0) @ 0000084C : size_t)
+  Class: Eq_146
+  DataType: Eq_146
   OrigDataType: size_t
-T_148: (in 5<i32> @ 0000084C : int32)
-  Class: Eq_148
+T_159: (in 5<i32> @ 0000084C : int32)
+  Class: Eq_159
   DataType: int32
   OrigDataType: int32
-T_149: (in SLICE(5<i32>, size_t, 0) @ 0000084C : size_t)
-  Class: Eq_135
-  DataType: Eq_135
+T_160: (in SLICE(5<i32>, size_t, 0) @ 0000084C : size_t)
+  Class: Eq_146
+  DataType: Eq_146
   OrigDataType: size_t
-T_150: (in calloc((size_t) 1<i32>, (size_t) 5<i32>) @ 0000084C : (ptr32 void))
-  Class: Eq_150
-  DataType: (ptr32 Eq_150)
+T_161: (in calloc((size_t) 1<i32>, (size_t) 5<i32>) @ 0000084C : (ptr32 void))
+  Class: Eq_161
+  DataType: (ptr32 Eq_161)
   OrigDataType: (ptr32 void)
-T_151: (in r2_38 @ 0000084C : (ptr32 Eq_150))
-  Class: Eq_150
-  DataType: (ptr32 Eq_150)
-  OrigDataType: (ptr32 (struct (0 T_155 t0000) (1 T_170 t0001) (4 T_162 t0004)))
-T_152: (in &dwLoc14 @ 00000868 : (ptr32 word32))
-  Class: Eq_152
+T_162: (in r2_38 @ 0000084C : (ptr32 Eq_161))
+  Class: Eq_161
+  DataType: (ptr32 Eq_161)
+  OrigDataType: (ptr32 (struct (0 T_166 t0000) (1 T_181 t0001) (4 T_173 t0004)))
+T_163: (in &dwLoc14 @ 00000868 : (ptr32 word32))
+  Class: Eq_163
   DataType: (ptr32 word32)
   OrigDataType: (ptr32 (struct (0 word32 dw0000)))
-T_153: (in 0<32> @ 00000868 : word32)
-  Class: Eq_153
-  DataType: word32
-  OrigDataType: word32
-T_154: (in &dwLoc14 + 0<32> @ 00000868 : word32)
-  Class: Eq_154
-  DataType: ptr32
-  OrigDataType: ptr32
-T_155: (in Mem42[&dwLoc14 + 0<32>:word32] @ 00000868 : word32)
-  Class: Eq_155
-  DataType: Eq_155
-  OrigDataType: word32
-T_156: (in 0<32> @ 00000868 : word32)
-  Class: Eq_156
-  DataType: word32
-  OrigDataType: word32
-T_157: (in r2_38 + 0<32> @ 00000868 : word32)
-  Class: Eq_157
-  DataType: ptr32
-  OrigDataType: ptr32
-T_158: (in Mem45[r2_38 + 0<32>:word32] @ 00000868 : word32)
-  Class: Eq_155
-  DataType: Eq_155
-  OrigDataType: word32
-T_159: (in bLoc10 @ 00000870 : byte)
-  Class: Eq_159
-  DataType: byte
-  OrigDataType: byte
-T_160: (in 4<i32> @ 00000870 : int32)
-  Class: Eq_160
-  DataType: int32
-  OrigDataType: int32
-T_161: (in r2_38 + 4<i32> @ 00000870 : word32)
-  Class: Eq_161
-  DataType: ptr32
-  OrigDataType: ptr32
-T_162: (in Mem48[r2_38 + 4<i32>:byte] @ 00000870 : byte)
-  Class: Eq_159
-  DataType: byte
-  OrigDataType: byte
-T_163: (in 0xC<8> @ 0000087C : byte)
-  Class: Eq_155
-  DataType: byte
-  OrigDataType: byte
-T_164: (in 0<32> @ 0000087C : word32)
+T_164: (in 0<32> @ 00000868 : word32)
   Class: Eq_164
   DataType: word32
   OrigDataType: word32
-T_165: (in r2_38 + 0<32> @ 0000087C : word32)
+T_165: (in &dwLoc14 + 0<32> @ 00000868 : word32)
   Class: Eq_165
+  DataType: ptr32
+  OrigDataType: ptr32
+T_166: (in Mem42[&dwLoc14 + 0<32>:word32] @ 00000868 : word32)
+  Class: Eq_166
+  DataType: Eq_166
+  OrigDataType: word32
+T_167: (in 0<32> @ 00000868 : word32)
+  Class: Eq_167
+  DataType: word32
+  OrigDataType: word32
+T_168: (in r2_38 + 0<32> @ 00000868 : word32)
+  Class: Eq_168
+  DataType: ptr32
+  OrigDataType: ptr32
+T_169: (in Mem45[r2_38 + 0<32>:word32] @ 00000868 : word32)
+  Class: Eq_166
+  DataType: Eq_166
+  OrigDataType: word32
+T_170: (in bLoc10 @ 00000870 : byte)
+  Class: Eq_170
+  DataType: byte
+  OrigDataType: byte
+T_171: (in 4<i32> @ 00000870 : int32)
+  Class: Eq_171
+  DataType: int32
+  OrigDataType: int32
+T_172: (in r2_38 + 4<i32> @ 00000870 : word32)
+  Class: Eq_172
+  DataType: ptr32
+  OrigDataType: ptr32
+T_173: (in Mem48[r2_38 + 4<i32>:byte] @ 00000870 : byte)
+  Class: Eq_170
+  DataType: byte
+  OrigDataType: byte
+T_174: (in 0xC<8> @ 0000087C : byte)
+  Class: Eq_166
+  DataType: byte
+  OrigDataType: byte
+T_175: (in 0<32> @ 0000087C : word32)
+  Class: Eq_175
+  DataType: word32
+  OrigDataType: word32
+T_176: (in r2_38 + 0<32> @ 0000087C : word32)
+  Class: Eq_176
   DataType: (ptr32 word32)
   OrigDataType: (ptr32 word32)
-T_166: (in Mem51[r2_38 + 0<32>:byte] @ 0000087C : byte)
-  Class: Eq_155
-  DataType: Eq_155
+T_177: (in Mem51[r2_38 + 0<32>:byte] @ 0000087C : byte)
+  Class: Eq_166
+  DataType: Eq_166
   OrigDataType: word32
-T_167: (in 0<32> @ 00000888 : word32)
-  Class: Eq_167
-  DataType: word32
-  OrigDataType: word32
-T_168: (in 1<i32> @ 00000888 : int32)
-  Class: Eq_168
-  DataType: int32
-  OrigDataType: int32
-T_169: (in r2_38 + 1<i32> @ 00000888 : word32)
-  Class: Eq_169
-  DataType: ptr32
-  OrigDataType: ptr32
-T_170: (in Mem53[r2_38 + 1<i32>:word32] @ 00000888 : word32)
-  Class: Eq_167
-  DataType: word32
-  OrigDataType: word32
-T_171: (in 0x42<8> @ 00000890 : byte)
-  Class: Eq_171
-  DataType: byte
-  OrigDataType: byte
-T_172: (in &dwLoc14 @ 00000890 : (ptr32 word32))
-  Class: Eq_172
-  DataType: (ptr32 word32)
-  OrigDataType: (ptr32 (struct (0 word32 dw0000)))
-T_173: (in 0<32> @ 00000890 : word32)
-  Class: Eq_173
-  DataType: word32
-  OrigDataType: word32
-T_174: (in &dwLoc14 + 0<32> @ 00000890 : word32)
-  Class: Eq_174
-  DataType: ptr32
-  OrigDataType: ptr32
-T_175: (in Mem56[&dwLoc14 + 0<32>:byte] @ 00000890 : byte)
-  Class: Eq_171
-  DataType: byte
-  OrigDataType: byte
-T_176: (in &dwLoc14 @ 0000089C : (ptr32 word32))
-  Class: Eq_176
-  DataType: (ptr32 Eq_176)
-  OrigDataType: (ptr32 (struct (0 word32 dw0000) (1 T_179 t0001)))
-T_177: (in 1<i32> @ 0000089C : int32)
-  Class: Eq_177
-  DataType: int32
-  OrigDataType: int32
-T_178: (in &dwLoc14 + 1<i32> @ 0000089C : word32)
+T_178: (in 0<32> @ 00000888 : word32)
   Class: Eq_178
-  DataType: ptr32
-  OrigDataType: ptr32
-T_179: (in Mem58[&dwLoc14 + 1<i32>:word32] @ 0000089C : word32)
-  Class: Eq_150
-  DataType: (ptr32 Eq_150)
+  DataType: word32
   OrigDataType: word32
-T_180: (in fp @ 00000808 : ptr32)
+T_179: (in 1<i32> @ 00000888 : int32)
+  Class: Eq_179
+  DataType: int32
+  OrigDataType: int32
+T_180: (in r2_38 + 1<i32> @ 00000888 : word32)
   Class: Eq_180
   DataType: ptr32
   OrigDataType: ptr32
-T_181: (in -48<i32> @ 00000808 : int32)
-  Class: Eq_181
-  DataType: int32
-  OrigDataType: int32
-T_182: (in fp + -48<i32> @ 00000808 : word32)
+T_181: (in Mem53[r2_38 + 1<i32>:word32] @ 00000888 : word32)
+  Class: Eq_178
+  DataType: word32
+  OrigDataType: word32
+T_182: (in 0x42<8> @ 00000890 : byte)
   Class: Eq_182
-  DataType: ptr32
-  OrigDataType: ptr32
-T_183: (in r30_12 @ 00000808 : ptr32)
-  Class: Eq_182
-  DataType: ptr32
-  OrigDataType: ptr32
-T_184: (in r2_43 @ 0000085C : (ptr32 Eq_150))
-  Class: Eq_150
-  DataType: (ptr32 Eq_150)
-  OrigDataType: (ptr32 (struct (0 T_155 t0000) (1 T_170 t0001) (4 T_162 t0004)))
-T_185: (in r2_52 @ 00000880 : (ptr32 Eq_150))
-  Class: Eq_150
-  DataType: (ptr32 Eq_150)
-  OrigDataType: (ptr32 (struct (0 T_155 t0000) (1 T_170 t0001) (4 T_162 t0004)))
-T_186: (in r2_57 @ 00000894 : (ptr32 Eq_150))
-  Class: Eq_150
-  DataType: (ptr32 Eq_150)
-  OrigDataType: (ptr32 (struct (0 T_155 t0000) (1 T_170 t0001) (4 T_162 t0004)))
-T_187: (in r4 @ 000008B4 : word32)
-  Class: Eq_187
-  DataType: word32
-  OrigDataType: word32
-T_188: (in r5 @ 000008B4 : word32)
-  Class: Eq_188
-  DataType: word32
-  OrigDataType: word32
-T_189: (in r6 @ 000008B4 : word32)
-  Class: Eq_189
-  DataType: word32
-  OrigDataType: word32
-T_190: (in _init @ 000008FC : ptr32)
-  Class: Eq_190
-  DataType: (ptr32 Eq_190)
-  OrigDataType: (ptr32 (fn T_192 ()))
-T_191: (in signature of _init @ 00000588 : void)
-  Class: Eq_190
-  DataType: (ptr32 Eq_190)
-  OrigDataType: 
-T_192: (in _init() @ 000008FC : void)
-  Class: Eq_192
-  DataType: void
-  OrigDataType: void
-T_193: (in 0x10ABC<32> @ 00000908 : word32)
-  Class: Eq_193
-  DataType: (ptr32 (ptr32 (ptr32 code)))
-  OrigDataType: (ptr32 (struct (0 T_194 t0000)))
-T_194: (in Mem30[0x10ABC<32>:word32] @ 00000908 : word32)
-  Class: Eq_194
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: word32
-T_195: (in r16_35 @ 00000908 : (ptr32 (ptr32 code)))
-  Class: Eq_194
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: (ptr32 (struct 0004 (0 (ptr32 code) ptr0000)))
-T_196: (in 0x10ABC<32> @ 00000910 : word32)
-  Class: Eq_196
-  DataType: (ptr32 (ptr32 (ptr32 code)))
-  OrigDataType: (ptr32 (struct (0 T_197 t0000)))
-T_197: (in Mem30[0x10ABC<32>:word32] @ 00000910 : word32)
-  Class: Eq_194
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: word32
-T_198: (in g_ptr10ABC - r16_35 @ 00000910 : word32)
-  Class: Eq_198
-  DataType: int32
-  OrigDataType: word32
-T_199: (in r18_37 @ 00000910 : int32)
-  Class: Eq_198
-  DataType: int32
-  OrigDataType: int32
-T_200: (in 2<8> @ 00000918 : byte)
-  Class: Eq_200
   DataType: byte
   OrigDataType: byte
-T_201: (in r18_37 >> 2<8> @ 00000918 : word32)
-  Class: Eq_201
-  DataType: int32
-  OrigDataType: int32
-T_202: (in 0<32> @ 00000918 : word32)
-  Class: Eq_201
-  DataType: int32
-  OrigDataType: word32
-T_203: (in r18_37 >> 2<8> == 0<32> @ 00000918 : bool)
-  Class: Eq_203
-  DataType: bool
-  OrigDataType: bool
-T_204: (in 0<32> @ 00000930 : word32)
-  Class: Eq_204
+T_183: (in &dwLoc14 @ 00000890 : (ptr32 word32))
+  Class: Eq_183
+  DataType: (ptr32 word32)
+  OrigDataType: (ptr32 (struct (0 word32 dw0000)))
+T_184: (in 0<32> @ 00000890 : word32)
+  Class: Eq_184
   DataType: word32
   OrigDataType: word32
-T_205: (in r16_35 + 0<32> @ 00000930 : word32)
-  Class: Eq_205
-  DataType: word32
-  OrigDataType: word32
-T_206: (in Mem30[r16_35 + 0<32>:word32] @ 00000930 : word32)
-  Class: Eq_206
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_207: (in r17_40 @ 00000924 : int32)
-  Class: Eq_207
-  DataType: int32
-  OrigDataType: word32
-T_208: (in 1<i32> @ 00000924 : int32)
-  Class: Eq_208
-  DataType: int32
-  OrigDataType: int32
-T_209: (in r17_40 + 1<i32> @ 00000924 : word32)
-  Class: Eq_207
-  DataType: int32
-  OrigDataType: word32
-T_210: (in r18_37 >> 2<8> @ 00000938 : word32)
-  Class: Eq_207
-  DataType: int32
-  OrigDataType: int32
-T_211: (in r18_37 >> 2<8> != r17_40 @ 00000938 : bool)
-  Class: Eq_211
-  DataType: bool
-  OrigDataType: bool
-T_212: (in 0<32> @ 0000091C : word32)
-  Class: Eq_207
-  DataType: int32
-  OrigDataType: word32
-T_213: (in 4<i32> @ 0000093C : int32)
-  Class: Eq_213
-  DataType: int32
-  OrigDataType: int32
-T_214: (in r16_35 + 4<i32> @ 0000093C : word32)
-  Class: Eq_194
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: ptr32
-T_215: (in 0x00010A60<p32> @ 00000998 : ptr32)
-  Class: Eq_215
-  DataType: (ptr32 (ptr32 code))
-  OrigDataType: (ptr32 (struct (0 T_216 t0000)))
-T_216: (in Mem17[0x00010A60<p32>:word32] @ 00000998 : word32)
-  Class: Eq_216
-  DataType: (ptr32 code)
-  OrigDataType: word32
-T_217: (in r25_18 @ 00000998 : (ptr32 code))
-  Class: Eq_216
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_218: (in -1<i32> @ 0000099C : int32)
-  Class: Eq_216
-  DataType: (ptr32 code)
-  OrigDataType: int32
-T_219: (in r25_18 == (<anonymous> *) -1<i32> @ 0000099C : bool)
-  Class: Eq_219
-  DataType: bool
-  OrigDataType: bool
-T_220: (in 0x00010A60<p32> @ 000009A4 : ptr32)
-  Class: Eq_220
-  DataType: (ptr32 word32)
-  OrigDataType: ptr32
-T_221: (in r16_21 @ 000009A4 : (ptr32 word32))
-  Class: Eq_220
-  DataType: (ptr32 word32)
-  OrigDataType: (ptr32 (struct 0004 (0 word32 dw0000)))
-T_222: (in -4<i32> @ 000009A8 : int32)
-  Class: Eq_222
-  DataType: int32
-  OrigDataType: int32
-T_223: (in r16_21 + -4<i32> @ 000009A8 : word32)
-  Class: Eq_220
-  DataType: (ptr32 word32)
-  OrigDataType: ptr32
-T_224: (in 0<32> @ 000009B0 : word32)
-  Class: Eq_224
-  DataType: word32
-  OrigDataType: word32
-T_225: (in r16_21 + 0<32> @ 000009B0 : word32)
-  Class: Eq_225
+T_185: (in &dwLoc14 + 0<32> @ 00000890 : word32)
+  Class: Eq_185
   DataType: ptr32
   OrigDataType: ptr32
-T_226: (in Mem17[r16_21 + 0<32>:word32] @ 000009B0 : word32)
-  Class: Eq_216
-  DataType: (ptr32 code)
-  OrigDataType: word32
-T_227: (in -1<i32> @ 000009B4 : int32)
-  Class: Eq_216
-  DataType: (ptr32 code)
-  OrigDataType: int32
-T_228: (in r25_18 != (<anonymous> *) -1<i32> @ 000009B4 : bool)
-  Class: Eq_228
-  DataType: bool
-  OrigDataType: bool
-T_229: (in r28 @ 000009B4 : (ptr32 Eq_229))
-  Class: Eq_229
-  DataType: (ptr32 Eq_229)
-  OrigDataType: (ptr32 (struct (-7FF0 T_233 t8010)))
-T_230: (in ra @ 000009B4 : word32)
-  Class: Eq_230
-  DataType: word32
-  OrigDataType: word32
-T_231: (in -32752<i32> @ 000009D8 : int32)
-  Class: Eq_231
+T_186: (in Mem56[&dwLoc14 + 0<32>:byte] @ 00000890 : byte)
+  Class: Eq_182
+  DataType: byte
+  OrigDataType: byte
+T_187: (in &dwLoc14 @ 0000089C : (ptr32 word32))
+  Class: Eq_187
+  DataType: (ptr32 Eq_187)
+  OrigDataType: (ptr32 (struct (0 word32 dw0000) (1 T_190 t0001)))
+T_188: (in 1<i32> @ 0000089C : int32)
+  Class: Eq_188
   DataType: int32
   OrigDataType: int32
-T_232: (in r28 + -32752<i32> @ 000009D8 : word32)
-  Class: Eq_232
+T_189: (in &dwLoc14 + 1<i32> @ 0000089C : word32)
+  Class: Eq_189
+  DataType: ptr32
+  OrigDataType: ptr32
+T_190: (in Mem58[&dwLoc14 + 1<i32>:word32] @ 0000089C : word32)
+  Class: Eq_161
+  DataType: (ptr32 Eq_161)
+  OrigDataType: word32
+T_191: (in fp @ 00000808 : ptr32)
+  Class: Eq_191
+  DataType: ptr32
+  OrigDataType: ptr32
+T_192: (in -48<i32> @ 00000808 : int32)
+  Class: Eq_192
+  DataType: int32
+  OrigDataType: int32
+T_193: (in fp + -48<i32> @ 00000808 : word32)
+  Class: Eq_193
+  DataType: ptr32
+  OrigDataType: ptr32
+T_194: (in r30_12 @ 00000808 : ptr32)
+  Class: Eq_193
+  DataType: ptr32
+  OrigDataType: ptr32
+T_195: (in r2_43 @ 0000085C : (ptr32 Eq_161))
+  Class: Eq_161
+  DataType: (ptr32 Eq_161)
+  OrigDataType: (ptr32 (struct (0 T_166 t0000) (1 T_181 t0001) (4 T_173 t0004)))
+T_196: (in r2_52 @ 00000880 : (ptr32 Eq_161))
+  Class: Eq_161
+  DataType: (ptr32 Eq_161)
+  OrigDataType: (ptr32 (struct (0 T_166 t0000) (1 T_181 t0001) (4 T_173 t0004)))
+T_197: (in r2_57 @ 00000894 : (ptr32 Eq_161))
+  Class: Eq_161
+  DataType: (ptr32 Eq_161)
+  OrigDataType: (ptr32 (struct (0 T_166 t0000) (1 T_181 t0001) (4 T_173 t0004)))
+T_198: (in r4 @ 000008B4 : word32)
+  Class: Eq_198
   DataType: word32
   OrigDataType: word32
-T_233: (in Mem0[r28 + -32752<i32>:word32] @ 000009D8 : word32)
-  Class: Eq_233
+T_199: (in r5 @ 000008B4 : word32)
+  Class: Eq_199
+  DataType: word32
+  OrigDataType: word32
+T_200: (in r6 @ 000008B4 : word32)
+  Class: Eq_200
+  DataType: word32
+  OrigDataType: word32
+T_201: (in _init @ 000008FC : ptr32)
+  Class: Eq_201
+  DataType: (ptr32 Eq_201)
+  OrigDataType: (ptr32 (fn T_203 ()))
+T_202: (in signature of _init @ 00000588 : void)
+  Class: Eq_201
+  DataType: (ptr32 Eq_201)
+  OrigDataType: 
+T_203: (in _init() @ 000008FC : void)
+  Class: Eq_203
+  DataType: void
+  OrigDataType: void
+T_204: (in 0x10ABC<32> @ 00000908 : word32)
+  Class: Eq_204
+  DataType: (ptr32 (ptr32 (ptr32 code)))
+  OrigDataType: (ptr32 (struct (0 T_205 t0000)))
+T_205: (in Mem30[0x10ABC<32>:word32] @ 00000908 : word32)
+  Class: Eq_205
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: word32
+T_206: (in r16_35 @ 00000908 : (ptr32 (ptr32 code)))
+  Class: Eq_205
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: (ptr32 (struct 0004 (0 (ptr32 code) ptr0000)))
+T_207: (in 0x10ABC<32> @ 00000910 : word32)
+  Class: Eq_207
+  DataType: (ptr32 (ptr32 (ptr32 code)))
+  OrigDataType: (ptr32 (struct (0 T_208 t0000)))
+T_208: (in Mem30[0x10ABC<32>:word32] @ 00000910 : word32)
+  Class: Eq_205
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: word32
+T_209: (in g_ptr10ABC - r16_35 @ 00000910 : word32)
+  Class: Eq_209
+  DataType: int32
+  OrigDataType: word32
+T_210: (in r18_37 @ 00000910 : int32)
+  Class: Eq_209
+  DataType: int32
+  OrigDataType: int32
+T_211: (in 2<8> @ 00000918 : byte)
+  Class: Eq_211
+  DataType: byte
+  OrigDataType: byte
+T_212: (in r18_37 >> 2<8> @ 00000918 : word32)
+  Class: Eq_212
+  DataType: int32
+  OrigDataType: int32
+T_213: (in 0<32> @ 00000918 : word32)
+  Class: Eq_212
+  DataType: int32
+  OrigDataType: word32
+T_214: (in r18_37 >> 2<8> == 0<32> @ 00000918 : bool)
+  Class: Eq_214
+  DataType: bool
+  OrigDataType: bool
+T_215: (in 0<32> @ 00000930 : word32)
+  Class: Eq_215
+  DataType: word32
+  OrigDataType: word32
+T_216: (in r16_35 + 0<32> @ 00000930 : word32)
+  Class: Eq_216
+  DataType: word32
+  OrigDataType: word32
+T_217: (in Mem30[r16_35 + 0<32>:word32] @ 00000930 : word32)
+  Class: Eq_217
   DataType: (ptr32 code)
   OrigDataType: (ptr32 code)
-T_234: (in r28 @ 000009D8 : (ptr32 Eq_234))
-  Class: Eq_234
-  DataType: (ptr32 Eq_234)
-  OrigDataType: (ptr32 (struct (-7FF0 T_238 t8010)))
-T_235: (in ra @ 000009D8 : word32)
+T_218: (in r17_40 @ 00000924 : int32)
+  Class: Eq_218
+  DataType: int32
+  OrigDataType: word32
+T_219: (in 1<i32> @ 00000924 : int32)
+  Class: Eq_219
+  DataType: int32
+  OrigDataType: int32
+T_220: (in r17_40 + 1<i32> @ 00000924 : word32)
+  Class: Eq_218
+  DataType: int32
+  OrigDataType: word32
+T_221: (in r18_37 >> 2<8> @ 00000938 : word32)
+  Class: Eq_218
+  DataType: int32
+  OrigDataType: int32
+T_222: (in r18_37 >> 2<8> != r17_40 @ 00000938 : bool)
+  Class: Eq_222
+  DataType: bool
+  OrigDataType: bool
+T_223: (in 0<32> @ 0000091C : word32)
+  Class: Eq_218
+  DataType: int32
+  OrigDataType: word32
+T_224: (in 4<i32> @ 0000093C : int32)
+  Class: Eq_224
+  DataType: int32
+  OrigDataType: int32
+T_225: (in r16_35 + 4<i32> @ 0000093C : word32)
+  Class: Eq_205
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: ptr32
+T_226: (in 0x00010A60<p32> @ 00000998 : ptr32)
+  Class: Eq_226
+  DataType: (ptr32 (ptr32 code))
+  OrigDataType: (ptr32 (struct (0 T_227 t0000)))
+T_227: (in Mem17[0x00010A60<p32>:word32] @ 00000998 : word32)
+  Class: Eq_227
+  DataType: (ptr32 code)
+  OrigDataType: word32
+T_228: (in r25_18 @ 00000998 : (ptr32 code))
+  Class: Eq_227
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_229: (in -1<i32> @ 0000099C : int32)
+  Class: Eq_227
+  DataType: (ptr32 code)
+  OrigDataType: int32
+T_230: (in r25_18 == (<anonymous> *) -1<i32> @ 0000099C : bool)
+  Class: Eq_230
+  DataType: bool
+  OrigDataType: bool
+T_231: (in 0x00010A60<p32> @ 000009A4 : ptr32)
+  Class: Eq_231
+  DataType: (ptr32 word32)
+  OrigDataType: ptr32
+T_232: (in r16_21 @ 000009A4 : (ptr32 word32))
+  Class: Eq_231
+  DataType: (ptr32 word32)
+  OrigDataType: (ptr32 (struct 0004 (0 word32 dw0000)))
+T_233: (in -4<i32> @ 000009A8 : int32)
+  Class: Eq_233
+  DataType: int32
+  OrigDataType: int32
+T_234: (in r16_21 + -4<i32> @ 000009A8 : word32)
+  Class: Eq_231
+  DataType: (ptr32 word32)
+  OrigDataType: ptr32
+T_235: (in 0<32> @ 000009B0 : word32)
   Class: Eq_235
   DataType: word32
   OrigDataType: word32
-T_236: (in -32752<i32> @ 000009E8 : int32)
+T_236: (in r16_21 + 0<32> @ 000009B0 : word32)
   Class: Eq_236
-  DataType: int32
-  OrigDataType: int32
-T_237: (in r28 + -32752<i32> @ 000009E8 : word32)
-  Class: Eq_237
-  DataType: word32
-  OrigDataType: word32
-T_238: (in Mem0[r28 + -32752<i32>:word32] @ 000009E8 : word32)
-  Class: Eq_238
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_239: (in r28 @ 000009E8 : (ptr32 Eq_239))
-  Class: Eq_239
-  DataType: (ptr32 Eq_239)
-  OrigDataType: (ptr32 (struct (-7FF0 T_243 t8010)))
-T_240: (in ra @ 000009E8 : word32)
-  Class: Eq_240
-  DataType: word32
-  OrigDataType: word32
-T_241: (in -32752<i32> @ 000009F8 : int32)
-  Class: Eq_241
-  DataType: int32
-  OrigDataType: int32
-T_242: (in r28 + -32752<i32> @ 000009F8 : word32)
-  Class: Eq_242
-  DataType: word32
-  OrigDataType: word32
-T_243: (in Mem0[r28 + -32752<i32>:word32] @ 000009F8 : word32)
-  Class: Eq_243
-  DataType: (ptr32 code)
-  OrigDataType: (ptr32 code)
-T_244: (in _fini @ 00000A0C : ptr32)
-  Class: Eq_244
-  DataType: (ptr32 Eq_244)
-  OrigDataType: (ptr32 (fn T_246 ()))
-T_245: (in signature of _fini @ 00000A10 : void)
-  Class: Eq_244
-  DataType: (ptr32 Eq_244)
-  OrigDataType: 
-T_246: (in _fini() @ 00000A0C : void)
-  Class: Eq_246
-  DataType: void
-  OrigDataType: void
-T_247: (in Mem10[0x00010AB4<p32>:word32] @ 00000A3C : word32)
-  Class: Eq_7
-  DataType: ptr32
-  OrigDataType: word32
-T_248: (in r25_15 @ 00000A3C : ptr32)
-  Class: Eq_7
   DataType: ptr32
   OrigDataType: ptr32
-T_249: (in 1780<i32> @ 00000A44 : int32)
-  Class: Eq_249
+T_237: (in Mem17[r16_21 + 0<32>:word32] @ 000009B0 : word32)
+  Class: Eq_227
+  DataType: (ptr32 code)
+  OrigDataType: word32
+T_238: (in -1<i32> @ 000009B4 : int32)
+  Class: Eq_227
+  DataType: (ptr32 code)
+  OrigDataType: int32
+T_239: (in r25_18 != (<anonymous> *) -1<i32> @ 000009B4 : bool)
+  Class: Eq_239
+  DataType: bool
+  OrigDataType: bool
+T_240: (in r28 @ 000009B4 : (ptr32 Eq_240))
+  Class: Eq_240
+  DataType: (ptr32 Eq_240)
+  OrigDataType: (ptr32 (struct (-7FF0 T_244 t8010)))
+T_241: (in ra @ 000009B4 : word32)
+  Class: Eq_241
+  DataType: word32
+  OrigDataType: word32
+T_242: (in -32752<i32> @ 000009D8 : int32)
+  Class: Eq_242
   DataType: int32
   OrigDataType: int32
-T_250: (in r25_15 + 1780<i32> @ 00000A44 : word32)
-  Class: Eq_250
+T_243: (in r28 + -32752<i32> @ 000009D8 : word32)
+  Class: Eq_243
+  DataType: word32
+  OrigDataType: word32
+T_244: (in Mem0[r28 + -32752<i32>:word32] @ 000009D8 : word32)
+  Class: Eq_244
   DataType: (ptr32 code)
   OrigDataType: (ptr32 code)
-T_251:
+T_245: (in r28 @ 000009D8 : (ptr32 Eq_245))
+  Class: Eq_245
+  DataType: (ptr32 Eq_245)
+  OrigDataType: (ptr32 (struct (-7FF0 T_249 t8010)))
+T_246: (in ra @ 000009D8 : word32)
+  Class: Eq_246
+  DataType: word32
+  OrigDataType: word32
+T_247: (in -32752<i32> @ 000009E8 : int32)
+  Class: Eq_247
+  DataType: int32
+  OrigDataType: int32
+T_248: (in r28 + -32752<i32> @ 000009E8 : word32)
+  Class: Eq_248
+  DataType: word32
+  OrigDataType: word32
+T_249: (in Mem0[r28 + -32752<i32>:word32] @ 000009E8 : word32)
+  Class: Eq_249
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_250: (in r28 @ 000009E8 : (ptr32 Eq_250))
+  Class: Eq_250
+  DataType: (ptr32 Eq_250)
+  OrigDataType: (ptr32 (struct (-7FF0 T_254 t8010)))
+T_251: (in ra @ 000009E8 : word32)
   Class: Eq_251
   DataType: word32
   OrigDataType: word32
-T_252:
-  Class: Eq_84
-  DataType: Eq_84
-  OrigDataType: word32
-T_253:
+T_252: (in -32752<i32> @ 000009F8 : int32)
+  Class: Eq_252
+  DataType: int32
+  OrigDataType: int32
+T_253: (in r28 + -32752<i32> @ 000009F8 : word32)
   Class: Eq_253
-  DataType: (ptr32 code)
-  OrigDataType: (struct (0 T_124 t0000))
-T_254:
+  DataType: word32
+  OrigDataType: word32
+T_254: (in Mem0[r28 + -32752<i32>:word32] @ 000009F8 : word32)
   Class: Eq_254
   DataType: (ptr32 code)
-  OrigDataType: (struct 0004 (0 T_124 t0000))
-T_255:
+  OrigDataType: (ptr32 code)
+T_255: (in _fini @ 00000A0C : ptr32)
   Class: Eq_255
+  DataType: (ptr32 Eq_255)
+  OrigDataType: (ptr32 (fn T_257 ()))
+T_256: (in signature of _fini @ 00000A10 : void)
+  Class: Eq_255
+  DataType: (ptr32 Eq_255)
+  OrigDataType: 
+T_257: (in _fini() @ 00000A0C : void)
+  Class: Eq_257
+  DataType: void
+  OrigDataType: void
+T_258: (in 1780<i32> @ 00000A44 : int32)
+  Class: Eq_258
+  DataType: (ptr32 code)
+  OrigDataType: (ptr32 code)
+T_259:
+  Class: Eq_259
+  DataType: word32
+  OrigDataType: word32
+T_260:
+  Class: Eq_95
+  DataType: Eq_95
+  OrigDataType: word32
+T_261:
+  Class: Eq_261
+  DataType: (ptr32 code)
+  OrigDataType: (struct (0 T_135 t0000))
+T_262:
+  Class: Eq_262
+  DataType: (ptr32 code)
+  OrigDataType: (struct 0004 (0 T_135 t0000))
+T_263:
+  Class: Eq_263
   DataType: (arr (ptr32 code))
-  OrigDataType: (arr T_254)
+  OrigDataType: (arr T_262)
 */
 typedef struct Globals {
 	<anonymous> tFFFF;	// FFFFFFFFFFFFFFFF
 	<anonymous> t0000;	// 0
+	<anonymous> t06F4;	// 6F4
+	<anonymous> t07D4;	// 7D4
+	<anonymous> t0970;	// 970
 	word32 _IO_stdin_used;	// A58
 	<anonymous> * ptr10A60;	// 10A60
 	<anonymous> * a10A68[];	// 10A68
 	<anonymous> * main_GOT;	// 10A98
 	<anonymous> * __libc_csu_init_GOT;	// 10A9C
 	<anonymous> * __libc_csu_fini_GOT;	// 10AA0
-	Eq_47 t10AA4;	// 10AA4
+	Eq_58 t10AA4;	// 10AA4
 	void ** ptr10AAC;	// 10AAC
 	int32 dw10AB0;	// 10AB0
-	ptr32 ptr10AB4;	// 10AB4
 	<anonymous> * _init_GOT;	// 10AB8
 	<anonymous> ** ptr10ABC;	// 10ABC
 	<anonymous> * calloc_GOT;	// 10AD0
@@ -1156,101 +1215,111 @@ typedef struct Globals {
 	<anonymous> * __cxa_finalize_GOT;	// 10AE8
 	void * ptr10AEC;	// 10AEC
 	byte b10AF0;	// 10AF0
-	Eq_84 dtor_idx.6258;	// 10AF4
+	Eq_95 dtor_idx.6258;	// 10AF4
 } Eq_1;
 
-typedef void (Eq_15)();
+typedef void (Eq_8)();
 
-typedef union Eq_23 {
+typedef void (Eq_11)();
+
+typedef int32 (Eq_15)(int32 r4, char * * r5, char * * r6);
+
+typedef union Eq_17 {
 	ui32 u0;
 	ptr32 u1;
-} Eq_23;
+} Eq_17;
 
-typedef struct Eq_27 {
-	word32 dw0010;	// 10
-	word32 dw0014;	// 14
-	struct Eq_27 * ptr0018;	// 18
-} Eq_27;
+typedef struct Eq_21 {
+	void (* ptr0010)();	// 10
+	void (* ptr0014)();	// 14
+	struct Eq_21 * ptr0018;	// 18
+} Eq_21;
 
-typedef union Eq_47 {
+typedef void (Eq_24)();
+
+typedef void (Eq_27)();
+
+typedef int32 (Eq_37)( *, int32, char * *,  *,  *,  *, Eq_21 *);
+
+typedef union Eq_58 {
 	int32 u0;
 	ptr32 u1;
-} Eq_47;
+} Eq_58;
 
-typedef union Eq_57 {
+typedef union Eq_68 {
 	int32 u0;
 	ptr32 u1;
-} Eq_57;
+} Eq_68;
 
-typedef union Eq_60 {
+typedef union Eq_71 {
 	int32 u0;
 	uint32 u1;
-} Eq_60;
+} Eq_71;
 
-typedef union Eq_63 {
+typedef union Eq_74 {
 	int32 u0;
 	uint32 u1;
-} Eq_63;
+} Eq_74;
 
-typedef union Eq_64 {
+typedef union Eq_75 {
 	int32 u0;
 	uint32 u1;
-} Eq_64;
+} Eq_75;
 
-typedef union Eq_84 {
+typedef union Eq_95 {
 	int32 u0;
 	uint32 u1;
-} Eq_84;
+} Eq_95;
 
-typedef union Eq_88 {
+typedef union Eq_99 {
 	int32 u0;
 	ptr32 u1;
-} Eq_88;
+} Eq_99;
 
-typedef void (Eq_96)(void);
+typedef void (Eq_107)(void);
 
-typedef void (Eq_106)();
+typedef void (Eq_117)();
 
-typedef union Eq_112 {
+typedef union Eq_123 {
 	int32 u0;
 	up32 u1;
-} Eq_112;
+} Eq_123;
 
-typedef void (Eq_128)();
+typedef void (Eq_139)();
 
-typedef void (Eq_131)(word32 *, int32, size_t);
+typedef void (Eq_142)(word32 *, int32, size_t);
 
-typedef size_t Eq_135;
+typedef size_t Eq_146;
 
-typedef struct Eq_150 {
-	Eq_155 t0000;	// 0
+typedef struct Eq_161 {
+	Eq_166 t0000;	// 0
 	word32 dw0001;	// 1
 	byte b0004;	// 4
-} Eq_150;
+} Eq_161;
 
-typedef union Eq_155 {
+typedef union Eq_166 {
 	byte u0;
 	word32 u1;
-} Eq_155;
+} Eq_166;
 
-typedef struct Eq_176 {
+typedef struct Eq_187 {
 	word32 dw0000;	// 0
-	struct Eq_150 * ptr0001;	// 1
-} Eq_176;
+	struct Eq_161 * ptr0001;	// 1
+} Eq_187;
 
-typedef void (Eq_190)();
+typedef void (Eq_201)();
 
-typedef struct Eq_229 {
+typedef struct Eq_240 {
 	<anonymous> * ptr8010;	// FFFFFFFFFFFF8010
-} Eq_229;
+} Eq_240;
 
-typedef struct Eq_234 {
+typedef struct Eq_245 {
 	<anonymous> * ptr8010;	// FFFFFFFFFFFF8010
-} Eq_234;
+} Eq_245;
 
-typedef struct Eq_239 {
+typedef struct Eq_250 {
 	<anonymous> * ptr8010;	// FFFFFFFFFFFF8010
-} Eq_239;
+} Eq_250;
 
-typedef void (Eq_244)();
+typedef void (Eq_255)();
 

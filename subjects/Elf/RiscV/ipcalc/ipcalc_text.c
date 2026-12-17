@@ -613,7 +613,7 @@ void fn0000000000015FCC(struct Eq_n * gp, int64 a0)
 		fwrite(&g_v10D98, (size_t) 1, (size_t) 76, gp->ptrF880);
 		fwrite(&g_v10DE8, (size_t) 1, (size_t) 77, gp->ptrF880);
 		fwrite(&g_v10E38, (size_t) 1, (size_t) 77, gp->ptrF880);
-		fputc();
+		fputc(0x0A, gp->ptrF880);
 		fwrite(&g_v10E88, (size_t) 1, (size_t) 23, gp->ptrF880);
 		fwrite(&g_v10EA0, (size_t) 1, (size_t) 71, gp->ptrF880);
 		fwrite(&g_v10EE8, (size_t) 1, (size_t) 57, gp->ptrF880);
@@ -629,7 +629,7 @@ void fn0000000000015FCC(struct Eq_n * gp, int64 a0)
 		fwrite(&g_v11190, (size_t) 1, (size_t) 64, gp->ptrF880);
 		fwrite(&g_v111D8, (size_t) 1, (size_t) 72, gp->ptrF880);
 		fwrite(&g_v11228, (size_t) 1, (size_t) 46, gp->ptrF880);
-		fputc();
+		fputc(0x0A, gp->ptrF880);
 		fwrite(&g_v11258, (size_t) 1, (size_t) 0x0F, gp->ptrF880);
 		fwrite(&g_v11268, (size_t) 1, (size_t) 87, gp->ptrF880);
 		fwrite(&g_v112C0, (size_t) 1, (size_t) 60, gp->ptrF880);

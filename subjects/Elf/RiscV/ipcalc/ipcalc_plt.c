@@ -155,13 +155,12 @@ void putchar()
 {
 }
 
-// 0000000000015100: void fputc()
+// 0000000000015100: void fputc(Register int64 a0, Register (ptr64 Eq_n) a1)
 // Called from:
 //      fn0000000000015FCC
-void fputc()
+void fputc(int64 a0, FILE * a1)
 {
-	<anonymous> * t3_n = fputc_GOT;
-	t3_n();
+	fputc((int8) a0, a1);
 }
 
 // 0000000000015110: void __stack_chk_fail()

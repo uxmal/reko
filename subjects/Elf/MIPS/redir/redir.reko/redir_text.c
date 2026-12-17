@@ -7,8 +7,8 @@
 // 00400230: void __start(Stack word32 dwArg00)
 void __start(word32 dwArg00)
 {
-	word32 r2_n = _fini_GOT;
-	__uClibc_start_main_GOT();
+	ptr32 fp;
+	__uClibc_start_main(dwArg00, fp + 4, dwArg00 + 1, (dwArg00 + 1 << 0x02) + (fp + 4), _init, _fini);
 	while (true)
 		;
 }

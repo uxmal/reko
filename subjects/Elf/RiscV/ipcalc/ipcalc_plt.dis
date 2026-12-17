@@ -328,19 +328,17 @@ putchar_entry:
 putchar_exit:
 
 
-void fputc()
+void fputc(word64 a0, word64 a1)
 // stackDelta: 0; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0000000000015FCC
-// MayUse: 
+// MayUse:  a0:[0..7] a1:[0..63]
 // LiveOut:
 // Trashed: t1 t3
 // Preserved: sp
 fputc_entry:
 l0000000000015100:
-	t3_5 = Mem0[0x000000000001A100<p64>:word64]
-	call t3_5 (retsize: 0;)
-		uses: Mem:Mem0,t1:0x000000000001510C<p64>,t3:t3_5
+	fputc(SLICE(a0, int8, 0), a1)
 	return
 fputc_exit:
 

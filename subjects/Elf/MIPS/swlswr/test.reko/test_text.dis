@@ -1,6 +1,6 @@
-void __start(word32 r2, word32 dwArg00)
+void __start(word32 r2, word32 dwArg00, char * ptrArg04)
 // stackDelta: 0; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  r2:[0..31] Stack +0000:[0..31]
+// MayUse:  r2:[0..31] Stack +0000:[0..31] Stack +0004:[0..31]
 // LiveOut:
 // Trashed:
 // Preserved:
@@ -10,12 +10,10 @@ l00000610:
 	r4_12 = Mem0[0x00010A98<p32>:word32]
 	sp_17 = (fp & -8<i32>) + -32<i32>
 	r7_18 = Mem0[0x00010A9C<p32>:word32]
-	r8_19 = Mem0[0x00010AA0<p32>:word32]
-	Mem20[sp_17 + 16<i32>:word32] = r8_19
+	Mem20[sp_17 + 16<i32>:word32] = Mem0[0x00010AA0<p32>:word32]
 	Mem22[sp_17 + 20<i32>:word32] = r2
 	Mem23[sp_17 + 24<i32>:word32] = sp_17
-	call Mem23[0x00010ADC<p32>:word32] (retsize: 0;)
-		uses: Mem:Mem23,r2:r2,r4:r4_12,r5:dwArg00,r6:fp + 4<i32>,r7:r7_18,r8:r8_19
+	__libc_start_main(r4_12, dwArg00, &ptrArg04, r7_18, Mem23[sp_17 + 16<i32>:(ptr32 (fn void ()))], Mem23[sp_17 + 20<i32>:(ptr32 (fn void ()))], Mem23[sp_17 + 24<i32>:(ptr32 void)])
 l00000664:
 	goto l00000664
 __start_exit:
