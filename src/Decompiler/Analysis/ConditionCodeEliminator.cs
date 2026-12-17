@@ -809,18 +809,18 @@ public class ConditionCodeEliminator : IAnalysis<SsaState>
             bool isReal = bin.DataType.Domain == Domain.Real;
 			switch (cc)
 			{
-			case ConditionCode.UGT: cmpOp = Operator.Ugt; break;
-			case ConditionCode.UGE: cmpOp = Operator.Uge; break;
-			case ConditionCode.ULE: cmpOp = Operator.Ule; break;
-			case ConditionCode.ULT: cmpOp = Operator.Ult; break;
+			case ConditionCode.UGT: cmpOp = isReal ? Operator.Fgt : Operator.Ugt; break;
+			case ConditionCode.UGE: cmpOp = isReal ? Operator.Fge : Operator.Uge; break;
+			case ConditionCode.ULE: cmpOp = isReal ? Operator.Fle : Operator.Ule; break;
+			case ConditionCode.ULT: cmpOp = isReal ? Operator.Flt : Operator.Ult; break;
 			case ConditionCode.GT:  cmpOp = isReal ? Operator.Fgt : Operator.Gt; break;
 			case ConditionCode.GE:  cmpOp = isReal ? Operator.Fge : Operator.Ge; break;
 			case ConditionCode.LE:  cmpOp = isReal ? Operator.Fle : Operator.Le; break;
 			case ConditionCode.LT:  cmpOp = isReal ? Operator.Flt : Operator.Lt; break;
 			case ConditionCode.NE:  cmpOp = isReal ? Operator.Fne : Operator.Ne; break;
 			case ConditionCode.EQ:  cmpOp = isReal ? Operator.Feq : Operator.Eq; break;
-			case ConditionCode.SG:  cmpOp = Operator.Lt; break;
-			case ConditionCode.NS:  cmpOp = Operator.Ge; break;
+			case ConditionCode.SG:  cmpOp = isReal ? Operator.Flt : Operator.Lt; break;
+			case ConditionCode.NS:  cmpOp = isReal ? Operator.Fge : Operator.Ge; break;
 			case ConditionCode.OV:  
 				return ComparisonFromOverflow(bin, isNegated);
 			case ConditionCode.NO:

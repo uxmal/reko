@@ -465,6 +465,23 @@ ProcedureBuilder_exit:
 			Assert.AreEqual("RltOperator", b.Operator.GetType().Name);
 		}
 
+        [TestCase(ConditionCode.UGT, "a > b", "RgtOperator")]
+        [TestCase(ConditionCode.UGE, "a >= b", "RgeOperator")]
+        [TestCase(ConditionCode.ULE, "a <= b", "RleOperator")]
+        [TestCase(ConditionCode.ULT, "a < b", "RltOperator")]
+        [TestCase(ConditionCode.SG, "a < b", "RltOperator")]
+        [TestCase(ConditionCode.NS, "a >= b", "RgeOperator")]
+        [Category(Categories.UnitTests)]
+        public void Cce_RealUnsignedAndSignComparisonsFromConditionCode(ConditionCode cc, string expectedExpr, string expectedOp)
+        {
+            Given_ConditionCodeEliminator();
+            var bin = m.FSub(new Identifier("a", PrimitiveType.Real32, null), new Identifier("b", PrimitiveType.Real32, null));
+            var worker = cce.CreateWorker(ssaState);
+            var b = (BinaryExpression) worker.ComparisonFromConditionCode(cc, bin, false);
+            Assert.AreEqual(expectedExpr, b.ToString());
+            Assert.AreEqual(expectedOp, b.Operator.GetType().Name);
+        }
+
         [Test]
         [Category(Categories.UnitTests)]
         public void Cce_TypeReferenceComparisonFromConditionCode()
