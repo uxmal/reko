@@ -176,10 +176,12 @@ namespace Reko.Arch.Motorola.M68k.Rewriter
             {
                 dtSrc = PrimitiveType.Int16;
                 dtDst = PrimitiveType.Int32;
+                var tmp = binder.CreateTemporary(dtSrc);
+                m.Assign(tmp, m.Slice(dReg, dtSrc));
                 m.Assign(
                     dReg,
                     m.Convert(
-                        m.Slice(dReg, dtSrc),
+                        tmp,
                         dtSrc, dtDst));
                 result = dReg;
             }
@@ -187,9 +189,11 @@ namespace Reko.Arch.Motorola.M68k.Rewriter
             {
                 dtSrc = PrimitiveType.SByte;
                 dtDst = PrimitiveType.Int16;
+                var tmp = binder.CreateTemporary(dtSrc);
+                m.Assign(tmp, m.Slice(dReg, dtSrc));
                 result = binder.CreateTemporary(dtDst);
                 m.Assign(result, m.Convert(
-                        m.Slice(dReg, dtSrc),
+                        tmp,
                         dtSrc, dtDst));
                 m.Assign(
                     dReg,

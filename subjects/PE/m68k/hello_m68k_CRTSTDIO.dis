@@ -209,42 +209,42 @@ word32 fn00001C40(word32 a5, byte bArg04, word32 dwArg08, word32 & d4Out, word32
 // Trashed: CVZNX a0 a1 a2 a3 a5 a6 a7 d0 d1 d2 d3 d4 d5
 // Preserved:
 fn00001C40_entry:
-	bArg07_80 = SLICE(dwArg04, byte, 0) (alias)
+	bArg07_81 = SLICE(dwArg04, byte, 0) (alias)
 l00001C40:
 	v6_9 = Mem5[dwArg08 + 4<i32>:word32] - 1<32>
 	Mem10[dwArg08 + 4<i32>:word32] = v6_9
 	a6_28 = fp - 4<32>
 	branch v6_9 < 0<32> l00001C60
 l00001C4E:
-	Mem42[Mem10[dwArg08:word32]:byte] = bArg07_80
+	Mem42[Mem10[dwArg08:word32]:byte] = bArg07_81
 	a0_43 = Mem42[dwArg08:word32]
 	d0_22 = CONVERT(Mem42[a0_43:byte], uint8, int32)
-	Mem50[dwArg08:word32] = a0_43 + 1<i32>
+	Mem51[dwArg08:word32] = a0_43 + 1<i32>
 	goto l00001C6C
 l00001C60:
 	d0_22 = fn00001E94(a5, dwArg08, out d3_31, out d4_32, out d5_33, out a2_25, out a3_26, out a5_27, out a6_28)
 l00001C6C:
-	a0_60 = Mem59[a6_28 + 16<i32>:word32]
+	a0_61 = Mem60[a6_28 + 16<i32>:word32]
 	branch d0_22 != 0xFFFFFFFF<32> l00001C7C
 l00001C76:
-	Mem68[a0_60:word32] = d0_22
-	a6_73 = Mem68[a6_28:word32]
+	Mem69[a0_61:word32] = d0_22
+	a6_74 = Mem69[a6_28:word32]
 	d4Out = <invalid>
 	d5Out = <invalid>
 	a2Out = <invalid>
 	a3Out = <invalid>
 	a5Out = <invalid>
-	a6Out = a6_73
+	a6Out = a6_74
 	return <invalid>
 l00001C7C:
-	Mem63[a0_60:word32] = Mem59[a0_60:word32] + 1<32>
-	a6_66 = Mem63[a6_28:word32]
+	Mem64[a0_61:word32] = Mem60[a0_61:word32] + 1<32>
+	a6_67 = Mem64[a6_28:word32]
 	d4Out = <invalid>
 	d5Out = <invalid>
 	a2Out = <invalid>
 	a3Out = <invalid>
 	a5Out = <invalid>
-	a6Out = a6_66
+	a6Out = a6_67
 	return <invalid>
 fn00001C40_exit:
 

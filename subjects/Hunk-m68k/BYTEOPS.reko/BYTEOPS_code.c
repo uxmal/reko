@@ -489,29 +489,29 @@ Eq_n fn00001458(Eq_n d0, struct Eq_n * dwArg04, int8 * dwArg08, Eq_n dwArg0C)
 					d4_n = 0x6C;
 				if (d4_n == 116)
 					d4_n = 0x69;
-				Eq_n v93_n;
-				v93_n.u0 = *a2_n;
+				Eq_n v101_n;
+				v101_n.u0 = *a2_n;
 				int8 * a2_n = a2_n + 1;
-				int32 d1_n = SEQ(SLICE(d1_n, word24, 8), v93_n);
+				int32 d1_n = SEQ(SLICE(d1_n, word24, 8), v101_n);
 				Eq_n d5_n;
 				Eq_n qwLoc38_n;
-				if (v93_n != 0x25)
+				if (v101_n != 0x25)
 				{
-					if (v93_n != 88)
+					if (v101_n != 88)
 					{
-						if (v93_n != 99)
+						if (v101_n != 99)
 						{
-							if (v93_n == 100 || v93_n == 0x69)
+							if (v101_n == 100 || v101_n == 0x69)
 								goto l000016D6;
-							if (v93_n != 110)
+							if (v101_n != 110)
 							{
-								if (v93_n <= 0x70)
+								if (v101_n <= 0x70)
 									goto l000016D6;
-								if (v93_n != 115)
+								if (v101_n != 115)
 								{
-									if (v93_n == 117 || v93_n == 0x78)
+									if (v101_n == 117 || v101_n == 0x78)
 										goto l000016D6;
-									if (v93_n == 0x00)
+									if (v101_n == 0x00)
 										a2_n -= (int8 *) 0x01;
 									a3_n = a4_n;
 									dwLoc0A_n = a2_n - a4_n;
@@ -606,7 +606,7 @@ Eq_n fn00001458(Eq_n d0, struct Eq_n * dwArg04, int8 * dwArg08, Eq_n dwArg0C)
 						goto l00001BC4;
 					}
 l000016D6:
-					if (v93_n == 0x70)
+					if (v101_n == 0x70)
 					{
 						d4_n = 0x6C;
 						d1_n = 0x78;
@@ -623,28 +623,28 @@ l000016D6:
 						if (d4_n == 0x01)
 						{
 							struct Eq_n * d0_n = __align((word32) d3_n + 3, 4);
-							word32 v197_n = d0_n->dw0004;
+							word32 v214_n = d0_n->dw0004;
 							d3_n = &d0_n->dw0004 + 1;
-							wLoc32_n = (word16) v197_n;
-							wLoc34_n = SLICE(v197_n, word16, 16);
+							wLoc32_n = (word16) v214_n;
+							wLoc34_n = SLICE(v214_n, word16, 16);
 							dwLoc38_n = d0_n->dw0000;
 						}
 						else if (d4_n == 0x6C)
 						{
 							word32 * d0_n = __align((word32) d3_n + 3, 4);
-							word32 v206_n = *d0_n;
+							word32 v223_n = *d0_n;
 							d3_n = d0_n + 1;
-							wLoc32_n = (word16) v206_n;
-							wLoc34_n = SLICE(v206_n, word16, 16);
+							wLoc32_n = (word16) v223_n;
+							wLoc34_n = SLICE(v223_n, word16, 16);
 							dwLoc38_n = 0x00;
 						}
 						else
 						{
 							word32 * d0_n = __align((word32) d3_n + 3, 4);
-							word32 v217_n = *d0_n;
+							word32 v234_n = *d0_n;
 							d3_n = d0_n + 1;
-							wLoc32_n = (word16) v217_n;
-							wLoc34_n = SLICE(v217_n, word16, 16);
+							wLoc32_n = (word16) v234_n;
+							wLoc34_n = SLICE(v234_n, word16, 16);
 							dwLoc38_n = 0x00;
 						}
 						uint64 qwLoc38_n = SEQ(dwLoc38_n, wLoc34_n, wLoc32_n);
@@ -725,10 +725,10 @@ l00001932:
 								qwLoc40_n = SEQ(d1_n >> 0x1F, d1_n);
 							}
 						}
-						byte v127_n = (byte) d1_n;
+						byte v135_n = (byte) d1_n;
 						int32 dwLoc40_n = (word32) qwLoc40_n;
 						word32 dwLoc3C_n = SLICE(qwLoc40_n, word32, 32);
-						bLoc44_n = v127_n;
+						bLoc44_n = v135_n;
 						if (dwLoc40_n < 0x00)
 						{
 							int64 d0_d1_n = -SEQ(dwLoc40_n, dwLoc3C_n);
@@ -743,7 +743,7 @@ l00001932:
 								d7_n = (word32 *) 0x01;
 							else if ((dwLoc28_n & 0x08) != 0x00)
 								d7_n = (word32 *) 0x01;
-							bLoc44_n = v127_n;
+							bLoc44_n = v135_n;
 							qwLoc38_n = SEQ(dwLoc40_n, dwLoc3C_n);
 						}
 					}
@@ -1374,13 +1374,13 @@ uint64 fn000023F8(Eq_n qwArg04, Eq_n qwArg0C, union Eq_n & a0Out)
 				uint32 d3_n = d3_n *32 (word16) d5_n;
 				uint32 d5_n = d5_n *32 (word16) d6_n;
 				uint32 d4_n = d0_n *32 (word16) d6_n;
-				uint32 v42_v40_n = SEQ((word16) d5_n, (word16) d2_n) + (uint32) ((word16) d3_n) + (uint32) ((word16) d4_n);
+				uint32 v43_v41_n = SEQ((word16) d5_n, (word16) d2_n) + (uint32) ((word16) d3_n) + (uint32) ((word16) d4_n);
 				Eq_n d6_n = dwArg08 << d5_n;
-				Eq_n d2_n = __swap(SEQ(SLICE(d2_n, word16, 16), (word16) v42_v40_n));
+				Eq_n d2_n = __swap(SEQ(SLICE(d2_n, word16, 16), (word16) v43_v41_n));
 				a0_n = d6_n;
 				d1_n = d0_n;
-				up32 v49_n = d1_n - ((__swap(SEQ(SLICE(d3_n, word16, 16), 0x00)) + __swap(SEQ(SLICE(d4_n, word16, 16), 0x00))) + SEQ(SLICE(d5_n, word16, 16), SLICE(v42_v40_n, word16, 16)));
-				if (v49_n < 0x00 || v49_n == 0x00 && d6_n < d2_n)
+				up32 v50_n = d1_n - ((__swap(SEQ(SLICE(d3_n, word16, 16), 0x00)) + __swap(SEQ(SLICE(d4_n, word16, 16), 0x00))) + SEQ(SLICE(d5_n, word16, 16), SLICE(v43_v41_n, word16, 16)));
+				if (v50_n < 0x00 || v50_n == 0x00 && d6_n < d2_n)
 					d1_n = d0_n - 0x01;
 				goto l000024F4;
 			}
@@ -1618,13 +1618,13 @@ Eq_n fn00002648(Eq_n qwArg04, Eq_n qwArg0C)
 	uint32 d3_n = d3_n *32 (word16) d7_n;
 	uint32 d7_n = d7_n *32 (word16) d6_n;
 	uint32 d4_n = d0_n *32 (word16) d6_n;
-	uint32 v43_v41_n = SEQ((word16) d7_n, (word16) d2_n) + (uint32) ((word16) d3_n) + (uint32) ((word16) d4_n);
-	ui32 d2_n = __swap(SEQ(SLICE(d2_n, word16, 16), (word16) v43_v41_n));
+	uint32 v44_v42_n = SEQ((word16) d7_n, (word16) d2_n) + (uint32) ((word16) d3_n) + (uint32) ((word16) d4_n);
+	ui32 d2_n = __swap(SEQ(SLICE(d2_n, word16, 16), (word16) v44_v42_n));
 	uint32 d6_n = dwArg08 << d5_n;
-	uint32 d3_n = __swap(SEQ(SLICE(d3_n, word16, 16), 0x00)) + __swap(SEQ(SLICE(d4_n, word16, 16), 0x00)) + SEQ(SLICE(d7_n, word16, 16), SLICE(v43_v41_n, word16, 16));
-	up32 v50_n = d1_n - d2_n;
+	uint32 d3_n = __swap(SEQ(SLICE(d3_n, word16, 16), 0x00)) + __swap(SEQ(SLICE(d4_n, word16, 16), 0x00)) + SEQ(SLICE(d7_n, word16, 16), SLICE(v44_v42_n, word16, 16));
+	up32 v51_n = d1_n - d2_n;
 	uint64 d2_d3_n;
-	if (v50_n < 0x00)
+	if (v51_n < 0x00)
 	{
 l0000273C:
 		d2_d3_n = SEQ(d2_n, d3_n) - SEQ(d2_n, d3_n);
@@ -1633,7 +1633,7 @@ l0000273C:
 	else
 	{
 		d2_d3_n = SEQ(d2_n, d3_n);
-		if (v50_n == 0x00)
+		if (v51_n == 0x00)
 		{
 			d2_d3_n = SEQ(d2_n, d3_n);
 			if (d6_n < d3_n)
