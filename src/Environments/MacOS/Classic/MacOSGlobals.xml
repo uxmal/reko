@@ -1,0 +1,480 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mac OS Classic low-memory global variables.
+
+  The Mac OS keeps its system global variables in the lowest 4K of the
+  address space. Each global is given a name and a type so that Reko can
+  label accesses to them.
+
+  Sources:
+   - Apple's SysEqu.h (1991), kept in this directory as globals.inc.
+   - "The Macintosh Almanac", via the Linux/mac68k project:
+     https://linux-mac68k.sourceforge.net/devel/macalmanac.php
+
+  Where several names share an address, one was chosen: the individual
+  fields are used instead of a name for the whole area, and the newer
+  (Mac II era) name is used where the meaning of a location changed. Names
+  that clash with Pascal type names have an "LM" suffix, as in SysEqu.h.
+  Type names (Handle, GrafPtr, QHdr, ...) refer to types defined in
+  MacOSClassicInterfaces.p.
+-->
+<memory xmlns="http://schemata.jklnet.org/Reko/v4">
+  <segment name="LowMem" addr="00000000" size="1000" attr="rw">
+    <description>Mac OS Classic low-memory system globals</description>
+
+    <!-- 68000 exception vectors -->
+    <global name="BusErrVct" addr="00000008"><type>ProcPtr</type></global>
+
+    <!-- System globals -->
+    <global name="MonkeyLives" addr="00000100"><prim domain="SignedInt" size="2" /></global>
+    <global name="ScrVRes" addr="00000102"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="ScrHRes" addr="00000104"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="ScreenRow" addr="00000106"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="MemTop" addr="00000108"><type>Ptr</type></global>
+    <global name="BufPtr" addr="0000010C"><type>Ptr</type></global>
+    <global name="StkLowPt" addr="00000110"><type>Ptr</type></global>
+    <global name="HeapEnd" addr="00000114"><type>Ptr</type></global>
+    <global name="TheZone" addr="00000118"><type>THz</type></global>
+    <global name="UTableBase" addr="0000011C"><type>Ptr</type></global>
+    <global name="MacJmp" addr="00000120"><type>Ptr</type></global>
+    <global name="DskRtnAdr" addr="00000124"><type>Ptr</type></global>
+    <global name="PollRtnAddr" addr="00000128"><type>Ptr</type></global>
+    <global name="DskVerify" addr="0000012C"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="LoadTrap" addr="0000012D"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MmInOK" addr="0000012E"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CPUFlag" addr="0000012F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="ApplLimit" addr="00000130"><type>Ptr</type></global>
+    <global name="SonyVars" addr="00000134"><type>Ptr</type></global>
+    <global name="PWMValue" addr="00000138"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="PollStack" addr="0000013A"><type>Ptr</type></global>
+    <global name="PollProc" addr="0000013E"><type>ProcPtr</type></global>
+    <global name="DskErr" addr="00000142"><prim domain="SignedInt" size="2" /></global>
+
+    <!-- Event Manager -->
+    <global name="SysEvtMask" addr="00000144"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SysEvtBuf" addr="00000146"><type>Ptr</type></global>
+    <global name="EventQueue" addr="0000014A"><type>QHdr</type></global>
+    <global name="EvtBufCnt" addr="00000154"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="RndSeed" addr="00000156"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="SysVersion" addr="0000015A"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SEvtEnb" addr="0000015C"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="DSWndUpdate" addr="0000015D"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FontFlag" addr="0000015E"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="IntFlag" addr="0000015F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="VBLQueue" addr="00000160"><type>QHdr</type></global>
+    <global name="Ticks" addr="0000016A"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="MBTicks" addr="0000016E"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="MBState" addr="00000172"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="Tocks" addr="00000173"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="KeyMapLM" addr="00000174"><arr length="8"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="KeypadMap" addr="0000017C"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="KeyLast" addr="00000184"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="KeyTime" addr="00000186"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="KeyRepTime" addr="0000018A"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="KeyThresh" addr="0000018E"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="KeyRepThresh" addr="00000190"><prim domain="UnsignedInt" size="2" /></global>
+
+    <!-- Interrupt dispatch tables and hardware -->
+    <global name="Lvl1DT" addr="00000192"><arr length="8"><type>ProcPtr</type></arr></global>
+    <global name="Lvl2DT" addr="000001B2"><arr length="8"><type>ProcPtr</type></arr></global>
+    <global name="UnitNtryCnt" addr="000001D2"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="VIA" addr="000001D4"><type>Ptr</type></global>
+    <global name="SCCRd" addr="000001D8"><type>Ptr</type></global>
+    <global name="SCCWr" addr="000001DC"><type>Ptr</type></global>
+    <global name="IWM" addr="000001E0"><type>Ptr</type></global>
+    <global name="Scratch20" addr="000001E4"><arr length="20"><prim domain="UnsignedInt" size="1" /></arr></global>
+
+    <!-- Low-memory copy of parameter RAM (SysParam) -->
+    <global name="SPValid" addr="000001F8"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPATalkA" addr="000001F9"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPATalkB" addr="000001FA"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPConfig" addr="000001FB"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPPortA" addr="000001FC"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SPPortB" addr="000001FE"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SPAlarm" addr="00000200"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="SPFont" addr="00000204"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SPKbd" addr="00000206"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPPrint" addr="00000207"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPVolCtl" addr="00000208"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPClikCaret" addr="00000209"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPMisc1" addr="0000020A"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SPMisc2" addr="0000020B"><prim domain="UnsignedInt" size="1" /></global>
+
+    <!-- Clock, boot and keyboard -->
+    <global name="TimeLM" addr="0000020C"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="BootDrive" addr="00000210"><prim domain="SignedInt" size="2" /></global>
+    <global name="JShell" addr="00000212"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SFSaveDisk" addr="00000214"><prim domain="SignedInt" size="2" /></global>
+    <global name="HiKeyLast" addr="00000216"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="KbdLast" addr="00000218"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="JKybdTask" addr="0000021A"><type>ProcPtr</type></global>
+    <global name="KbdType" addr="0000021E"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="AlarmState" addr="0000021F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MemErr" addr="00000220"><prim domain="SignedInt" size="2" /></global>
+
+    <!-- Sound -->
+    <global name="FlEvtMask" addr="0000025E"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SdVolume" addr="00000260"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SdEnable" addr="00000261"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SoundPtr" addr="00000262"><type>Ptr</type></global>
+    <global name="SoundBase" addr="00000266"><type>Ptr</type></global>
+    <global name="SoundVBL" addr="0000026A"><arr length="16"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="SoundDCE" addr="0000027A"><type>Ptr</type></global>
+    <global name="SoundActive" addr="0000027E"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SoundLevel" addr="0000027F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CurPitch" addr="00000280"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SoundLast" addr="00000282"><prim domain="UnsignedInt" size="4" /></global>
+
+    <!-- Miscellaneous system globals -->
+    <global name="SwitcherTPtr" addr="00000286"><type>Ptr</type></global>
+    <global name="ROM85" addr="0000028E"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="PortAUse" addr="00000290"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="PortBUse" addr="00000291"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="JGNEFilter" addr="0000029A"><type>ProcPtr</type></global>
+    <global name="Key1Trans" addr="0000029E"><type>ProcPtr</type></global>
+    <global name="Key2Trans" addr="000002A2"><type>ProcPtr</type></global>
+    <global name="SysZone" addr="000002A6"><type>THz</type></global>
+    <global name="ApplZone" addr="000002AA"><type>THz</type></global>
+    <global name="ROMBase" addr="000002AE"><type>Ptr</type></global>
+    <global name="RAMBase" addr="000002B2"><type>Ptr</type></global>
+    <global name="ExpandMem" addr="000002B6"><type>Ptr</type></global>
+    <global name="DSAlertTab" addr="000002BA"><type>Ptr</type></global>
+    <global name="ExtStsDT" addr="000002BE"><arr length="4"><type>ProcPtr</type></arr></global>
+    <global name="SCCASts" addr="000002CE"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SCCBSts" addr="000002CF"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="ABusVars" addr="000002D8"><type>Ptr</type></global>
+    <global name="ABusDCE" addr="000002DC"><type>Ptr</type></global>
+    <global name="FinderName" addr="000002E0"><arr length="16"><prim domain="Character" size="1" /></arr></global>
+    <global name="DoubleTime" addr="000002F0"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="CaretTime" addr="000002F4"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="ScrDmpEnb" addr="000002F8"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="ScrDmpType" addr="000002F9"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="BufTgFNum" addr="000002FC"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="BufTgFFlg" addr="00000300"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="BufTgFBkNum" addr="00000302"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="BufTgDate" addr="00000304"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="DrvQHdr" addr="00000308"><type>QHdr</type></global>
+    <global name="PWMBuf2" addr="00000312"><type>Ptr</type></global>
+
+    <!-- Memory Manager -->
+    <global name="HpChk" addr="00000316"><type>Ptr</type></global>
+    <global name="Lo3Bytes" addr="0000031A"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="MinStack" addr="0000031E"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="DefltStack" addr="00000322"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="MMDefFlags" addr="00000326"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="GZRootHnd" addr="00000328"><type>Handle</type></global>
+    <global name="GZRootPtr" addr="0000032C"><type>Ptr</type></global>
+    <global name="GZMoveHnd" addr="00000330"><type>Handle</type></global>
+    <global name="DSDrawProc" addr="00000334"><type>ProcPtr</type></global>
+    <global name="EjectNotify" addr="00000338"><type>ProcPtr</type></global>
+    <global name="IAZNotify" addr="0000033C"><type>ProcPtr</type></global>
+
+    <!-- File Manager -->
+    <global name="CurDB" addr="00000340"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="NxtDB" addr="00000342"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="MaxDB" addr="00000344"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="FlushOnly" addr="00000346"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="RegRsrc" addr="00000347"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FLckUnlck" addr="00000348"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FrcSync" addr="00000349"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="NewMount" addr="0000034A"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="NoEject" addr="0000034B"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="DrMstrBlk" addr="0000034C"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="FCBSPtr" addr="0000034E"><type>Ptr</type></global>
+    <global name="DefVCBPtr" addr="00000352"><type>Ptr</type></global>
+    <global name="VCBQHdr" addr="00000356"><type>QHdr</type></global>
+    <global name="FSQHdr" addr="00000360"><type>QHdr</type></global>
+    <global name="HFSStkTop" addr="0000036A"><type>Ptr</type></global>
+    <global name="HFSStkPtr" addr="0000036E"><type>Ptr</type></global>
+    <global name="WDCBsPtr" addr="00000372"><type>Ptr</type></global>
+    <global name="HFSFlags" addr="00000376"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CacheFlag" addr="00000377"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SysBMCPtr" addr="00000378"><type>Ptr</type></global>
+    <global name="SysVolCPtr" addr="0000037C"><type>Ptr</type></global>
+    <global name="SysCtlCPtr" addr="00000380"><type>Ptr</type></global>
+    <global name="DefVRefNum" addr="00000384"><prim domain="SignedInt" size="2" /></global>
+    <global name="PMSPPtr" addr="00000386"><type>Ptr</type></global>
+    <global name="HFSDSErr" addr="00000392"><prim domain="SignedInt" size="2" /></global>
+    <global name="CurDirStore" addr="00000398"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="CacheCom" addr="0000039C"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="ErCode" addr="000003A2"><prim domain="SignedInt" size="2" /></global>
+    <global name="FSTemp8" addr="000003D6"><arr length="8"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="FSIOErr" addr="000003DE"><prim domain="SignedInt" size="2" /></global>
+    <global name="FSQueueHook" addr="000003E2"><type>ProcPtr</type></global>
+    <global name="ExtFSHook" addr="000003E6"><type>ProcPtr</type></global>
+    <global name="DskSwtchHook" addr="000003EA"><type>ProcPtr</type></global>
+    <global name="ReqstVol" addr="000003EE"><type>Ptr</type></global>
+    <global name="ToExtFS" addr="000003F2"><type>ProcPtr</type></global>
+    <global name="FSFCBLen" addr="000003F6"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="DSAlertRect" addr="000003F8"><type>Rect</type></global>
+
+    <!-- OS trap dispatch table -->
+    <global name="OSDispTable" addr="00000400"><arr length="256"><type>ProcPtr</type></arr></global>
+
+    <!-- QuickDraw and cursor -->
+    <global name="JHideCursor" addr="00000800"><type>ProcPtr</type></global>
+    <global name="JShowCursor" addr="00000804"><type>ProcPtr</type></global>
+    <global name="JShieldCursor" addr="00000808"><type>ProcPtr</type></global>
+    <global name="JScrnAddr" addr="0000080C"><type>ProcPtr</type></global>
+    <global name="JScrnSize" addr="00000810"><type>ProcPtr</type></global>
+    <global name="JInitCrsr" addr="00000814"><type>ProcPtr</type></global>
+    <global name="JSetCrsr" addr="00000818"><type>ProcPtr</type></global>
+    <global name="JCrsrObscure" addr="0000081C"><type>ProcPtr</type></global>
+    <global name="JUpdateProc" addr="00000820"><type>ProcPtr</type></global>
+    <global name="ScrnBase" addr="00000824"><type>Ptr</type></global>
+    <global name="MTemp" addr="00000828"><type>Point</type></global>
+    <global name="RawMouse" addr="0000082C"><type>Point</type></global>
+    <global name="Mouse" addr="00000830"><type>Point</type></global>
+    <global name="CrsrPin" addr="00000834"><type>Rect</type></global>
+    <global name="CrsrRect" addr="0000083C"><type>Rect</type></global>
+    <global name="TheCrsr" addr="00000844"><type>Cursor</type></global>
+    <global name="CrsrAddr" addr="00000888"><type>Ptr</type></global>
+    <global name="JAllocCrsr" addr="0000088C"><type>ProcPtr</type></global>
+    <global name="JSetCCrsr" addr="00000890"><type>ProcPtr</type></global>
+    <global name="JOpcodeProc" addr="00000894"><type>ProcPtr</type></global>
+    <global name="CrsrBase" addr="00000898"><type>Ptr</type></global>
+    <global name="CrsrDevice" addr="0000089C"><type>GDHandle</type></global>
+    <global name="SrcDevice" addr="000008A0"><type>GDHandle</type></global>
+    <global name="MainDevice" addr="000008A4"><type>GDHandle</type></global>
+    <global name="DeviceList" addr="000008A8"><type>GDHandle</type></global>
+    <global name="CrsrRow" addr="000008AC"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="QDColors" addr="000008B0"><type>Handle</type></global>
+    <global name="CrsrVis" addr="000008CC"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CrsrBusy" addr="000008CD"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CrsrNew" addr="000008CE"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CrsrCouple" addr="000008CF"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CrsrState" addr="000008D0"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="CrsrObscure" addr="000008D2"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CrsrScale" addr="000008D3"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MouseMask" addr="000008D6"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="MouseOffset" addr="000008DA"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="JournalFlag" addr="000008DE"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="JSwapFont" addr="000008E0"><type>ProcPtr</type></global>
+    <global name="WidthListHand" addr="000008E4"><type>Handle</type></global>
+    <global name="JournalRef" addr="000008E8"><prim domain="SignedInt" size="2" /></global>
+    <global name="CrsrThresh" addr="000008EC"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="JCrsrTask" addr="000008EE"><type>ProcPtr</type></global>
+    <global name="WWExist" addr="000008F2"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="QDExist" addr="000008F3"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="JFetch" addr="000008F4"><type>ProcPtr</type></global>
+    <global name="JStash" addr="000008F8"><type>ProcPtr</type></global>
+    <global name="JIODone" addr="000008FC"><type>ProcPtr</type></global>
+
+    <!-- Segment Loader -->
+    <global name="CurApRefNum" addr="00000900"><prim domain="SignedInt" size="2" /></global>
+    <global name="LaunchFlag" addr="00000902"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CurrentA5" addr="00000904"><type>Ptr</type></global>
+    <global name="CurStackBase" addr="00000908"><type>Ptr</type></global>
+    <global name="CurApName" addr="00000910"><type>Str31</type></global>
+    <global name="SaveSegHandle" addr="00000930"><type>Handle</type></global>
+    <global name="CurJTOffset" addr="00000934"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="CurPageOption" addr="00000936"><prim domain="SignedInt" size="2" /></global>
+    <global name="HiliteMode" addr="00000938"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="LoaderPBlock" addr="0000093A"><arr length="10"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="PrintErr" addr="00000944"><prim domain="SignedInt" size="2" /></global>
+
+    <!-- Scrap Manager -->
+    <global name="ScrapSize" addr="00000960"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="ScrapHandle" addr="00000964"><type>Handle</type></global>
+    <global name="ScrapCount" addr="00000968"><prim domain="SignedInt" size="2" /></global>
+    <global name="ScrapState" addr="0000096A"><prim domain="SignedInt" size="2" /></global>
+    <global name="ScrapName" addr="0000096C"><type>StringPtr</type></global>
+    <global name="ScrapTag" addr="00000970"><arr length="16"><prim domain="Character" size="1" /></arr></global>
+
+    <!-- Font Manager -->
+    <global name="RomFont0" addr="00000980"><type>Handle</type></global>
+    <global name="ApFontID" addr="00000984"><prim domain="SignedInt" size="2" /></global>
+    <global name="GotStrike" addr="00000986"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FMDefaultSize" addr="00000987"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CurFMFamily" addr="00000988"><prim domain="SignedInt" size="2" /></global>
+    <global name="CurFMSize" addr="0000098A"><prim domain="SignedInt" size="2" /></global>
+    <global name="CurFMFace" addr="0000098C"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CurFMNeedBits" addr="0000098D"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CurFMDevice" addr="0000098E"><prim domain="SignedInt" size="2" /></global>
+    <global name="CurFMNumer" addr="00000990"><type>Point</type></global>
+    <global name="CurFMDenom" addr="00000994"><type>Point</type></global>
+    <global name="FOutError" addr="00000998"><prim domain="SignedInt" size="2" /></global>
+    <global name="TFOutFontHandle" addr="0000099A"><type>Handle</type></global>
+    <global name="FOutBold" addr="0000099E"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutItalic" addr="0000099F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutULOffset" addr="000009A0"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutULShadow" addr="000009A1"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutULThick" addr="000009A2"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutShadow" addr="000009A3"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutExtra" addr="000009A4"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutAscent" addr="000009A5"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutDescent" addr="000009A6"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutWidMax" addr="000009A7"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutLeading" addr="000009A8"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutUnused" addr="000009A9"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FOutNumer" addr="000009AA"><type>Point</type></global>
+    <global name="FOutDenom" addr="000009AE"><type>Point</type></global>
+    <global name="FMDotsPerInch" addr="000009B2"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="FMStyleTab" addr="000009B6"><arr length="24"><prim domain="UnsignedInt" size="1" /></arr></global>
+
+    <!-- Window Manager -->
+    <global name="ToolScratch" addr="000009CE"><arr length="8"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="WindowList" addr="000009D6"><type>WindowPtr</type></global>
+    <global name="SaveUpdate" addr="000009DA"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="PaintWhite" addr="000009DC"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="WMgrPort" addr="000009DE"><type>GrafPtr</type></global>
+    <global name="DeskPort" addr="000009E2"><type>GrafPtr</type></global>
+    <global name="OldStructure" addr="000009E6"><type>RgnHandle</type></global>
+    <global name="OldContent" addr="000009EA"><type>RgnHandle</type></global>
+    <global name="GrayRgn" addr="000009EE"><type>RgnHandle</type></global>
+    <global name="SaveVisRgn" addr="000009F2"><type>RgnHandle</type></global>
+    <global name="DragHook" addr="000009F6"><type>ProcPtr</type></global>
+    <global name="Scratch8" addr="000009FA"><arr length="8"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="OneOne" addr="00000A02"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="MinusOne" addr="00000A06"><prim domain="SignedInt" size="4" /></global>
+
+    <!-- Menu Manager -->
+    <global name="TopMenuItem" addr="00000A0A"><prim domain="SignedInt" size="2" /></global>
+    <global name="AtMenuBottom" addr="00000A0C"><prim domain="SignedInt" size="2" /></global>
+    <global name="IconBitmap" addr="00000A0E"><arr length="14"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="MenuList" addr="00000A1C"><type>Handle</type></global>
+    <global name="MBarEnable" addr="00000A20"><prim domain="SignedInt" size="2" /></global>
+    <global name="CurDeKind" addr="00000A22"><prim domain="SignedInt" size="2" /></global>
+    <global name="MenuFlash" addr="00000A24"><prim domain="SignedInt" size="2" /></global>
+    <global name="TheMenu" addr="00000A26"><prim domain="SignedInt" size="2" /></global>
+    <global name="SavedHandle" addr="00000A28"><type>Handle</type></global>
+    <global name="MBarHook" addr="00000A2C"><type>ProcPtr</type></global>
+    <global name="MenuHook" addr="00000A30"><type>ProcPtr</type></global>
+    <global name="DragPattern" addr="00000A34"><type>Pattern</type></global>
+    <global name="DeskPattern" addr="00000A3C"><type>Pattern</type></global>
+    <global name="DragFlag" addr="00000A44"><prim domain="SignedInt" size="2" /></global>
+    <global name="CurDragAction" addr="00000A46"><type>ProcPtr</type></global>
+    <global name="FPState" addr="00000A4A"><arr length="6"><prim domain="UnsignedInt" size="1" /></arr></global>
+
+    <!-- Resource Manager -->
+    <global name="TopMapHndl" addr="00000A50"><type>Handle</type></global>
+    <global name="SysMapHndl" addr="00000A54"><type>Handle</type></global>
+    <global name="SysMap" addr="00000A58"><prim domain="SignedInt" size="2" /></global>
+    <global name="CurMap" addr="00000A5A"><prim domain="SignedInt" size="2" /></global>
+    <global name="ResReadOnly" addr="00000A5C"><prim domain="SignedInt" size="2" /></global>
+    <global name="ResLoad" addr="00000A5E"><prim domain="SignedInt" size="2" /></global>
+    <global name="ResErr" addr="00000A60"><prim domain="SignedInt" size="2" /></global>
+    <global name="TaskLock" addr="00000A62"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="FScaleDisable" addr="00000A63"><prim domain="UnsignedInt" size="1" /></global>
+
+    <!-- Window Manager, TextEdit and Dialog Manager -->
+    <global name="CurActivate" addr="00000A64"><type>WindowPtr</type></global>
+    <global name="CurDeactive" addr="00000A68"><type>WindowPtr</type></global>
+    <global name="DeskHook" addr="00000A6C"><type>ProcPtr</type></global>
+    <global name="TEDoText" addr="00000A70"><type>ProcPtr</type></global>
+    <global name="TERecal" addr="00000A74"><type>ProcPtr</type></global>
+    <global name="ApplScratch" addr="00000A78"><arr length="12"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="GhostWindow" addr="00000A84"><type>WindowPtr</type></global>
+    <global name="CloseOrnHook" addr="00000A88"><type>ProcPtr</type></global>
+    <global name="ResumeProc" addr="00000A8C"><type>ProcPtr</type></global>
+    <global name="SaveProc" addr="00000A90"><type>ProcPtr</type></global>
+    <global name="SaveSP" addr="00000A94"><type>Ptr</type></global>
+    <global name="ANumber" addr="00000A98"><prim domain="SignedInt" size="2" /></global>
+    <global name="ACount" addr="00000A9A"><prim domain="SignedInt" size="2" /></global>
+    <global name="DABeeper" addr="00000A9C"><type>ProcPtr</type></global>
+    <global name="DAStrings" addr="00000AA0"><arr length="4"><type>Handle</type></arr></global>
+    <global name="TEScrpLength" addr="00000AB0"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="TEScrpHandle" addr="00000AB4"><type>Handle</type></global>
+    <global name="AppPacks" addr="00000AB8"><arr length="8"><type>Handle</type></arr></global>
+    <global name="SysResName" addr="00000AD8"><arr length="20"><prim domain="Character" size="1" /></arr></global>
+    <global name="AppParmHandle" addr="00000AEC"><type>Handle</type></global>
+    <global name="DSErrCode" addr="00000AF0"><prim domain="SignedInt" size="2" /></global>
+    <global name="ResErrProc" addr="00000AF2"><type>ProcPtr</type></global>
+    <global name="TEWdBreak" addr="00000AF6"><type>ProcPtr</type></global>
+    <global name="DlgFont" addr="00000AFA"><prim domain="SignedInt" size="2" /></global>
+
+    <!-- Globals added by the 128K and later ROMs -->
+    <global name="TrapAgain" addr="00000B00"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="KeyMVars" addr="00000B04"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="ROMMapHndl" addr="00000B06"><type>Handle</type></global>
+    <global name="PWMBuf1" addr="00000B0A"><type>Ptr</type></global>
+    <global name="BootMask" addr="00000B0E"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="WidthPtr" addr="00000B10"><type>Ptr</type></global>
+    <global name="AtalkHk1" addr="00000B14"><type>ProcPtr</type></global>
+    <global name="AtalkHk2" addr="00000B18"><type>ProcPtr</type></global>
+    <global name="HWCfgFlags" addr="00000B22"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="WidthTabHandle" addr="00000B2A"><type>Handle</type></global>
+    <global name="BtDskRfn" addr="00000B34"><prim domain="SignedInt" size="2" /></global>
+    <global name="BootTmp8" addr="00000B36"><arr length="8"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="T1Arbitrate" addr="00000B3F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MenuDisable" addr="00000B54"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="RomMapInsert" addr="00000B9E"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="TmpResLoad" addr="00000B9F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="IntlSpec" addr="00000BA0"><type>Ptr</type></global>
+    <global name="WordRedraw" addr="00000BA5"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SysFontFam" addr="00000BA6"><prim domain="SignedInt" size="2" /></global>
+    <global name="SysFontSize" addr="00000BA8"><prim domain="SignedInt" size="2" /></global>
+    <global name="MBarHeight" addr="00000BAA"><prim domain="SignedInt" size="2" /></global>
+    <global name="TESysJust" addr="00000BAC"><prim domain="SignedInt" size="2" /></global>
+    <global name="HiHeapMark" addr="00000BAE"><type>Ptr</type></global>
+    <global name="SegHiEnable" addr="00000BB2"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="CommToolboxGlobals" addr="00000BB4"><type>Ptr</type></global>
+    <global name="LastFOND" addr="00000BC2"><type>Handle</type></global>
+    <global name="FractEnable" addr="00000BF4"><prim domain="UnsignedInt" size="1" /></global>
+
+    <!-- Macintosh II and later: SCSI, video, MMU, Slot Manager, Color QuickDraw -->
+    <global name="SCSIBase" addr="00000C00"><type>Ptr</type></global>
+    <global name="SCSIDMA" addr="00000C04"><type>Ptr</type></global>
+    <global name="SCSIHsk" addr="00000C08"><type>Ptr</type></global>
+    <global name="SCSIGlobals" addr="00000C0C"><type>Ptr</type></global>
+    <global name="RGBBlack" addr="00000C10"><type>RGBColor</type></global>
+    <global name="RGBWhite" addr="00000C16"><type>RGBColor</type></global>
+    <global name="RowBits" addr="00000C20"><prim domain="SignedInt" size="2" /></global>
+    <global name="ColLines" addr="00000C22"><prim domain="SignedInt" size="2" /></global>
+    <global name="ScreenBytes" addr="00000C24"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="NMIFlag" addr="00000C2C"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="VidType" addr="00000C2D"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="VidMode" addr="00000C2E"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SCSIPoll" addr="00000C2F"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="SEVarBase" addr="00000C30"><arr length="128"><prim domain="UnsignedInt" size="1" /></arr></global>
+    <global name="MMUFlags" addr="00000CB0"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MMUType" addr="00000CB1"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MMU32bit" addr="00000CB2"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MMUFluff" addr="00000CB3"><prim domain="UnsignedInt" size="1" /></global>
+    <global name="MMUTbl" addr="00000CB4"><type>Ptr</type></global>
+    <global name="MMUTblSize" addr="00000CB8"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="SInfoPtr" addr="00000CBC"><type>Ptr</type></global>
+    <global name="ASCBase" addr="00000CC0"><type>Ptr</type></global>
+    <global name="SMGlobals" addr="00000CC4"><type>Ptr</type></global>
+    <global name="TheGDevice" addr="00000CC8"><type>GDHandle</type></global>
+    <global name="CQDGlobals" addr="00000CCC"><type>Ptr</type></global>
+    <global name="AuxWinHead" addr="00000CD0"><type>Handle</type></global>
+    <global name="ADBBase" addr="00000CF8"><type>Ptr</type></global>
+    <global name="WarmStart" addr="00000CFC"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="TimeDBRA" addr="00000D00"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="TimeSCCDB" addr="00000D02"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SlotQDT" addr="00000D04"><type>Ptr</type></global>
+    <global name="SlotPrTbl" addr="00000D08"><type>Ptr</type></global>
+    <global name="SlotVBLQ" addr="00000D0C"><type>Ptr</type></global>
+    <global name="ScrnVBLPtr" addr="00000D10"><type>Ptr</type></global>
+    <global name="SlotTICKS" addr="00000D14"><type>Ptr</type></global>
+    <global name="TableSeed" addr="00000D20"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="SRsrcTblPtr" addr="00000D24"><type>Ptr</type></global>
+    <global name="JVBLTask" addr="00000D28"><type>ProcPtr</type></global>
+    <global name="WMgrCPort" addr="00000D2C"><type>GrafPtr</type></global>
+    <global name="VertRRate" addr="00000D30"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="SynListHandle" addr="00000D32"><type>Handle</type></global>
+    <global name="MenuCInfo" addr="00000D50"><type>Handle</type></global>
+    <global name="ChunkyDepth" addr="00000D60"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="CrsrPtr" addr="00000D62"><type>Ptr</type></global>
+    <global name="PortList" addr="00000D66"><type>Handle</type></global>
+    <global name="MickeyBytes" addr="00000D6A"><type>Ptr</type></global>
+    <global name="QDErrLM" addr="00000D6E"><prim domain="SignedInt" size="2" /></global>
+    <global name="VIA2DT" addr="00000D70"><arr length="8"><type>ProcPtr</type></arr></global>
+    <global name="SInitFlags" addr="00000D90"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="DTQFlags" addr="00000D92"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="DTskQHdr" addr="00000D94"><type>Ptr</type></global>
+    <global name="DTskQTail" addr="00000D98"><type>Ptr</type></global>
+    <global name="JDTInstall" addr="00000D9C"><type>ProcPtr</type></global>
+    <global name="HiliteRGB" addr="00000DA0"><type>RGBColor</type></global>
+    <global name="TimeSCSIDB" addr="00000DA6"><prim domain="UnsignedInt" size="2" /></global>
+    <global name="DSCtrAdj" addr="00000DA8"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="IconTLAddr" addr="00000DAC"><type>Ptr</type></global>
+    <global name="VideoInfoOK" addr="00000DB0"><prim domain="UnsignedInt" size="4" /></global>
+    <global name="EndSRTPtr" addr="00000DB4"><type>Ptr</type></global>
+    <global name="SDMJmpTblPtr" addr="00000DB8"><type>Ptr</type></global>
+    <global name="JSwapMMU" addr="00000DBC"><type>ProcPtr</type></global>
+    <global name="SdmBusErr" addr="00000DC0"><type>ProcPtr</type></global>
+    <global name="LastTxGDevice" addr="00000DC4"><type>GDHandle</type></global>
+  </segment>
+</memory>
