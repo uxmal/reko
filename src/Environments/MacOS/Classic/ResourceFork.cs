@@ -290,8 +290,7 @@ namespace Reko.Environments.MacOS.Classic
             ByteMemoryArea mem,
             Program program)
         {
-            JumpTable? jt = null;
-            var codeSegs = new Dictionary<int, ImageSegment>();
+            var builder = new ClassicProgramBuilder(platform, program);
             foreach (ResourceType type in ResourceTypes)
             {
                 foreach (ResourceReference rsrc in type.References)
@@ -309,54 +308,20 @@ namespace Reko.Environments.MacOS.Classic
 
                     var uAddr = (uSegOffset + bytesToSkip) & ~1u;
                     Address addrSegment = addrLoad + uAddr;    //$TODO pad to 16-byte boundary?
-                    var memSeg = new ByteMemoryArea(addrSegment, abSegment);
-                    var segment = program.SegmentMap.AddSegment(new ImageSegment(
+                    builder.AddResource(
+                        type.Name,
+                        rsrc.ResourceID,
                         ResourceDescriptiveName(type, rsrc),
-                        memSeg,
-                        AccessMode.Read));
-                    if (type.Name == "CODE")
-                    {
-                        if (rsrc.ResourceID == 0)
-                        {
-                            jt = ProcessJumpTable(memSeg, program.ImageSymbols);
-                        }
-                        else
-                        {
-                            AddCodeSegment(program.ImageSymbols, codeSegs, rsrc, memSeg, segment);
-                        }
-                    }
-                    if (type.Name == "INIT")
-                    {
-                        AddCodeSegment(program.ImageSymbols, codeSegs, rsrc, memSeg, segment);
-                        var symInit = ImageSymbol.Procedure(arch, segment.Address, $"Init_{segment.Address}");
-                        program.EntryPoints.Add(symInit.Address, symInit);
-                    }
-                    else if (type.Name == "cdev")
-                    {
-                        AddCodeSegment(program.ImageSymbols, codeSegs, rsrc, memSeg, segment);
-                        var symInit = ImageSymbol.Procedure(arch, segment.Address, $"CDev_{segment.Address}");
-                        program.EntryPoints.Add(symInit.Address, symInit);
-                    }
-                    else if (type.Name == "DRVR")
-                    {
-                        AddCodeSegment(program.ImageSymbols, codeSegs, rsrc, memSeg, segment);
-                        var symInit = ImageSymbol.Procedure(arch, segment.Address, $"Drvr_{segment.Address}");
-                        program.EntryPoints.Add(symInit.Address, symInit);
-                        AddDriverMethods(program.ImageSymbols, memSeg);
-                    }
+                        addrSegment,
+                        abSegment);
                 }
             }
 
-            // We have found a jump table, so we allocate an A5World.
-            if (jt is not null)
-            {
-                // Find an address beyond all known segments.
-                var addr = program.SegmentMap.Segments.Values.Max(s => s.Address + s.Size)!.Align(0x10);
-                var a5world = LoadA5World(jt, addr, codeSegs, program.ImageSymbols);
-                platform.A5World = a5world;
-                platform.A5Offset = jt.BelowA5Size;
-                program.SegmentMap.AddSegment(a5world);
+            builder.AddMemoryMapSegments();
 
+            // We have found a jump table, so we allocate an A5World.
+            if (builder.BuildA5World() is not null)
+            {
                 // Find first (and only!) segment containing the name %A5Init.
                 var a5dataSegment = program.SegmentMap.Segments.Values.SingleOrDefault(SegmentNamedA5Init);
                 if (a5dataSegment is null)
@@ -386,18 +351,6 @@ namespace Reko.Environments.MacOS.Classic
         }
 
 
-        private void AddCodeSegment(SortedList<Address, ImageSymbol> symbols, Dictionary<int, ImageSegment> codeSegs, ResourceReference rsrc, ByteMemoryArea memSeg, ImageSegment segment)
-        {
-            segment.Access |= AccessMode.Execute;
-            codeSegs.Add(rsrc.ResourceID, segment);
-            var macsBug = new SymbolScanner(arch, memSeg);
-            var mbSymbols = macsBug.ScanForSymbols();
-            foreach (var symbol in mbSymbols)
-            {
-                symbols[symbol.Address] = symbol;
-            }
-        }
-
         private static BeImageReader? GetA5InitImageReader(ImageSegment a5dataSegment)
         {
             var a5data = a5dataSegment.MemoryArea;
@@ -419,35 +372,6 @@ namespace Reko.Environments.MacOS.Classic
             a5dr.Seek(a5dheaderOffset - 2);
             return a5dr;
         }
-
-        /// <summary>
-        /// Create symbols for the driver routines.
-        /// </summary>
-        private void AddDriverMethods(SortedList<Address, ImageSymbol> symbols, ByteMemoryArea memSeg)
-        {
-            void MakeSymbol(ByteMemoryArea mem, string prefix, string routineName, uint offset)
-            {
-                var name = $"{prefix}_{routineName}";
-                var sym = ImageSymbol.Procedure(this.arch, mem.BaseAddress + offset + 4, name);
-                symbols.Add(sym.Address, sym);
-            }
-            var rdr = memSeg.CreateBeReader(4 + 8);
-            var offsetOpen = rdr.ReadBeUInt16();
-            var offsetPrime = rdr.ReadBeUInt16();
-            var offsetCtl = rdr.ReadBeUInt16();
-            var offsetStatus = rdr.ReadBeUInt16();
-            var offsetClose = rdr.ReadBeUInt16();
-            var cbName = rdr.ReadByte();
-            var abName = rdr.ReadBytes(cbName);
-            var driverName = Encoding.UTF8.GetString(abName);
-            var driverPrefix = NamingPolicy.SanitizeIdentifierName(driverName);
-            MakeSymbol(memSeg, driverPrefix, "Open", offsetOpen);
-            MakeSymbol(memSeg, driverPrefix, "Prime", offsetPrime);
-            MakeSymbol(memSeg, driverPrefix, "Ctl", offsetCtl);
-            MakeSymbol(memSeg, driverPrefix, "Status", offsetStatus);
-            MakeSymbol(memSeg, driverPrefix, "Close", offsetClose);
-        }
-
 
         private static bool SegmentNamedA5Init(ImageSegment segment)
         {
@@ -553,40 +477,6 @@ namespace Reko.Environments.MacOS.Classic
             return runLength;
         }
 
-        /// <summary>
-        /// Builds the MacOS A5World, based on the contents of the jump table in CODE#0.
-        /// </summary>
-        /// <param name="jt"></param>
-        /// <param name="addr"></param>
-        /// <param name="codeSegs"></param>
-        /// <returns></returns>
-        public ImageSegment LoadA5World(
-            JumpTable jt, 
-            Address addr, 
-            Dictionary<int, ImageSegment> codeSegs,
-            SortedList<Address, ImageSymbol> symbols)
-        {
-            var size = jt.BelowA5Size + jt.AboveA5Size;
-            var mem = new ByteMemoryArea(addr, new byte[size]);
-            var w = new BeImageWriter(mem, jt.BelowA5Size + jt.JumpTableOffset);
-            int i = 0;
-            foreach (var entry in jt.Entries)
-            {
-                w.WriteBeUInt16(entry.RoutineOffsetFromSegmentStart);
-                int iSeg = (ushort)entry.Instruction;
-                var targetSeg = codeSegs[iSeg];
-                var addrDst = targetSeg.Address + entry.RoutineOffsetFromSegmentStart;
-                if (!symbols.ContainsKey(addrDst))
-                {
-                    symbols.Add(addrDst, ImageSymbol.Procedure(arch, addrDst));
-                }
-                w.WriteBeUInt16(0x4EF9);            // jmp (xxxxxxxxx).L
-                w.WriteBeUInt32(addrDst.ToUInt32());
-                ++i;
-            }
-            return new ImageSegment("A5World", mem, AccessMode.ReadWriteExecute);
-        }
-
         public class JumpTable
         {
             public uint AboveA5Size;
@@ -607,29 +497,6 @@ namespace Reko.Environments.MacOS.Classic
             {
                 return string.Format("Jump table entry: {0:X4} {1:X4} {2:X2}", RoutineOffsetFromSegmentStart, Instruction, LoadSegTrapNumber);
             }
-        }
-
-        private JumpTable ProcessJumpTable(ByteMemoryArea memJt, IDictionary<Address, ImageSymbol> symbols)
-        {
-            var j = new JumpTable();
-            var ir = memJt.CreateBeReader(0);
-            j.AboveA5Size = ir.ReadBeUInt32();
-            j.BelowA5Size = ir.ReadBeUInt32();
-            j.JumpTableSize = ir.ReadBeUInt32();
-            j.JumpTableOffset = ir.ReadBeUInt32();
-            uint size = j.JumpTableSize;
-            while (size > 0)
-            {
-                JumpTableEntry jte = new JumpTableEntry();
-                var addr = ir.Address;
-                jte.RoutineOffsetFromSegmentStart = ir.ReadBeUInt16();
-                jte.Instruction = ir.ReadBeUInt32();
-                jte.LoadSegTrapNumber = ir.ReadBeUInt16();
-                j.Entries.Add(jte);
-                Debug.Print("{0}", jte);
-                size -= 8;
-            }
-            return j;
         }
 
         private string ResourceDescriptiveName(ResourceType type, ResourceReference rsrc)

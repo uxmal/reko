@@ -229,5 +229,62 @@ namespace Reko.UnitTests.Decompiler.Scanning
 
             scanner.Verify();
         }
+
+        [Test(Description = "Null pointers must not be followed, even if address 0 is mapped.")]
+        public void Gdwi_NullPointer_NotFollowed()
+        {
+            Given_Program(Address.Ptr32(0), new byte[16]);
+            var node = new StructureType("node", 8);
+            node.Fields.Add(0, new PointerType(node, 32), "next");
+            node.Fields.Add(4, PrimitiveType.Int32, "value");
+
+            var gdwi = Given_GlobalDataWorkItem(scanner, program, node);
+            gdwi.Process();
+
+            scanner.Verify(s => s.EnqueueUserGlobalData(
+                It.IsAny<Address>(), It.IsAny<DataType>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [Test(Description = "The contents of unions can't be traced, so they are skipped.")]
+        public void Gdwi_Union_Skipped()
+        {
+            Given_Program(Address.Ptr32(0x1000), new byte[] {
+                0x10, 0x10, 0x00, 0x00,     // Would be a pointer to 0x1010 in the first alternative.
+                0x0C, 0x10, 0x00, 0x00,     // Pointer to 0x100C.
+                0x00, 0x00, 0x00, 0x00,
+                0x00, 0x00, 0x00, 0x00,
+                0x00, 0x00, 0x00, 0x00,
+            });
+            var ut = new UnionType("point", null,
+                new PointerType(PrimitiveType.Int32, 32),
+                PrimitiveType.Int32);
+            var str = new StructureType("s", 8);
+            str.Fields.Add(0, ut, "u");
+            str.Fields.Add(4, new PointerType(PrimitiveType.Int32, 32), "p");
+            Expect_ScannerGlobalData(0x100C, PrimitiveType.Int32);
+
+            var gdwi = Given_GlobalDataWorkItem(scanner, program, str);
+            gdwi.Process();
+
+            scanner.Verify();
+            scanner.Verify(s => s.EnqueueUserGlobalData(
+                Address.Ptr32(0x1010), It.IsAny<DataType>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [Test]
+        public void Gdwi_PascalString()
+        {
+            Given_Program(Address.Ptr32(0x1000), new byte[] {
+                0x05, 0x68, 0x65, 0x6C, 0x6C, 0x6F, 0x00, 0x00,   // "hello"
+            });
+            var str = StringType.LengthPrefixedStringType(PrimitiveType.Char, PrimitiveType.Byte);
+
+            var gdwi = Given_GlobalDataWorkItem(scanner, program, str);
+            gdwi.Process();
+
+            Assert.IsTrue(program.ImageMap.TryFindItemExact(Address.Ptr32(0x1000), out var item));
+            Assert.AreEqual(6u, item.Size);
+            Assert.AreSame(str, item.DataType);
+        }
     }
 }

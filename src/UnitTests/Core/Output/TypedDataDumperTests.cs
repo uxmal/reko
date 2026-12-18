@@ -69,6 +69,42 @@ namespace Reko.UnitTests.Core.Output
         }
 
         [Test]
+        public void Tdd_String_PascalString()
+        {
+            var bytes = new byte[] { 0x05, 0x48, 0x65, 0x6C, 0x6C, 0x6F, 0x00, 0x00 };
+            Given_TypedDataDumper(bytes);
+
+            var str = StringType.LengthPrefixedStringType(PrimitiveType.Char, PrimitiveType.Byte);
+            str.Accept(tdd);
+
+            Assert.AreEqual("db\t0x05" + cr + "db\t'Hello'" + cr, sw.ToString());
+        }
+
+        [Test]
+        public void Tdd_String_EmptyPascalString()
+        {
+            var bytes = new byte[] { 0x00, 0x00, 0x00, 0x00 };
+            Given_TypedDataDumper(bytes);
+
+            var str = StringType.LengthPrefixedStringType(PrimitiveType.Char, PrimitiveType.Byte);
+            str.Accept(tdd);
+
+            Assert.AreEqual("db\t0x00" + cr, sw.ToString());
+        }
+
+        [Test]
+        public void Tdd_Union()
+        {
+            var bytes = new byte[] { 0x01, 0x02, 0x03, 0x04 };
+            Given_TypedDataDumper(bytes);
+
+            var ut = new UnionType("u", null, PrimitiveType.Int32, PrimitiveType.Real32);
+            ut.Accept(tdd);
+
+            Assert.AreEqual("db\t0x01, 0x02, 0x03, 0x04" + cr, sw.ToString());
+        }
+
+        [Test]
         public void Tdd_Word64()
         {
             var bytes = new byte[]

@@ -96,7 +96,7 @@ namespace Reko.Scanning
         /// <inheritdoc/>
         public void VisitEnum(EnumType e)
         {
-            throw new NotImplementedException();
+            rdr.Offset += e.MeasureSize();
         }
 
         /// <inheritdoc/>
@@ -130,6 +130,8 @@ namespace Reko.Scanning
         public void VisitPointer(PointerType ptr)
         {
             if (!rdr.TryRead(PrimitiveType.Create(Domain.Pointer, ptr.BitSize), out var c))
+                return;
+            if (c.IsZero)
                 return;
             var addr = Address.FromConstant(c);
             if (!program.Memory.IsValidAddress(addr))
@@ -170,7 +172,22 @@ namespace Reko.Scanning
                     return;
                 }
             }
-            throw new NotImplementedException();
+            else if (str.ElementType.Size == 1 && 
+                rdr.TryRead(str.LengthPrefixType, out var cLength))
+            {
+                // Length-prefixed string (e.g. a Pascal string).
+                var length = cLength.ToInt64();
+                var size = str.LengthPrefixType.Size + Math.Max(0, length);
+                program.ImageMap.AddItemWithSize(
+                    addr, new ImageMapItem(addr, (uint) size)
+                    {
+                        DataType = str
+                    });
+                rdr.Offset = offsetStart + size;
+                return;
+            }
+            // Other kinds of strings aren't supported yet; leave them alone.
+            scanner.Warn(addr, "Unsupported string type {0}.", str);
         }
 
         /// <inheritdoc/>
@@ -200,7 +217,9 @@ namespace Reko.Scanning
         /// <inheritdoc/>
         public void VisitUnion(UnionType ut)
         {
-            throw new NotImplementedException();
+            // It isn't known which alternative of the union is stored here, 
+            // so its contents can't be traced. Skip over it.
+            rdr.Offset += ut.MeasureSize();
         }
 
         /// <inheritdoc/>

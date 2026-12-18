@@ -74,7 +74,12 @@ namespace Reko.Core.Output
         /// <inheritdoc/>
         public void VisitEnum(EnumType e)
         {
-            throw new NotImplementedException();
+            // Enumerations are stored as integers.
+            var size = e.MeasureSize();
+            if (size > 0)
+            {
+                VisitPrimitive(PrimitiveType.CreateWord(size * 8));
+            }
         }
 
         /// <inheritdoc/>
@@ -191,46 +196,75 @@ namespace Reko.Core.Output
         /// <inheritdoc/>
         public void VisitString(StringType str)
         {
-            if (str.LengthPrefixType is null)
+            if (str.ElementType.Size == 1)
             {
-                if (str.ElementType.Size == 1)
+                if (str.LengthPrefixType is null)
                 {
-                    fmt.WriteKeyword("db");
-                    fmt.Write("\t");
-                    bool inStringLiteral = false;
-                    string sep = "";
-                    while (rdr.TryReadByte(out byte b))
+                    // Null terminated string.
+                    WriteCharacters(int.MaxValue, true);
+                    return;
+                }
+                // Length-prefixed string (e.g. a Pascal string).
+                var offsetPrefix = rdr.Offset;
+                if (rdr.TryRead(str.LengthPrefixType, out var cLength))
+                {
+                    rdr.Offset = offsetPrefix;
+                    VisitPrimitive(str.LengthPrefixType);
+                    var length = (int) Math.Max(0, cLength.ToInt64());
+                    if (length > 0)
                     {
-                        //$REVIEW: assumes ASCII.
-                        if (0x20 <= b && b < 0x7F)
-                        {
-                            if (!inStringLiteral)
-                            {
-                                fmt.Write(sep);
-                                sep = ",";
-                                fmt.Write('\'');
-                                inStringLiteral = true;
-                            }
-                            fmt.Write((char) b);
-                        }
-                        else
-                        {
-                            if (inStringLiteral)
-                            {
-                                fmt.Write('\'');
-                            }
-                            fmt.Write(sep);
-                            sep = ",";
-                            fmt.Write(string.Format("0x{0:X2}", b));
-                            if (b == 0)
-                                break;
-                        }
+                        WriteCharacters(length, false);
                     }
-                    fmt.WriteLine();
                     return;
                 }
             }
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Writes up to <paramref name="maxCount"/> byte-sized characters as a 
+        /// 'db' directive, quoting printable characters.
+        /// </summary>
+        private void WriteCharacters(int maxCount, bool stopAtZero)
+        {
+            fmt.WriteKeyword("db");
+            fmt.Write("\t");
+            bool inStringLiteral = false;
+            string sep = "";
+            for (int i = 0; i < maxCount && rdr.TryReadByte(out byte b); ++i)
+            {
+                //$REVIEW: assumes ASCII.
+                if (0x20 <= b && b < 0x7F)
+                {
+                    if (!inStringLiteral)
+                    {
+                        fmt.Write(sep);
+                        sep = ",";
+                        fmt.Write('\'');
+                        inStringLiteral = true;
+                    }
+                    fmt.Write((char) b);
+                }
+                else
+                {
+                    if (inStringLiteral)
+                    {
+                        fmt.Write('\'');
+                    }
+                    fmt.Write(sep);
+                    sep = ",";
+                    fmt.Write(string.Format("0x{0:X2}", b));
+                    if (b == 0 && stopAtZero)
+                        break;
+                }
+            }
+            if (inStringLiteral && !stopAtZero)
+            {
+                // Length-prefixed strings have no terminating byte to close
+                // the literal.
+                fmt.Write('\'');
+            }
+            fmt.WriteLine();
         }
 
         /// <inheritdoc/>
@@ -283,7 +317,13 @@ namespace Reko.Core.Output
         /// <inheritdoc/>
         public void VisitUnion(UnionType ut)
         {
-            throw new NotImplementedException();
+            // It isn't known which alternative of the union is stored, so
+            // dump its contents as bytes.
+            var size = ut.MeasureSize();
+            if (size > 0)
+            {
+                DumpBytes((int) size);
+            }
         }
 
         /// <inheritdoc/>

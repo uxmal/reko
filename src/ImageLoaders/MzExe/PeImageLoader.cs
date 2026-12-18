@@ -309,6 +309,13 @@ namespace Reko.ImageLoaders.MzExe
         public override Program LoadProgram(Address? a, string? sPlatformOverride)
         {
             var addrLoad = a ?? PreferredBaseAddress;
+            if (this.machine == MACHINE_m68k &&
+                TryLoadMacOSClassicProgram(addrLoad, sPlatformOverride) is Program macProgram)
+            {
+                this.program = macProgram;
+                this.SegmentMap = macProgram.SegmentMap;
+                return macProgram;
+            }
             SegmentMap = new SegmentMap(addrLoad);
             if (sections > 0)
             {
@@ -341,6 +348,20 @@ namespace Reko.ImageLoaders.MzExe
             LoadDebugInformation();
             CollectRttiInformation();
             return program;
+        }
+
+        /// <summary>
+        /// m68k PE images are produced by Microsoft Visual C++ Cross-Development
+        /// Edition for Macintosh. They are really classic MacOS programs whose
+        /// resources are stored in PE sections; if the image has a resource
+        /// map, it is loaded the way the MacOS Segment Loader would load it.
+        /// </summary>
+        private Program? TryLoadMacOSClassicProgram(Address addrLoad, string? sPlatformOverride)
+        {
+            if (MacOSClassicPeLoader.FindResourceMapSection(binaryImage.Sections) is null)
+                return null;
+            var macLoader = new MacOSClassicPeLoader(Services, arch, RawImage, binaryImage.Sections);
+            return macLoader.Load(addrLoad, sPlatformOverride, this.ImageLocation.GetFilename());
         }
 
         private void LoadDebugInformation()

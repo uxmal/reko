@@ -1,0 +1,21 @@
+word32 fn00003470(byte bArg04, word16 wArg05)
+// stackDelta: 0; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn000022C4
+// MayUse:  Stack +0004:[0..7] Stack +0005:[0..15]
+// LiveOut: a0:[0..31]-fn000022C4 a7:[0..31]-fn000022C4
+// Trashed: CVZN a0 a1 a7 d0 d1
+// Preserved:
+fn00003470_entry:
+l00003470:
+	branch bArg04 == 0<8> l0000347E
+l0000347A:
+	GetToolTrapAddress(wArg05)
+	goto l00003480
+l0000347E:
+	GetOSTrapAddress(wArg05)
+l00003480:
+	return a0_37
+fn00003470_exit:
+
+

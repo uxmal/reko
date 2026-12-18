@@ -422,7 +422,11 @@ Building procedures [Done]
 Rewriting procedures. [Done]
 finish: error: An error occurred while renaming variables.
     The given key 'l004028A8' was not present in the dictionary.
-       at Reko.Analysis.SsaLivenessAnalysis.BuildInterferenceGraph(SsaIdentifierCollection ssaIds) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 114
+       at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+   at Reko.Analysis.SsaLivenessAnalysis.LiveOutAtBlock(Block block, SsaIdentifier sid) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 214
+   at Reko.Analysis.SsaLivenessAnalysis.BuildInterferenceGraph(SsaIdentifierCollection ssaIds) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 114
+   at Reko.Analysis.SsaLivenessAnalysis..ctor(SsaState ssa) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 76
+   at Reko.Analysis.LiveCopyInserter..ctor(SsaState ssa) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\LiveCopyInserter.cs:line 50
    at Reko.Analysis.WebBuilder.Worker.Transform() in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\WebBuilder.cs:line 119
 Building expressions. [Done]
 Gathering primitive datatypes from instructions. [Done]
@@ -1233,35 +1237,7 @@ Rewriting procedures to high-level language. [Done]
 0EF3: warning: Expected sizes of arrays to have been determined by now
 0F2A: warning: Expected sizes of arrays to have been determined by now
 
-*** PE\m68k\hello_m68k
-hello_m68k.exe: warning: Win32 M68k main procedure finder not supported.
-Error: Unable to load metadata file windows32.xml.
-    Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
-       at System.Collections.Generic.List`1.get_Item(Int32 index)
-   at Reko.Core.Serialization.ProcedureSerializer.Deserialize(SerializedSignature ss, Frame frame) in c:\dev\uxmal\reko\master\src\Core\Serialization\ProcedureSerializer.cs:line 247
-   at Reko.Core.TypeLibraryDeserializer.VisitSignature(SerializedSignature sSig) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 446
-   at Reko.Core.Serialization.SerializedSignature.Accept[T](ISerializedTypeVisitor`1 visitor) in c:\dev\uxmal\reko\master\src\Core\Serialization\SerializedSignature.cs:line 100
-   at Reko.Core.TypeLibraryDeserializer.VisitTypedef(SerializedTypedef typedef) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 489
-   at Reko.Core.Serialization.SerializedTypedef.Accept[T](ISerializedTypeVisitor`1 visitor) in c:\dev\uxmal\reko\master\src\Core\Serialization\SerializedTypedef.cs:line 45
-   at Reko.Core.TypeLibraryDeserializer.LoadType(SerializedType sType) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 296
-   at Reko.Core.TypeLibraryDeserializer.LoadTypes(SerializedLibrary serializedLibrary) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 284
-   at Reko.Core.TypeLibraryDeserializer.Load(SerializedLibrary sLib) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 74
-   at Reko.Core.Loading.TypeLibraryLoader.Load(IPlatform platform, TypeLibrary dstLib) in c:\dev\uxmal\reko\master\src\Core\Loading\TypeLibraryLoader.cs:line 52
-   at Reko.Core.Loading.MetadataLoader.Load(IPlatform platform, String moduleName, TypeLibrary dstLib) in c:\dev\uxmal\reko\master\src\Core\Loading\MetadataLoader.cs:line 70
-   at Reko.Core.Services.TypeLibraryLoaderServiceImpl.LoadMetadataIntoLibrary(IPlatform platform, TypeLibraryDefinition tlElement, TypeLibrary libDst) in c:\dev\uxmal\reko\master\src\Core\Services\ITypeLibraryLoaderService.cs:line 94
-Error: Unable to load metadata file wsock32.xml.
-    An error occurred when loading the signature of procedure __WSAFDIsSet.
-       at Reko.Core.TypeLibraryDeserializer.LoadProcedure(Procedure_v1 sProc) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 217
-   at Reko.Core.TypeLibraryDeserializer.LoadProcedures(SerializedLibrary serializedLibrary) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 137
-   at Reko.Core.TypeLibraryDeserializer.Load(SerializedLibrary sLib) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 75
-   at Reko.Core.Loading.TypeLibraryLoader.Load(IPlatform platform, TypeLibrary dstLib) in c:\dev\uxmal\reko\master\src\Core\Loading\TypeLibraryLoader.cs:line 52
-   at Reko.Core.Loading.MetadataLoader.Load(IPlatform platform, String moduleName, TypeLibrary dstLib) in c:\dev\uxmal\reko\master\src\Core\Loading\MetadataLoader.cs:line 70
-   at Reko.Core.Services.TypeLibraryLoaderServiceImpl.LoadMetadataIntoLibrary(IPlatform platform, TypeLibraryDefinition tlElement, TypeLibrary libDst) in c:\dev\uxmal\reko\master\src\Core\Services\ITypeLibraryLoaderService.cs:line 94
-       at System.Collections.Generic.List`1.get_Item(Int32 index)
-   at Reko.Core.Serialization.ProcedureSerializer.Deserialize(SerializedSignature ss, Frame frame) in c:\dev\uxmal\reko\master\src\Core\Serialization\ProcedureSerializer.cs:line 247
-   at Reko.Core.TypeLibraryDeserializer.LoadProcedure(Procedure_v1 sProc) in c:\dev\uxmal\reko\master\src\Core\TypeLibraryDeserializer.cs:line 189
-hello_m68k.exe: warning: Win32 M68k main procedure finder not supported.
-Marking segment at 00001000 as executable because it contains known procedure entry points.
+=== PE\m68k\hello_m68k
 Finding procedure candidates [Done]
 Building procedures [Done]
 Rewriting procedures. [Done]
@@ -1273,8 +1249,20 @@ l00001750: warning: Non-integral switch expression
 Rewriting procedures to high-level language. [Done]
 000017B4: warning: Expected sizes of arrays to have been determined by now
 000017C0: warning: Expected sizes of arrays to have been determined by now
+000041C0: warning: Expected sizes of arrays to have been determined by now
+000041D4: warning: Expected sizes of arrays to have been determined by now
+00004430: warning: Expected sizes of arrays to have been determined by now
+000045E0: warning: Expected sizes of arrays to have been determined by now
+000045E2: warning: Expected sizes of arrays to have been determined by now
+00004988: warning: Expected sizes of arrays to have been determined by now
 000017B4: warning: Expected sizes of arrays to have been determined by now
 000017C0: warning: Expected sizes of arrays to have been determined by now
+000041C0: warning: Expected sizes of arrays to have been determined by now
+000041D4: warning: Expected sizes of arrays to have been determined by now
+00004430: warning: Expected sizes of arrays to have been determined by now
+000045E0: warning: Expected sizes of arrays to have been determined by now
+000045E2: warning: Expected sizes of arrays to have been determined by now
+00004988: warning: Expected sizes of arrays to have been determined by now
 
 *** PE\MIPS\swlswr\test
 test.exe: warning: Win32 MIPS main procedure finder not supported.
@@ -1703,7 +1691,7 @@ fn0001B1D0: warning: Structure analysis stopped making progress, quitting. Pleas
 fn0001B1F8: warning: Structure analysis stopped making progress, quitting. Please report this issue at https://github.com/uxmal/reko
 fn0001B2AC: error: An error occurred while rewriting procedure to high-level language.
     Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
-       at Reko.Structure.CompoundConditionCoalescer.MaybeCoalesce(Block block) in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 159
+       at Reko.Structure.CompoundConditionCoalescer.MaybeCoalesce(Block block) in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 149
    at Reko.Structure.CompoundConditionCoalescer.Transform() in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 66
    at Reko.Structure.StructureAnalysis.Structure() in c:\dev\uxmal\reko\master\src\Decompiler\Structure\StructureAnalysis.cs:line 89
    at Reko.Decompiler.StructureProgram() in c:\dev\uxmal\reko\master\src\Decompiler\Decompiler.cs:line 724
@@ -1856,7 +1844,7 @@ Rewriting procedures to high-level language. [Done]
 00000004: warning: Expected sizes of arrays to have been determined by now
 00000004: warning: Expected sizes of arrays to have been determined by now
 
-=== regressions\angr-148\test
+*** regressions\angr-148\test
 000000000040051D: warning: Call target address 0000000000000000 is invalid.
 00000000004003E4: warning: Unable to resolve imported reference __gmon_start__.
 00000000004003F0: warning: Unable to resolve imported reference __gmon_start__.
@@ -1870,7 +1858,18 @@ Collecting data types. [Done]
 Rewriting expressions. [Done]
 Rewriting procedures to high-level language. [Done]
 0000000000600E10: warning: Expected sizes of arrays to have been determined by now
-0000000000600E10: warning: Expected sizes of arrays to have been determined by now
+Error: An error occurred during decompilation.
+    The process cannot access the file 'c:\dev\uxmal\reko\master\subjects\regressions\angr-148\test.reko\test.h' because it is being used by another process.
+       at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access)
+   at Reko.Core.Services.FileSystemService.CreateFileStream(String filename, FileMode mode, FileAccess access) in c:\dev\uxmal\reko\master\src\Core\Services\IFileSystemService.cs:line 226
+   at Reko.Services.DecompiledFileService.CreateTextWriter(String filename) in c:\dev\uxmal\reko\master\src\Decompiler\Services\IDecompiledFileService.cs:line 167
+   at Reko.Services.DecompiledFileService.WriteDeclarations(Program program, Action`2 writer) in c:\dev\uxmal\reko\master\src\Decompiler\Services\IDecompiledFileService.cs:line 207
+   at Reko.Decompiler.WriteDecompilerProducts() in c:\dev\uxmal\reko\master\src\Decompiler\Decompiler.cs:line 750
+   at Reko.CmdLine.CmdLineDriver.Decompile(CmdLineOptions options, String[] args) in c:\dev\uxmal\reko\master\src\Drivers\CmdLine\CmdLineDriver.cs:line 245
 
 *** regressions\reko-121\m68k_jump
 Error: An error occurred while writing assembly language output.
@@ -2834,4 +2833,4 @@ Collecting data types. [Done]
 Rewriting expressions. [Done]
 Rewriting procedures to high-level language. [Done]
 
-Decompiled 101 binaries in 338.20 seconds.
+Decompiled 101 binaries in 75.53 seconds.

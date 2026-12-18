@@ -1074,6 +1074,35 @@ namespace Reko.Scanning
         }
 
         /// <summary>
+        /// Gives a global variable from the platform's memory map a name and
+        /// a type in the program, if the program has memory at its address.
+        /// Image symbols are used rather than user globals, so that memory
+        /// map globals don't end up in saved projects.
+        /// </summary>
+        private void AddMemoryMapGlobalSymbol(Address addr, string? name, DataType dt)
+        {
+            if (string.IsNullOrEmpty(name) ||
+                !Program.SegmentMap.IsValidAddress(addr) ||
+                Program.ImageSymbols.ContainsKey(addr) ||
+                Program.User.Globals.ContainsKey(addr))
+                return;
+            var sym = ImageSymbol.DataObject(Program.Architecture, addr, name, dt);
+            Program.ImageSymbols.Add(addr, sym);
+            var size = dt.MeasureSize();
+            if (size > 0)
+            {
+                this.imageMap.AddItemWithSize(
+                    addr,
+                    new ImageMapItem(addr)
+                    {
+                        Name = name,
+                        DataType = dt,
+                        Size = (uint) size,
+                    });
+            }
+        }
+
+        /// <summary>
         /// Using user-specified globals and image metadata, scan all known 
         /// data. If we discover pointers to procedures, we add them to
         /// the list of known procedures. They are known because we reached
@@ -1120,9 +1149,12 @@ namespace Reko.Scanning
             {
                 foreach (var global in mapSegments.SelectMany(s => s.Globals ?? []))
                 {
+                    if (global.DataType is null)
+                        continue;
                     if (!Program.Platform.Architecture.TryParseAddress(global.Address, out var addr))
                         continue;
-                    var dt = global.DataType?.Accept(tlDeser)!;
+                    var dt = global.DataType.Accept(tlDeser);
+                    AddMemoryMapGlobalSymbol(addr, global.Name, dt);
                     dataScanner.EnqueueUserGlobalData(addr, dt, global.Name);
                 }
             }

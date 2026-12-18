@@ -1,0 +1,17 @@
+word32 fn0000144C(word32 & a6Out)
+// stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn00002134
+// MayUse: 
+// LiveOut: a6:[0..31]-fn00002134 a7:[0..31]-fn00002134 d0:[0..31]-fn00002134
+// Trashed: CVZNX a0 a1 a2 a3 a4 a6 a7 d0 d1 d2 d3 d4 d5 d6 d7
+// Preserved:
+fn0000144C_entry:
+l0000144C:
+	a6_19 = fn000015A8(0x41B0<32>)
+l00001460:
+	a6Out = Mem12[a6_19:word32]
+	return 0<32>
+fn0000144C_exit:
+
+

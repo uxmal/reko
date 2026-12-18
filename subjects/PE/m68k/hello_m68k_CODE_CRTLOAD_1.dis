@@ -1,0 +1,156 @@
+void fn00001468(word32 dwArg04)
+// stackDelta: 0; fpuStackDelta: 0; fpuMaxParam: -1
+// MayUse:  Stack +0004:[0..31]
+// LiveOut:
+// Trashed: CVZNX a0 a1 a6 d0 d1 d2
+// Preserved: a7
+fn00001468_entry:
+l00001468:
+	branch Mem4[0x0000028E<p32>:byte] > 0<8> l00001472
+l00001470:
+	ExitToShell()
+l00001472:
+	branch Mem4[0x0000012F<p32>:byte] != 0<8> l0000147C
+l00001478:
+	fn0000149C()
+l0000147C:
+	Mem18[0<32>:word32] = 0<32>
+	fn000014E8(%continuation, dwArg04)
+	fn00001498()
+	fn00001498()
+	fn00001498()
+	call 0x4C8A<32> (retsize: 0;)
+		uses: Mem:Mem21,Stack +0004:dwArg04
+	return
+fn00001468_exit:
+
+
+void fn00001498()
+// stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn00001468
+// MayUse: 
+// LiveOut:
+// Trashed:
+// Preserved: a7
+fn00001498_entry:
+l00001498:
+	return
+fn00001498_exit:
+
+
+void fn0000149C()
+// stackDelta: 0; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn00001468
+// MayUse: 
+// LiveOut:
+// Trashed:
+// Preserved: a7
+// Terminates process
+fn0000149C_entry:
+l0000149C:
+	branch GetResource(0x414C5254<32>, 0x4270<16>) != 0<32> l000014BE
+l000014B6:
+	Mem31[0x00000AF0<p32>:word16] = 0x1A<16>
+	goto l000014E2
+l000014BE:
+	InitGraf(0x457A<32>)
+	InitFonts()
+	InitWindows()
+	InitMenus()
+	TEInit()
+	InitDialogs(0<32>)
+	InitCursor()
+	StopAlert(0x4270<16>, 0<32>)
+l000014E2:
+	ExitToShell()
+fn0000149C_exit:
+
+
+void fn000014E8(word32 dwArg0C, word32 dwArg10)
+// stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn00001468
+// MayUse:  Stack +000C:[0..31] Stack +0010:[0..31]
+// LiveOut:
+// Trashed: CVZNX a0 a1 d0 d1 d2
+// Preserved: a2 a3 a7
+fn000014E8_entry:
+l000014E8:
+	Mem16[0<16>:word16] = 0<16>
+	tLoc0C_208 = GetResource(0x44415441<32>, wLoc12)
+	branch tLoc0C_208 == 0<32> l00001592
+l000014FE:
+	a3_28 = Mem17[tLoc0C_208:word32]
+	d0_30 = Mem17[a3_28:word32]
+	a2_31 = 0x4C48<32> - d0_30
+	a0_32 = a2_31
+	d0_33 = d0_30 >>u 1<32>
+	branch d0_30 >>u 1<32> == 0<32> l00001514
+l0000150E:
+	Mem37[a0_32:word16] = 0<16>
+	a0_32 = a0_32 + 2<i32>
+	d0_33 = d0_33 - 1<32>
+	branch d0_33 != 0<32> l0000150E
+l00001514:
+	d0_46 = Mem45[a3_28 + 4<i32>:word32]
+	a2_49 = a2_31 - d0_46
+	BlockMove(a3_28 + 16<i32>, a2_49, d0_46)
+	d0_55 = Mem45[a3_28 + 8<i32>:word32]
+	a2_56 = a2_49 - d0_55
+	a0_57 = a2_56
+	d0_58 = d0_55 >>u 1<32>
+	branch d0_55 >>u 1<32> == 0<32> l00001534
+l0000152E:
+	Mem62[a0_57:word16] = 0<16>
+	a0_57 = a0_57 + 2<i32>
+	d0_58 = d0_58 - 1<32>
+	branch d0_58 != 0<32> l0000152E
+l00001534:
+	d0_71 = Mem70[a3_28 + 12<i32>:word32]
+	a0_77 = a3_28 + 16<i32> + Mem70[a3_28 + 4<i32>:word32]
+	a2_156 = a2_56 - d0_71
+	a3_107 = Mem70[a3_28 + 12<i32>:word32] + a0_77
+	BlockMove(a0_77, a2_156, d0_71)
+l00001556:
+	v18_92 = Mem91[a3_107:byte]
+	a3_107 = a3_107 + 1<i32>
+	d0_109 = CONVERT(v18_92, uint8, uint32)
+	branch v18_92 > 0<8> l00001576
+l0000155C:
+	branch v18_92 < 0<8> l00001572
+l0000155E:
+	v22_118 = Mem91[a3_107:byte]
+	branch v22_118 == 0<8> l0000159A
+l00001562:
+	v29_144 = SLICE(__swap(SEQ(SLICE(CONVERT(CONVERT(v22_118, uint8, word16) << 8<16>, uint16, uint32), word24, 8), Mem91[a3_107 + 1<i32>:byte])), word24, 8)
+	a3_107 = a3_107 + 4<i32>
+	d0_116 = SEQ(SLICE(SEQ(SLICE(v29_144, word16, 8), SLICE(SEQ(v29_144, Mem91[a3_107 + 2<i32>:byte]), word16, 0) << 8<16>), word24, 8), Mem91[a3_107 + 3<i32>:byte]) * 2<32>
+	goto l00001578
+l00001572:
+	a3_107 = a3_107 + 1<i32>
+	d0_109 = SEQ(SLICE(CONVERT(CONVERT(v18_92, uint8, word16) << 8<16>, uint16, uint32), word24, 8), Mem91[a3_107:byte])
+l00001576:
+	d0_116 = SEQ(SLICE(d0_109, word16, 16), SLICE(d0_109, word16, 0) * 2<16>)
+l00001578:
+	a2_156 = a2_156 + d0_116
+	branch dwArg10 == 0<32> l00001582
+l0000157E:
+	branch Mem91[a2_156:word32] >= 0<32> l00001586
+l00001582:
+	Mem188[a2_156:word32] = Mem91[a2_156:word32] + dwArg0C
+	goto l0000158E
+l00001586:
+	Mem177[a2_156:word32] = Mem91[Mem91[a2_156:word32] + dwArg10 + 2<i32>:word32]
+l0000158E:
+	goto l00001556
+l00001592:
+	Mem23[0x00000AF0<p32>:word16] = 0xFDA3<16>
+	ExitToShell()
+l0000159A:
+	ReleaseResource(tLoc0C_208)
+	return
+fn000014E8_exit:
+
+

@@ -1,0 +1,34 @@
+void fn00003434(word32 dwArg04)
+// stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn00003388
+// MayUse:  Stack +0004:[0..31]
+// LiveOut:
+// Trashed: CVZN a0 a1 d0 d1
+// Preserved: a6 a7
+fn00003434_entry:
+l00003434:
+	branch dwArg04 == 0<32> l00003464
+l00003440:
+	branch Mem8[dwArg04:byte] == 0<8> l00003464
+l00003444:
+	a1_21 = dwArg04
+	d0_24 = SEQ(SLICE(dwArg04, word24, 8), Mem8[dwArg04:byte])
+l00003448:
+	a1_21 = a1_21 + 1<32>
+	v15_31 = Mem30[a1_21:byte]
+	Mem37[a1_21:byte] = SLICE(d0_24, byte, 0)
+	d0_24 = SEQ(SLICE(d0_24, word24, 8), v15_31)
+	branch v15_31 != 0<8> l00003448
+l00003452:
+	a1_46 = a1_21 - dwArg04
+	branch a1_46 < 0xFF<32> l00003460
+l0000345E:
+	a1_46 = 0xFF<32>
+l00003460:
+	Mem56[dwArg04:byte] = SLICE(a1_46, byte, 0)
+l00003464:
+	return
+fn00003434_exit:
+
+

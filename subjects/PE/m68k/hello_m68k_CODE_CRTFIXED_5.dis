@@ -1,0 +1,32 @@
+void fn00002498()
+// stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn00002354
+// MayUse: 
+// LiveOut:
+// Trashed: CVZN a7
+// Preserved:
+fn00002498_entry:
+l00002498:
+	branch Mem4[0x46EC<32>:word32] != 0<32> l000024A2
+l000024A0:
+	ExitToShell()
+l000024A2:
+	return
+fn00002498_exit:
+
+
+word32 fn000024A8(word32 a6)
+// stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
+// Called from:
+//      fn00002134
+// MayUse:  a6:[0..31]
+// LiveOut: d0:[0..31]-fn00002134
+// Trashed: CVZN d0
+// Preserved: a7
+fn000024A8_entry:
+l000024A8:
+	return a6
+fn000024A8_exit:
+
+
