@@ -253,77 +253,77 @@ l000000000040149A:
 	png_error(0x40199A<32>, rax_78, 0x40199A<u64>)
 l00000000004014AB:
 	png_start_read_image(rax_78)
-	dwLoc68_735 = 0<32>
+	dwLoc68_734 = 0<32>
 	goto l0000000000401673
 l00000000004014C3:
 	branch dwLoc78 != 1<32> l00000000004015CE
 l00000000004014CF:
-	branch dwLoc68_735 <= 1<32> l00000000004014EF
+	branch dwLoc68_734 <= 1<32> l00000000004014EF
 l00000000004014D5:
-	eax_309 = (1<32> << SLICE(7<32> - dwLoc68_735 >> 1<32>, byte, 0)) - 1<32> (alias)
+	eax_309 = (1<32> << SLICE(7<32> - dwLoc68_734 >> 1<32>, byte, 0)) - 1<32> (alias)
 	goto l00000000004014F4
 l00000000004014EF:
 	eax_309 = 7<32> (alias)
 l00000000004014F4:
-	edx_363 = eax_309 - ((dwLoc68_735 & 1<32>) << 3<8> - SLICE(dwLoc68_735 + 1<32> >> 1<32>, byte, 0) & 7<32>) + dwLoc88
-	branch dwLoc68_735 <= 1<32> l0000000000401531
+	edx_363 = eax_309 - ((dwLoc68_734 & 1<32>) << 3<8> - SLICE(dwLoc68_734 + 1<32> >> 1<32>, byte, 0) & 7<32>) + dwLoc88
+	branch dwLoc68_734 <= 1<32> l0000000000401531
 l0000000000401525:
-	eax_377 = 7<32> - dwLoc68_735 >> 1<32> (alias)
+	eax_377 = 7<32> - dwLoc68_734 >> 1<32> (alias)
 	goto l0000000000401536
 l0000000000401531:
 	eax_377 = 3<32> (alias)
 l0000000000401536:
 	branch edx_363 >>u SLICE(eax_377, byte, 0) == 0<32> l000000000040166E
 l0000000000401544:
-	dwLoc60_739 = (dwLoc68_735 & 1<32>) << 3<8> - SLICE(dwLoc68_735 + 1<32> >> 1<32>, byte, 0) & 7<32>
-	dwLoc64_740 = CONVERT((dwLoc68_735 & 1<32>) == 0<32>, bool, word32) << 3<8> - SLICE(dwLoc68_735 >> 1<32>, byte, 0) & 7<32>
-	dwLoc58_741 = 1<32> << SLICE(7<32> - dwLoc68_735 >> 1<32>, byte, 0)
-	branch dwLoc68_735 <= 2<32> l00000000004015C4
+	dwLoc60_738 = (dwLoc68_734 & 1<32>) << 3<8> - SLICE(dwLoc68_734 + 1<32> >> 1<32>, byte, 0) & 7<32>
+	dwLoc64_739 = CONVERT((dwLoc68_734 & 1<32>) == 0<32>, bool, word32) << 3<8> - SLICE(dwLoc68_734 >> 1<32>, byte, 0) & 7<32>
+	dwLoc58_740 = 1<32> << SLICE(7<32> - dwLoc68_734 >> 1<32>, byte, 0)
+	branch dwLoc68_734 <= 2<32> l00000000004015C4
 l00000000004015AF:
-	eax_526 = 8<32> >> SLICE(dwLoc68_735 - 1<32> >> 1<32>, byte, 0) (alias)
+	eax_526 = 8<32> >> SLICE(dwLoc68_734 - 1<32> >> 1<32>, byte, 0) (alias)
 	goto l00000000004015C9
 l00000000004015C4:
 	eax_526 = 8<32> (alias)
 l00000000004015C9:
-	dwLoc5C_742 = eax_526
+	dwLoc5C_741 = eax_526
 	goto l00000000004015E8
 l00000000004015CE:
-	dwLoc60_739 = 0<32>
-	dwLoc64_740 = 0<32>
-	dwLoc58_741 = 1<32>
-	dwLoc5C_742 = 1<32>
+	dwLoc60_738 = 0<32>
+	dwLoc64_739 = 0<32>
+	dwLoc58_740 = 1<32>
+	dwLoc5C_741 = 1<32>
 l00000000004015E8:
-	dwLoc54_753 = dwLoc64_740
+	dwLoc54_752 = dwLoc64_739
 	goto l0000000000401664
 l00000000004015F0:
 	puts(0x4019B6<u64>)
 	png_read_row(0x4019B6<32>, 0<32>, rax_157, 0x4019B6<u64>, rax_78, 0<u64>, rax_157)
-	branch CONVERT(dwLoc54_753, word32, uint64) != rax_44 l000000000040165E
+	branch CONVERT(dwLoc54_752, word32, uint64) != rax_44 l000000000040165E
 l000000000040161B:
-	dwLoc50_761 = dwLoc60_739
-	dwLoc4C_762 = 0<32>
+	dwLoc50_759 = dwLoc60_738
+	dwLoc4C_760 = 0<32>
 	goto l0000000000401656
 l000000000040162A:
-	branch CONVERT(dwLoc50_761, word32, uint64) != rax_36 l000000000040164C
+	branch CONVERT(dwLoc50_759, word32, uint64) != rax_36 l000000000040164C
 l0000000000401633:
-	print_pixel(dwLoc4C_762, rax_157, rax_103, rax_78, fs)
+	print_pixel(dwLoc4C_760, rax_157, rax_103, rax_78, fs)
 	goto l000000000040167F
 l000000000040164C:
-	dwLoc50_761 = dwLoc50_761 + dwLoc58_741
-	dwLoc4C_762 = dwLoc4C_762 + 1<32>
+	dwLoc50_759 = dwLoc50_759 + dwLoc58_740
+	dwLoc4C_760 = dwLoc4C_760 + 1<32>
 l0000000000401656:
-	branch dwLoc50_761 <u dwLoc88 l000000000040162A
+	branch dwLoc50_759 <u dwLoc88 l000000000040162A
 l000000000040165E:
-	dwLoc54_753 = dwLoc54_753 + dwLoc5C_742
+	dwLoc54_752 = dwLoc54_752 + dwLoc5C_741
 l0000000000401664:
-	branch dwLoc54_753 <u dwLoc84 l00000000004015F0
+	branch dwLoc54_752 <u dwLoc84 l00000000004015F0
 l000000000040166C:
 	goto l000000000040166F
 l000000000040166E:
 l000000000040166F:
-	dwLoc68_735 = dwLoc68_735 + 1<32>
+	dwLoc68_734 = dwLoc68_734 + 1<32>
 l0000000000401673:
-	branch dwLoc68_735 < dwLoc6C l00000000004014C3
+	branch dwLoc68_734 < dwLoc6C l00000000004014C3
 l000000000040167F:
 	png_free(rax_78, rax_157, rax_157, 0<64>)
 	png_destroy_info_struct(rax_78, fp - 56<i64>, fp - 56<i64>)

@@ -94,11 +94,11 @@ l0000000000001160_thunk_register_tm_clones:
 frame_dummy_exit:
 
 
-word32 Q_rsqrt(word32 xmm0, word32 dwArg00)
+word32 Q_rsqrt(word32 xmm0)
 // stackDelta: 8; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      main
-// MayUse:  Stack +0000:[0..31] xmm0:[0..31]
+// MayUse:  xmm0:[0..31]
 // LiveOut: xmm0:[0..31]-main
 // Trashed: SCZO rax rdx Top xmm0 xmm1 xmm2
 // Preserved: rsp
@@ -141,10 +141,10 @@ l00000000000011E0:
 	rdi_17 = Mem6[rsi + 16<i64>:word64]
 	strtof(rdi_17, 0<u64>)
 	rLoc10_59 = strtof(rdi_17, 0<u64>)
-	rLoc0C_61 = Q_rsqrt(strtof(rdi_17, 0<u64>), dwLoc20)
-	rLoc10_62 = lib_rsqrt(rLoc10_59)
-	printf("    Quick:   %g\n", CONVERT(rLoc0C_61, real32, real64))
-	printf("    Library: %g\n", CONVERT(rLoc10_62, real32, real64))
+	rLoc0C_60 = Q_rsqrt(strtof(rdi_17, 0<u64>))
+	rLoc10_61 = lib_rsqrt(rLoc10_59)
+	printf("    Quick:   %g\n", CONVERT(rLoc0C_60, real32, real64))
+	printf("    Library: %g\n", CONVERT(rLoc10_61, real32, real64))
 	return
 main_exit:
 

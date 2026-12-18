@@ -198,8 +198,8 @@ void main(Eq_n ds)
 	(ss->*sp_n).tFFFE.u2 = (uint16) 0x3C;
 	(ss->*sp_n).tFFFC.u2 = (ss->*bp_n).tFFFE.u2;
 	(ss->*sp_n).tFFFA.u2 = (ss->*bp_n).tFFFC.u2;
-	Eq_n dx_ax_n = fn0800-8BCA((ss->*sp_n).tFFF8.u3, (ss->*sp_n).tFFFC.u3);
-	(ss->*sp_n).tFFF8.u2 = SLICE(dx_ax_n, word16, 16);
+	Eq_n dx_ax_n = fn0800-8BCA((ss->*sp_n).tFFFC.u3);
+	(ss->*sp_n).wFFF8 = SLICE(dx_ax_n, word16, 16);
 	(ss->*sp_n).wFFF6 = (word16) dx_ax_n;
 	(ss->*sp_n).wFFF4 = 0x00;
 	(ss->*sp_n).wFFF2 = 0x3C;
@@ -207,11 +207,11 @@ void main(Eq_n ds)
 	(ss->*sp_n).wFFEE = 0x0E10;
 	(ss->*sp_n).tFFEC.u2 = (ss->*bp_n).tFFFE.u2;
 	(ss->*sp_n).tFFEA.u2 = (ss->*bp_n).tFFFC.u2;
-	Eq_n dx_ax_n = fn0800-8BCA((ss->*sp_n).tFFE8.u3, (ss->*sp_n).tFFEC.u3);
+	Eq_n dx_ax_n = fn0800-8BCA((ss->*sp_n).tFFEC.u3);
 	(ss->*sp_n).tFFE8.u2 = SLICE(dx_ax_n, word16, 16);
 	(ss->*sp_n).wFFE6 = (word16) dx_ax_n;
-	int32 dx_ax_n = fn0800-8BBB((ss->*sp_n).tFFE4.u3, (ss->*sp_n).tFFE8.u3, out cx_n);
-	(ss->*sp_n).tFFE4.u2 = SLICE(dx_ax_n, word16, 16);
+	int32 dx_ax_n = fn0800-8BBB((ss->*sp_n).tFFE8.u3, out cx_n);
+	(ss->*sp_n).wFFE4 = SLICE(dx_ax_n, word16, 16);
 	(ss->*sp_n).wFFE2 = (word16) dx_ax_n;
 	(ss->*sp_n).wFFE0 = 0x00;
 	(ss->*sp_n).wFFDE = 0x0E10;
@@ -219,11 +219,11 @@ void main(Eq_n ds)
 	(ss->*sp_n).wFFDA = 0x5180;
 	(ss->*sp_n).tFFD8.u2 = (ss->*bp_n).tFFFE.u2;
 	(ss->*sp_n).tFFD6.u2 = (ss->*bp_n).tFFFC.u2;
-	Eq_n dx_ax_n = fn0800-8BCA((ss->*sp_n).tFFD4.u3, (ss->*sp_n).tFFD8.u3);
+	Eq_n dx_ax_n = fn0800-8BCA((ss->*sp_n).tFFD8.u3);
 	(ss->*sp_n).tFFD4.u2 = SLICE(dx_ax_n, word16, 16);
 	(ss->*sp_n).wFFD2 = (word16) dx_ax_n;
-	int32 dx_ax_n = fn0800-8BBB((ss->*sp_n).tFFD0.u3, (ss->*sp_n).tFFD4.u3, out cx_n);
-	(ss->*sp_n).tFFD0.u2 = SLICE(dx_ax_n, word16, 16);
+	int32 dx_ax_n = fn0800-8BBB((ss->*sp_n).tFFD4.u3, out cx_n);
+	(ss->*sp_n).wFFD0 = SLICE(dx_ax_n, word16, 16);
 	(ss->*sp_n).wFFCE = (word16) dx_ax_n;
 	(ss->*sp_n).wFFCC = (uint32) ax_n % 100;
 	uint32 dx_ax_n = (uint32) ax_n;
@@ -714,7 +714,7 @@ word16 fn0800-0B79(Eq_n dwArg02, Eq_n dwArg06)
 		(ss->*sp_n).wFFFE = 0x0A;
 		(ss->*sp_n).tFFFC.u2 = (uint16) wArg04_n;
 		(ss->*sp_n).wFFFA = wArg02_n;
-		Eq_n dx_ax_n = fn0800-8BC2((ss->*sp_n).tFFF8.u3, (ss->*sp_n).tFFFC.u3, out cx_n, out bx_n);
+		Eq_n dx_ax_n = fn0800-8BC2((ss->*sp_n).tFFFC.u3, out cx_n, out bx_n);
 		Eq_n sp_n;
 		sp_n.u0 = <invalid>;
 		(ss->*((word32) sp_n - 2)).u3 = 0x00;
@@ -724,7 +724,7 @@ word16 fn0800-0B79(Eq_n dwArg02, Eq_n dwArg06)
 		sp_n.u0 = <invalid>;
 		word16 cx_n;
 		word16 bx_n;
-		dwArg06_n = fn0800-8BC2(ss->*((word32) sp_n - 0x0A), ss->*((word32) sp_n - 6), out cx_n, out bx_n);
+		dwArg06_n = fn0800-8BC2(ss->*((word32) sp_n - 6), out cx_n, out bx_n);
 		dwArg02_n = dx_ax_n;
 	}
 	struct Eq_n Eq_n::* sp_n = sp_n - 2;
@@ -736,7 +736,7 @@ word16 fn0800-0B79(Eq_n dwArg02, Eq_n dwArg06)
 	(ss->*sp_n).wFFFA = (word16) dx_ax_n;
 	word16 cx_n;
 	word16 bx_n;
-	return (word16) fn0800-8BC2((ss->*sp_n).tFFF8.u3, (ss->*sp_n).tFFFC.u3, out cx_n, out bx_n);
+	return (word16) fn0800-8BC2((ss->*sp_n).tFFFC.u3, out cx_n, out bx_n);
 }
 
 // 0800:0C08: Register word16 fn0800-0C08(Stack Eq_n wArg02)
@@ -5316,7 +5316,7 @@ void fn0800-4550(struct Eq_n Eq_n::* wArg02, Eq_n psegArg04, Eq_n wArg06)
 					(ss->*sp_n).wFFFC = wLoc0A_n;
 					(ss->*sp_n).tFFFA.u2 = (uint16) wLoc04_n;
 					(ss->*sp_n).wFFF8 = wLoc06_n;
-					Eq_n dx_ax_n = fn0800-8BC2((ss->*sp_n).tFFF6.u3, (ss->*sp_n).tFFFA.u3, out cx_n, out bx_n);
+					Eq_n dx_ax_n = fn0800-8BC2((ss->*sp_n).tFFFA.u3, out cx_n, out bx_n);
 					Eq_n sp_n;
 					sp_n.u0 = <invalid>;
 					(ss->*((word32) sp_n - 2)).u3 = SLICE(dx_ax_n, word16, 16);
@@ -9013,7 +9013,7 @@ Eq_n fn0800-7FDC(Eq_n ds)
 				ui32 dx_ax_n = fn0800-8F18(99, Mem389[ds:0x4668:word16], 0x00, Mem389[ds:0x4666:word16], out ch_n);
 				(ss->*sp_n).tFFFC.u2 = SLICE(dx_ax_n, word16, 16);
 				(ss->*sp_n).tFFFA.u2 = (uint16) (word16) dx_ax_n;
-				Eq_n dx_ax_n = fn0800-8BC2((ss->*sp_n).tFFF8.u3, (ss->*sp_n).tFFFC.u3, out cx_n, out bx_n);
+				Eq_n dx_ax_n = fn0800-8BC2((ss->*sp_n).tFFFC.u3, out cx_n, out bx_n);
 				Eq_n sp_n;
 				sp_n.u0 = <invalid>;
 				Eq_n dx_n;
@@ -9908,24 +9908,25 @@ void fn0800-8BA8(struct Eq_n * ptrArg02)
 	ptrArg02->w0002 = SEQ(dh_n, dl_n);
 }
 
-// 0800:8BBB: Sequence int32 fn0800-8BBB(Stack Eq_n dwArg00, Stack Eq_n dwArg04, Register out word16 cxOut)
+// 0800:8BBB: Sequence int32 fn0800-8BBB(Stack Eq_n dwArg04, Register out word16 cxOut)
 // Called from:
 //      main
 //      fn0800_B6D6
 //      fn0800_C177
-int32 fn0800-8BBB(Eq_n dwArg00, Eq_n dwArg04, word16 & cxOut)
+int32 fn0800-8BBB(Eq_n dwArg04, word16 & cxOut)
 {
 	int16 dx_n;
 	word16 cx_n;
+	uint32 dwArg00;
 	word16 ax_n = fn0800-8BBE(dwArg00, dwArg04, out cx_n, out dx_n);
 	cxOut = cx_n;
 	return SEQ(dx_n, ax_n);
 }
 
-// 0800:8BBE: Register word16 fn0800-8BBE(Stack Eq_n dwArg04, Stack Eq_n dwArg08, Register out word16 cxOut, Register out word16 dxOut)
+// 0800:8BBE: Register word16 fn0800-8BBE(Stack uint32 dwArg04, Stack Eq_n dwArg08, Register out word16 cxOut, Register out word16 dxOut)
 // Called from:
 //      fn0800-8BBB
-word16 fn0800-8BBE(Eq_n dwArg04, Eq_n dwArg08, word16 & cxOut, word16 & dxOut)
+word16 fn0800-8BBE(uint32 dwArg04, Eq_n dwArg08, word16 & cxOut, word16 & dxOut)
 {
 	word16 bx_n;
 	word16 dx_n;
@@ -9936,26 +9937,27 @@ word16 fn0800-8BBE(Eq_n dwArg04, Eq_n dwArg08, word16 & cxOut, word16 & dxOut)
 	return ax_n;
 }
 
-// 0800:8BC2: Sequence word32 fn0800-8BC2(Stack Eq_n dwArg00, Stack Eq_n dwArg04, Register out word16 cxOut, Register out word16 bxOut)
+// 0800:8BC2: Sequence word32 fn0800-8BC2(Stack Eq_n dwArg04, Register out word16 cxOut, Register out word16 bxOut)
 // Called from:
 //      fn0800-0B79
 //      fn0800-4550
 //      fn0800-7FDC
-word32 fn0800-8BC2(Eq_n dwArg00, Eq_n dwArg04, word16 & cxOut, word16 & bxOut)
+word32 fn0800-8BC2(Eq_n dwArg04, word16 & cxOut, word16 & bxOut)
 {
 	word16 bx_n;
 	word16 dx_n;
 	word16 cx_n;
+	uint32 dwArg00;
 	word16 ax_n = fn0800-8BC5(dwArg00, dwArg04, out cx_n, out dx_n, out bx_n);
 	cxOut = cx_n;
 	bxOut = bx_n;
 	return SEQ(dx_n, ax_n);
 }
 
-// 0800:8BC5: Register word16 fn0800-8BC5(Stack Eq_n dwArg04, Stack Eq_n dwArg08, Register out word16 cxOut, Register out word16 dxOut, Register out word16 bxOut)
+// 0800:8BC5: Register word16 fn0800-8BC5(Stack uint32 dwArg04, Stack Eq_n dwArg08, Register out word16 cxOut, Register out word16 dxOut, Register out word16 bxOut)
 // Called from:
 //      fn0800-8BC2
-word16 fn0800-8BC5(Eq_n dwArg04, Eq_n dwArg08, word16 & cxOut, word16 & dxOut, word16 & bxOut)
+word16 fn0800-8BC5(uint32 dwArg04, Eq_n dwArg08, word16 & cxOut, word16 & dxOut, word16 & bxOut)
 {
 	word16 bx_n;
 	word16 dx_n;
@@ -9967,20 +9969,21 @@ word16 fn0800-8BC5(Eq_n dwArg04, Eq_n dwArg08, word16 & cxOut, word16 & dxOut, w
 	return ax_n;
 }
 
-// 0800:8BCA: Sequence int32 fn0800-8BCA(Stack Eq_n dwArg00, Stack Eq_n dwArg04)
+// 0800:8BCA: Sequence int32 fn0800-8BCA(Stack Eq_n dwArg04)
 // Called from:
 //      main
 //      fn0800_C177
-int32 fn0800-8BCA(Eq_n dwArg00, Eq_n dwArg04)
+int32 fn0800-8BCA(Eq_n dwArg04)
 {
 	int16 dx_n;
+	uint32 dwArg00;
 	return SEQ(dx_n, fn0800-8BCD(dwArg00, dwArg04, out dx_n));
 }
 
-// 0800:8BCD: Register word16 fn0800-8BCD(Stack Eq_n dwArg04, Stack Eq_n dwArg08, Register out word16 dxOut)
+// 0800:8BCD: Register word16 fn0800-8BCD(Stack uint32 dwArg04, Stack Eq_n dwArg08, Register out word16 dxOut)
 // Called from:
 //      fn0800-8BCA
-word16 fn0800-8BCD(Eq_n dwArg04, Eq_n dwArg08, word16 & dxOut)
+word16 fn0800-8BCD(uint32 dwArg04, Eq_n dwArg08, word16 & dxOut)
 {
 	word16 bx_n;
 	word16 dx_n;
@@ -9990,12 +9993,12 @@ word16 fn0800-8BCD(Eq_n dwArg04, Eq_n dwArg08, word16 & dxOut)
 	return ax_n;
 }
 
-// 0800:8BD8: Register uint16 fn0800-8BD8(Register uint16 cx, Stack Eq_n dwArg04, Stack Eq_n dwArg08, Register out ci16 cxOut, Register out word16 dxOut, Register out uint16 bxOut)
+// 0800:8BD8: Register uint16 fn0800-8BD8(Register uint16 cx, Stack uint32 dwArg04, Stack Eq_n dwArg08, Register out ci16 cxOut, Register out word16 dxOut, Register out uint16 bxOut)
 // Called from:
 //      fn0800-8BBE
 //      fn0800-8BC5
 //      fn0800-8BCD
-uint16 fn0800-8BD8(uint16 cx, Eq_n dwArg04, Eq_n dwArg08, ci16 & cxOut, word16 & dxOut, uint16 & bxOut)
+uint16 fn0800-8BD8(uint16 cx, uint32 dwArg04, Eq_n dwArg08, ci16 & cxOut, word16 & dxOut, uint16 & bxOut)
 {
 	ci16 wArg06 = SLICE(dwArg04, word16, 16);
 	uint16 wArg08 = (word16) dwArg08;
@@ -10017,10 +10020,10 @@ uint16 fn0800-8BD8(uint16 cx, Eq_n dwArg04, Eq_n dwArg08, ci16 & cxOut, word16 &
 	else
 	{
 		Eq_n cx_bx_n = dwArg08;
-		Eq_n dx_ax_n = dwArg04;
+		uint32 dx_ax_n = dwArg04;
 		if ((cx & 0x01) == 0x00)
 		{
-			Eq_n dx_ax_n = dwArg04;
+			uint32 dx_ax_n = dwArg04;
 			if (wArg06 < 0x00)
 			{
 				dx_ax_n = -dwArg04;
@@ -10039,7 +10042,7 @@ uint16 fn0800-8BD8(uint16 cx, Eq_n dwArg04, Eq_n dwArg08, ci16 & cxOut, word16 &
 		uint16 cx_n = SLICE(cx_bx_n, word16, 16);
 		cui16 di_n = 0x00;
 		cui16 si_n = 0x00;
-		Eq_n dx_ax_n = dx_ax_n;
+		uint32 dx_ax_n = dx_ax_n;
 		ui16 ax_n;
 		word16 dx_n;
 		uint32 di_si_n;
@@ -10769,10 +10772,8 @@ l0800_nFCB:
 							Eq_n wLoc08_n = ϕ(wLoc08_n, wLoc08_n);
 							Eq_n di_n = ϕ(di_n, di_n);
 							Eq_n si_n = ϕ(si_n, si_n);
-							Eq_n v69_n;
-							v69_n.u1 = (word16) wLoc08_n.u1 + 1;
 							(seg0800->*wArg02)();
-							wLoc08_n = v69_n;
+							wLoc08_n.u1 = (word16) wLoc08_n.u1 + 1;
 							byte al_n = (byte) ax_n;
 							if (ax_n < 0x00)
 							{
@@ -10936,10 +10937,8 @@ l0800_nD2:
 								ci16 si_n = si_n - 0x01;
 								if (si_n < 0x00)
 									break;
-								Eq_n v72_n;
-								v72_n.u1 = (word16) wLoc08_n.u1 + 1;
 								(seg0800->*wArg02)();
-								wLoc08_n = v72_n;
+								wLoc08_n.u1 = (word16) wLoc08_n.u1 + 1;
 								wchar_t ax_n;
 								if (ax_n < 0x00)
 								{
@@ -14972,13 +14971,13 @@ l0800_B7BD:
 		Mem469[ss:sp_n + 0x04:word16] = Mem465[ds:20200:word16];
 		(ss->*sp_n).t0002.u2 = (uint16) 0x00;
 		(ss->*sp_n).t0000.u2 = (uint16) (wLoc06_n - wLoc0E_n);
-		Eq_n ax_n = (word16) fn0800-8BBB((ss->*sp_n).tFFFE.u3, (ss->*sp_n).t0002.u3, out cx_n);
-		(ss->*sp_n).tFFFE.u2 = (uint16) 0x00;
+		Eq_n ax_n = (word16) fn0800-8BBB((ss->*sp_n).t0002.u3, out cx_n);
+		(ss->*sp_n).wFFFE = 0x00;
 		Mem497[ss:sp_n + -4:word16] = Mem494[ds:20200:word16];
 		word16 dx_n = wArg04 + Mem497[ds:20200:word16] *s16 si_n - wLoc06_n;
 		(ss->*sp_n).tFFFA.u2 = (uint16) 0x00;
 		(ss->*sp_n).wFFF8 = dx_n;
-		Eq_n ax_n = (word16) fn0800-8BBB((ss->*sp_n).tFFF6.u3, (ss->*sp_n).tFFFA.u3, out cx_n);
+		Eq_n ax_n = (word16) fn0800-8BBB((ss->*sp_n).tFFFA.u3, out cx_n);
 		si_n = ax_n;
 		if (ax_n < ax_n)
 		{
@@ -15533,8 +15532,8 @@ word16 fn0800_C04F(Eq_n ds, struct Eq_n * ptrArg02, struct Eq_n * ptrArg06, word
 	}
 	Eq_n cx_n = cx_n + ((int16) ptrArg02->b0002 - 0x01);
 	if (ptrArg02->b0003 > 0x02 && (ptrArg02->w0000 & 0x03) == 0x00)
-		cx_n.u3 = &cx_n.u5->b0001;
-	Eq_n ax_n = cx_n *s16 0x18 + (uint16) (ptrArg06->t0001).u0;
+		cx_n = (word16) cx_n.u0 + 1;
+	Eq_n ax_n = cx_n *s 0x18 + (uint16) (ptrArg06->t0001).u0;
 	Eq_n si_n = ax_n;
 	if (Mem171[ds:0x26E6:word16] != 0x00 && fn0800_C553(ds, ptrArg02->w0000 + 63566, 0x00, cx_n, (ptrArg06->t0001).u0) != 0x00)
 		si_n = ax_n - 0x01;
@@ -15554,44 +15553,29 @@ void fn0800_C177(Eq_n ds, ui32 dwArg02, struct Eq_n * ptrArg06, struct Eq_n * pt
 	word16 cx_n;
 	word16 sp_n;
 	ui32 dwArg02_n;
-	word16 wLoc44;
 	mp16 fp;
-	word16 wLoc34;
 	word16 cx_n;
-	word16 wLoc24;
 	word16 cx_n;
-	word16 wLoc14;
 	fn0800_C379(ds);
-	ui32 v12_v11_n = dwArg02 - (Mem7[ds:0x26E2:ui32] + 315532800);
+	word16 wArg04_n = SLICE(dwArg02 - (Mem7[ds:0x26E2:ui32] + 315532800), word16, 16);
 	ptrArg0A->b0002 = 0x00;
-	word16 wArg04_n = SLICE(v12_v11_n, word16, 16);
-	word16 wArg02_n = (word16) v12_v11_n;
-	word16 wLoc0C;
-	ptrArg0A->b0003 = (byte) fn0800-8BCA(SEQ(wArg02_n, wLoc0C), SEQ(0x3C, wArg04_n));
-	int32 dx_ax_n = fn0800-8BBB(SEQ(wArg02_n, wLoc14), SEQ(0x3C, wArg04_n), out cx_n);
-	word16 dx_n = SLICE(dx_ax_n, word16, 16);
-	word16 ax_n = (word16) dx_ax_n;
-	word16 wLoc1C;
-	ptrArg0A->b0000 = (byte) fn0800-8BCA(SEQ(ax_n, wLoc1C), SEQ(0x3C, dx_n));
-	int32 dx_ax_n = fn0800-8BBB(SEQ(ax_n, wLoc24), SEQ(0x3C, dx_n), out cx_n);
-	word16 dx_n = SLICE(dx_ax_n, word16, 16);
-	word16 ax_n = (word16) dx_ax_n;
-	word16 wLoc2C;
+	ptrArg0A->b0003 = (byte) fn0800-8BCA(SEQ(0x3C, wArg04_n));
+	word16 dx_n = SLICE(fn0800-8BBB(SEQ(0x3C, wArg04_n), out cx_n), word16, 16);
+	ptrArg0A->b0000 = (byte) fn0800-8BCA(SEQ(0x3C, dx_n));
+	word16 dx_n = SLICE(fn0800-8BBB(SEQ(0x3C, dx_n), out cx_n), word16, 16);
 	word16 cx_n;
-	ptrArg06->w0000 = ((word16) fn0800-8BBB(SEQ(ax_n, wLoc2C), SEQ(0x88F8, dx_n), out cx_n) << 0x02) + 0x07BC;
-	Eq_n dx_ax_n = fn0800-8BCA(SEQ(ax_n, wLoc34), SEQ(0x88F8, dx_n));
+	ptrArg06->w0000 = ((word16) fn0800-8BBB(SEQ(0x88F8, dx_n), out cx_n) << 0x02) + 0x07BC;
+	Eq_n dx_ax_n = fn0800-8BCA(SEQ(0x88F8, dx_n));
 	mp16 sp_n = fp - 50;
-	word16 ax_n = (word16) dx_ax_n;
 	Eq_n dwArg02_n = dx_ax_n;
 	if (dx_ax_n >= 0x2250)
 	{
 		++ptrArg06->w0000;
 		word16 wArg04_n = SLICE(dx_ax_n - 0x2250, word16, 16);
-		word16 wLoc3C;
 		word16 cx_n;
-		ptrArg06->w0000 += (word16) fn0800-8BBB(SEQ(ax_n - 0x2250, wLoc3C), SEQ(0x2238, wArg04_n), out cx_n);
+		ptrArg06->w0000 += (word16) fn0800-8BBB(SEQ(0x2238, wArg04_n), out cx_n);
 		mp16 sp_n = fp - 66;
-		Eq_n dwArg02_n = fn0800-8BCA(SEQ(ax_n - 0x2250, wLoc44), SEQ(0x2238, wArg04_n));
+		Eq_n dwArg02_n = fn0800-8BCA(SEQ(0x2238, wArg04_n));
 	}
 	Eq_n wArg02_n = (word16) dwArg02_n;
 	Eq_n wArg04_n;
@@ -15604,29 +15588,25 @@ void fn0800_C177(Eq_n ds, ui32 dwArg02, struct Eq_n * ptrArg06, struct Eq_n * pt
 		(ss->*sp_n).wFFFE = 0x18;
 		(ss->*sp_n).tFFFC.u2 = (uint16) wArg04_n;
 		(ss->*sp_n).tFFFA.u1 = (word16) wArg02_n;
-		(ss->*sp_n).tFFF8.u2 = (uint16) (word16) fn0800-8BCA((ss->*sp_n).tFFF8.u3, (ss->*sp_n).tFFFC.u3);
+		(ss->*sp_n).wFFF8 = (word16) fn0800-8BCA((ss->*sp_n).tFFFC.u3);
 		(ss->*sp_n).wFFF6 = 0x00;
 		(ss->*sp_n).wFFF4 = 0x18;
 		(ss->*sp_n).tFFF2.u2 = (uint16) wArg04_n;
 		(ss->*sp_n).tFFF0.u1 = (word16) wArg02_n;
 		word16 cx_n;
-		(ss->*sp_n).tFFEE.u2 = (uint16) (word16) fn0800-8BBB((ss->*sp_n).tFFEE.u3, (ss->*sp_n).tFFF2.u3, out cx_n);
+		(ss->*sp_n).tFFEE.u0 = (int16) (word16) fn0800-8BBB((ss->*sp_n).tFFF2.u3, out cx_n);
 		(ss->*sp_n).wFFEC = 0x00;
 		(ss->*sp_n).tFFEA.u0 = (int16) (ptrArg06->w0000 + 63566);
-		if (fn0800_C553(ds, (ss->*sp_n).tFFEA.u0, (ss->*sp_n).wFFEC, (ss->*sp_n).tFFEE.u2, (ss->*sp_n).tFFF0.u0) != 0x00)
+		if (fn0800_C553(ds, (ss->*sp_n).tFFEA.u0, (ss->*sp_n).wFFEC, (ss->*sp_n).tFFEE.u0, (ss->*sp_n).tFFF0.u0) != 0x00)
 		{
 			word16 wArg04_n = SLICE(dwArg02_n + 0x01, word16, 16);
-			word16 wArg02_n = (word16) wArg02_n.u1 + 1;
 		}
 	}
-	word16 wArg02_n;
 	word16 wArg04_n;
-	word16 wArg04_n;
-	ptrArg0A->b0001 = (byte) fn0800-8BCA(SEQ(wArg02_n, wArg04_n), SEQ(0x18, wArg04_n));
-	int32 dx_ax_n = fn0800-8BBB(SEQ(wArg02_n, 0x00), SEQ(0x18, wArg04_n), out cx_n);
+	ptrArg0A->b0001 = (byte) fn0800-8BCA(SEQ(0x18, wArg04_n));
+	int32 dx_ax_n = fn0800-8BBB(SEQ(0x18, wArg04_n), out cx_n);
 	cup16 ax_n = (word16) dx_ax_n;
 	int16 wArg04_n = SLICE(dx_ax_n + 0x01, word16, 16);
-	wArg04_n = SLICE(dx_ax_n + 0x01, word16, 16);
 	ui32 dwArg02_n = SEQ(wArg04_n, ax_n + 0x01);
 	if ((ptrArg06->w0000 & 0x03) == 0x00)
 	{
@@ -15728,14 +15708,14 @@ word16 fn0800_C553(Eq_n ds, Eq_n wArg02, uint16 wArg04, Eq_n wArg06, Eq_n bArg08
 		if (wArg06 >= 0x3B && ((word16) wArg02 + 70 & 0x03) == 0x00)
 			si_n = wArg06 - 0x01;
 		wArg04 = 0x00;
-		while ((*((word32) ds + 9920))[wArg04].t0000.u2 <= si_n)
+		while ((*((word32) ds + 9920))[wArg04].u0 <= si_n)
 			++wArg04;
 	}
 	else
 	{
 		if (wArg04 < 0x03 || ((word16) wArg02 + 70 & 0x03) != 0x00)
 			--wArg06;
-		wArg06.u3 += (*((word32) ds + 9920))[wArg04 - 0x01];
+		wArg06 = (word16) wArg06.u1 + (*((word32) ds + 9920))[wArg04 - 0x01];
 	}
 	word16 ax_n;
 	if (wArg04 < 0x04)

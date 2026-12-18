@@ -10,10 +10,10 @@ void fn1483-0ADB()
 {
 }
 
-// 1483:0ADC: void fn1483-0ADC(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register Eq_n ax, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) es, Register (ptr16 Eq_n) fs, Stack (memptr (ptr16 Eq_n) Eq_n) wArg00, Stack word16 wArg04, Stack word16 wArg0A, Stack (ptr16 Eq_n) psegArg01A2)
-void fn1483-0ADC(struct Eq_n * ds_di, struct Eq_n * ss_bp, Eq_n ax, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * es, struct Eq_n * fs, struct Eq_n Eq_n::* wArg00, word16 wArg04, word16 wArg0A, struct Eq_n * psegArg01A2)
+// 1483:0ADC: void fn1483-0ADC(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register word16 ax, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) es, Register (ptr16 Eq_n) fs, Stack word16 wArg04, Stack word16 wArg0A, Stack (ptr16 Eq_n) psegArg01A2)
+void fn1483-0ADC(struct Eq_n * ds_di, struct Eq_n * ss_bp, word16 ax, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * es, struct Eq_n * fs, word16 wArg04, word16 wArg0A, struct Eq_n * psegArg01A2)
 {
-	struct Eq_n * es_di_n = fn1483-0D3F(ds_di, ss_bp, ax, cx, dx, bl, bh, si, es, fs, wArg00, wArg04, wArg0A, psegArg01A2);
+	struct Eq_n * es_di_n = fn1483-0D3F(ds_di, ss_bp, ax, cx, dx, bl, bh, si, es, fs, wArg04, wArg0A, psegArg01A2);
 	real64 rRet0;
 	((struct Eq_n *) <invalid>)->rFFFF = rRet0;
 	struct Eq_n * Top_n = (struct Eq_n *) <invalid>;
@@ -66,13 +66,9 @@ Eq_n fn1483-0C11(byte * ds_si, word16 * es_di, cu8 al, word16 cx, Eq_n bx, int16
 		ss_n->*bx = si_n;
 		es_n->*di_n = ds_n->*si_n;
 		Eq_n cx_n = SEQ(ch_n + al_n, cl_n);
-		// Failed to bind call argument.
-		// Please report this issue at https://github.com/uxmal/reko
-		Eq_n stackArg0;
-		stackArg0.u0 = <invalid>;
 		word16 di_n;
 		selector es_n;
-		return fn1483-0C91(bx, ss_bp, al, cx_n, (word16) si_n + 1, (word16) di_n + 1, stackArg0, out di_n, out es_n);
+		return fn1483-0C91(bx, ss_bp, al, cx_n, (word16) si_n + 1, (word16) di_n + 1, out di_n, out es_n);
 	}
 	else
 		*es_di = 0x1955;
@@ -96,12 +92,12 @@ word32 fn1483-0C55()
 	return;
 }
 
-// 1483:0C91: Register Eq_n fn1483-0C91(Sequence segptr32 ds_bx, Sequence (ptr32 Eq_n) ss_bp, Register cu8 al, Register Eq_n cx, Register Eq_n si, Register Eq_n di, Stack Eq_n psegArg00, Register out Eq_n diOut, Register out Eq_n esOut)
+// 1483:0C91: Register Eq_n fn1483-0C91(Sequence segptr32 ds_bx, Sequence (ptr32 Eq_n) ss_bp, Register cu8 al, Register Eq_n cx, Register Eq_n si, Register Eq_n di, Register out Eq_n diOut, Register out Eq_n esOut)
 // Called from:
 //      fn1483-0C11
 //      fn1483-0CFA
 //      fn1483-0CFC
-Eq_n fn1483-0C91(segptr32 ds_bx, struct Eq_n * ss_bp, cu8 al, Eq_n cx, Eq_n si, Eq_n di, Eq_n psegArg00, union Eq_n & diOut, union Eq_n & esOut)
+Eq_n fn1483-0C91(segptr32 ds_bx, struct Eq_n * ss_bp, cu8 al, Eq_n cx, Eq_n si, Eq_n di, union Eq_n & diOut, union Eq_n & esOut)
 {
 	Eq_n di_n;
 	Eq_n di_n;
@@ -119,7 +115,7 @@ Eq_n fn1483-0C91(segptr32 ds_bx, struct Eq_n * ss_bp, cu8 al, Eq_n cx, Eq_n si, 
 	}
 	else if (*((word32) ds_bx + (uipr32) si) *s16 0x18 == 0x00 && cx != 0x01)
 	{
-		Eq_n ax_n = fn1483-0CA0(SEQ(psegArg00, di), ss_bp, si, ds, out di_n);
+		Eq_n ax_n = fn1483-0CA0(di, ss_bp, si, ds, out di_n);
 		diOut = di_n;
 		esOut.u0 = <invalid>;
 		return ax_n;
@@ -127,7 +123,7 @@ Eq_n fn1483-0C91(segptr32 ds_bx, struct Eq_n * ss_bp, cu8 al, Eq_n cx, Eq_n si, 
 	else
 	{
 		ds->*((ds->*bx).a2203 + si) += cx - 0x01;
-		Eq_n ax_n = fn1483-0CA0(SEQ(psegArg00, di), ss_bp, si, ds, out di_n);
+		Eq_n ax_n = fn1483-0CA0(di, ss_bp, si, ds, out di_n);
 		diOut = di_n;
 		esOut.u0 = <invalid>;
 		return ax_n;
@@ -169,10 +165,10 @@ word16 fn1483-0CA0(byte * es_di, struct Eq_n * ss_bp, Eq_n si, struct Eq_n * ds,
 	return ax_n;
 }
 
-// 1483:0CED: Register (memptr (ptr16 Eq_n) word16) fn1483-0CED(Sequence (ptr32 word16) es_di, Sequence (ptr32 Eq_n) ss_bp, Register word16 ax, Register ui16 dx, Register (memptr (ptr16 Eq_n) Eq_n) bx, Register Eq_n si, Register (ptr16 Eq_n) ds, Register (ptr16 Eq_n) fs, Stack Eq_n wArg00, Stack Eq_n psegArg02, Stack (memptr (ptr16 Eq_n) Eq_n) wArg06, Stack word16 wArg0A, Stack word16 wArg10, Register out (ptr16 Eq_n) esOut)
+// 1483:0CED: Register (memptr (ptr16 Eq_n) word16) fn1483-0CED(Sequence (ptr32 word16) es_di, Sequence (ptr32 Eq_n) ss_bp, Register word16 ax, Register ui16 dx, Register (memptr (ptr16 Eq_n) Eq_n) bx, Register Eq_n si, Register (ptr16 Eq_n) ds, Register (ptr16 Eq_n) fs, Stack Eq_n wArg00, Stack (memptr (ptr16 Eq_n) Eq_n) wArg06, Stack word16 wArg0A, Stack word16 wArg10, Register out (ptr16 Eq_n) esOut)
 // Called from:
 //      fn1483-0D3F
-word16 Eq_n::* fn1483-0CED(word16 * es_di, struct Eq_n * ss_bp, word16 ax, ui16 dx, struct Eq_n Eq_n::* bx, Eq_n si, struct Eq_n * ds, struct Eq_n * fs, Eq_n wArg00, Eq_n psegArg02, struct Eq_n Eq_n::* wArg06, word16 wArg0A, word16 wArg10, struct Eq_n & esOut)
+word16 Eq_n::* fn1483-0CED(word16 * es_di, struct Eq_n * ss_bp, word16 ax, ui16 dx, struct Eq_n Eq_n::* bx, Eq_n si, struct Eq_n * ds, struct Eq_n * fs, Eq_n wArg00, struct Eq_n Eq_n::* wArg06, word16 wArg0A, word16 wArg10, struct Eq_n & esOut)
 {
 	struct Eq_n * es_n;
 	mp16 fp;
@@ -196,33 +192,34 @@ word16 Eq_n::* fn1483-0CED(word16 * es_di, struct Eq_n * ss_bp, word16 ax, ui16 
 	else
 	{
 		ds->*(bx_n + si_n) = (word16) __rcr<byte,byte>(ds->*(bx_n + si_n), 0xAC, SCZO_n & 0x02);
-		word16 Eq_n::* di_n = fn1483-0CFC(&(ds->*(di + 1)), ss_bp, al_n, ah_n, wArg00, dx, bl_n + 0x01, bh_n, si_n, fs, psegArg02, wArg06, wArg10, out es_n);
+		word16 Eq_n::* di_n = fn1483-0CFC(&(ds->*(di + 1)), ss_bp, al_n, ah_n, wArg00, dx, bl_n + 0x01, bh_n, si_n, fs, wArg06, wArg10, out es_n);
 		esOut = es_n;
 		return di_n;
 	}
 }
 
-// 1483:0CFA: Register (memptr (ptr16 Eq_n) word16) fn1483-0CFA(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register byte al, Register byte ah, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) fs, Stack Eq_n psegArg00, Stack (memptr (ptr16 Eq_n) Eq_n) wArg04, Stack word16 wArg0E, Register out (ptr16 Eq_n) esOut)
+// 1483:0CFA: Register (memptr (ptr16 Eq_n) word16) fn1483-0CFA(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register byte al, Register byte ah, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) fs, Stack (memptr (ptr16 Eq_n) Eq_n) wArg04, Stack word16 wArg0E, Register out (ptr16 Eq_n) esOut)
 // Called from:
 //      fn1483-0D3F
-word16 Eq_n::* fn1483-0CFA(struct Eq_n * ds_di, struct Eq_n * ss_bp, byte al, byte ah, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * fs, Eq_n psegArg00, struct Eq_n Eq_n::* wArg04, word16 wArg0E, struct Eq_n & esOut)
+word16 Eq_n::* fn1483-0CFA(struct Eq_n * ds_di, struct Eq_n * ss_bp, byte al, byte ah, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * fs, struct Eq_n Eq_n::* wArg04, word16 wArg0E, struct Eq_n & esOut)
 {
 	struct Eq_n * es_n;
 	struct Eq_n * ds = SLICE(ds_di, selector, 16);
 	byte ch = SLICE(cx, byte, 8);
 	Eq_n C;
 	ds->*((word16) si + 55346) = ds->*((word16) si + 55346) - ch - C;
-	word16 Eq_n::* di_n = fn1483-0CFC(ds_di, ss_bp, al, ah, cx, dx, bl, bh, si, fs, psegArg00, wArg04, wArg0E, out es_n);
+	word16 Eq_n::* di_n = fn1483-0CFC(ds_di, ss_bp, al, ah, cx, dx, bl, bh, si, fs, wArg04, wArg0E, out es_n);
 	esOut = es_n;
 	return di_n;
 }
 
-// 1483:0CFC: Register Eq_n fn1483-0CFC(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register byte al, Register byte ah, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) fs, Stack Eq_n psegArg00, Stack (memptr (ptr16 Eq_n) Eq_n) wArg04, Stack word16 wArg0E, Register out (ptr16 Eq_n) esOut)
+// 1483:0CFC: Register Eq_n fn1483-0CFC(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register byte al, Register byte ah, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) fs, Stack (memptr (ptr16 Eq_n) Eq_n) wArg04, Stack word16 wArg0E, Register out (ptr16 Eq_n) esOut)
 // Called from:
 //      fn1483-0CED
 //      fn1483-0CFA
-Eq_n fn1483-0CFC(struct Eq_n * ds_di, struct Eq_n * ss_bp, byte al, byte ah, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * fs, Eq_n psegArg00, struct Eq_n Eq_n::* wArg04, word16 wArg0E, struct Eq_n & esOut)
+Eq_n fn1483-0CFC(struct Eq_n * ds_di, struct Eq_n * ss_bp, byte al, byte ah, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * fs, struct Eq_n Eq_n::* wArg04, word16 wArg0E, struct Eq_n & esOut)
 {
+	int16 wArg00;
 	struct Eq_n * ds = SLICE(ds_di, selector, 16);
 	Eq_n di = (word16) ds_di;
 	word16 bx_n = SEQ(bh, bl ^ al);
@@ -232,43 +229,43 @@ Eq_n fn1483-0CFC(struct Eq_n * ds_di, struct Eq_n * ss_bp, byte al, byte ah, Eq_
 	{
 		Eq_n di_n;
 		struct Eq_n * es_n;
-		fn1483-0C91(bx_n, ss_bp, al_n, cx, si, di, psegArg00, out di_n, out es_n);
+		fn1483-0C91(bx_n, ss_bp, al_n, cx, si, di, out di_n, out es_n);
 		esOut = es_n;
 		return di_n;
 	}
 	else
 	{
-		Eq_n di_n = fn1483-0D06(bx_n, dx, fs, psegArg00, wArg04, wArg0E);
+		Eq_n di_n = fn1483-0D06(bx_n, dx, fs, wArg00, wArg04, wArg0E);
 		struct Eq_n * es;
 		esOut = es;
 		return di_n;
 	}
 }
 
-// 1483:0D06: Register Eq_n fn1483-0D06(Sequence (ptr32 Eq_n) ds_bx, Register ui16 dx, Register (ptr16 Eq_n) fs, Stack Eq_n wArg00, Stack (memptr (ptr16 Eq_n) Eq_n) wArg04, Stack word16 wArg0E)
+// 1483:0D06: Register int16 fn1483-0D06(Sequence (ptr32 Eq_n) ds_bx, Register ui16 dx, Register (ptr16 Eq_n) fs, Stack int16 wArg00, Stack (memptr (ptr16 Eq_n) Eq_n) wArg04, Stack word16 wArg0E)
 // Called from:
 //      fn1483-0CFA
 //      fn1483-0CFC
-Eq_n fn1483-0D06(struct Eq_n * ds_bx, ui16 dx, struct Eq_n * fs, Eq_n wArg00, struct Eq_n Eq_n::* wArg04, word16 wArg0E)
+int16 fn1483-0D06(struct Eq_n * ds_bx, ui16 dx, struct Eq_n * fs, int16 wArg00, struct Eq_n Eq_n::* wArg04, word16 wArg0E)
 {
 	struct Eq_n * ds = SLICE(ds_bx, selector, 16);
 	ui16 bx = (word16) ds_bx;
 	Eq_n C;
 	ds_bx->wE209 = ds_bx->wE209 - dx - C;
-	Eq_n di;
+	int16 di;
 	if (bx != dx)
 	{
 		msdos_display_string((char *) ds + 3361);
-		fs->*((fs->*wArg04).a0052 + wArg00) = (word16) (fs->*((fs->*wArg04).a0052 + wArg00) & (byte) wArg0E);
+		(fs->*wArg04).a0052[wArg00] &= (byte) wArg0E;
 		di = wArg00;
 	}
 	return di;
 }
 
-// 1483:0D3F: Sequence segptr32 fn1483-0D3F(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register Eq_n ax, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) es, Register (ptr16 Eq_n) fs, Stack (memptr (ptr16 Eq_n) Eq_n) wArg02, Stack word16 wArg06, Stack word16 wArg0C, Stack (ptr16 Eq_n) psegArg01A4)
+// 1483:0D3F: Sequence segptr32 fn1483-0D3F(Sequence (ptr32 Eq_n) ds_di, Sequence (ptr32 Eq_n) ss_bp, Register word16 ax, Register Eq_n cx, Register ui16 dx, Register byte bl, Register byte bh, Register Eq_n si, Register (ptr16 Eq_n) es, Register (ptr16 Eq_n) fs, Stack word16 wArg06, Stack word16 wArg0C, Stack (ptr16 Eq_n) psegArg01A4)
 // Called from:
 //      fn1483-0ADC
-segptr32 fn1483-0D3F(struct Eq_n * ds_di, struct Eq_n * ss_bp, Eq_n ax, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * es, struct Eq_n * fs, struct Eq_n Eq_n::* wArg02, word16 wArg06, word16 wArg0C, struct Eq_n * psegArg01A4)
+segptr32 fn1483-0D3F(struct Eq_n * ds_di, struct Eq_n * ss_bp, word16 ax, Eq_n cx, ui16 dx, byte bl, byte bh, Eq_n si, struct Eq_n * es, struct Eq_n * fs, word16 wArg06, word16 wArg0C, struct Eq_n * psegArg01A4)
 {
 	Eq_n SCZDOP_n;
 	Eq_n di = (word16) ds_di;
@@ -282,10 +279,11 @@ segptr32 fn1483-0D3F(struct Eq_n * ds_di, struct Eq_n * ss_bp, Eq_n ax, Eq_n cx,
 	byte dl_n = (byte) dx;
 	word16 * es_di_n = (word16 *) di;
 	Eq_n P;
+	struct Eq_n Eq_n::* wArg02;
 	if (P)
 	{
 		struct Eq_n * es_n;
-		return fn1483-0CFA(ds_di, ss_bp, al_n, ah_n, cx, dx, bl, bh, si, fs, ax, wArg02, wArg0C, out es_n);
+		return fn1483-0CFA(ds_di, ss_bp, al_n, ah_n, cx, dx, bl, bh, si, fs, wArg02, wArg0C, out es_n);
 	}
 	struct Eq_n Eq_n::* bx_n = SEQ(bh, 0xB4);
 	cu8 ch_n = ch_n - ds->*(((char *) bx_n + 2) + si);
@@ -294,7 +292,7 @@ segptr32 fn1483-0D3F(struct Eq_n * ds_di, struct Eq_n * ss_bp, Eq_n ax, Eq_n cx,
 	if ((dh_n ^ 0x17) < 0x00)
 	{
 		struct Eq_n * es_n;
-		return fn1483-0CED(es_di_n, ss_bp, ax_n, dx_n, bx_n, si, ds, fs, si, ax, wArg02, wArg06, wArg0C, out es_n);
+		return fn1483-0CED(es_di_n, ss_bp, ax_n, dx_n, bx_n, si, ds, fs, si, wArg02, wArg06, wArg0C, out es_n);
 	}
 	struct Eq_n Eq_n::* v21_n = ds->*((ds->*bx_n).a0043 + si);
 	ds->*((ds->*bx_n).a0043 + si) = bp;

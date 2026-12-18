@@ -104,28 +104,28 @@ Eq_126: (fn int32 ((ptr64 char)))
 Eq_135: (fn Eq_81 ((ptr64 char), (ptr64 (ptr64 char))))
 	T_135 (in strtof @ 0000000000001212 : ptr64)
 	T_136 (in signature of strtof : void)
-Eq_143: (fn real32 (Eq_81, int32))
+Eq_143: (fn real32 (Eq_81))
 	T_143 (in Q_rsqrt @ 0000000000001222 : ptr64)
 	T_144 (in signature of Q_rsqrt @ 0000000000001169 : void)
-Eq_148: (fn real32 (Eq_81))
-	T_148 (in lib_rsqrt @ 0000000000001233 : ptr64)
-	T_149 (in signature of lib_rsqrt @ 00000000000011A6 : void)
-Eq_152: (fn int32 ((ptr64 char), real64))
-	T_152 (in printf @ 000000000000124F : ptr64)
-	T_153 (in signature of printf : void)
-Eq_158: (fn int32 ((ptr64 char), real64))
-	T_158 (in printf @ 000000000000126A : ptr64)
-	T_159 (in signature of printf : void)
-Eq_169: (fn void ())
-	T_169 (in _init @ 00000000000012A8 : ptr64)
-	T_170 (in signature of _init @ 0000000000001000 : void)
-Eq_172: (union "Eq_172" (int64 u0) (ptr64 u1))
-	T_172 (in 0x0000000000003DE0<p64> @ 00000000000012A1 : ptr64)
-Eq_180: (union "Eq_180" (int64 u0) (uint64 u1))
-	T_180 (in 0<u64> @ 00000000000012B3 : uint64)
-	T_181 (in rbx_45 @ 00000000000012B3 : Eq_180)
-	T_186 (in rbx_45 + 1<64> @ 00000000000012C5 : word64)
-	T_187 (in rbp_31 >> 3<64> @ 00000000000012CC : word64)
+Eq_147: (fn real32 (Eq_81))
+	T_147 (in lib_rsqrt @ 0000000000001233 : ptr64)
+	T_148 (in signature of lib_rsqrt @ 00000000000011A6 : void)
+Eq_151: (fn int32 ((ptr64 char), real64))
+	T_151 (in printf @ 000000000000124F : ptr64)
+	T_152 (in signature of printf : void)
+Eq_157: (fn int32 ((ptr64 char), real64))
+	T_157 (in printf @ 000000000000126A : ptr64)
+	T_158 (in signature of printf : void)
+Eq_168: (fn void ())
+	T_168 (in _init @ 00000000000012A8 : ptr64)
+	T_169 (in signature of _init @ 0000000000001000 : void)
+Eq_171: (union "Eq_171" (int64 u0) (ptr64 u1))
+	T_171 (in 0x0000000000003DE0<p64> @ 00000000000012A1 : ptr64)
+Eq_179: (union "Eq_179" (int64 u0) (uint64 u1))
+	T_179 (in 0<u64> @ 00000000000012B3 : uint64)
+	T_180 (in rbx_45 @ 00000000000012B3 : Eq_179)
+	T_185 (in rbx_45 + 1<64> @ 00000000000012C5 : word64)
+	T_186 (in rbp_31 >> 3<64> @ 00000000000012CC : word64)
 // Type Variables ////////////
 globals_t: (in globals : (ptr64 (struct "Globals")))
   Class: Eq_1
@@ -451,14 +451,14 @@ T_81: (in xmm0 @ 0000000000001160 : Eq_81)
   Class: Eq_81
   DataType: Eq_81
   OrigDataType: real32
-T_82: (in dwArg00 @ 0000000000001160 : int32)
+T_82: (in 0x5F3759DF<32> @ 000000000000117C : word32)
   Class: Eq_82
-  DataType: int32
-  OrigDataType: int32
-T_83: (in 0x5F3759DF<32> @ 000000000000117C : word32)
-  Class: Eq_83
   DataType: word32
   OrigDataType: word32
+T_83: (in dwArg00 @ 000000000000117C : int32)
+  Class: Eq_83
+  DataType: int32
+  OrigDataType: int32
 T_84: (in SEQ(dwArg00, xmm0) @ 000000000000117C : word64)
   Class: Eq_84
   DataType: int64
@@ -698,195 +698,191 @@ T_142: (in rLoc10_59 @ 0000000000001217 : Eq_81)
 T_143: (in Q_rsqrt @ 0000000000001222 : ptr64)
   Class: Eq_143
   DataType: (ptr64 Eq_143)
-  OrigDataType: (ptr64 (fn T_146 (T_140, T_145)))
+  OrigDataType: (ptr64 (fn T_145 (T_140)))
 T_144: (in signature of Q_rsqrt @ 0000000000001169 : void)
   Class: Eq_143
   DataType: (ptr64 Eq_143)
   OrigDataType: 
-T_145: (in dwLoc20 @ 0000000000001222 : int32)
-  Class: Eq_82
-  DataType: int32
-  OrigDataType: word32
-T_146: (in Q_rsqrt(strtof(rdi_17, 0x0000000000000000<p64>), dwLoc20) @ 0000000000001222 : word32)
-  Class: Eq_146
+T_145: (in Q_rsqrt(strtof(rdi_17, 0x0000000000000000<p64>)) @ 0000000000001222 : word32)
+  Class: Eq_145
   DataType: real32
   OrigDataType: word32
-T_147: (in rLoc0C_61 @ 0000000000001222 : real32)
-  Class: Eq_146
+T_146: (in rLoc0C_60 @ 0000000000001222 : real32)
+  Class: Eq_145
   DataType: real32
   OrigDataType: real32
-T_148: (in lib_rsqrt @ 0000000000001233 : ptr64)
-  Class: Eq_148
-  DataType: (ptr64 Eq_148)
-  OrigDataType: (ptr64 (fn T_150 (T_142)))
-T_149: (in signature of lib_rsqrt @ 00000000000011A6 : void)
-  Class: Eq_148
-  DataType: (ptr64 Eq_148)
+T_147: (in lib_rsqrt @ 0000000000001233 : ptr64)
+  Class: Eq_147
+  DataType: (ptr64 Eq_147)
+  OrigDataType: (ptr64 (fn T_149 (T_142)))
+T_148: (in signature of lib_rsqrt @ 00000000000011A6 : void)
+  Class: Eq_147
+  DataType: (ptr64 Eq_147)
   OrigDataType: 
-T_150: (in lib_rsqrt(rLoc10_59) @ 0000000000001233 : word32)
-  Class: Eq_150
+T_149: (in lib_rsqrt(rLoc10_59) @ 0000000000001233 : word32)
+  Class: Eq_149
   DataType: real32
   OrigDataType: word32
-T_151: (in rLoc10_62 @ 0000000000001233 : real32)
-  Class: Eq_150
+T_150: (in rLoc10_61 @ 0000000000001233 : real32)
+  Class: Eq_149
   DataType: real32
   OrigDataType: real32
-T_152: (in printf @ 000000000000124F : ptr64)
-  Class: Eq_152
-  DataType: (ptr64 Eq_152)
-  OrigDataType: (ptr64 (fn T_157 (T_155, T_156)))
-T_153: (in signature of printf : void)
-  Class: Eq_152
-  DataType: (ptr64 Eq_152)
+T_151: (in printf @ 000000000000124F : ptr64)
+  Class: Eq_151
+  DataType: (ptr64 Eq_151)
+  OrigDataType: (ptr64 (fn T_156 (T_154, T_155)))
+T_152: (in signature of printf : void)
+  Class: Eq_151
+  DataType: (ptr64 Eq_151)
   OrigDataType: 
-T_154: (in  @ 000000000000124F : real64)
-  Class: Eq_154
+T_153: (in  @ 000000000000124F : real64)
+  Class: Eq_153
   DataType: real64
   OrigDataType: 
-T_155: (in "    Quick:   %g\n" @ 000000000000124F : (ptr64 char))
+T_154: (in "    Quick:   %g\n" @ 000000000000124F : (ptr64 char))
   Class: Eq_119
   DataType: (ptr64 char)
   OrigDataType: (ptr64 char)
-T_156: (in CONVERT(rLoc0C_61, real32, real64) @ 000000000000124F : real64)
-  Class: Eq_154
+T_155: (in CONVERT(rLoc0C_60, real32, real64) @ 000000000000124F : real64)
+  Class: Eq_153
   DataType: real64
   OrigDataType: real64
-T_157: (in printf("    Quick:   %g\n", (real64) rLoc0C_61) @ 000000000000124F : int32)
+T_156: (in printf("    Quick:   %g\n", (real64) rLoc0C_60) @ 000000000000124F : int32)
+  Class: Eq_156
+  DataType: int32
+  OrigDataType: int32
+T_157: (in printf @ 000000000000126A : ptr64)
   Class: Eq_157
-  DataType: int32
-  OrigDataType: int32
-T_158: (in printf @ 000000000000126A : ptr64)
-  Class: Eq_158
-  DataType: (ptr64 Eq_158)
-  OrigDataType: (ptr64 (fn T_163 (T_161, T_162)))
-T_159: (in signature of printf : void)
-  Class: Eq_158
-  DataType: (ptr64 Eq_158)
+  DataType: (ptr64 Eq_157)
+  OrigDataType: (ptr64 (fn T_162 (T_160, T_161)))
+T_158: (in signature of printf : void)
+  Class: Eq_157
+  DataType: (ptr64 Eq_157)
   OrigDataType: 
-T_160: (in  @ 000000000000126A : real64)
-  Class: Eq_160
+T_159: (in  @ 000000000000126A : real64)
+  Class: Eq_159
   DataType: real64
   OrigDataType: 
-T_161: (in "    Library: %g\n" @ 000000000000126A : (ptr64 char))
+T_160: (in "    Library: %g\n" @ 000000000000126A : (ptr64 char))
   Class: Eq_119
   DataType: (ptr64 char)
   OrigDataType: (ptr64 char)
-T_162: (in CONVERT(rLoc10_62, real32, real64) @ 000000000000126A : real64)
-  Class: Eq_160
+T_161: (in CONVERT(rLoc10_61, real32, real64) @ 000000000000126A : real64)
+  Class: Eq_159
   DataType: real64
   OrigDataType: real64
-T_163: (in printf("    Library: %g\n", (real64) rLoc10_62) @ 000000000000126A : int32)
-  Class: Eq_163
+T_162: (in printf("    Library: %g\n", (real64) rLoc10_61) @ 000000000000126A : int32)
+  Class: Eq_162
   DataType: int32
   OrigDataType: int32
-T_164: (in edi @ 0000000000001274 : word32)
-  Class: Eq_164
+T_163: (in edi @ 0000000000001274 : word32)
+  Class: Eq_163
   DataType: word32
   OrigDataType: word32
-T_165: (in rsi @ 0000000000001274 : word64)
+T_164: (in rsi @ 0000000000001274 : word64)
+  Class: Eq_164
+  DataType: word64
+  OrigDataType: word64
+T_165: (in rdx @ 0000000000001274 : word64)
   Class: Eq_165
   DataType: word64
   OrigDataType: word64
-T_166: (in rdx @ 0000000000001274 : word64)
+T_166: (in rdi @ 0000000000001280 : word64)
   Class: Eq_166
   DataType: word64
   OrigDataType: word64
-T_167: (in rdi @ 0000000000001280 : word64)
-  Class: Eq_167
-  DataType: word64
-  OrigDataType: word64
-T_168: (in SLICE(rdi, word32, 0) @ 0000000000001280 : word32)
-  Class: Eq_164
+T_167: (in SLICE(rdi, word32, 0) @ 0000000000001280 : word32)
+  Class: Eq_163
   DataType: word32
   OrigDataType: word32
-T_169: (in _init @ 00000000000012A8 : ptr64)
-  Class: Eq_169
-  DataType: (ptr64 Eq_169)
-  OrigDataType: (ptr64 (fn T_171 ()))
-T_170: (in signature of _init @ 0000000000001000 : void)
-  Class: Eq_169
-  DataType: (ptr64 Eq_169)
+T_168: (in _init @ 00000000000012A8 : ptr64)
+  Class: Eq_168
+  DataType: (ptr64 Eq_168)
+  OrigDataType: (ptr64 (fn T_170 ()))
+T_169: (in signature of _init @ 0000000000001000 : void)
+  Class: Eq_168
+  DataType: (ptr64 Eq_168)
   OrigDataType: 
-T_171: (in _init() @ 00000000000012A8 : void)
-  Class: Eq_171
+T_170: (in _init() @ 00000000000012A8 : void)
+  Class: Eq_170
   DataType: void
   OrigDataType: void
-T_172: (in 0x0000000000003DE0<p64> @ 00000000000012A1 : ptr64)
-  Class: Eq_172
+T_171: (in 0x0000000000003DE0<p64> @ 00000000000012A1 : ptr64)
+  Class: Eq_171
   DataType: int64
   OrigDataType: (union (int64 u0) (ptr64 u1))
-T_173: (in 0x0000000000003DD8<p64> @ 00000000000012A1 : ptr64)
-  Class: Eq_173
+T_172: (in 0x0000000000003DD8<p64> @ 00000000000012A1 : ptr64)
+  Class: Eq_172
   DataType: (ptr64 (arr (ptr64 code)))
-  OrigDataType: (union ((ptr64 (arr Eq_189)) u1) ((ptr64 (arr Eq_189)) u0))
-T_174: (in 0x0000000000003DE0<p64> - g_a3DD8 @ 00000000000012A1 : word64)
-  Class: Eq_174
+  OrigDataType: (union ((ptr64 (arr Eq_188)) u1) ((ptr64 (arr Eq_188)) u0))
+T_173: (in 0x0000000000003DE0<p64> - g_a3DD8 @ 00000000000012A1 : word64)
+  Class: Eq_173
   DataType: int64
   OrigDataType: int64
-T_175: (in rbp_31 @ 00000000000012A1 : int64)
-  Class: Eq_174
+T_174: (in rbp_31 @ 00000000000012A1 : int64)
+  Class: Eq_173
   DataType: int64
   OrigDataType: int64
-T_176: (in 3<64> @ 00000000000012B1 : word64)
-  Class: Eq_176
+T_175: (in 3<64> @ 00000000000012B1 : word64)
+  Class: Eq_175
   DataType: word64
   OrigDataType: word64
-T_177: (in rbp_31 >> 3<64> @ 00000000000012B1 : word64)
-  Class: Eq_177
+T_176: (in rbp_31 >> 3<64> @ 00000000000012B1 : word64)
+  Class: Eq_176
   DataType: int64
   OrigDataType: int64
-T_178: (in 0<64> @ 00000000000012B1 : word64)
-  Class: Eq_177
+T_177: (in 0<64> @ 00000000000012B1 : word64)
+  Class: Eq_176
   DataType: int64
   OrigDataType: word64
-T_179: (in rbp_31 >> 3<64> == 0<64> @ 00000000000012B1 : bool)
-  Class: Eq_179
+T_178: (in rbp_31 >> 3<64> == 0<64> @ 00000000000012B1 : bool)
+  Class: Eq_178
   DataType: bool
   OrigDataType: bool
-T_180: (in 0<u64> @ 00000000000012B3 : uint64)
-  Class: Eq_180
+T_179: (in 0<u64> @ 00000000000012B3 : uint64)
+  Class: Eq_179
   DataType: uint64
   OrigDataType: uint64
-T_181: (in rbx_45 @ 00000000000012B3 : Eq_180)
-  Class: Eq_180
-  DataType: Eq_180
+T_180: (in rbx_45 @ 00000000000012B3 : Eq_179)
+  Class: Eq_179
+  DataType: Eq_179
   OrigDataType: uint64
-T_182: (in 8<64> @ 00000000000012C1 : word64)
+T_181: (in 8<64> @ 00000000000012C1 : word64)
+  Class: Eq_181
+  DataType: ui64
+  OrigDataType: ui64
+T_182: (in rbx_45 * 8<64> @ 00000000000012C1 : word64)
   Class: Eq_182
   DataType: ui64
   OrigDataType: ui64
-T_183: (in rbx_45 * 8<64> @ 00000000000012C1 : word64)
+T_183: (in 0x0000000000003DD8<p64>[rbx_45 * 8<64>] @ 00000000000012C1 : word64)
   Class: Eq_183
-  DataType: ui64
-  OrigDataType: ui64
-T_184: (in 0x0000000000003DD8<p64>[rbx_45 * 8<64>] @ 00000000000012C1 : word64)
-  Class: Eq_184
   DataType: (ptr64 code)
   OrigDataType: (ptr64 code)
-T_185: (in 1<64> @ 00000000000012C5 : word64)
-  Class: Eq_185
+T_184: (in 1<64> @ 00000000000012C5 : word64)
+  Class: Eq_184
   DataType: word64
   OrigDataType: word64
-T_186: (in rbx_45 + 1<64> @ 00000000000012C5 : word64)
-  Class: Eq_180
-  DataType: Eq_180
+T_185: (in rbx_45 + 1<64> @ 00000000000012C5 : word64)
+  Class: Eq_179
+  DataType: Eq_179
   OrigDataType: uint64
-T_187: (in rbp_31 >> 3<64> @ 00000000000012CC : word64)
-  Class: Eq_180
-  DataType: Eq_180
+T_186: (in rbp_31 >> 3<64> @ 00000000000012CC : word64)
+  Class: Eq_179
+  DataType: Eq_179
   OrigDataType: int64
-T_188: (in rbp_31 >> 3<64> != rbx_45 @ 00000000000012CC : bool)
-  Class: Eq_188
+T_187: (in rbp_31 >> 3<64> != rbx_45 @ 00000000000012CC : bool)
+  Class: Eq_187
   DataType: bool
   OrigDataType: bool
+T_188:
+  Class: Eq_188
+  DataType: (ptr64 code)
+  OrigDataType: (struct 0008 (0 T_183 t0000))
 T_189:
   Class: Eq_189
-  DataType: (ptr64 code)
-  OrigDataType: (struct 0008 (0 T_184 t0000))
-T_190:
-  Class: Eq_190
   DataType: (arr (ptr64 code))
-  OrigDataType: (arr T_189)
+  OrigDataType: (arr T_188)
 */
 typedef Eq_1Eq_1Eq_1struct Globals {
 	<anonymous> t1036;	// 1036
@@ -979,23 +975,23 @@ typedef int32 (Eq_126)(char *);
 
 typedef Eq_81 (Eq_135)(char *, char * *);
 
-typedef real32 (Eq_143)(Eq_81, int32);
+typedef real32 (Eq_143)(Eq_81);
 
-typedef real32 (Eq_148)(Eq_81);
+typedef real32 (Eq_147)(Eq_81);
 
-typedef int32 (Eq_152)(char *, real64);
+typedef int32 (Eq_151)(char *, real64);
 
-typedef int32 (Eq_158)(char *, real64);
+typedef int32 (Eq_157)(char *, real64);
 
-typedef void (Eq_169)();
+typedef void (Eq_168)();
 
-typedef union Eq_172 {
+typedef union Eq_171 {
 	int64 u0;
 	ptr64 u1;
-} Eq_172;
+} Eq_171;
 
-typedef union Eq_180 {
+typedef union Eq_179 {
 	int64 u0;
 	uint64 u1;
-} Eq_180;
+} Eq_179;
 

@@ -322,6 +322,7 @@ Rewriting procedures to high-level language. [Done]
 00056BF8: warning: Expected sizes of arrays to have been determined by now
 
 === Elf\MIPS\redir\redir
+00400270: warning: Unable to resolve imported reference __uClibc_start_main.
 00400BB8: warning: Unable to resolve imported reference __xpg_basename.
 0040137C: warning: Unable to resolve imported reference select.
 0040207C: warning: Unable to resolve imported reference getsockopt.
@@ -421,10 +422,7 @@ Building procedures [Done]
 Rewriting procedures. [Done]
 finish: error: An error occurred while renaming variables.
     The given key 'l004028A8' was not present in the dictionary.
-       at Reko.Analysis.SsaLivenessAnalysis.LiveOutAtBlock(Block block, SsaIdentifier sid) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 214
-   at Reko.Analysis.SsaLivenessAnalysis.BuildInterferenceGraph(SsaIdentifierCollection ssaIds) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 114
-   at Reko.Analysis.SsaLivenessAnalysis..ctor(SsaState ssa) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 76
-   at Reko.Analysis.LiveCopyInserter..ctor(SsaState ssa) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\LiveCopyInserter.cs:line 50
+       at Reko.Analysis.SsaLivenessAnalysis.BuildInterferenceGraph(SsaIdentifierCollection ssaIds) in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\SsaLiveness.cs:line 114
    at Reko.Analysis.WebBuilder.Worker.Transform() in c:\dev\uxmal\reko\master\src\Decompiler\Analysis\WebBuilder.cs:line 119
 Building expressions. [Done]
 Gathering primitive datatypes from instructions. [Done]
@@ -482,214 +480,6 @@ Rewriting procedures. [Done]
 Building expressions. [Done]
 Gathering primitive datatypes from instructions. [Done]
 Collecting data types. [Done]
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
-Warning: Recursion too deep in PtrPrimitiveReplacer
 Warning: Recursion too deep in PtrPrimitiveReplacer
 Warning: Recursion too deep in PtrPrimitiveReplacer
 Warning: Recursion too deep in PtrPrimitiveReplacer
@@ -1913,8 +1703,7 @@ fn0001B1D0: warning: Structure analysis stopped making progress, quitting. Pleas
 fn0001B1F8: warning: Structure analysis stopped making progress, quitting. Please report this issue at https://github.com/uxmal/reko
 fn0001B2AC: error: An error occurred while rewriting procedure to high-level language.
     Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
-       at Reko.Core.Block.get_ThenBlock() in c:\dev\uxmal\reko\master\src\Core\Block.cs:line 106
-   at Reko.Structure.CompoundConditionCoalescer.MaybeCoalesce(Block block) in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 100
+       at Reko.Structure.CompoundConditionCoalescer.MaybeCoalesce(Block block) in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 159
    at Reko.Structure.CompoundConditionCoalescer.Transform() in c:\dev\uxmal\reko\master\src\Decompiler\Structure\CompoundConditionCoalescer.cs:line 66
    at Reko.Structure.StructureAnalysis.Structure() in c:\dev\uxmal\reko\master\src\Decompiler\Structure\StructureAnalysis.cs:line 89
    at Reko.Decompiler.StructureProgram() in c:\dev\uxmal\reko\master\src\Decompiler\Decompiler.cs:line 724
@@ -3045,4 +2834,4 @@ Collecting data types. [Done]
 Rewriting expressions. [Done]
 Rewriting procedures to high-level language. [Done]
 
-Decompiled 101 binaries in 66.35 seconds.
+Decompiled 101 binaries in 338.20 seconds.

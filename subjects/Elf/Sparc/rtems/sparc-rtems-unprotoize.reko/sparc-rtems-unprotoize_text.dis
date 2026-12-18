@@ -5535,7 +5535,7 @@ l00016B84:
 	close(o0_173)
 l00016B90:
 	call o0_62 (retsize: 0;)
-		uses: Mem:Mem103,o1:o1,o2:o0_70,o3:o3,o4:o4,o5:o5,o7:0x00016B94<p32>,Stack +0078:dwLoc18,Stack +007C:dwLoc14,Stack +00EC:dwArg5C
+		uses: Mem:Mem103,o1:o1,o2:o0_70,o3:o3,o4:o4,o5:o5,o7:0x00016B94<p32>,Stack +00EC:dwArg5C
 	fprintf(0x2B640<32>, "%s: ", o2)
 	fprintf(o0, Mem103[0x28078<32>:word32], 0<32>)
 	fprintf(0x2B640<32>, ": %s\n", xstrerror(Mem103[0x2B760<32>:word32]))

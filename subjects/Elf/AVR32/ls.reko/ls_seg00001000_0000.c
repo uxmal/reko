@@ -11630,7 +11630,6 @@ struct Eq_n * fn0000CEEE(struct Eq_n * r12, <anonymous> * r11, word32 * r10)
 {
 	word32 r12_n;
 	Eq_n qwLoc3C;
-	word32 dwLoc38 = SLICE(qwLoc3C, word32, 32);
 	<anonymous> * dwLoc3C = (word32) qwLoc3C;
 	Eq_n r3_n = r12[16];
 	int32 r4_n = (int32) r12[20];

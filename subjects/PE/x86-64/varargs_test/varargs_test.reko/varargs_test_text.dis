@@ -11,7 +11,7 @@ l0000000140001000:
 	rax_6 = Mem0[0x0000000140003000<p64>:word64] ^ fp - 0xC8<64>
 	fn0000000140001140(0x0000000140002210<p64>)
 	fn00000001400010D0(0x0000000140002228<p64>)
-	return fn00000001400011B0(rax_6 ^ fp - 0xC8<64>, qwLocD0)
+	return fn00000001400011B0(rax_6 ^ fp - 0xC8<64>)
 fn0000000140001000_exit:
 
 
@@ -75,12 +75,12 @@ l0000000140001140:
 fn0000000140001140_exit:
 
 
-word32 fn00000001400011B0(word64 rcx, word64 qwArg00)
+word32 fn00000001400011B0(word64 rcx)
 // stackDelta: 8; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0000000140001000
 //      fn0000000140001E9C
-// MayUse:  rcx:[0..63] Stack +0000:[0..63]
+// MayUse:  rcx:[0..63]
 // LiveOut: rax:[0..31]-fn0000000140001000
 // Trashed: SCZOP r8 rax rcx rdx
 // Preserved: rsp
@@ -100,9 +100,9 @@ l00000001400011CC_thunk_fn000000014000147C:
 fn00000001400011B0_exit:
 
 
-void fn00000001400011D4(word64 rbx, ULONGLONG tArg08)
+void fn00000001400011D4(ULONGLONG tArg08)
 // stackDelta: 8; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  rbx:[0..63] Stack +0008:[0..63]
+// MayUse:  Stack +0008:[0..63]
 // LiveOut:
 // Trashed: SCZOP r8 r9 rax rbp rbx rcx rdx xmm0 xmm1
 // Preserved: rsp
@@ -134,10 +134,10 @@ l000000014000126C:
 	fn0000000140001ABC()
 	return
 l0000000140001279:
-	fn0000000140001974(7<32>, rbx, tArg08, out rcx_211)
+	fn0000000140001974(7<32>, tArg08, out rcx_210)
 	int3()
 l0000000140001284:
-	fn0000000140001974(7<32>, rbx, tArg08, out rcx_212)
+	fn0000000140001974(7<32>, tArg08, out rcx_211)
 	int3()
 	int3()
 l000000014000128F_thunk_fn0000000140001290:
@@ -192,7 +192,7 @@ l00000001400012BC:
 	rax_23 = rax (alias)
 	branch al != 0<8> l00000001400012E4
 l00000001400012D9:
-	rax_23 = fn0000000140001974(7<32>, qwLoc40, tLoc30, out rcx_341)
+	rax_23 = fn0000000140001974(7<32>, tLoc30, out rcx_331)
 	int3()
 l00000001400012E4:
 	fn00000001400015C4(gs)
@@ -201,7 +201,7 @@ l00000001400012E4:
 	rax_133 = rax_23 (alias)
 	branch ecx_40 != 1<32> l0000000140001308
 l00000001400012FE:
-	rax_133 = fn0000000140001974(7<32>, qwLoc40, tLoc30, out rcx_50)
+	rax_133 = fn0000000140001974(7<32>, tLoc30, out rcx_50)
 	ecx_42 = SLICE(rcx_50, word32, 0) (alias)
 l0000000140001308:
 	rax_32_32_86 = SLICE(rax_133, word32, 32) (alias)
@@ -235,7 +235,7 @@ l000000014000137F:
 	rbx_108 = Mem89[rax_133:word64]
 	fn0000000140001BF4()
 	call rbx_108 (retsize: 8;)
-		uses: al:al_103,Mem:Mem89,r8:0<u64>,r9:r9_136,rax_56_8:rax_56_8_130,rcx:0<u64>,rdx:2<u64>,Stack +0000:qwLoc40,Stack +0010:tLoc30
+		uses: al:al_103,Mem:Mem89,r8:0<u64>,r9:r9_136,rax_56_8:rax_56_8_130,rcx:0<u64>,rdx:2<u64>
 		defs: r9:r9_136,rax:rax_133
 l0000000140001395:
 	fn000000014000196C()
@@ -426,14 +426,14 @@ l000000014000166D:
 	branch ecx != 0<32> l0000000140001698
 l0000000140001671:
 	rax_93 = initialize_onexit_table(0x00000001400035C0<p64>)
-	rax_56_8_163 = SLICE(rax_93, word56, 8) (alias)
+	rax_56_8_162 = SLICE(rax_93, word56, 8) (alias)
 	branch SLICE(rax_93, word32, 0) == 0<32> l0000000140001685
 l0000000140001681:
-	rax_162 = SEQ(rax_56_8_163, 0<8>) (alias)
+	rax_161 = SEQ(rax_56_8_162, 0<8>) (alias)
 	goto l00000001400016FF
 l0000000140001685:
 	rax_105 = initialize_onexit_table(0x00000001400035D8<p64>)
-	rax_162 = SEQ(SLICE(rax_105, word56, 8), CONVERT(SLICE(rax_105, word32, 0) == 0<32>, bool, byte)) (alias)
+	rax_161 = SEQ(SLICE(rax_105, word56, 8), CONVERT(SLICE(rax_105, word32, 0) == 0<32>, bool, byte)) (alias)
 	goto l00000001400016FF
 l0000000140001698:
 	rdx_53 = Mem7[0x0000000140003000<p64>:word64]
@@ -443,11 +443,11 @@ l0000000140001698:
 	Mem87[0x00000001400035D0<p64>:real64] = r8_72
 	Mem89[0x00000001400035D8<p64>:word128] = SEQ(r8_72, r8_72)
 	Mem90[0x00000001400035E8<p64>:real64] = r8_72
-	rax_162 = SEQ(SLICE(rax_64, word56, 8), 1<8>) (alias)
+	rax_161 = SEQ(SLICE(rax_64, word56, 8), 1<8>) (alias)
 l00000001400016FF:
-	return SLICE(rax_162, byte, 0)
+	return SLICE(rax_161, byte, 0)
 l000000014000170A:
-	fn0000000140001974(5<32>, qwLoc50, tLoc40, out rcx_20)
+	fn0000000140001974(5<32>, tLoc40, out rcx_20)
 	int3()
 	int3()
 	int3()
@@ -751,13 +751,13 @@ l000000014000196C:
 fn000000014000196C_exit:
 
 
-word64 fn0000000140001974(word32 ecx, word64 qwArg00, ULONGLONG tArg10, word64 & rcxOut)
+word64 fn0000000140001974(word32 ecx, ULONGLONG tArg10, word64 & rcxOut)
 // stackDelta: 8; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn00000001400011D4
 //      Win32CrtStartup
 //      fn000000014000164C
-// MayUse:  ecx:[0..31] Stack +0000:[0..63] Stack +0010:[0..63]
+// MayUse:  ecx:[0..31] Stack +0010:[0..63]
 // LiveOut: rax:[0..63]-fn00000001400012BC rcx:[0..63]-fn00000001400012BC
 // Trashed: SCZOP r8 rax rcx rdx
 // Preserved: r9 rbp rbx rsp
@@ -1076,16 +1076,16 @@ void fn0000000140001E7C(word64 rdx, word64 r9)
 // Preserved: rsp
 fn0000000140001E7C_entry:
 l0000000140001E7C:
-	fn0000000140001E9C(rdx, r9, Mem0[r9 + 56<i64>:word64], qwLoc30)
+	fn0000000140001E9C(rdx, r9, Mem0[r9 + 56<i64>:word64])
 	return
 fn0000000140001E7C_exit:
 
 
-void fn0000000140001E9C(word64 rcx, word64 rdx, word64 r8, word64 qwArg00)
+void fn0000000140001E9C(word64 rcx, word64 rdx, word64 r8)
 // stackDelta: 8; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0000000140001E7C
-// MayUse:  r8:[0..63] rcx:[0..63] rdx:[0..63] Stack +0000:[0..63]
+// MayUse:  r8:[0..63] rcx:[0..63] rdx:[0..63]
 // LiveOut:
 // Trashed: SCZOP r10 r11 r8 r9 rax rcx rdx
 // Preserved: rbx rsp
@@ -1106,7 +1106,7 @@ l0000000140001EDF:
 l0000000140001EE9:
 	r9_59 = r9_15 ^ rdx_39
 l0000000140001EF0_thunk_fn00000001400011B0:
-	fn00000001400011B0(r9_59, qwArg00)
+	fn00000001400011B0(r9_59)
 	return
 fn0000000140001E9C_exit:
 

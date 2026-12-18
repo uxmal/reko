@@ -394,11 +394,12 @@ l0738:
 	goto l06B0;
 }
 
-// 0754: void fn0754(Stack (ptr16 code) wArg00, Stack cui16 wArg02, Stack word16 wArg04, Stack cui16 wArg06, Stack word16 wArg08)
-void fn0754(<anonymous> * wArg00, cui16 wArg02, word16 wArg04, cui16 wArg06, word16 wArg08)
+// 0754: void fn0754(Stack cui16 wArg02, Stack word16 wArg04, Stack cui16 wArg06, Stack word16 wArg08)
+void fn0754(cui16 wArg02, word16 wArg04, cui16 wArg06, word16 wArg08)
 {
 	Eq_n r4_n;
 	r4_n.u0 = g_t5424.u0;
+	<anonymous> * wArg00;
 	*((word16) r4_n + 42) = wArg00;
 	if (wArg02 << 0x01 == 0x00)
 	{
@@ -451,7 +452,7 @@ l07AC:
 					}
 				}
 l07B6:
-				fn07BA(r4_r3_n, SEQ(r5_n, wArg04), r0_n, 2028, (word16) r4_n + 42);
+				fn07BA(r4_r3_n, SEQ(r5_n, wArg04), r0_n, (word16) r4_n + 42);
 				return;
 			}
 		}
@@ -463,10 +464,10 @@ l080C:
 	fn07E8();
 }
 
-// 07BA: void fn07BA(Sequence ui32 r4_r3, Sequence ui32 r5_r1, Register Eq_n r0, Stack word16 wArg00, Stack (ptr16 word16) wArg04)
+// 07BA: void fn07BA(Sequence ui32 r4_r3, Sequence ui32 r5_r1, Register Eq_n r0, Stack (ptr16 word16) wArg04)
 // Called from:
 //      fn0754
-void fn07BA(ui32 r4_r3, ui32 r5_r1, Eq_n r0, word16 wArg00, word16 * wArg04)
+void fn07BA(ui32 r4_r3, ui32 r5_r1, Eq_n r0, word16 * wArg04)
 {
 	word16 r5 = SLICE(r5_r1, word16, 16);
 	word16 r1 = (word16) r5_r1;
@@ -503,6 +504,7 @@ void fn07BA(ui32 r4_r3, ui32 r5_r1, Eq_n r0, word16 wArg00, word16 * wArg04)
 					C_n = (r0_n & 0x8000) != 0x00;
 					r0_n = r0_n;
 				} while ((r0_n & 0x8000) == 0x00);
+				word16 wArg00;
 				if (wArg00 == 0x07F6)
 				{
 					fn07E8();
@@ -848,14 +850,15 @@ l0E7C:
 	goto l0E7C;
 }
 
-// 0EA8: void fn0EA8(Stack Eq_n wArg00)
+// 0EA8: void fn0EA8()
 // Called from:
 //      fn3B42
-void fn0EA8(Eq_n wArg00)
+void fn0EA8()
 {
 	Eq_n r3_n;
 	r3_n.u0 = g_t5424.u0;
 	((word16) r3_n + 0x0044)->u0 = 0x00;
+	Eq_n wArg00;
 	if (*((word16) r3_n + 116) == 0x00)
 		*((word16) r3_n + 0x007E) = wArg00;
 	wArg00();
@@ -952,10 +955,7 @@ void fn0EF8(struct Eq_n * r4, word16 * r5)
 	word16 wArg00_n = SEQ(v17_n, bArg00_n);
 	if (true)
 	{
-		// Failed to bind call argument.
-		// Please report this issue at https://github.com/uxmal/reko
-		struct Eq_n * stackArg0 = (struct Eq_n *) <invalid>;
-		fn3B42(stackArg0);
+		fn3B42();
 		Eq_n r4_n;
 		r4_n.u0 = g_t5424.u0;
 		*r4_n = wLoc04_n;
@@ -1056,25 +1056,25 @@ void fn0F9C()
 		r0_n();
 }
 
-// 0FA4: void fn0FA4(Register int16 r0, Stack (ptr16 Eq_n) wArg00, Stack (ptr16 Eq_n) wArg02, Stack word16 wArg04, Stack word16 wArg06)
+// 0FA4: void fn0FA4(Register int16 r0, Stack word16 wArg00, Stack (ptr16 Eq_n) wArg02, Stack word16 wArg04, Stack word16 wArg06)
 // Called from:
 //      fn3B42
-void fn0FA4(int16 r0, struct Eq_n * wArg00, struct Eq_n * wArg02, word16 wArg04, word16 wArg06)
+void fn0FA4(int16 r0, word16 wArg00, struct Eq_n * wArg02, word16 wArg04, word16 wArg06)
 {
 	fn0FB2(r0, &g_t1020, wArg00, wArg02, wArg04, wArg06);
 }
 
-// 0FAE: void fn0FAE(Register int16 r0, Stack (ptr16 Eq_n) wArg00, Stack (ptr16 Eq_n) wArg02, Stack word16 wArg04, Stack word16 wArg06)
-void fn0FAE(int16 r0, struct Eq_n * wArg00, struct Eq_n * wArg02, word16 wArg04, word16 wArg06)
+// 0FAE: void fn0FAE(Register int16 r0, Stack word16 wArg00, Stack (ptr16 Eq_n) wArg02, Stack word16 wArg04, Stack word16 wArg06)
+void fn0FAE(int16 r0, word16 wArg00, struct Eq_n * wArg02, word16 wArg04, word16 wArg06)
 {
 	fn0FB2(r0, &g_t101E, wArg00, wArg02, wArg04, wArg06);
 }
 
-// 0FB2: void fn0FB2(Register int16 r0, Stack (ptr16 Eq_n) wArg00, Stack (ptr16 Eq_n) wArg02, Stack (ptr16 Eq_n) wArg04, Stack word16 wArg06, Stack word16 wArg08)
+// 0FB2: void fn0FB2(Register int16 r0, Stack (ptr16 Eq_n) wArg00, Stack word16 wArg02, Stack (ptr16 Eq_n) wArg04, Stack word16 wArg06, Stack word16 wArg08)
 // Called from:
 //      fn0FA4
 //      fn0FAE
-void fn0FB2(int16 r0, struct Eq_n * wArg00, struct Eq_n * wArg02, struct Eq_n * wArg04, word16 wArg06, word16 wArg08)
+void fn0FB2(int16 r0, struct Eq_n * wArg00, word16 wArg02, struct Eq_n * wArg04, word16 wArg06, word16 wArg08)
 {
 	Eq_n r3_n;
 	r3_n.u0 = g_t5424.u0;
@@ -1367,8 +1367,8 @@ l144A:
 	return r0_n;
 }
 
-// 145E: void fn145E(Register word16 r2, Stack (ptr16 code) wArg00, Stack word16 wArg02, Stack (ptr16 int16) ptrArg04)
-void fn145E(word16 r2, <anonymous> * wArg00, word16 wArg02, int16 * ptrArg04)
+// 145E: void fn145E(Register word16 r2, Stack word16 wArg02, Stack (ptr16 int16) ptrArg04)
+void fn145E(word16 r2, word16 wArg02, int16 * ptrArg04)
 {
 	struct Eq_n * r0_n;
 	Eq_n r3_n;
@@ -1383,6 +1383,7 @@ void fn145E(word16 r2, <anonymous> * wArg00, word16 wArg02, int16 * ptrArg04)
 	struct Eq_n * r0_n = fn1420(v19_n, r3_n);
 	*((word16) r3_n + 20) = r0_n;
 	r0_n->t0000.u1 = (ci16) (r0_n->t0000.u1 & 0x0800);
+	<anonymous> * wArg00;
 	wArg00();
 	ci16 v23_n = r0_n->w0000 & 0x0800;
 	r0_n->w0000 = v23_n;
@@ -1575,8 +1576,8 @@ void fn15CC(struct Eq_n * r5)
 }
 
 <anonymous> g_t15FF = <code>; // 15FF
-// 16DA: void fn16DA(Register int16 r0, Register cui16 r2, Register Eq_n r3, Register (ptr16 Eq_n) r4)
-void fn16DA(int16 r0, cui16 r2, Eq_n r3, struct Eq_n * r4)
+// 16DA: void fn16DA(Register cui16 r2, Register Eq_n r3, Register (ptr16 Eq_n) r4)
+void fn16DA(cui16 r2, Eq_n r3, struct Eq_n * r4)
 {
 	r4[7] = (struct Eq_n) r2;
 	if (r4[11] != *((word16) r3 + 94))
@@ -1586,7 +1587,7 @@ void fn16DA(int16 r0, cui16 r2, Eq_n r3, struct Eq_n * r4)
 		if (v14_n != 0x00)
 		{
 			word16 r2_n;
-			r0 = fn1836(r3, r4, out r2_n, out r3, out r4);
+			fn1836(r3, r4, out r2_n, out r3, out r4);
 			r4[0x0C] = (struct Eq_n) 0x00;
 			r4->t0000.u1 &= ~0x02;
 		}
@@ -1594,7 +1595,7 @@ void fn16DA(int16 r0, cui16 r2, Eq_n r3, struct Eq_n * r4)
 		if (r4->t0000.u1 > 0x00 || (*((word16) r3 + 92) < 0x0200 || r4[7] != 0x00))
 		{
 			struct Eq_n * r4_n;
-			r3 = fn18BE(r0, r3, r4, out r4_n);
+			r3 = fn18BE(r3, r4, out r4_n);
 			--r4_n->w0016;
 		}
 	}
@@ -1679,10 +1680,10 @@ word16 fn1836(Eq_n r3, struct Eq_n * r4, word16 & r2Out, struct Eq_n & r3Out, st
 	return r0_n;
 }
 
-// 18BE: Register Eq_n fn18BE(Register int16 r0, Register Eq_n r3, Register (ptr16 Eq_n) r4, Register out (ptr16 Eq_n) r4Out)
+// 18BE: Register Eq_n fn18BE(Register Eq_n r3, Register (ptr16 Eq_n) r4, Register out (ptr16 Eq_n) r4Out)
 // Called from:
 //      fn16DA
-Eq_n fn18BE(int16 r0, Eq_n r3, struct Eq_n * r4, struct Eq_n & r4Out)
+Eq_n fn18BE(Eq_n r3, struct Eq_n * r4, struct Eq_n & r4Out)
 {
 	if (r4[0x0C] == 0x00 || r4[11] < r4[0x0C])
 	{
@@ -2174,10 +2175,10 @@ struct Eq_n g_t3B40 = // 3B40
 		&g_t526E,
 		&g_t15FF,
 	};
-// 3B42: void fn3B42(Stack (ptr16 Eq_n) wArg00)
+// 3B42: void fn3B42()
 // Called from:
 //      fn3B3C
-void fn3B42(struct Eq_n * wArg00)
+void fn3B42()
 {
 	<anonymous> ** r4_n;
 	*g_ptr5426 = 0x07;
@@ -2323,9 +2324,10 @@ void fn3B42(struct Eq_n * wArg00)
 			int16 r0_n = fn0AAE(&g_t52C0, out r4_n);
 			g_w579A = r0_n *s 0x19 + 0x32;
 			++*g_ptr5426;
+			word16 wArg00;
 			fn0FA4(r0_n, wArg00, &g_t5784, 21134, 0x5292);
 			fn0AE2(r4_n, v158_n, 22426, &g_t5784);
-			fn0EA8(v158_n);
+			fn0EA8();
 			++*g_ptr5426;
 			g_w579C = 0x01;
 			g_w57AA = 0x0A;

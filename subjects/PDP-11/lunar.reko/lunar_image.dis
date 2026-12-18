@@ -684,7 +684,7 @@ word16 fn0D3C(word16 r0, ptr16 ptrArg00)
 //      fn0CEC
 //      fn0F04
 // MayUse:  r0:[0..15] Stack +0000:[0..15]
-// LiveOut: r5:[0..15]-fn0CEC sp:[0..15]-fn0CEC
+// LiveOut: r5:[0..15]-fn0CEC sp:[0..15]-fn0F04
 // Trashed: NZVC r0 r5 sp
 // Preserved:
 fn0D3C_entry:
@@ -982,9 +982,9 @@ l100C:
 fn100C_exit:
 
 
-void fn103C(word16 r0, word16 r3, word16 r5, word16 wArg00)
+void fn103C(word16 r0, word16 r3, word16 r5)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  r0:[0..15] r3:[0..15] r5:[0..15] Stack +0000:[0..15]
+// MayUse:  r0:[0..15] r3:[0..15] r5:[0..15]
 // LiveOut:
 // Trashed: NZVC
 // Preserved: sp

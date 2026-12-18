@@ -46,13 +46,12 @@ void fn00401060(word32 dwArg04)
 Eq_n Win32CrtStartup()
 {
 	ptr32 fp;
-	ui32 dwLoc0C;
 	Eq_n edi;
 	Eq_n esi;
 	word32 ebx;
 	word24 ebx_24_8_n = SLICE(ebx, word24, 8);
 	fn00401663();
-	struct Eq_n * ebp_n = fn00401980(ebx, esi, edi, dwLoc0C, 0x14);
+	struct Eq_n * ebp_n = fn00401980(ebx, esi, edi, 0x14);
 	word32 * esp_n = fp - 8;
 	word32 edx;
 	if (fn00401474(edx, 0x01) == 0x00)
@@ -70,7 +69,6 @@ l00401177:
 	word32 ebx_n = SEQ(ebx_24_8_n, 0x00);
 	if (eax_n != 0x01)
 	{
-		struct Eq_n * esp_n;
 		Eq_n eax_n;
 		if (eax_n == 0x00)
 		{
@@ -78,7 +76,6 @@ l00401177:
 			struct Eq_n * esp_n = esp_n - 4;
 			esp_n->ptr0000 = &g_t4020EC;
 			esp_n->ptrFFFC = &g_t4020E0;
-			esp_n = (struct Eq_n *) ((char *) &esp_n->ptr0000 + 4);
 			if (_initterm_e(esp_n->ptrFFFC, esp_n->ptr0000) != 0x00)
 			{
 				ebp_n->dwFFFC = ~0x01;
@@ -149,13 +146,12 @@ l00401177:
 		esp_n->dwFFFC = 0x01;
 		fn004015EB(esp_n->t0000.u0);
 		ebp_n->dwFFFC = ~0x01;
-		esp_n = (struct Eq_n *) ((char *) &esp_n->t0000 + 4);
 		eax_n = eax_n;
 l004012C8:
 		word32 ebp_n;
 		word32 esi_n;
 		word32 edi_n;
-		fn004019C6(ebp_n, esp_n->dwFFFC, out ebp_n, out esi_n, out edi_n);
+		fn004019C6(ebp_n, out ebp_n, out esi_n, out edi_n);
 		return eax_n;
 	}
 	goto l00401177;
@@ -272,8 +268,7 @@ byte fn00401544(word32 ebx, Eq_n esi, Eq_n edi, word32 & edxOut, word32 & ebxOut
 	word32 esi_n;
 	struct Eq_n * ebp_n;
 	word32 edx;
-	ui32 dwLoc0C;
-	struct Eq_n * ebp_n = fn00401980(ebx, esi, edi, dwLoc0C, 0x08);
+	struct Eq_n * ebp_n = fn00401980(ebx, esi, edi, 0x08);
 	ebp_n->dwFFFC = 0x00;
 	word24 eax_24_8_n = 0x5A;
 	word32 eax_n;
@@ -283,16 +278,14 @@ byte fn00401544(word32 ebx, Eq_n esi, Eq_n edi, word32 & edxOut, word32 & ebxOut
 		eax_24_8_n = SLICE(eax_n, word24, 8);
 		if (eax_n->dw400000 == 0x4550 && eax_n->w400018 == 0x010B)
 		{
-			ui32 eax_n = ebp_n->dw0008;
-			struct Eq_n * eax_n = fn004013FB(&g_w400000, eax_n - 0x00400000, out edx);
-			dwLoc0C = eax_n - 0x00400000;
+			struct Eq_n * eax_n = fn004013FB(&g_w400000, ebp_n->dw0008 - 0x00400000, out edx);
 			eax_24_8_n = SLICE(eax_n, word24, 8);
 			if (eax_n != null && eax_n->dw0024 >= 0x00)
 			{
 				ebp_n->dwFFFC = ~0x01;
 				eax_n = SEQ(eax_24_8_n, 0x01);
 l004015C8:
-				word32 ebx_n = fn004019C6(ebp_n, dwLoc0C, out ebp_n, out esi_n, out edi_n);
+				word32 ebx_n = fn004019C6(ebp_n, out ebp_n, out esi_n, out edi_n);
 				edxOut = edx;
 				ebxOut = ebx_n;
 				ebpOut = ebp_n;
@@ -528,11 +521,11 @@ void fn00401976()
 	g_ptr4020D0();
 }
 
-// 00401980: Register ptr32 fn00401980(Register word32 ebx, Register Eq_n esi, Register Eq_n edi, Stack ui32 dwArg00, Stack ui32 dwArg08)
+// 00401980: Register ptr32 fn00401980(Register word32 ebx, Register Eq_n esi, Register Eq_n edi, Stack ui32 dwArg08)
 // Called from:
 //      Win32CrtStartup
 //      fn00401544
-ptr32 fn00401980(word32 ebx, Eq_n esi, Eq_n edi, ui32 dwArg00, ui32 dwArg08)
+ptr32 fn00401980(word32 ebx, Eq_n esi, Eq_n edi, ui32 dwArg08)
 {
 	ptr32 fp;
 	struct Eq_n * esp_n = fp - 8 - dwArg08;
@@ -540,21 +533,23 @@ ptr32 fn00401980(word32 ebx, Eq_n esi, Eq_n edi, ui32 dwArg00, ui32 dwArg08)
 	esp_n->tFFF8.u1 = (struct Eq_n *) esi;
 	esp_n->tFFF4.u1 = (struct Eq_n *) edi;
 	esp_n->tFFF0.u1 = (word32) (g_t403004.u0 ^ fp + 8);
+	word32 dwArg00;
 	esp_n->dwFFEC = dwArg00;
 	selector fs;
 	fs->ptr0000 = fp - 8;
 	return fp + 8;
 }
 
-// 004019C6: Register word32 fn004019C6(Register (ptr32 Eq_n) ebp, Stack ui32 dwArg00, Register out ui32 ebpOut, Register out word32 esiOut, Register out word32 ediOut)
+// 004019C6: Register word32 fn004019C6(Register (ptr32 Eq_n) ebp, Register out word32 ebpOut, Register out word32 esiOut, Register out word32 ediOut)
 // Called from:
 //      Win32CrtStartup
 //      fn00401544
-word32 fn004019C6(struct Eq_n * ebp, ui32 dwArg00, ui32 & ebpOut, word32 & esiOut, word32 & ediOut)
+word32 fn004019C6(struct Eq_n * ebp, word32 & ebpOut, word32 & esiOut, word32 & ediOut)
 {
 	selector fs;
 	fs->dw0000 = ebp->dwFFF0;
-	ui32 ebp_n = ebp->dw0000;
+	word32 ebp_n = ebp->dw0000;
+	word32 dwArg00;
 	ebp->dw0000 = dwArg00;
 	ebpOut = ebp_n;
 	word32 dwArg0C;

@@ -1,14 +1,14 @@
-word16 fn0100(word16 R1, word16 R6, word16 R7, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15, byte bArg00, word16 & R7Out, byte & R8Out, word16 & R15Out)
+word16 fn0100(word16 R1, word16 R6, word16 R7, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15, word16 & R7Out, byte & R8Out, word16 & R15Out)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0512
-// MayUse:  R1:[8..15] R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R6:[0..15] R7:[0..15] Stack +0000:[0..7]
+// MayUse:  R1:[8..15] R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R6:[0..15] R7:[0..15]
 // LiveOut: R15:[0..15]-fn0512 R6:[0..15]-fn0512 R7:[0..15]-fn0512 R8:[0..7]-fn0512
 // Trashed: DF D R10 R11 R12 R13 R14 R15 R6 R7 R8 X
 // Preserved: R2
 fn0100_entry:
 l0100:
-	X_16 = fn023E(R7, R10, R11, R12, R13, R14, R15, bLoc01, bArg00)
+	X_16 = fn023E(R7, R10, R11, R12, R13, R14, R15, bArg00)
 	R2_14 = <invalid>
 	R15_141 = SEQ(SLICE(R15_13, byte, 8), Mem0[R6:byte])
 l0105:
@@ -51,7 +51,7 @@ l0149:
 	branch !__is_DF_set() l0105
 l0150:
 	R8_74 = SEQ(SLICE(R8_130, byte, 8), Mem66[R2_14:byte])
-	R7Out = fn026A(out R10_157, out R11_158, out R12_159, out R13_160, out R14_161, out R15_81)
+	R7Out = fn026A(out R10_156, out R11_157, out R12_158, out R13_159, out R14_160, out R15_81)
 	R8Out = R8_74
 	R15Out = R15_81
 	return R6 + 1<i16>
@@ -61,7 +61,7 @@ l0156:
 fn0100_exit:
 
 
-word16 fn015B(word16 R1, word16 R6, word16 R7, byte R8, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15, byte bArg00, word16 & R7Out, byte & R8Out, word16 & R10Out, word16 & R11Out, word16 & R12Out, word16 & R13Out, word16 & R14Out, word16 & R15Out)
+word16 fn015B(word16 R1, word16 R6, word16 R7, byte R8, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15, word16 & R7Out, byte & R8Out, word16 & R10Out, word16 & R11Out, word16 & R12Out, word16 & R13Out, word16 & R14Out, word16 & R15Out)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0400
@@ -70,14 +70,14 @@ word16 fn015B(word16 R1, word16 R6, word16 R7, byte R8, word16 R10, word16 R11, 
 //      fn0577
 //      fn0600
 //      fn084F
-// MayUse:  R1:[8..15] R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R6:[0..15] R7:[0..15] R8:[0..15] Stack +0000:[0..7]
+// MayUse:  R1:[8..15] R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R6:[0..15] R7:[0..15] R8:[0..15]
 // LiveOut: R10:[0..15]-fn055B R11:[0..15]-fn055B R12:[0..15]-fn055B R13:[0..15]-fn055B R14:[0..15]-fn055B R15:[0..15]-fn055B R6:[0..15]-fn055B R7:[0..15]-fn055B R8:[0..7]-fn0507
 // Trashed: DF D R10 R11 R12 R13 R14 R15 R6 R7 R8 X
 // Preserved: R2
 fn015B_entry:
 l015B:
 	D_24 = SLICE(R8, byte, 8)
-	X_16 = fn023E(R7, R10, R11, R12, R13, R14, R15, bLoc01, bArg00)
+	X_16 = fn023E(R7, R10, R11, R12, R13, R14, R15, bArg00)
 	R2_14 = <invalid>
 	Mem30[R2_14:byte] = (D_24 & 0x3F<8>) >>u 3<8>
 	R12_133 = SEQ(3<8>, Mem30[__readX(X_16):byte] + ((R8 & 0x1F<8>) << 3<8>))
@@ -137,17 +137,17 @@ l01BA:
 fn015B_exit:
 
 
-void fn01BF(word16 R6, word16 R7, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15, byte bArg00)
+void fn01BF(word16 R6, word16 R7, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0400
-// MayUse:  R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R6:[0..15] R7:[0..15] Stack +0000:[0..7]
+// MayUse:  R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R6:[0..15] R7:[0..15]
 // LiveOut:
 // Trashed: D R10 R11 R12 R13 R14 R15 R6 R7 X
 // Preserved: R2
 fn01BF_entry:
 l01BF:
-	fn023E(R7, R10, R11, R12, R13, R14, R15, bLoc01, bArg00)
+	fn023E(R7, R10, R11, R12, R13, R14, R15, bArg00)
 	D_18 = Mem0[R6:byte]
 	R10_20 = SEQ(SLICE(R10, byte, 8), D_18)
 	branch D_18 == 0<8> l01D2
@@ -160,7 +160,7 @@ l01CE:
 	R10_20 = R10_20 - 1<16>
 	branch SLICE(R10_20, byte, 0) != 0<8> l01C6
 l01D2:
-	fn026A(out R10_48, out R11_49, out R12_50, out R13_51, out R14_52, out R15_53)
+	fn026A(out R10_47, out R11_48, out R12_49, out R13_50, out R14_51, out R15_52)
 	return
 fn01BF_exit:
 
@@ -191,13 +191,13 @@ l0239:
 fn0227_exit:
 
 
-word4 fn023E(word16 R7, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15, byte bArg01, byte bArg02)
+word4 fn023E(word16 R7, word16 R10, word16 R11, word16 R12, word16 R13, word16 R14, word16 R15, byte bArg02)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0100
 //      fn015B
 //      fn01BF
-// MayUse:  R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R7:[0..7] Stack +0001:[0..7] Stack +0002:[0..7]
+// MayUse:  R10:[0..15] R11:[0..15] R12:[0..15] R13:[0..15] R14:[0..15] R15:[0..15] R7:[0..7] Stack +0002:[0..7]
 // LiveOut: R2:[0..15]-fn015B X:[0..3]-fn015B
 // Trashed: D R15 R2 R7 X
 // Preserved:
@@ -342,62 +342,62 @@ l0401:
 l0403:
 	branch __is_EF4_set() l0403
 l0405:
-	R6_110 = fn0500(R1_139, fn0512(R1_139, R6_13, R10_7, R12_12, R13_11, R14_10, R15_9, out R7_22, out R10_15, out R11_16, out R12_17, out R13_18, out R14_19, out R15_20), R7_22, R10_15, R11_16, R12_17, R13_18, R14_19, R15_20, out R7_34, out R8_35, out R10_104, out R11_105, out R12_106, out R13_107, out R14_108, out R15_109)
+	R6_109 = fn0500(R1_138, fn0512(R1_138, R6_13, R10_7, R12_12, R13_11, R14_10, R15_9, out R7_22, out R10_15, out R11_16, out R12_17, out R13_18, out R14_19, out R15_20), R7_22, R10_15, R11_16, R12_17, R13_18, R14_19, R15_20, out R7_34, out R8_35, out R10_103, out R11_104, out R12_105, out R13_106, out R14_107, out R15_108)
 	branch SLICE(R8_35, byte, 0) != 0<8> l0483
 l040E:
-	fn01BF(R6_110, R7_34, R10_104, R11_105, R12_106, R13_107, R14_108, R15_109, Mem40[R2_159 + -2<i16>:byte])
+	fn01BF(R6_109, R7_34, R10_103, R11_104, R12_105, R13_106, R14_107, R15_108)
 l0412:
-	R6_110 = fn0600(R1_139, R6_57, R12_60, R13_59, R15_58, out R8_261, out R10_104, out R11_105, out R12_106, out R13_107, out R14_108, out R15_109)
+	R6_109 = fn0600(R1_138, R6_56, R12_59, R13_58, R15_57, out R8_261, out R10_103, out R11_104, out R12_105, out R13_106, out R14_107, out R15_108)
 	branch fn0700() != 0<8> l0483
 l041E:
 	fn084F()
 	branch fn0700() != 0<8> l04C1
 l0424:
-	R6_110 = fn0600(R1_139, R6_110, R12_106, R13_107, R15_109, out R8_247, out R10_104, out R11_105, out R12_106, out R13_107, out R14_108, out R15_109)
-	R8_94 = CONVERT(fn071E(), uint8, uint16)
-	branch SLICE(R8_94, byte, 0) != 0<8> l0483
+	R6_109 = fn0600(R1_138, R6_109, R12_105, R13_106, R15_108, out R8_247, out R10_103, out R11_104, out R12_105, out R13_106, out R14_107, out R15_108)
+	R8_93 = CONVERT(fn071E(), uint8, uint16)
+	branch SLICE(R8_93, byte, 0) != 0<8> l0483
 l042D:
 	fn0960()
-	branch SLICE(R8_94, byte, 0) != 0<8> l0483
+	branch SLICE(R8_93, byte, 0) != 0<8> l0483
 l0433:
-	R6_110 = fn0600(R1_139, R6_110, R12_106, R13_107, R15_109, out R8_248, out R10_104, out R11_105, out R12_106, out R13_107, out R14_108, out R15_109)
-	R8_114 = CONVERT(fn0700(), uint8, uint16)
-	branch SLICE(R8_114, byte, 0) != 0<8> l0483
+	R6_109 = fn0600(R1_138, R6_109, R12_105, R13_106, R15_108, out R8_248, out R10_103, out R11_104, out R12_105, out R13_106, out R14_107, out R15_108)
+	R8_113 = CONVERT(fn0700(), uint8, uint16)
+	branch SLICE(R8_113, byte, 0) != 0<8> l0483
 l043C:
 	fn084F()
-	branch SLICE(R8_114, byte, 0) != 0<8> l04C1
+	branch SLICE(R8_113, byte, 0) != 0<8> l04C1
 l0442:
-	R6_110 = fn0600(R1_139, R6_110, R12_106, R13_107, R15_109, out R8_122, out R10_104, out R11_105, out R12_106, out R13_107, out R14_108, out R15_109)
+	R6_109 = fn0600(R1_138, R6_109, R12_105, R13_106, R15_108, out R8_121, out R10_103, out R11_104, out R12_105, out R13_106, out R14_107, out R15_108)
 	fn0960()
-	branch SLICE(R8_122, byte, 0) != 0<8> l0483
+	branch SLICE(R8_121, byte, 0) != 0<8> l0483
 l044B:
 	branch fn071E() != 0<8> l0483
 l0451:
-	R6_208 = fn0600(R1_139, R6_110, R12_106, R13_107, R15_109, out R8_201, out R10_249, out R11_250, out R12_251, out R13_252, out R14_253, out R15_207)
+	R6_208 = fn0600(R1_138, R6_109, R12_105, R13_106, R15_108, out R8_201, out R10_249, out R11_250, out R12_251, out R13_252, out R14_253, out R15_207)
 	fn084F()
 	branch SLICE(R8_201, byte, 0) != 0<8> l04C1
 l045A:
-	branch Mem147[SEQ(SLICE(R7_199, byte, 8), 0x46<8>):byte] == 0<8> l046C
+	branch Mem146[SEQ(SLICE(R7_199, byte, 8), 0x46<8>):byte] == 0<8> l046C
 l0460:
 	branch SLICE(R9_239, byte, 0) == 0<8> l0412
 l0463:
 	fn0900()
 l046C:
-	fn04CC(R1_139)
-	Mem221[SEQ(SLICE(R7_215, byte, 8), 0x46<8>):byte] = SLICE(R1_139, byte, 8)
+	fn04CC(R1_138)
+	Mem221[SEQ(SLICE(R7_215, byte, 8), 0x46<8>):byte] = SLICE(R1_138, byte, 8)
 	fn084F()
 	R7_223 = SEQ(SLICE(R7_215, byte, 8), 0x52<8>)
 	Mem226[R7_223:byte] = Mem221[R7_223:byte] - 2<8>
-	fn0577(R1_139, R6_208, R15_207, out R7_254, out R10_255, out R11_256, out R12_257, out R13_258, out R14_259, out R15_260)
+	fn0577(R1_138, R6_208, R15_207, out R7_254, out R10_255, out R11_256, out R12_257, out R13_258, out R14_259, out R15_260)
 	goto l0412
 l0483:
-	fn04CC(R1_139)
-	R7_145 = SEQ(SLICE(R7_141, byte, 8), 0x48<8>)
-	R6_168 = fn015B(R1_139, R6_110, R7_145, Mem146[R7_145:byte], R10_104, R11_105, R12_106, R13_107, R14_108, R15_109, Mem146[R2_159 + -2<i16>:byte], out R7_169, out R8_246, out R10_162, out R11_163, out R12_164, out R13_165, out R14_166, out R15_167)
+	fn04CC(R1_138)
+	R7_144 = SEQ(SLICE(R7_140, byte, 8), 0x48<8>)
+	R6_165 = fn015B(R1_138, R6_109, R7_144, Mem145[R7_144:byte], R10_103, R11_104, R12_105, R13_106, R14_107, R15_108, out R7_166, out R8_246, out R10_159, out R11_160, out R12_161, out R13_162, out R14_163, out R15_164)
 l0492:
-	fn01BF(R6_168, R7_169, R10_162, R11_163, R12_164, R13_165, R14_166, R15_167, Mem146[R2_159 + -2<i16>:byte])
+	fn01BF(R6_165, R7_166, R10_159, R11_160, R12_161, R13_162, R14_163, R15_164)
 	call fnD405 (retsize: 0;)
-		uses: Mem:Mem146
+		uses: Mem:Mem145
 	return
 l04C1:
 	fn0900()
@@ -490,7 +490,7 @@ word16 fn0507(word16 R1, word16 R6, word16 R7, word16 R10, word16 R11, word16 R1
 // Preserved:
 fn0507_entry:
 l0507:
-	R6_24 = fn015B(R1, R6, R7, Mem0[R7:byte], R10, R11, R12, R13, R14, R15, bLoc02, out R7_25, out R8_26, out R10_18, out R11_19, out R12_20, out R13_21, out R14_22, out R15_23)
+	R6_24 = fn015B(R1, R6, R7, Mem0[R7:byte], R10, R11, R12, R13, R14, R15, out R7_25, out R8_26, out R10_18, out R11_19, out R12_20, out R13_21, out R14_22, out R15_23)
 	R7Out = SEQ(SLICE(R7_25, byte, 8), bArg01)
 	R8Out = R8_26
 	R10Out = R10_18
@@ -515,7 +515,7 @@ fn0512_entry:
 l0512:
 	R6_22 = fn055B(R1, R6, fn0227(R1, R10), R12, R13, R14, R15, out R10_16, out R11_17, out R12_18, out R13_19, out R14_20, out R15_21)
 	Mem30[SEQ(SLICE(R7_23, byte, 8), 0x47<8>):byte] = 3<8>
-	R6_40 = fn0100(R1, R6_22, SEQ(SLICE(R7_23, byte, 8), 0x48<8>), R10_16, R11_17, R12_18, R13_19, R14_20, R15_21, bLoc02, out R7_41, out R8_42, out R15_39)
+	R6_40 = fn0100(R1, R6_22, SEQ(SLICE(R7_23, byte, 8), 0x48<8>), R10_16, R11_17, R12_18, R13_19, R14_20, R15_21, out R7_41, out R8_42, out R15_39)
 	Mem47[R7_41:byte] = SLICE(R8_42, byte, 0)
 	R7_49 = SEQ(SLICE(R7_41, byte, 8), 0x4A<8>)
 	D_50 = SLICE(R1, byte, 8)
@@ -559,16 +559,16 @@ word16 fn055B(word16 R1, word16 R6, word16 R7, word16 R12, word16 R13, word16 R1
 // Preserved: R2
 fn055B_entry:
 l055B:
-	R6_30 = fn015B(R1, R6, R7, 5<8>, SEQ(SLICE(R10, byte, 8), 3<8>), 0x405<16>, R12, R13, R14, R15, bLoc02, out R7_31, out R8_55, out R10_24, out R11_25, out R12_26, out R13_27, out R14_28, out R15_29)
+	R6_29 = fn015B(R1, R6, R7, 5<8>, SEQ(SLICE(R10, byte, 8), 3<8>), 0x405<16>, R12, R13, R14, R15, out R7_30, out R8_53, out R10_23, out R11_24, out R12_25, out R13_26, out R14_27, out R15_28)
 l0569_thunk_fn0507:
-	R6_43 = fn0507(R1, R6_30, R7_31, R10_24, R11_25, R12_26, R13_27, R14_28, R15_29, out R7_56, out R8_57, out R10_36, out R11_37, out R12_38, out R13_39, out R14_40, out R15_41)
-	R10Out = R10_36
-	R11Out = R11_37
-	R12Out = R12_38
-	R13Out = R13_39
-	R14Out = R14_40
-	R15Out = R15_41
-	return R6_43
+	R6_42 = fn0507(R1, R6_29, R7_30, R10_23, R11_24, R12_25, R13_26, R14_27, R15_28, out R7_54, out R8_55, out R10_35, out R11_36, out R12_37, out R13_38, out R14_39, out R15_40)
+	R10Out = R10_35
+	R11Out = R11_36
+	R12Out = R12_37
+	R13Out = R13_38
+	R14Out = R14_39
+	R15Out = R15_40
+	return R6_42
 fn055B_exit:
 
 
@@ -584,55 +584,55 @@ word16 fn0577(word16 R1, word16 R6, word16 R15, word16 & R7Out, word16 & R10Out,
 fn0577_entry:
 l0577:
 	D_20 = Mem0[SEQ(SLICE(R7, byte, 8), 0x52<8>):byte]
-	R7_118 = SEQ(SLICE(R7, byte, 8), 0x58<8>)
-	Mem26[R7_118:byte] = D_20
-	R14_120 = SEQ(SLICE(R14, byte, 8), 0x48<8>)
-	R11_114 = SEQ(SLICE(R11, byte, 8), 0xC<8>)
-	R13_129 = SEQ(SLICE(R1, byte, 8), 0x70<8>)
-	R8_113 = SEQ(D_20 + 0x2C<8>, SLICE(R8, byte, 0))
-	R12_112 = SEQ(D_20 + 0x2C<8>, SLICE(R12, byte, 0))
+	R7_117 = SEQ(SLICE(R7, byte, 8), 0x58<8>)
+	Mem26[R7_117:byte] = D_20
+	R14_119 = SEQ(SLICE(R14, byte, 8), 0x48<8>)
+	R11_113 = SEQ(SLICE(R11, byte, 8), 0xC<8>)
+	R13_128 = SEQ(SLICE(R1, byte, 8), 0x70<8>)
+	R8_112 = SEQ(D_20 + 0x2C<8>, SLICE(R8, byte, 0))
+	R12_111 = SEQ(D_20 + 0x2C<8>, SLICE(R12, byte, 0))
 l0590:
-	R8_106 = SEQ(SLICE(R8_113, byte, 8), 2<8>)
-	R12_102 = SEQ(SLICE(R12_112, byte, 8), 2<8>)
+	R8_105 = SEQ(SLICE(R8_112, byte, 8), 2<8>)
+	R12_101 = SEQ(SLICE(R12_111, byte, 8), 2<8>)
 	R10 = SEQ(SLICE(R10, byte, 8), 6<8>)
 l0597:
-	R6 = fn015B(R1, R6, R7_118, SLICE(R8_106, byte, 0), R10, R11_114, R12_102, R13_129, R14_120, R15, bLoc02, out R7_118, out R8_61, out R10_53, out R11_114, out R12_55, out R13_56, out R14_120, out R15)
-	R10_107 = R10_53 - 1<16>
-	branch SLICE(R8_61, byte, 0) != 0<8> l05BF
+	R6 = fn015B(R1, R6, R7_117, SLICE(R8_105, byte, 0), R10, R11_113, R12_101, R13_128, R14_119, R15, out R7_117, out R8_59, out R10_51, out R11_113, out R12_53, out R13_54, out R14_119, out R15)
+	R10_106 = R10_51 - 1<16>
+	branch SLICE(R8_59, byte, 0) != 0<8> l05BF
 l059F:
-	Mem93[R13_56:byte] = SLICE(R12_55, byte, 8)
-	Mem96[R13_56 + 1<16>:byte] = SLICE(R12_55, byte, 0)
-	R13_129 = R13_56 + 2<16>
+	Mem92[R13_54:byte] = SLICE(R12_53, byte, 8)
+	Mem95[R13_54 + 1<16>:byte] = SLICE(R12_53, byte, 0)
+	R13_128 = R13_54 + 2<16>
 l05A5:
-	D_99 = SLICE(R12_55, byte, 0)
-	R10 = R10_107 - 1<16>
-	R12_102 = SEQ(SLICE(R12_55, byte, 8), D_99 + 5<8>)
-	R8_106 = SEQ(SLICE(R12_55, byte, 8), D_99 + 5<8>)
+	D_98 = SLICE(R12_53, byte, 0)
+	R10 = R10_106 - 1<16>
+	R12_101 = SEQ(SLICE(R12_53, byte, 8), D_98 + 5<8>)
+	R8_105 = SEQ(SLICE(R12_53, byte, 8), D_98 + 5<8>)
 	branch SLICE(R10, byte, 0) != 0<8> l0597
 l05B0:
-	D_110 = SLICE(R12_55, byte, 8)
-	R11_114 = R11_114 - 1<16>
-	R12_112 = SEQ(D_110 - 4<8>, D_99 + 5<8>)
-	R8_113 = SEQ(D_110 - 4<8>, D_99 + 5<8>)
-	branch SLICE(R11_114, byte, 0) != 0<8> l0590
+	D_109 = SLICE(R12_53, byte, 8)
+	R11_113 = R11_113 - 1<16>
+	R12_111 = SEQ(D_109 - 4<8>, D_98 + 5<8>)
+	R8_112 = SEQ(D_109 - 4<8>, D_98 + 5<8>)
+	branch SLICE(R11_113, byte, 0) != 0<8> l0590
 l05B9:
-	R7_119 = SEQ(SLICE(R7_118, byte, 8), 0x46<8>)
-	Mem122[R7_119:byte] = SLICE(R14_120, byte, 0)
-	R7Out = R7_119
+	R7_118 = SEQ(SLICE(R7_117, byte, 8), 0x46<8>)
+	Mem121[R7_118:byte] = SLICE(R14_119, byte, 0)
+	R7Out = R7_118
 	R10Out = R10
-	R11Out = R11_114
-	R12Out = R12_112
-	R13Out = R13_129
-	R14Out = R14_120
+	R11Out = R11_113
+	R12Out = R12_111
+	R13Out = R13_128
+	R14Out = R14_119
 	R15Out = R15
 	return R6
 l05BF:
-	R6 = fn015B(R1, R6, R7_118, SLICE(R12_55, byte, 0), R10_53 - 1<16>, R11_114, R12_55, R13_56, R14_120, R15, bLoc02, out R7_118, out R8_156, out R10_73, out R11_114, out R12_55, out R13_76, out R14_77, out R15)
-	Mem87[R13_76:byte] = 0xFF<8>
-	Mem89[R13_76 + 1<16>:byte] = 0xFF<8>
-	R10_107 = R10_73 - 1<16>
-	R13_129 = R13_76 + 2<16>
-	R14_120 = R14_77 - 1<16>
+	R6 = fn015B(R1, R6, R7_117, SLICE(R12_53, byte, 0), R10_51 - 1<16>, R11_113, R12_53, R13_54, R14_119, R15, out R7_117, out R8_152, out R10_72, out R11_113, out R12_53, out R13_75, out R14_76, out R15)
+	Mem86[R13_75:byte] = 0xFF<8>
+	Mem88[R13_75 + 1<16>:byte] = 0xFF<8>
+	R10_106 = R10_72 - 1<16>
+	R13_128 = R13_75 + 2<16>
+	R14_119 = R14_76 - 1<16>
 	goto l05A5
 fn0577_exit:
 
@@ -727,31 +727,31 @@ l067D:
 	__set_q()
 	D_127 = SLICE(R8_104, byte, 0) - 1<8>
 	R7_132 = SEQ(SLICE(R7_23 + 1<i16>, byte, 8), D_127)
-	R6 = fn015B(R1, R6, R7_132 + 1<i16>, Mem19[R7_132 + 1<i16>:byte], R10, SEQ(SLICE(R11, byte, 8), D_127), R12, R13, SEQ(SLICE(R14, byte, 8), D_109 - 3<8>), R15, bLoc02, out R7_183, out R8_311, out R10_176, out R11, out R12, out R13, out R14, out R15)
+	R6 = fn015B(R1, R6, R7_132 + 1<i16>, Mem19[R7_132 + 1<i16>:byte], R10, SEQ(SLICE(R11, byte, 8), D_127), R12, R13, SEQ(SLICE(R14, byte, 8), D_109 - 3<8>), R15, out R7_177, out R8_304, out R10_170, out R11, out R12, out R13, out R14, out R15)
 	__reset_q()
-	R7_197 = SEQ(SLICE(R7_183, byte, 8), SLICE(R11, byte, 0))
-	Mem199[R7_197:byte] = 0xFF<8>
-	Mem201[R7_197 + 1<16>:byte] = 0xFF<8>
-	R7_203 = SEQ(SLICE(R7_197 + 1<16>, byte, 8), 0x54<8>)
-	D_204 = Mem201[R7_203:byte]
-	Mem207[R7_203:byte] = D_204 + 1<8>
-	R10 = R10_176 - 1<16>
-	D_205 = D_204 + 1<8>
+	R7_191 = SEQ(SLICE(R7_177, byte, 8), SLICE(R11, byte, 0))
+	Mem193[R7_191:byte] = 0xFF<8>
+	Mem195[R7_191 + 1<16>:byte] = 0xFF<8>
+	R7_197 = SEQ(SLICE(R7_191 + 1<16>, byte, 8), 0x54<8>)
+	D_198 = Mem195[R7_197:byte]
+	Mem201[R7_197:byte] = D_198 + 1<8>
+	R10 = R10_170 - 1<16>
+	D_199 = D_198 + 1<8>
 	branch !__is_DF_set() l06A0
 l069C:
-	R7_203 = R7_203 - 1<16>
-	D_205 = Mem207[R7_203 - 1<16>:byte] + 1<8>
+	R7_197 = R7_197 - 1<16>
+	D_199 = Mem201[R7_197 - 1<16>:byte] + 1<8>
 l06A0:
-	Mem214[R7_203:byte] = D_205
-	R7_216 = SEQ(SLICE(R7_203, byte, 8), 0x46<8>)
-	Mem219[R7_216:byte] = Mem214[R7_216:byte] - 1<8>
-	R7_12 = fn0298(SEQ(SLICE(R7_203, byte, 8), 0x49<8>), out R8_103)
+	Mem208[R7_197:byte] = D_199
+	R7_210 = SEQ(SLICE(R7_197, byte, 8), 0x46<8>)
+	Mem213[R7_210:byte] = Mem208[R7_210:byte] - 1<8>
+	R7_12 = fn0298(SEQ(SLICE(R7_197, byte, 8), 0x49<8>), out R8_103)
 l06AE:
 	__set_q()
-	R7_230 = SEQ(SLICE(R7_12, byte, 8), 0x4A<8>)
-	D_233 = SLICE(R1, byte, 8)
-	Mem234[R7_230:byte] = D_233
-	Mem236[R7_230 - 1<16>:byte] = D_233
+	R7_224 = SEQ(SLICE(R7_12, byte, 8), 0x4A<8>)
+	D_227 = SLICE(R1, byte, 8)
+	Mem228[R7_224:byte] = D_227
+	Mem230[R7_224 - 1<16>:byte] = D_227
 l06B6:
 	R8Out = R8_103
 	R10Out = R10
@@ -899,10 +899,7 @@ l086B:
 	R8_56 = SEQ(SLICE(R8_50, byte, 8), D_54)
 	D_57 = SLICE(R10_55, byte, 8)
 	R8_58 = SEQ(D_57, SLICE(R8_56, byte, 0))
-	// Failed to bind call argument.
-	// Please report this issue at https://github.com/uxmal/reko
-	stackArg0 = <invalid>
-	fn015B(R1, R6, R7_46, SLICE(R8, byte, 0), R10, R11, R12, R13, R14, R15_31, stackArg0, out R7_70, out R8_71, out R10_72, out R11_73, out R12_74, out R13_75, out R14_76, out R15_77)
+	fn015B(R1, R6, R7_46, SLICE(R8, byte, 0), R10, R11, R12, R13, R14, R15_31, out R7_69, out R8_70, out R10_71, out R11_72, out R12_73, out R13_74, out R14_75, out R15_76)
 	R10 = R10 - 1<16>
 	D = Mem0[R3:byte]
 	D = 0x4F<8>
@@ -941,10 +938,7 @@ l08A3:
 	R8 = SEQ(D, SLICE(R8, byte, 0))
 	D = SLICE(R10, byte, 0)
 	R8 = SEQ(SLICE(R8, byte, 8), D)
-	// Failed to bind call argument.
-	// Please report this issue at https://github.com/uxmal/reko
-	stackArg0 = <invalid>
-	fn015B(R1, R6, R7, SLICE(R8, byte, 0), R10, R11, R12, R13, R14, R15, stackArg0, out R7_81, out R8_82, out R10_83, out R11_84, out R12_85, out R13_86, out R14_87, out R15_88)
+	fn015B(R1, R6, R7, SLICE(R8, byte, 0), R10, R11, R12, R13, R14, R15, out R7_79, out R8_80, out R10_81, out R11_82, out R12_83, out R13_84, out R14_85, out R15_86)
 	R10 = R10 - 1<16>
 	D = Mem0[R3:byte]
 	D = SLICE(R8, byte, 0)

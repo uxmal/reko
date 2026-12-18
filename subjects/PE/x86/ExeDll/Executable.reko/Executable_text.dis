@@ -63,7 +63,7 @@ Win32CrtStartup_entry:
 	ebx_24_8_135 = SLICE(ebx, word24, 8) (alias)
 	goto l004012CE
 l0040115F:
-	ebp_20 = fn00401980(ebx, esi, edi, dwLoc0C, 0x14<32>)
+	ebp_20 = fn00401980(ebx, esi, edi, 0x14<32>)
 	esp_37 = fp - 8<i32>
 	branch fn00401474(edx, 1<32>) != 0<8> l0040117E
 l00401177:
@@ -85,7 +85,6 @@ l0040119F:
 	esp_88 = esp_37 - 4<i32>
 	Mem89[esp_88:word32] = 0x4020EC<32>
 	Mem91[esp_88 - 4<i32>:word32] = 0x4020E0<32>
-	esp_289 = esp_88 + 4<i32>
 	branch _initterm_e(Mem91[esp_88 - 4<i32>:(ptr32 PVFV)], Mem91[esp_88:(ptr32 PVFV)]) == 0<32> l004011CB
 l004011BA:
 	Mem298[ebp_20 - 4<i32>:word32] = 0xFFFFFFFE<32>
@@ -126,7 +125,7 @@ l0040121D:
 	branch Mem177[eax_175:word32] == edi_127 l0040123B
 l00401228:
 	Mem183[esp_124 - 4<i32>:word32] = eax_175
-	branch fn00401544(ebx_133, eax_175, edi_127, out edx_341, out ebx_133, out ebp_140, out esi_191, out edi_342) == 0<8> l0040123B
+	branch fn00401544(ebx_133, eax_175, edi_127, out edx_338, out ebx_133, out ebp_140, out esi_191, out edi_339) == 0<8> l0040123B
 l00401233:
 	register_thread_local_exe_atexit_callback(Mem183[esi_191:word32])
 l0040123B:
@@ -152,10 +151,9 @@ l00401275:
 	Mem279[esp_276 - 4<i32>:word32] = 1<32>
 	fn004015EB(Mem279[esp_276:byte])
 	Mem293[ebp_140 - 4<i32>:word32] = 0xFFFFFFFE<32>
-	esp_289 = esp_276 + 4<i32>
 	eax_295 = eax_243
 l004012C8:
-	fn004019C6(ebp_140, Mem304[esp_289 + -4<i32>:word32], out ebp_305, out esi_309, out edi_308)
+	fn004019C6(ebp_140, out ebp_303, out esi_307, out edi_306)
 	return eax_295
 l004012CE:
 	fn00401663()
@@ -320,39 +318,37 @@ byte fn00401544(word32 ebx, word32 esi, word32 edi, word32 & edxOut, word32 & eb
 // Preserved: esp
 fn00401544_entry:
 l00401544:
-	ebp_13 = fn00401980(ebx, esi, edi, dwLoc0C, 8<32>)
+	ebp_13 = fn00401980(ebx, esi, edi, 8<32>)
 	Mem19[ebp_13 - 4<i32>:word32] = 0<32>
-	eax_24_8_87 = 0x5A<24> (alias)
+	eax_24_8_81 = 0x5A<24> (alias)
 	branch Mem19[0x00400000<p32>:word16] != 0x5A4D<16> l004015BF
 l00401562:
 	eax_25 = Mem19[0x0040003C<p32>:word32]
-	eax_24_8_87 = SLICE(eax_25, word24, 8) (alias)
+	eax_24_8_81 = SLICE(eax_25, word24, 8) (alias)
 	branch Mem19[eax_25 + 0x400000<32>:word32] != 0x4550<32> l004015BF
 l00401573:
 	branch Mem19[eax_25 + 0x400018<32>:word16] != 0x10B<16> l004015BF
 l00401581:
-	eax_32 = Mem19[ebp_13 + 8<i32>:word32]
-	eax_40 = fn004013FB(0x00400000<p32>, eax_32 - 0x00400000<p32>, out edx)
-	dwLoc0C = eax_32 - 0x00400000<p32>
-	eax_24_8_87 = SLICE(eax_40, word24, 8) (alias)
+	eax_40 = fn004013FB(0x00400000<p32>, Mem19[ebp_13 + 8<i32>:word32] - 0x00400000<p32>, out edx)
+	eax_24_8_81 = SLICE(eax_40, word24, 8) (alias)
 	branch eax_40 == 0<32> l004015BF
 l00401598:
 	branch Mem39[eax_40 + 36<i32>:word32] < 0<32> l004015BF
 l0040159E:
 	Mem63[ebp_13 - 4<i32>:word32] = 0xFFFFFFFE<32>
-	eax_86 = SEQ(eax_24_8_87, 1<8>) (alias)
+	eax_80 = SEQ(eax_24_8_81, 1<8>) (alias)
 	goto l004015C8
 l004015BF:
 	Mem58[ebp_13 - 4<i32>:word32] = 0xFFFFFFFE<32>
-	eax_86 = SEQ(eax_24_8_87, 0<8>) (alias)
+	eax_80 = SEQ(eax_24_8_81, 0<8>) (alias)
 l004015C8:
-	ebx_72 = fn004019C6(ebp_13, dwLoc0C, out ebp_71, out esi_75, out edi_74)
+	ebx_69 = fn004019C6(ebp_13, out ebp_68, out esi_72, out edi_71)
 	edxOut = edx
-	ebxOut = ebx_72
-	ebpOut = ebp_71
-	esiOut = esi_75
-	ediOut = edi_74
-	return SLICE(eax_86, byte, 0)
+	ebxOut = ebx_69
+	ebpOut = ebp_68
+	esiOut = esi_72
+	ediOut = edi_71
+	return SLICE(eax_80, byte, 0)
 fn00401544_exit:
 
 
@@ -732,12 +728,12 @@ l00401976:
 fn00401976_exit:
 
 
-word32 fn00401980(word32 ebx, word32 esi, word32 edi, word32 dwArg00, word32 dwArg08)
+word32 fn00401980(word32 ebx, word32 esi, word32 edi, word32 dwArg08)
 // stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      Win32CrtStartup
 //      fn00401544
-// MayUse:  ebx:[0..31] edi:[0..31] esi:[0..31] fs:[0..15] Stack +0000:[0..31] Stack +0008:[0..31]
+// MayUse:  ebx:[0..31] edi:[0..31] esi:[0..31] fs:[0..15] Stack +0008:[0..31]
 // LiveOut: ebp:[0..31]-Win32CrtStartup
 // Trashed: SCZO eax ebp Top
 // Preserved: esp
@@ -754,12 +750,12 @@ l00401980:
 fn00401980_exit:
 
 
-word32 fn004019C6(word32 ebp, word32 dwArg00, word32 & ebpOut, word32 & esiOut, word32 & ediOut)
+word32 fn004019C6(word32 ebp, word32 & ebpOut, word32 & esiOut, word32 & ediOut)
 // stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      Win32CrtStartup
 //      fn00401544
-// MayUse:  ebp:[0..31] fs:[0..15] Stack +0000:[0..31]
+// MayUse:  ebp:[0..31] fs:[0..15]
 // LiveOut: ebp:[0..31]-fn00401544 ebx:[0..31]-fn00401544 edi:[0..31]-fn00401544 esi:[0..31]-fn00401544
 // Trashed: ebp ebx ecx edi esi esp Top
 // Preserved:

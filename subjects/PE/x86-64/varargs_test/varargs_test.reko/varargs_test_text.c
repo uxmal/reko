@@ -13,8 +13,7 @@ word32 fn0000000140001000()
 	ui64 rax_n = g_qw40003000 ^ fp - 200;
 	fn0000000140001140(&g_t40002210);
 	fn00000001400010D0(&g_t40002228);
-	word64 qwLocD0;
-	return fn00000001400011B0(rax_n ^ fp - 200, qwLocD0);
+	return fn00000001400011B0(rax_n ^ fp - 200);
 }
 
 // 00000001400010C0: Register ptr64 fn00000001400010C0()
@@ -53,12 +52,13 @@ void fn0000000140001140(ptr64 rcx)
 	_stdio_common_vfprintf(rcx, 0x00, 0x00, *fn0000000140001130(), _acrt_iob_func(0x01, 0x01), fp + 0x10);
 }
 
-// 00000001400011B0: Register word32 fn00000001400011B0(Register ui64 rcx, Stack word64 qwArg00)
+// 00000001400011B0: Register word32 fn00000001400011B0(Register ui64 rcx)
 // Called from:
 //      fn0000000140001000
 //      fn0000000140001E9C
-word32 fn00000001400011B0(ui64 rcx, word64 qwArg00)
+word32 fn00000001400011B0(ui64 rcx)
 {
+	word64 qwArg00;
 	if (rcx != g_qw40003000)
 		return fn000000014000147C(rcx, qwArg00);
 	ui64 rcx_n = __rol<word64,byte>(rcx, 0x10);
@@ -71,8 +71,8 @@ word32 fn00000001400011B0(ui64 rcx, word64 qwArg00)
 	return fn000000014000147C(rcx, qwArg00);
 }
 
-// 00000001400011D4: void fn00000001400011D4(Register word64 rbx, Stack Eq_n tArg08)
-void fn00000001400011D4(word64 rbx, Eq_n tArg08)
+// 00000001400011D4: void fn00000001400011D4(Stack Eq_n tArg08)
+void fn00000001400011D4(Eq_n tArg08)
 {
 	set_app_type(0x01, 0x01);
 	_set_fmode(fn0000000140001920());
@@ -100,11 +100,11 @@ void fn00000001400011D4(word64 rbx, Eq_n tArg08)
 	else
 	{
 		word64 rcx_n;
-		fn0000000140001974(0x07, rbx, tArg08, out rcx_n);
+		fn0000000140001974(0x07, tArg08, out rcx_n);
 		int3();
 	}
 	word64 rcx_n;
-	fn0000000140001974(0x07, rbx, tArg08, out rcx_n);
+	fn0000000140001974(0x07, tArg08, out rcx_n);
 	int3();
 	int3();
 	fn0000000140001290();
@@ -138,12 +138,11 @@ word32 fn00000001400012BC(<anonymous> ** rax)
 	word32 edx;
 	fn0000000140001600(ecx, edx);
 	<anonymous> ** rax_n = rax;
-	word64 qwLoc40;
 	Eq_n tLoc30;
 	if (al == 0x00)
 	{
 		word64 rcx_n;
-		rax_n = fn0000000140001974(0x07, qwLoc40, tLoc30, out rcx_n);
+		rax_n = fn0000000140001974(0x07, tLoc30, out rcx_n);
 		int3();
 	}
 	struct Eq_n * gs;
@@ -154,7 +153,7 @@ word32 fn00000001400012BC(<anonymous> ** rax)
 	if (ecx_n == 0x01)
 	{
 		word64 rcx_n;
-		rax_n = fn0000000140001974(0x07, qwLoc40, tLoc30, out rcx_n);
+		rax_n = fn0000000140001974(0x07, tLoc30, out rcx_n);
 		ecx_n = (word32) rcx_n;
 	}
 	word32 rax_32_32_n = SLICE(rax_n, word32, 32);
@@ -324,10 +323,9 @@ byte fn000000014000164C(up32 ecx)
 {
 	if (ecx > 0x01)
 	{
-		word64 qwLoc50;
 		Eq_n tLoc40;
 		<anonymous> ** rcx_n;
-		fn0000000140001974(0x05, qwLoc50, tLoc40, out rcx_n);
+		fn0000000140001974(0x05, tLoc40, out rcx_n);
 		int3();
 		int3();
 		int3();
@@ -553,12 +551,12 @@ void fn000000014000196C()
 {
 }
 
-// 0000000140001974: Register uint64 fn0000000140001974(Register word32 ecx, Stack word64 qwArg00, Stack Eq_n tArg10, Register out (ptr64 Eq_n) rcxOut)
+// 0000000140001974: Register uint64 fn0000000140001974(Register word32 ecx, Stack Eq_n tArg10, Register out (ptr64 Eq_n) rcxOut)
 // Called from:
 //      fn00000001400011D4
 //      Win32CrtStartup
 //      fn000000014000164C
-uint64 fn0000000140001974(word32 ecx, word64 qwArg00, Eq_n tArg10, struct _EXCEPTION_POINTERS & rcxOut)
+uint64 fn0000000140001974(word32 ecx, Eq_n tArg10, struct _EXCEPTION_POINTERS & rcxOut)
 {
 	if (IsProcessorFeaturePresent(0x17) == 0x00)
 	{
@@ -572,6 +570,7 @@ uint64 fn0000000140001974(word32 ecx, word64 qwArg00, Eq_n tArg10, struct _EXCEP
 		ptr64 fp;
 		if (rax_n != null)
 			KERNEL32.dll!RtlVirtualUnwind(0x00, rbx_n, rax_n, fp + 24, fp + 32, &tLoc04D8, 0x00, tArg10, &tLoc04D8, fp + 32, fp + 24);
+		word64 qwArg00;
 		tLoc04D8.qw00F8 = qwArg00;
 		tLoc04D8.SegEs = (DWORD) (fp + 0x08);
 		word64 qwLoc0578;
@@ -789,14 +788,13 @@ void fn0000000140001DD0()
 // 0000000140001E7C: void fn0000000140001E7C(Register Eq_n rdx, Register (ptr64 Eq_n) r9)
 void fn0000000140001E7C(Eq_n rdx, struct Eq_n * r9)
 {
-	word64 qwLoc30;
-	fn0000000140001E9C(rdx, r9, r9->ptr0038, qwLoc30);
+	fn0000000140001E9C(rdx, r9, r9->ptr0038);
 }
 
-// 0000000140001E9C: void fn0000000140001E9C(Register Eq_n rcx, Register (ptr64 Eq_n) rdx, Register (ptr64 Eq_n) r8, Stack word64 qwArg00)
+// 0000000140001E9C: void fn0000000140001E9C(Register Eq_n rcx, Register (ptr64 Eq_n) rdx, Register (ptr64 Eq_n) r8)
 // Called from:
 //      fn0000000140001E7C
-void fn0000000140001E9C(Eq_n rcx, struct Eq_n * rdx, struct Eq_n * r8, word64 qwArg00)
+void fn0000000140001E9C(Eq_n rcx, struct Eq_n * rdx, struct Eq_n * r8)
 {
 	ui32 r11d_n = r8->t0000.u0 & ~0x07;
 	Eq_n r9_n = rcx;
@@ -808,7 +806,7 @@ void fn0000000140001E9C(Eq_n rcx, struct Eq_n * rdx, struct Eq_n * r8, word64 qw
 	if ((rcx_n->b0003 & 0x0F) != 0x00)
 		r9_n = (word64) rcx + (uint64) ((word32) rcx_n->b0003 & ~0x0F);
 	ui64 r9_n = r9_n ^ rdx_n;
-	fn00000001400011B0(r9_n, qwArg00);
+	fn00000001400011B0(r9_n);
 }
 
 // 0000000140001F10: void fn0000000140001F10(Register (ptr64 code) rax)

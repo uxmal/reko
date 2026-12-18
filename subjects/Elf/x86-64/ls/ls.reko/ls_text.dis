@@ -6694,7 +6694,7 @@ l000000000040D490:
 	branch rsi >>u 1<64> == 1<64> l000000000040D570
 l000000000040D4C5:
 	r13_62 = rdi + (rsi >>u 3<64>) * 8<64>
-	fn000000000040D450(rcx, qwLoc48, rdi, qwLoc58 - (rsi >>u 3<64>), r13_62, out rdx_438)
+	fn000000000040D450(rcx, qwLoc48, rdi, qwLoc58 - (rsi >>u 3<64>), r13_62, out rdx_429)
 	rcx = fn000000000040D450(rcx, qwLoc48, rdi, rsi >>u 3<64>, rdi, out rdx_106)
 	r14_115 = rsi >>u 3<64>
 	r15_216 = qwLoc48 + 8<i64>
@@ -6712,7 +6712,7 @@ l000000000040D537:
 	r15_216 = r15_216 + 8<64>
 l000000000040D53B:
 	call rcx (retsize: 8;)
-		uses: Mem:Mem102,rax:rax_107,rcx:rcx_97,rdi:r12_92,rdx:rdx_99,rsi:r13_90,Stack +0000:qwLoc58,Stack +0010:qwLoc48,Stack +0020:qwLoc38
+		uses: Mem:Mem102,rax:rax_107,rcx:rcx_97,rdi:r12_92,rdx:rdx_99,rsi:r13_90
 		defs: rax:rax_107,rcx:rcx_103,rdx:rdx_106
 	branch SLICE(rax_107, word32, 0) > 0<32> l000000000040D520
 l000000000040D547:
@@ -6729,7 +6729,7 @@ l000000000040D570:
 l000000000040D57B:
 	r14_146 = rsi >>u 1<64>
 	r15_148 = 1<u64>
-	qwLoc58_372 = 0<64>
+	qwLoc58_370 = 0<64>
 	r13_150 = Mem149[qwLoc40_305:word64]
 	goto l000000000040D5B7
 l000000000040D5A0:
@@ -6742,21 +6742,21 @@ l000000000040D5B3:
 	r15_148 = r15_148 + 1<64>
 l000000000040D5B7:
 	call rcx (retsize: 8;)
-		uses: Mem:Mem163,rax:rax_168,rcx:rcx_158,rdi:r12_153,rdx:rdx_160,rsi:r13_151,Stack +0018:qwLoc58_374,Stack +0028:qwLoc48,Stack +0038:qwLoc38
+		uses: Mem:Mem163,rax:rax_168,rcx:rcx_158,rdi:r12_153,rdx:rdx_160,rsi:r13_151
 		defs: rax:rax_168,rcx:rcx_164,rdx:rdx_167
 	branch SLICE(rax_168, word32, 0) > 0<32> l000000000040D5A0
 l000000000040D5C3:
-	v26_203 = qwLoc58_372 + 1<64>
+	v26_203 = qwLoc58_370 + 1<64>
 	Mem205[rdi - 8<i64> + r15_148 * 8<64>:word64] = r12_142
-	qwLoc58_372 = v26_203
+	qwLoc58_370 = v26_203
 	branch rsi >>u 1<64> == v26_203 l000000000040D479
 l000000000040D5DE:
 	rcx = rdx
 	r12_142 = Mem205[rdx + v26_203 * 8<64>:word64]
 	goto l000000000040D5B3
 l000000000040D5F0:
-	r15_193 = (rsi >>u 1<64>) - qwLoc58_372
-	memcpy(rdi + r15_148 * 8<64>, rdx + qwLoc58_372 * 8<64>, r15_193 * 8<64>)
+	r15_193 = (rsi >>u 1<64>) - qwLoc58_370
+	memcpy(rdi + r15_148 * 8<64>, rdx + qwLoc58_370 * 8<64>, r15_193 * 8<64>)
 	rdxOut = r15_193 * 8<64>
 	return rdx
 l000000000040D625:
@@ -6772,7 +6772,7 @@ l000000000040D660:
 	r13_219 = Mem31[rdi + 8<i64>:word64]
 	r12_220 = Mem31[rdi:word64]
 	call rcx (retsize: 8;)
-		uses: Mem:Mem31,rax:rax_227,rcx:rcx,rdi:r12_220,rdx:rdx,rsi:r13_219,Stack +0018:qwLoc58,Stack +0028:qwLoc48,Stack +0038:qwLoc38
+		uses: Mem:Mem31,rax:rax_227,rcx:rcx,rdi:r12_220,rdx:rdx,rsi:r13_219
 		defs: rax:rax_227,rcx:rcx_223,rdx:rdx_226
 	branch SLICE(rax_227, word32, 0) <= 0<32> l000000000040D479
 l000000000040D677:
@@ -7052,17 +7052,17 @@ l000000000040DAF8:
 	r12d_24_8_1480 = SLICE(r12d_1107, word24, 8) (alias)
 	branch al_287 == 0<8> l000000000040DB09
 l000000000040DAFF:
-	r12_3808 = SEQ(CONVERT(r12d_24_8_1480, uint24, uint56), r12b_1310) (alias)
+	r12_3686 = SEQ(CONVERT(r12d_24_8_1480, uint24, uint56), r12b_1310) (alias)
 	branch al_298 != 0<8> l000000000040DB2E
 l000000000040DB09:
 	r12d_24_8_1484 = SLICE(r12d_1107, word24, 8) (alias)
 	r12b_1311 = SLICE(r12d_1107, byte, 0) (alias)
-	r12_3808 = SEQ(CONVERT(r12d_24_8_1484, uint24, uint56), r12b_1311) (alias)
+	r12_3686 = SEQ(CONVERT(r12d_24_8_1484, uint24, uint56), r12b_1311) (alias)
 	branch qwArg08 == 0<64> l000000000040DB2E
 l000000000040DB13:
 	r12_56_8_1486 = CONVERT(r12d_24_8_1484, uint24, uint56) (alias)
-	r12_3808 = SEQ(r12_56_8_1486, r12b_1311) (alias)
-	r12_3808 = SEQ(r12_56_8_1486, r12b_1311) (alias)
+	r12_3686 = SEQ(r12_56_8_1486, r12b_1311) (alias)
+	r12_3686 = SEQ(r12_56_8_1486, r12b_1311) (alias)
 	branch (Mem1099[qwArg08 + CONVERT(SLICE(r12d_1107, byte, 0) >>u 5<8>, byte, uint64) * 4<64>:word32] & 1<32> << (SLICE(r12d_1107, byte, 0) & 0x1F<8>)) != 0<32> l000000000040DB33
 l000000000040DB2E:
 	branch r11b_1154 == 0<8> l000000000040DB50
@@ -7076,9 +7076,9 @@ l000000000040DB4C:
 	rbx_1001 = rbx_1001 + 1<64>
 l000000000040DB50:
 	rbp_1051 = rbp_1051 + 1<64>
-	r12_3812 = r12_3808 (alias)
+	r12_3690 = r12_3686 (alias)
 l000000000040DB54:
-	r12b_1307 = SLICE(r12_3812, byte, 0) (alias)
+	r12b_1307 = SLICE(r12_3690, byte, 0) (alias)
 	branch rbx_1001 >=u r14_1288 l000000000040DB62
 l000000000040DB59:
 	Mem1315[rdi + rbx_1001:byte] = r12b_1307
@@ -7148,7 +7148,7 @@ l000000000040DCB5:
 l000000000040DCC0:
 	branch bLocD8_1902 == 0<8> l000000000040DAF8
 l000000000040DCCB:
-	r12_3808 = SEQ(SLICE(CONVERT(eax_573, word32, uint64), word56, 8), SLICE(eax_573, byte, 0)) (alias)
+	r12_3686 = SEQ(SLICE(CONVERT(eax_573, word32, uint64), word56, 8), SLICE(eax_573, byte, 0)) (alias)
 	goto l000000000040DB33
 l000000000040DCD8:
 	eax_573 = 0x62<32> (alias)
@@ -7198,7 +7198,7 @@ l000000000040DDA0:
 l000000000040DDA7:
 	branch bLocC5_1884 == 0<8> l000000000040DDB6
 l000000000040DDAE:
-	r12_3808 = SEQ(r12_56_8_1455, r12b_370) (alias)
+	r12_3686 = SEQ(r12_56_8_1455, r12b_370) (alias)
 	branch cl_317 != 0<8> l000000000040DB50
 l000000000040DDB6:
 	eax_573 = r12d_368 (alias)
@@ -7231,13 +7231,13 @@ l000000000040DE24:
 	r11b_1154 = SLICE(r11d_333, byte, 0) (alias)
 	rax_669 = 1<u64>
 	dl_838 = SLICE(rdx_875, byte, 0) (alias)
-	rdx_56_8_3773 = SLICE(rdx_875, word56, 8) (alias)
+	rdx_56_8_3651 = SLICE(rdx_875, word56, 8) (alias)
 l000000000040DE61:
 	dl_884 = dl_838 & bLocD8_1902
-	rdx_3819 = SEQ(rdx_56_8_3773, dl_884) (alias)
+	rdx_3697 = SEQ(rdx_56_8_3651, dl_884) (alias)
 	branch dl_884 == 0<8> l000000000040DAF8
 l000000000040DE6B:
-	dl_1834 = SLICE(rdx_3819, byte, 0) (alias)
+	dl_1834 = SLICE(rdx_3697, byte, 0) (alias)
 	rax_895 = rax_669 + rbp_1051
 	goto l000000000040DEF0
 l000000000040DE80:
@@ -7256,11 +7256,11 @@ l000000000040DEB3:
 	Mem959[rdi + 2<i64> + rbx_1001:byte] = (SLICE(r12d_1107, byte, 0) >>u 3<8> & 7<8>) + 0x30<8>
 l000000000040DEC5:
 	rbx_1001 = rbx_1001 + 3<64>
-	r12_3833 = CONVERT((r12d_1107 & 7<32>) + 0x30<32>, word32, uint64)
+	r12_3711 = CONVERT((r12d_1107 & 7<32>) + 0x30<32>, word32, uint64)
 l000000000040DED1:
-	r12b_1007 = SLICE(r12_3833, byte, 0) (alias)
+	r12b_1007 = SLICE(r12_3711, byte, 0) (alias)
 	rbp_1051 = rbp_1051 + 1<64>
-	r12_3812 = r12_3833 (alias)
+	r12_3690 = r12_3711 (alias)
 	branch rax_895 <=u rbp_1051 l000000000040DB54
 l000000000040DEDE:
 	branch rbx_1001 >=u r14_1288 l000000000040DEE7
@@ -7274,7 +7274,7 @@ l000000000040DEF0:
 	r12_56_8_1495 = CONVERT(SLICE(r12d_1107, word24, 8), uint24, uint56) (alias)
 	branch dl_1834 != 0<8> l000000000040DE80
 l000000000040DEF4:
-	r12_3833 = SEQ(r12_56_8_1495, r12b_1008) (alias)
+	r12_3711 = SEQ(r12_56_8_1495, r12b_1008) (alias)
 	branch r11b_1154 == 0<8> l000000000040DED1
 l000000000040DEF9:
 	branch rbx_1001 >=u r14_1288 l000000000040DF02
@@ -7283,7 +7283,7 @@ l000000000040DEFE:
 l000000000040DF02:
 	rbx_1001 = rbx_1001 + 1<64>
 	r11b_1154 = 0<8> (alias)
-	r12_3833 = SEQ(r12_56_8_1495, r12b_1008) (alias)
+	r12_3711 = SEQ(r12_56_8_1495, r12b_1008) (alias)
 	goto l000000000040DED1
 l000000000040DF10:
 	branch al_64 != 0<8> l000000000040E408
@@ -7325,8 +7325,8 @@ l000000000040DFB0:
 l000000000040DFE0:
 	branch r8d == 8<32> l000000000040E012
 l000000000040DFE2:
-	qwLoc88_1879 = fn000000000040D7B0(r8d, 0x415FF5<u64>, fs, out ecx_3956)
-	qwLoc90_1881 = fn000000000040D7B0(r8d, 0x416DEA<u64>, fs, out ecx_3957)
+	qwLoc88_1879 = fn000000000040D7B0(r8d, 0x415FF5<u64>, fs, out ecx_3834)
+	qwLoc90_1881 = fn000000000040D7B0(r8d, 0x416DEA<u64>, fs, out ecx_3835)
 l000000000040E012:
 	rbx_1001 = 0<u64>
 	branch al_64 != 0<8> l000000000040E044
@@ -7406,11 +7406,11 @@ l000000000040E1EE:
 	r12d_1107 = CONVERT(r12b_370, byte, word32) (alias)
 	rax_669 = rbx_628
 	dl_838 = SLICE(edx_828, byte, 0) (alias)
-	rdx_56_8_3773 = SLICE(CONVERT(edx_828, word32, uint64), word56, 8) (alias)
+	rdx_56_8_3651 = SLICE(CONVERT(edx_828, word32, uint64), word56, 8) (alias)
 l000000000040E22D:
 	branch rax_669 <=u 1<64> l000000000040DE61
 l000000000040E237:
-	rdx_3819 = SEQ(rdx_56_8_3773, dl_838 & bLocD8_1902) (alias)
+	rdx_3697 = SEQ(rdx_56_8_3651, dl_838 & bLocD8_1902) (alias)
 	goto l000000000040DE6B
 l000000000040E240:
 	branch (bLoc68_1950 & 1<8>) == 0<8> l000000000040DAF8
@@ -7453,13 +7453,13 @@ l000000000040E30E:
 	rax_669 = rbx_628
 	r12d_1107 = CONVERT(r12b_370, byte, word32) (alias)
 	dl_838 = SLICE(edx_679, byte, 0) (alias)
-	rdx_56_8_3773 = SLICE(CONVERT(edx_679, word32, uint64), word56, 8) (alias)
+	rdx_56_8_3651 = SLICE(CONVERT(edx_679, word32, uint64), word56, 8) (alias)
 	goto l000000000040E22D
 l000000000040E350:
 	rax_669 = rbx_628
 	r12d_1107 = CONVERT(r12b_370, byte, word32) (alias)
 	dl_838 = 1<8> (alias)
-	rdx_56_8_3773 = 0<56> (alias)
+	rdx_56_8_3651 = 0<56> (alias)
 	goto l000000000040E22D
 l000000000040E391:
 	rax_669 = rbx_628
@@ -7476,7 +7476,7 @@ l000000000040E3F0:
 	branch r15_1321 >u rbp_1051 + rax_669 l000000000040E3E8
 l000000000040E3FE:
 	dl_838 = 1<8> (alias)
-	rdx_56_8_3773 = 0<56> (alias)
+	rdx_56_8_3651 = 0<56> (alias)
 	goto l000000000040E22D
 l000000000040E408:
 	bLocD8_1902 = 0<8>
@@ -7882,7 +7882,7 @@ l000000000040ED74:
 	rbx_104 = r8_105 + 1<i64>
 	branch al_3750 == 0<8> l000000000040F050
 l000000000040ED85:
-	rcx_32_32_7471 = SLICE(rcx, word32, 32) (alias)
+	rcx_32_32_7099 = SLICE(rcx, word32, 32) (alias)
 	branch al_3750 != 0x25<8> l000000000040ED50
 l000000000040ED89:
 	r9d_1069 = CONVERT(dil, byte, word32) (alias)
@@ -7893,11 +7893,11 @@ l000000000040ED94:
 	edi_121 = CONVERT(Mem107[rbx_104:byte], byte, word32)
 	dil_123 = SLICE(edi_121, byte, 0) (alias)
 	v132_4550 = dil_123 > 0x30<8>
-	rdi_7757 = SEQ(SLICE(CONVERT(edi_121, word32, uint64), word56, 8), dil_123) (alias)
+	rdi_7385 = SEQ(SLICE(CONVERT(edi_121, word32, uint64), word56, 8), dil_123) (alias)
 	branch dil_123 == 0x30<8> l000000000040EDC0
 l000000000040EDA1:
 	r9b_1712 = SLICE(r9d_1069, byte, 0) (alias)
-	dil_123 = SLICE(rdi_7757, byte, 0) (alias)
+	dil_123 = SLICE(rdi_7385, byte, 0) (alias)
 	branch v132_4550 l000000000040EDD0
 l000000000040EDA3:
 	branch dil_123 != 0x23<8> l000000000040EDE8
@@ -7907,7 +7907,7 @@ l000000000040EDA9:
 	dil_123 = SLICE(edi_4319, byte, 0) (alias)
 	al_4353 = 1<8> (alias)
 	v132_4550 = dil_123 > 0x30<8>
-	rdi_7757 = SEQ(SLICE(CONVERT(edi_4319, word32, uint64), word56, 8), dil_123) (alias)
+	rdi_7385 = SEQ(SLICE(CONVERT(edi_4319, word32, uint64), word56, 8), dil_123) (alias)
 	branch dil_123 != 0x30<8> l000000000040EDA1
 l000000000040EDBB:
 l000000000040EDC0:
@@ -7922,7 +7922,7 @@ l000000000040EDE8:
 	branch dil_123 == 0x2D<8> l000000000040EDC0
 l000000000040EDEE:
 	ebp_150 = 0xFFFFFFFF<32> (alias)
-	rdi_7754 = rdi_7757 (alias)
+	rdi_7382 = rdi_7385 (alias)
 	branch dil_123 >u 0x39<8> || dil_123 <u 0x30<8> l000000000040EE40
 l000000000040EDFF:
 	ebp_150 = 0<32> (alias)
@@ -7932,13 +7932,13 @@ l000000000040EE08:
 	dl_161 = SLICE(edx_159, byte, 0) (alias)
 	branch ebp_150 == 0xCCCCCCC<32> l000000000040EE88
 l000000000040EE0D:
-	rcx_32_32_7471 = 0<32> (alias)
+	rcx_32_32_7099 = 0<32> (alias)
 	ebp_150 = edx_159 - 0x30<32> + ebp_150 * 0xA<32> (alias)
 l000000000040EE15:
 	rbx_104 = rbx_104 + 1<64>
 	edi_183 = CONVERT(Mem107[rbx_104:byte], byte, word32)
 	dil_185 = SLICE(edi_183, byte, 0) (alias)
-	rdi_7754 = SEQ(SLICE(CONVERT(edi_183, word32, uint64), word56, 8), dil_185) (alias)
+	rdi_7382 = SEQ(SLICE(CONVERT(edi_183, word32, uint64), word56, 8), dil_185) (alias)
 	branch dil_185 >u 0x39<8> || dil_185 <u 0x30<8> l000000000040EE40
 l000000000040EE28:
 	branch ebp_150 <= 0xCCCCCCC<32> l000000000040EE08
@@ -7946,17 +7946,17 @@ l000000000040EE30:
 	ebp_150 = 0x7FFFFFFF<32> (alias)
 	goto l000000000040EE15
 l000000000040EE40:
-	dil_192 = SLICE(rdi_7754, byte, 0) (alias)
+	dil_192 = SLICE(rdi_7382, byte, 0) (alias)
 	branch dil_192 == 0x45<8> l000000000040EEC8
 l000000000040EE4A:
-	rcx_32_32_7471 = 0<32> (alias)
-	rcx_7710 = 0<64> (alias)
-	rdi_7713 = rdi_7754 (alias)
+	rcx_32_32_7099 = 0<32> (alias)
+	rcx_7338 = 0<64> (alias)
+	rdi_7341 = rdi_7382 (alias)
 	branch dil_192 == 0x4F<8> l000000000040EEC8
 l000000000040EE52:
-	dil_213 = SLICE(rdi_7713, byte, 0) (alias)
-	r10_56_8_7020 = SLICE(r10_1807, word56, 8) (alias)
-	ecx_227 = SLICE(rcx_7710, word32, 0) (alias)
+	dil_213 = SLICE(rdi_7341, byte, 0) (alias)
+	r10_56_8_6648 = SLICE(r10_1807, word56, 8) (alias)
+	ecx_227 = SLICE(rcx_7338, word32, 0) (alias)
 	esi_217 = CONVERT(dil_213, byte, int32)
 	branch dil_213 >u 0x7A<8> l000000000040FF4D
 l000000000040EE60:
@@ -7980,8 +7980,8 @@ l000000000040EEB1:
 l000000000040EEC8:
 	rbx_104 = rbx_104 + 1<64>
 	edi_211 = CONVERT(Mem107[rbx_104:byte], byte, word32)
-	rcx_7710 = SEQ(rcx_32_32_7471, CONVERT(dil_192, byte, int32)) (alias)
-	rdi_7713 = SEQ(SLICE(CONVERT(edi_211, word32, uint64), word56, 8), SLICE(edi_211, byte, 0)) (alias)
+	rcx_7338 = SEQ(rcx_32_32_7099, CONVERT(dil_192, byte, int32)) (alias)
+	rdi_7341 = SEQ(SLICE(CONVERT(edi_211, word32, uint64), word56, 8), SLICE(edi_211, byte, 0)) (alias)
 	goto l000000000040EE52
 l000000000040EEE0:
 	eax_57 = 0xC<32> (alias)
@@ -8009,7 +8009,7 @@ l000000000040EF37:
 	rax_3527 = strftime(&bLoc0448, 0x400<u64>, &bLoc0458, r8)
 	r8_105 = r8_1094
 	r9b_3713 = SLICE(r9d_1069, byte, 0) (alias)
-	r9d_24_8_7442 = SLICE(r9d_1069, word24, 8) (alias)
+	r9d_24_8_7070 = SLICE(r9d_1069, word24, 8) (alias)
 	branch rax_3527 == 0<64> l000000000040ED74
 l000000000040EF84:
 	eax_3557 = 0<32> (alias)
@@ -8023,15 +8023,15 @@ l000000000040EF8F:
 l000000000040EF9A_1:
 	rcx = rax_3575
 l000000000040EF9E:
-	r9_56_8_7443 = CONVERT(r9d_24_8_7442, uint24, uint56) (alias)
+	r9_56_8_7071 = CONVERT(r9d_24_8_7070, uint24, uint56) (alias)
 	branch rcx >=u rdx - r13_101 l000000000040EE98
 l000000000040EFAA:
 	branch r12_1838 == 0<64> l000000000040F03A
 l000000000040EFB3:
-	r9_7725 = SEQ(r9_56_8_7443, r9b_3713) (alias)
+	r9_7353 = SEQ(r9_56_8_7071, r9b_3713) (alias)
 	branch rax_3527 - 1<i64> >=u rax_3575 l000000000040F001
 l000000000040EFB8:
-	r9_7725 = SEQ(r9_56_8_7443, r9b_3713) (alias)
+	r9_7353 = SEQ(r9_56_8_7071, r9b_3713) (alias)
 	branch dwLoc04F0_4580 != 0<32> l000000000040F001
 l000000000040EFC0:
 	rbp_3643 = CONVERT(ebp_150, word32, int64) - (rax_3527 - 1<i64>)
@@ -8039,9 +8039,9 @@ l000000000040EFC0:
 l000000000040EFE2:
 	memset(r12_1838, 32<i32>, rbp_3643)
 	r12_1838 = r12_1838 + rbp_3643
-	r9_7725 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	r9_7353 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
 l000000000040F001:
-	r9b_3712 = SLICE(r9_7725, byte, 0) (alias)
+	r9b_3712 = SLICE(r9_7353, byte, 0) (alias)
 	branch r15b_3676 != 0<8> l000000000040F1AD
 l000000000040F01F:
 	branch r9b_3712 == 0<8> l000000000040F199
@@ -8093,7 +8093,7 @@ l000000000040F0D1:
 	r8_3757 = rbx_104
 l000000000040F0D7:
 	r9b_4015 = SLICE(r9d_1069, byte, 0) (alias)
-	r9d_24_8_7327 = SLICE(r9d_1069, word24, 8) (alias)
+	r9d_24_8_6955 = SLICE(r9d_1069, word24, 8) (alias)
 	eax_3911 = 0<32> (alias)
 	branch ebp_150 < 0<32> l000000000040F0E1
 l000000000040F0DE_1:
@@ -8109,7 +8109,7 @@ l000000000040F0ED:
 l000000000040F0F9:
 	branch r12_1838 == 0<64> l000000000040F16E
 l000000000040F0FE:
-	r9_7716 = SEQ(CONVERT(r9d_24_8_7327, uint24, uint56), r9b_4015) (alias)
+	r9_7344 = SEQ(CONVERT(r9d_24_8_6955, uint24, uint56), r9b_4015) (alias)
 	branch rax_3914 <=u rcx_3885 l000000000040F144
 l000000000040F103:
 	rbp_3978 = CONVERT(ebp_150, word32, int64) - rcx_3885
@@ -8117,9 +8117,9 @@ l000000000040F103:
 l000000000040F125:
 	memset(r12_1838, 32<i32>, rbp_3978)
 	r12_1838 = r12_1838 + rbp_3978
-	r9_7716 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	r9_7344 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
 l000000000040F144:
-	branch SLICE(r9_7716, byte, 0) == 0<8> l000000000040F180
+	branch SLICE(r9_7344, byte, 0) == 0<8> l000000000040F180
 l000000000040F15C:
 	fn000000000040EC80(r12_1838, r15_3876, rcx_3885)
 l000000000040F16B:
@@ -8144,7 +8144,7 @@ l000000000040F1AD:
 l000000000040F1C1:
 	memset(r12_1838, 48<i32>, rbp_3978)
 	r12_1838 = r12_1838 + rbp_3978
-	r9_7716 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	r9_7344 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
 	goto l000000000040F144
 l000000000040F1E5:
 	r8d_307 = Mem302[r8 + 24<i64>:word32] + 6<32> (alias)
@@ -8177,7 +8177,7 @@ l000000000040F27F:
 	dwLoc04F0_4580 = 3<32>
 	r8d_1043 = r8d_666 + 1<32> (alias)
 	dil_4510 = 0<8> (alias)
-	r10_2154 = SEQ(r10_56_8_7020, CONVERT(r8d_666 < 0xFFFFFFFF<32>, bool, byte)) (alias)
+	r10_2154 = SEQ(r10_56_8_6648, CONVERT(r8d_666 < 0xFFFFFFFF<32>, bool, byte)) (alias)
 	goto l000000000040F238
 l000000000040F2A5:
 	branch ecx_227 == 0x45<32> l000000000040F0B8
@@ -8200,7 +8200,7 @@ l000000000040F2E7:
 l000000000040F2FD:
 	r15_2023 = 0<u64>
 l000000000040F300:
-	rcx = rcx_7710 (alias)
+	rcx = rcx_7338 (alias)
 	branch Mem107[r8 + 32<i64>:word32] < 0<32> l00000000004102A2
 l000000000040F310:
 	r10_1807 = Mem107[r8 + 40<i64>:word64]
@@ -8220,9 +8220,9 @@ l000000000040F38F:
 l000000000040F399:
 	edi_3755 = CONVERT(Mem2073[rbx_104:byte], byte, word32)
 	r8_3757 = rbx_104
-	rdi_7713 = SEQ(SLICE(CONVERT(edi_3755, word32, uint64), word56, 8), SLICE(edi_3755, byte, 0)) (alias)
+	rdi_7341 = SEQ(SLICE(CONVERT(edi_3755, word32, uint64), word56, 8), SLICE(edi_3755, byte, 0)) (alias)
 l000000000040F39F:
-	branch SLICE(rdi_7713, byte, 0) != 0x25<8> l000000000040F0B2
+	branch SLICE(rdi_7341, byte, 0) != 0x25<8> l000000000040F0B2
 l000000000040F3A9:
 	r15_3876 = r8_3757
 	rcx_3885 = 1<u64>
@@ -8252,9 +8252,9 @@ l000000000040F40D:
 	r15_745 = strlen(qwLoc04C0_4566)
 l000000000040F431:
 	r9b_883 = SLICE(r9d_1069, byte, 0) (alias)
-	r9d_24_8_7424 = SLICE(r9d_1069, word24, 8) (alias)
+	r9d_24_8_7052 = SLICE(r9d_1069, word24, 8) (alias)
 	cl_858 = SLICE(ecx_753, byte, 0) (alias)
-	ecx_24_8_7511 = SLICE(ecx_753, word24, 8) (alias)
+	ecx_24_8_7139 = SLICE(ecx_753, word24, 8) (alias)
 	eax_778 = 0<32> (alias)
 	branch ebp_150 < 0<32> l000000000040F43B
 l000000000040F438_1:
@@ -8271,8 +8271,8 @@ l000000000040F453:
 	rcx = CONVERT(ecx_753, uint32, uint64) (alias)
 	branch r12_1838 == 0<64> l000000000040F4CA
 l000000000040F458:
-	r9_7740 = SEQ(CONVERT(r9d_24_8_7424, uint24, uint56), r9b_883) (alias)
-	rcx_7744 = SEQ(CONVERT(ecx_24_8_7511, uint24, uint56), cl_858) (alias)
+	r9_7368 = SEQ(CONVERT(r9d_24_8_7052, uint24, uint56), r9b_883) (alias)
+	rcx_7372 = SEQ(CONVERT(ecx_24_8_7139, uint24, uint56), cl_858) (alias)
 	branch rax_781 <=u r15_745 l000000000040F49C
 l000000000040F45D:
 	rbp_822 = CONVERT(ebp_150, word32, int64) - r15_745
@@ -8280,12 +8280,12 @@ l000000000040F45D:
 l000000000040F47E:
 	memset(r12_1838, 32<i32>, rbp_822)
 	r12_1838 = r12_1838 + rbp_822
-	r9_7740 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
-	rcx_7744 = SEQ(SLICE(CONVERT(ecx_753, word32, uint64), word56, 8), SLICE(ecx_753, byte, 0)) (alias)
+	r9_7368 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	rcx_7372 = SEQ(SLICE(CONVERT(ecx_753, word32, uint64), word56, 8), SLICE(ecx_753, byte, 0)) (alias)
 l000000000040F49C:
-	r9b_882 = SLICE(r9_7740, byte, 0) (alias)
-	rcx = rcx_7744 (alias)
-	branch SLICE(rcx_7744, byte, 0) != 0<8> l000000000041037D
+	r9b_882 = SLICE(r9_7368, byte, 0) (alias)
+	rcx = rcx_7372 (alias)
+	branch SLICE(rcx_7372, byte, 0) != 0<8> l000000000041037D
 l000000000040F4B4:
 	branch r9b_882 == 0<8> l00000000004102C4
 l000000000040F4BD:
@@ -8316,12 +8316,12 @@ l000000000040F518:
 l000000000040F52D_1:
 	r8d_1043 = eax_2278
 l000000000040F531:
-	edi_7730 = CONVERT(dil_4510, uint8, uint32) (alias)
+	edi_7358 = CONVERT(dil_4510, uint8, uint32) (alias)
 	goto l000000000040F53B
 l000000000040F538:
 	rcx_2274 = r15_2302
 l000000000040F53B:
-	branch (SLICE(edi_7730, byte, 0) & 1<8>) == 0<8> l000000000040F549
+	branch (SLICE(edi_7358, byte, 0) & 1<8>) == 0<8> l000000000040F549
 l000000000040F541:
 	Mem2294[rcx_2274 - 1<i64>:byte] = 0x3A<8>
 	rcx_2274 = rcx_2274 - 1<64>
@@ -8329,10 +8329,10 @@ l000000000040F549:
 	rdx_2309 = CONVERT(SLICE(r8d_1043 *u64 0xCCCCCCCD<32>, word32, 32) >>u 3<32>, word32, uint64)
 	Mem2330[rcx_2274 - 1<i64>:byte] = SLICE(r8d_1043, byte, 0) - (SLICE(rdx_2309, byte, 0) + SLICE(rdx_2309, byte, 0) * 4<8>) * 2<8> + 0x30<8>
 	edx_2331 = SLICE(rdx_2309, word32, 0) (alias)
-	edi_7730 = CONVERT(edi_7730 >> 1<32>, word32, uint64)
+	edi_7358 = CONVERT(edi_7358 >> 1<32>, word32, uint64)
 	r15_2302 = rcx_2274 - 1<i64>
 	r8d_1043 = edx_2331 (alias)
-	branch SLICE(edi_7730, word32, 0) != 0<32> l000000000040F538
+	branch SLICE(edi_7358, word32, 0) != 0<32> l000000000040F538
 l000000000040F56C:
 	branch edx_2331 != 0<32> l000000000040F538
 l000000000040F570:
@@ -8407,7 +8407,7 @@ l000000000040F6BD:
 	ebp_150 = 0<32> (alias)
 l000000000040F6C7:
 	r9b_3385 = SLICE(r9d_1069, byte, 0) (alias)
-	r9d_24_8_7408 = SLICE(r9d_1069, word24, 8) (alias)
+	r9d_24_8_7036 = SLICE(r9d_1069, word24, 8) (alias)
 	r10_3232 = rcx
 	rbx_3276 = fp - 0x431<64> - r15_2302
 	branch rbx_3276 <u rcx l000000000040F6DC
@@ -8418,10 +8418,10 @@ l000000000040F6DC:
 l000000000040F6E8:
 	branch r12_1838 == 0<64> l000000000040F769
 l000000000040F6ED:
-	r9_7732 = SEQ(CONVERT(r9d_24_8_7408, uint24, uint56), r9b_3385) (alias)
+	r9_7360 = SEQ(CONVERT(r9d_24_8_7036, uint24, uint56), r9b_3385) (alias)
 	branch rbx_3276 >=u rcx l000000000040F73B
 l000000000040F6F2:
-	r9_7732 = SEQ(CONVERT(r9d_24_8_7408, uint24, uint56), r9b_3385) (alias)
+	r9_7360 = SEQ(CONVERT(r9d_24_8_7036, uint24, uint56), r9b_3385) (alias)
 	branch dwLoc04F0_4591 != 0<32> l000000000040F73B
 l000000000040F6FA:
 	rbp_3342 = CONVERT(ebp_150, word32, int64) - rbx_3276
@@ -8429,9 +8429,9 @@ l000000000040F6FA:
 l000000000040F71C:
 	memset(r12_1838, 32<i32>, rbp_3342)
 	r12_1838 = r12_1838 + rbp_3342
-	r9_7732 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	r9_7360 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
 l000000000040F73B:
-	branch SLICE(r9_7732, byte, 0) == 0<8> l000000000040FF78
+	branch SLICE(r9_7360, byte, 0) == 0<8> l000000000040FF78
 l000000000040F757:
 	fn000000000040EC80(r12_1838, r15_2302, rbx_3276)
 	rcx = rcx_3408
@@ -8587,7 +8587,7 @@ l000000000040FA4F:
 	Mem440[r12_1838:byte] = 9<8>
 	r12_1838 = r12_1838 + 1<64>
 l000000000040FA58:
-	rcx = rcx_7710
+	rcx = rcx_7338
 	r13_101 = r13_101 + r15_356
 	r8_105 = rbx_104
 	goto l000000000040ED74
@@ -8604,12 +8604,12 @@ l000000000040FB00:
 	edx_508 = 0x30<32> - eax_507
 	r15_2302 = r15_2302 - 1<64>
 	rcx_480 = rdx_497
-	rdx_7737 = SEQ(SLICE(CONVERT(edx_508, word32, uint64), word56, 8), SLICE(edx_508, byte, 0)) (alias)
+	rdx_7365 = SEQ(SLICE(CONVERT(edx_508, word32, uint64), word56, 8), SLICE(edx_508, byte, 0)) (alias)
 	branch sil_4351 != 0<8> l000000000040FB35
 l000000000040FB32_1:
-	rdx_7737 = SEQ(CONVERT(SLICE(eax_507 + 0x30<32>, word24, 8), uint24, uint56), SLICE(eax_507, byte, 0) + 0x30<8>) (alias)
+	rdx_7365 = SEQ(CONVERT(SLICE(eax_507 + 0x30<32>, word24, 8), uint24, uint56), SLICE(eax_507, byte, 0) + 0x30<8>) (alias)
 l000000000040FB35:
-	Mem527[r15_2302:byte] = SLICE(rdx_7737, byte, 0)
+	Mem527[r15_2302:byte] = SLICE(rdx_7365, byte, 0)
 	branch rdx_497 != 0<64> l000000000040FB00
 l000000000040FB3D:
 	eax_538 = 1<32> (alias)
@@ -8689,7 +8689,7 @@ l000000000040FCC5:
 	r10d_1477 = r10d_1475 (alias)
 	branch r10d_1475 < 0<32> l0000000000410553
 l000000000040FD10:
-	r10_56_8_7019 = CONVERT(SLICE(r10d_1477, word24, 8), uint24, uint56) (alias)
+	r10_56_8_6647 = CONVERT(SLICE(r10d_1477, word24, 8), uint24, uint56) (alias)
 	branch dil_213 == 0x47<8> l000000000041038C
 l000000000040FD1A:
 	branch dil_213 != 0x67<8> l0000000000410329
@@ -8750,7 +8750,7 @@ l000000000040FE62:
 	dwLoc04F0_4580 = 2<32>
 	r8d_1043 = r8d_638 + 1<32> (alias)
 	dil_4510 = 0<8> (alias)
-	r10_2154 = SEQ(r10_56_8_7020, CONVERT(r8d_638 < 0xFFFFFFFF<32>, bool, byte)) (alias)
+	r10_2154 = SEQ(r10_56_8_6648, CONVERT(r8d_638 < 0xFFFFFFFF<32>, bool, byte)) (alias)
 	goto l000000000040F238
 l000000000040FE8B:
 	branch ecx_227 != 0<32> l000000000041029A
@@ -8778,15 +8778,15 @@ l000000000040FEDB:
 	memset(r12_1838, 32<i32>, rbp_3801 - 1<64>)
 	edi_3826 = CONVERT(Mem107[rbx_104:byte], byte, word32)
 	r12_1838 = r12_1838 + (rbp_3801 - 1<64>)
-	rdi_7713 = SEQ(SLICE(CONVERT(edi_3826, word32, uint64), word56, 8), SLICE(edi_3826, byte, 0)) (alias)
+	rdi_7341 = SEQ(SLICE(CONVERT(edi_3826, word32, uint64), word56, 8), SLICE(edi_3826, byte, 0)) (alias)
 l000000000040FEEE:
-	Mem3834[r12_1838:byte] = SLICE(rdi_7713, byte, 0)
+	Mem3834[r12_1838:byte] = SLICE(rdi_7341, byte, 0)
 	r12_1838 = r12_1838 + 1<64>
 	goto l000000000040FA58
 l000000000040FEFB:
 	edi_3859 = CONVERT(Mem107[rbx_104 - 1<i64>:byte], byte, word32)
 	r8_3757 = rbx_104 - 1<i64>
-	rdi_7713 = SEQ(SLICE(CONVERT(edi_3859, word32, uint64), word56, 8), SLICE(edi_3859, byte, 0)) (alias)
+	rdi_7341 = SEQ(SLICE(CONVERT(edi_3859, word32, uint64), word56, 8), SLICE(edi_3859, byte, 0)) (alias)
 	goto l000000000040F39F
 l000000000040FF08:
 	branch ecx_227 == 0x45<32> l000000000040F0B8
@@ -8944,12 +8944,12 @@ l000000000041020A:
 l0000000000410215:
 	memset(r12_1838, 48<i32>, rbp_3342)
 	r12_1838 = r12_1838 + rbp_3342
-	r9_7732 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	r9_7360 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
 	goto l000000000040F73B
 l0000000000410239:
 	memset(r12_1838, 48<i32>, rbp_3643)
 	r12_1838 = r12_1838 + rbp_3643
-	r9_7725 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	r9_7353 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
 	goto l000000000040F001
 l000000000041025D:
 l000000000041026A:
@@ -9022,7 +9022,7 @@ l000000000041038C:
 	dwLoc04F0_4580 = 4<32>
 	r8d_1043 = r15d_1503 + 0x76C<32> + eax_1166 (alias)
 	dil_4510 = 0<8> (alias)
-	r10_2154 = SEQ(r10_56_8_7019, CONVERT(eax_1166 < 0xFFFFF894<32> - r15d_1503, bool, byte)) (alias)
+	r10_2154 = SEQ(r10_56_8_6647, CONVERT(eax_1166 < 0xFFFFF894<32> - r15d_1503, bool, byte)) (alias)
 	goto l000000000040F238
 l00000000004103BA:
 	Mem1906[&bLoc0458:byte] = 0x20<8>
@@ -9096,8 +9096,8 @@ l000000000041055E:
 l000000000041056B:
 	memset(r12_1838, 48<i32>, rbp_822)
 	r12_1838 = r12_1838 + rbp_822
-	r9_7740 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
-	rcx_7744 = SEQ(SLICE(CONVERT(ecx_753, word32, uint64), word56, 8), SLICE(ecx_753, byte, 0)) (alias)
+	r9_7368 = SEQ(SLICE(CONVERT(r9d_1069, word32, uint64), word56, 8), SLICE(r9d_1069, byte, 0)) (alias)
+	rcx_7372 = SEQ(SLICE(CONVERT(ecx_753, word32, uint64), word56, 8), SLICE(ecx_753, byte, 0)) (alias)
 	goto l000000000040F49C
 l000000000041058E:
 	memset(r12_1838, 48<i32>, rax_2795 - 1<64>)
@@ -9108,7 +9108,7 @@ l00000000004105C1:
 	memset(r12_1838, 48<i32>, rbp_3801 - 1<64>)
 	edi_3818 = CONVERT(Mem107[rbx_104:byte], byte, word32)
 	r12_1838 = r12_1838 + (rbp_3801 - 1<64>)
-	rdi_7713 = SEQ(SLICE(CONVERT(edi_3818, word32, uint64), word56, 8), SLICE(edi_3818, byte, 0)) (alias)
+	rdi_7341 = SEQ(SLICE(CONVERT(edi_3818, word32, uint64), word56, 8), SLICE(edi_3818, byte, 0)) (alias)
 	goto l000000000040FEEE
 l00000000004105D9:
 	r8d_1043 = dwArg08 (alias)

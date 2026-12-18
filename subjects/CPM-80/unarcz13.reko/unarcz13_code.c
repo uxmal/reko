@@ -24,11 +24,8 @@ void CpmCom_Start()
 	fn0F2A(0x00, 0x12, (byte *) 5954, out hl_n);
 	uint8 f;
 	fn0226(f);
-	// Failed to bind call argument.
-	// Please report this issue at https://github.com/uxmal/reko
-	byte stackArg0 = <invalid>;
 	byte b;
-	fn0602(b, stackArg0);
+	fn0602(b);
 	struct Eq_n * sp_n;
 	byte b_n;
 	do
@@ -1031,10 +1028,10 @@ l05ED:
 	return fn0F2A(0x00, 0x15, hl_n, out hl_n) != 0x00;
 }
 
-// 0602: void fn0602(Register byte b, Stack byte bArg00)
+// 0602: void fn0602(Register byte b)
 // Called from:
 //      CpmCom_Start
-void fn0602(byte b, byte bArg00)
+void fn0602(byte b)
 {
 	word16 wArg00;
 	byte a_n;

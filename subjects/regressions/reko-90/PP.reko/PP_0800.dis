@@ -228,7 +228,7 @@ l0800_0338:
 	Mem273[ss:sp_216 - 2<i16>:word16] = 0x3C<16>
 	Mem276[ss:sp_216 - 4<i16>:word16] = Mem273[ss:bp_129 - 2<i16>:word16]
 	Mem279[ss:sp_216 - 6<i16>:word16] = Mem276[ss:bp_129 - 4<i16>:word16]
-	dx_ax_466 = fn0800_8BCA(Mem279[ss:sp_216 - 8<i16>:word32], Mem279[ss:sp_216 - 4<i16>:word32])
+	dx_ax_466 = fn0800_8BCA(Mem279[ss:sp_216 - 4<i16>:word32])
 	Mem290[ss:sp_216 - 8<i16>:word16] = SLICE(dx_ax_466, word16, 16)
 	Mem292[ss:sp_216 - 10<i16>:word16] = SLICE(dx_ax_466, word16, 0)
 	Mem299[ss:sp_216 - 12<i16>:word16] = 0<16>
@@ -237,10 +237,10 @@ l0800_0338:
 	Mem306[ss:sp_216 - 18<i16>:word16] = 0xE10<16>
 	Mem309[ss:sp_216 - 20<i16>:word16] = Mem306[ss:bp_129 - 2<i16>:word16]
 	Mem312[ss:sp_216 - 22<i16>:word16] = Mem309[ss:bp_129 - 4<i16>:word16]
-	dx_ax_467 = fn0800_8BCA(Mem312[ss:sp_216 - 24<i16>:word32], Mem312[ss:sp_216 - 20<i16>:word32])
+	dx_ax_467 = fn0800_8BCA(Mem312[ss:sp_216 - 20<i16>:word32])
 	Mem323[ss:sp_216 - 24<i16>:word16] = SLICE(dx_ax_467, word16, 16)
 	Mem325[ss:sp_216 - 26<i16>:word16] = SLICE(dx_ax_467, word16, 0)
-	dx_ax_468 = fn0800_8BBB(Mem325[ss:sp_216 - 28<i16>:word32], Mem325[ss:sp_216 - 24<i16>:word32], out cx_469)
+	dx_ax_468 = fn0800_8BBB(Mem325[ss:sp_216 - 24<i16>:word32], out cx_469)
 	Mem336[ss:sp_216 - 28<i16>:word16] = SLICE(dx_ax_468, word16, 16)
 	Mem338[ss:sp_216 - 30<i16>:word16] = SLICE(dx_ax_468, word16, 0)
 	Mem345[ss:sp_216 - 32<i16>:word16] = 0<16>
@@ -249,10 +249,10 @@ l0800_0338:
 	Mem352[ss:sp_216 - 38<i16>:word16] = 0x5180<16>
 	Mem355[ss:sp_216 - 40<i16>:word16] = Mem352[ss:bp_129 - 2<i16>:word16]
 	Mem358[ss:sp_216 - 42<i16>:word16] = Mem355[ss:bp_129 - 4<i16>:word16]
-	dx_ax_470 = fn0800_8BCA(Mem358[ss:sp_216 - 44<i16>:word32], Mem358[ss:sp_216 - 40<i16>:word32])
+	dx_ax_470 = fn0800_8BCA(Mem358[ss:sp_216 - 40<i16>:word32])
 	Mem369[ss:sp_216 - 44<i16>:word16] = SLICE(dx_ax_470, word16, 16)
 	Mem371[ss:sp_216 - 46<i16>:word16] = SLICE(dx_ax_470, word16, 0)
-	dx_ax_471 = fn0800_8BBB(Mem371[ss:sp_216 - 48<i16>:word32], Mem371[ss:sp_216 - 44<i16>:word32], out cx_374)
+	dx_ax_471 = fn0800_8BBB(Mem371[ss:sp_216 - 44<i16>:word32], out cx_374)
 	Mem382[ss:sp_216 - 48<i16>:word16] = SLICE(dx_ax_471, word16, 16)
 	Mem384[ss:sp_216 - 50<i16>:word16] = SLICE(dx_ax_471, word16, 0)
 	Mem393[ss:sp_216 - 52<i16>:word16] = CONVERT(ax_255, uint16, uint32) %u 0x64<16>
@@ -727,14 +727,14 @@ l0800_0BA2:
 	Mem53[ss:sp_49 - 2<i16>:word16] = 0xA<16>
 	Mem57[ss:sp_49 - 4<i16>:word16] = wArg04_163
 	Mem60[ss:sp_49 - 6<i16>:word16] = wArg02_164
-	dx_ax_219 = fn0800_8BC2(Mem60[ss:sp_49 - 8<i16>:word32], Mem60[ss:sp_49 - 4<i16>:word32], out cx_220, out bx_221)
+	dx_ax_219 = fn0800_8BC2(Mem60[ss:sp_49 - 4<i16>:word32], out cx_220, out bx_221)
 	sp_65 = <invalid>
 	Mem79[ss:sp_65 - 2<i16>:word16] = 0<16>
 	Mem81[ss:sp_65 - 4<i16>:word16] = 0xA<16>
 	Mem84[ss:sp_65 - 6<i16>:word16] = wArg08_171
 	Mem87[ss:sp_65 - 8<i16>:word16] = wArg06_173
 	sp_4 = <invalid>
-	dwArg06_165 = fn0800_8BC2(Mem87[ss:sp_65 - 10<i16>:word32], Mem87[ss:sp_65 - 6<i16>:word32], out cx_222, out bx_223) (alias)
+	dwArg06_165 = fn0800_8BC2(Mem87[ss:sp_65 - 6<i16>:word32], out cx_222, out bx_223) (alias)
 	dwArg02_213 = dx_ax_219 (alias)
 l0800_0BCE:
 	ax_dx_155 = dwArg02_213 - dwArg06_165
@@ -757,7 +757,7 @@ l0800_0BE7:
 	dx_ax_224 = fn0800_8F18(0x2710<16>, SLICE(cx_bx_157, word16, 16), 0<16>, SLICE(cx_bx_157, word16, 0), out ch_225)
 	Mem130[ss:sp_105 - 4<i16>:word16] = SLICE(dx_ax_224, word16, 16)
 	Mem132[ss:sp_105 - 6<i16>:word16] = SLICE(dx_ax_224, word16, 0)
-	return SLICE(fn0800_8BC2(Mem132[ss:sp_105 - 8<i16>:word32], Mem132[ss:sp_105 - 4<i16>:word32], out cx_227, out bx_228), word16, 0)
+	return SLICE(fn0800_8BC2(Mem132[ss:sp_105 - 4<i16>:word32], out cx_227, out bx_228), word16, 0)
 fn0800_0B79_exit:
 
 
@@ -5309,7 +5309,7 @@ l0800_4589:
 	Mem48[ss:sp_41 - 4<i16>:word16] = wLoc0A_155
 	Mem51[ss:sp_41 - 6<i16>:word16] = wLoc04_142
 	Mem54[ss:sp_41 - 8<i16>:word16] = wLoc06_143
-	dx_ax_233 = fn0800_8BC2(Mem54[ss:sp_41 - 10<i16>:word32], Mem54[ss:sp_41 - 6<i16>:word32], out cx_234, out bx_235)
+	dx_ax_233 = fn0800_8BC2(Mem54[ss:sp_41 - 6<i16>:word32], out cx_234, out bx_235)
 	sp_59 = <invalid>
 	Mem66[ss:sp_59 - 2<i16>:word16] = SLICE(dx_ax_233, word16, 16)
 	Mem68[ss:sp_59 - 4<i16>:word16] = SLICE(dx_ax_233, word16, 0)
@@ -8851,7 +8851,7 @@ l0800_81AD:
 	dx_ax_925 = fn0800_8F18(0x63<16>, Mem389[ds:0x4668<16>:word16], 0<16>, Mem389[ds:0x4666<16>:word16], out ch_926)
 	Mem406[ss:sp_384 - 4<i16>:word16] = SLICE(dx_ax_925, word16, 16)
 	Mem408[ss:sp_384 - 6<i16>:word16] = SLICE(dx_ax_925, word16, 0)
-	dx_ax_927 = fn0800_8BC2(Mem408[ss:sp_384 - 8<i16>:word32], Mem408[ss:sp_384 - 4<i16>:word32], out cx_411, out bx_410)
+	dx_ax_927 = fn0800_8BC2(Mem408[ss:sp_384 - 4<i16>:word32], out cx_411, out bx_410)
 	sp_413 = <invalid>
 	dx_412 = SLICE(dx_ax_927, word16, 16) (alias)
 	Mem420[ss:sp_413 - 2<i16>:word16] = dx_412
@@ -9958,13 +9958,13 @@ l0800_8BA8:
 fn0800_8BA8_exit:
 
 
-int32 fn0800_8BBB(word32 dwArg00, word32 dwArg04, word16 & cxOut)
+int32 fn0800_8BBB(word32 dwArg04, word16 & cxOut)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      main
 //      fn0800_B6D6
 //      fn0800_C177
-// MayUse:  Stack +0000:[0..31] Stack +0004:[0..31]
+// MayUse:  Stack +0004:[0..31]
 // LiveOut: cx:[0..15]-main Sequence dx:ax:[0..31]-fn0800_C177
 // Trashed: SCZOP ax bx cx dx Top
 // Preserved: sp
@@ -9994,13 +9994,13 @@ l0800_8BC0_thunk_fn0800_8BD8:
 fn0800_8BBE_exit:
 
 
-word32 fn0800_8BC2(word32 dwArg00, word32 dwArg04, word16 & cxOut, word16 & bxOut)
+word32 fn0800_8BC2(word32 dwArg04, word16 & cxOut, word16 & bxOut)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0800_0B79
 //      fn0800_4550
 //      fn0800_7FDC
-// MayUse:  Stack +0000:[0..31] Stack +0004:[0..31]
+// MayUse:  Stack +0004:[0..31]
 // LiveOut: bx:[0..15]-fn0800_7FDC cx:[0..15]-fn0800_7FDC Sequence dx:ax:[0..31]-fn0800_0B79 sp:[0..15]-fn0800_0B79
 // Trashed: SCZOP ax bx cx dx sp Top
 // Preserved:
@@ -10032,12 +10032,12 @@ l0800_8BC8_thunk_fn0800_8BD8:
 fn0800_8BC5_exit:
 
 
-int32 fn0800_8BCA(word32 dwArg00, word32 dwArg04)
+int32 fn0800_8BCA(word32 dwArg04)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      main
 //      fn0800_C177
-// MayUse:  Stack +0000:[0..31] Stack +0004:[0..31]
+// MayUse:  Stack +0004:[0..31]
 // LiveOut: Sequence dx:ax:[0..31]-fn0800_C177
 // Trashed: SCZOP ax bx cx dx Top
 // Preserved: sp
@@ -11033,11 +11033,10 @@ l0800_9284:
 	wLoc08_1236 = PHI((wLoc08_1256, l0800_9282), (wLoc08_1237, l0800_929F))
 	di_766 = PHI((di_1104, l0800_9282), (di_1105, l0800_929F))
 	si_765 = PHI((si_1102, l0800_9282), (si_805, l0800_929F))
-	v69_752 = wLoc08_1236 + 1<16>
 	call 0x800<16>:wArg02 (retsize: 2;)
-		uses: bx:bx_771,cx:wArg08,dx:dx_772,Mem:Mem764,Stack +0000:v69_752,Stack +0002:wArg06,Stack +0004:wArg08,Stack +0006:es_1100,Stack +000A:wArg02,Stack +000C:wArg04,Stack +000E:wArg06,Stack +0010:wArg08,Stack +0012:si_82,Stack +0014:psegArg0C
+		uses: bx:bx_771,cx:wArg08,dx:dx_772,Mem:Mem764,Stack +0002:wArg06,Stack +0004:wArg08,Stack +0006:es_1100,Stack +000A:wArg02,Stack +000C:wArg04,Stack +000E:wArg06,Stack +0010:wArg08,Stack +0012:si_82,Stack +0014:psegArg0C
 		defs: ax:ax_769,bx:bx_771,dx:dx_772
-	wLoc08_1237 = v69_752
+	wLoc08_1237 = wLoc08_1236 + 1<16>
 	al_801 = SLICE(ax_769, byte, 0) (alias)
 	branch ax_769 < 0<16> l0800_92AE
 l0800_9298:
@@ -11157,11 +11156,10 @@ l0800_932A:
 	si_249 = si_248 - 1<16>
 	branch si_249 < 0<16> l0800_9385
 l0800_932D:
-	v72_255 = wLoc08_1173 + 1<16>
 	call 0x800<16>:wArg02 (retsize: 2;)
-		uses: bx:bx_273,cx:wArg08,dx:dx_274,Mem:Mem267,Stack +0000:v72_255,Stack +0002:wArg06,Stack +0004:wArg08,Stack +0006:es_260,Stack +000A:wArg02,Stack +000C:wArg04,Stack +000E:wArg06,Stack +0010:wArg08,Stack +0012:si_216,Stack +0014:psegArg0C
+		uses: bx:bx_273,cx:wArg08,dx:dx_274,Mem:Mem267,Stack +0002:wArg06,Stack +0004:wArg08,Stack +0006:es_260,Stack +000A:wArg02,Stack +000C:wArg04,Stack +000E:wArg06,Stack +0010:wArg08,Stack +0012:si_216,Stack +0014:psegArg0C
 		defs: ax:ax_271,bx:bx_273,dx:dx_274
-	wLoc08_1174 = v72_255
+	wLoc08_1174 = wLoc08_1173 + 1<16>
 	branch ax_271 < 0<16> l0800_9394
 l0800_9341:
 	si_348 = si_249
@@ -11182,7 +11180,7 @@ l0800_936A:
 	goto l0800_932A
 l0800_936D:
 	call 0x800<16>:wArg04 (retsize: 2;)
-		uses: bx:bx_396,cx:cx_395,dx:dx_397,Mem:Mem389,Stack +0000:wLoc0A,Stack +0002:ax_271,Stack +0004:wArg06,Stack +0006:wArg08,Stack +0008:es_260,Stack +000C:wArg02,Stack +000E:wArg04,Stack +0010:wArg06,Stack +0012:wArg08,Stack +0014:si_216,Stack +0016:psegArg0C
+		uses: bx:bx_396,cx:cx_395,dx:dx_397,Mem:Mem389,Stack +0002:ax_271,Stack +0004:wArg06,Stack +0006:wArg08,Stack +0008:es_260,Stack +000C:wArg02,Stack +000E:wArg04,Stack +0010:wArg06,Stack +0012:wArg08,Stack +0014:si_216,Stack +0016:psegArg0C
 		defs: bx:bx_396,cx:cx_395,dx:dx_397,sp:sp_393
 	es_401 = Mem389[ss:sp_393 + 6<16>:selector]
 	branch si_249 + 1<16> >= v68_231 l0800_938E
@@ -15399,13 +15397,13 @@ l0800_B8F0:
 	Mem469[ss:sp_390 + 4<16>:word16] = Mem465[ds:0x4EE8<16>:word16]
 	Mem479[ss:sp_390 + 2<16>:word16] = 0<16>
 	Mem481[ss:sp_390:word16] = wLoc06_683 - wLoc0E_681
-	ax_482 = SLICE(fn0800_8BBB(Mem481[ss:sp_390 - 2<16>:word32], Mem481[ss:sp_390 + 2<16>:word32], out cx_855), word16, 0) (alias)
+	ax_482 = SLICE(fn0800_8BBB(Mem481[ss:sp_390 + 2<16>:word32], out cx_855), word16, 0) (alias)
 	Mem494[ss:sp_390 - 2<16>:word16] = 0<16>
 	Mem497[ss:sp_390 - 4<16>:word16] = Mem494[ds:0x4EE8<16>:word16]
 	dx_507 = wArg04 + Mem497[ds:0x4EE8<16>:word16] *s si_17 - wLoc06_683 (alias)
 	Mem513[ss:sp_390 - 6<16>:word16] = 0<16>
 	Mem515[ss:sp_390 - 8<16>:word16] = dx_507
-	ax_516 = SLICE(fn0800_8BBB(Mem515[ss:sp_390 - 0xA<16>:word32], Mem515[ss:sp_390 - 6<16>:word32], out cx_857), word16, 0) (alias)
+	ax_516 = SLICE(fn0800_8BBB(Mem515[ss:sp_390 - 6<16>:word32], out cx_857), word16, 0) (alias)
 	si_17 = ax_516
 	branch ax_516 >=u ax_482 l0800_B93D
 l0800_B92E:
@@ -16074,74 +16072,65 @@ void fn0800_C177(selector ds, ui32 dwArg02, segptr32 ptrArg06, segptr32 ptrArg0A
 fn0800_C177_entry:
 l0800_C177:
 	fn0800_C379(ds)
-	v12_v11_552 = dwArg02 - (Mem7[ds:0x26E2<16>:ui32] + 0x12CEA600<32>)
+	wArg04_565 = SLICE(dwArg02 - (Mem7[ds:0x26E2<16>:ui32] + 0x12CEA600<32>), word16, 16) (alias)
 	Mem36[ptrArg0A + 2<i16>:byte] = 0<8>
-	wArg04_565 = SLICE(v12_v11_552, word16, 16) (alias)
-	wArg02_567 = SLICE(v12_v11_552, word16, 0) (alias)
-	Mem65[ptrArg0A + 3<i16>:byte] = SLICE(fn0800_8BCA(SEQ(wArg02_567, wLoc0C), SEQ(0x3C<16>, wArg04_565)), byte, 0)
-	dx_ax_887 = fn0800_8BBB(SEQ(wArg02_567, wLoc14), SEQ(0x3C<16>, wArg04_565), out cx_888)
-	dx_84 = SLICE(dx_ax_887, word16, 16) (alias)
-	ax_81 = SLICE(dx_ax_887, word16, 0) (alias)
-	Mem120[ptrArg0A:byte] = SLICE(fn0800_8BCA(SEQ(ax_81, wLoc1C), SEQ(0x3C<16>, dx_84)), byte, 0)
-	dx_ax_890 = fn0800_8BBB(SEQ(ax_81, wLoc24), SEQ(0x3C<16>, dx_84), out cx_891)
-	dx_139 = SLICE(dx_ax_890, word16, 16) (alias)
-	ax_136 = SLICE(dx_ax_890, word16, 0) (alias)
-	Mem177[ptrArg06:word16] = (SLICE(fn0800_8BBB(SEQ(ax_136, wLoc2C), SEQ(0x88F8<16>, dx_139), out cx_893), word16, 0) << 2<16>) + 0x7BC<16>
-	dx_ax_874 = fn0800_8BCA(SEQ(ax_136, wLoc34), SEQ(0x88F8<16>, dx_139))
+	Mem65[ptrArg0A + 3<i16>:byte] = SLICE(fn0800_8BCA(SEQ(0x3C<16>, wArg04_565)), byte, 0)
+	dx_84 = SLICE(fn0800_8BBB(SEQ(0x3C<16>, wArg04_565), out cx_867), word16, 16) (alias)
+	Mem120[ptrArg0A:byte] = SLICE(fn0800_8BCA(SEQ(0x3C<16>, dx_84)), byte, 0)
+	dx_139 = SLICE(fn0800_8BBB(SEQ(0x3C<16>, dx_84), out cx_870), word16, 16) (alias)
+	Mem177[ptrArg06:word16] = (SLICE(fn0800_8BBB(SEQ(0x88F8<16>, dx_139), out cx_872), word16, 0) << 2<16>) + 0x7BC<16>
+	dx_ax_853 = fn0800_8BCA(SEQ(0x88F8<16>, dx_139))
 	sp_191 = fp - 50<i16>
-	ax_193 = SLICE(dx_ax_874, word16, 0) (alias)
-	dwArg02_876 = dx_ax_874 (alias)
-	branch dx_ax_874 <u 0x2250<32> l0800_C26F
+	dwArg02_855 = dx_ax_853 (alias)
+	branch dx_ax_853 <u 0x2250<32> l0800_C26F
 l0800_C234:
 	Mem222[ptrArg06:word16] = Mem217[ptrArg06:word16] + 1<16>
-	wArg04_618 = SLICE(dx_ax_874 - 0x2250<32>, word16, 16) (alias)
-	Mem252[ptrArg06:word16] = Mem238[ptrArg06:word16] + SLICE(fn0800_8BBB(SEQ(ax_193 - 0x2250<16>, wLoc3C), SEQ(0x2238<16>, wArg04_618), out cx_895), word16, 0)
+	wArg04_606 = SLICE(dx_ax_853 - 0x2250<32>, word16, 16) (alias)
+	Mem252[ptrArg06:word16] = Mem238[ptrArg06:word16] + SLICE(fn0800_8BBB(SEQ(0x2238<16>, wArg04_606), out cx_874), word16, 0)
 	sp_266 = fp - 66<i16>
-	dwArg02_877 = fn0800_8BCA(SEQ(ax_193 - 0x2250<16>, wLoc44), SEQ(0x2238<16>, wArg04_618)) (alias)
+	dwArg02_856 = fn0800_8BCA(SEQ(0x2238<16>, wArg04_606)) (alias)
 l0800_C26F:
-	wArg02_635 = SLICE(dwArg02_878, word16, 0) (alias)
-	wArg04_634 = SLICE(dwArg02_878, word16, 16) (alias)
+	wArg02_619 = SLICE(dwArg02_857, word16, 0) (alias)
+	wArg04_618 = SLICE(dwArg02_857, word16, 16) (alias)
 	branch Mem281[ds:0x26E6<16>:word16] == 0<16> l0800_C2B4
 l0800_C276:
 	sp_290 = sp_289 - 2<i16>
 	Mem292[ss:sp_290:word16] = 0<16>
 	Mem294[ss:sp_290 - 2<i16>:word16] = 0x18<16>
-	Mem298[ss:sp_290 - 4<i16>:word16] = wArg04_634
-	Mem301[ss:sp_290 - 6<i16>:word16] = wArg02_635
-	Mem312[ss:sp_290 - 8<i16>:word16] = SLICE(fn0800_8BCA(Mem301[ss:sp_290 - 8<i16>:word32], Mem301[ss:sp_290 - 4<i16>:word32]), word16, 0)
+	Mem298[ss:sp_290 - 4<i16>:word16] = wArg04_618
+	Mem301[ss:sp_290 - 6<i16>:word16] = wArg02_619
+	Mem312[ss:sp_290 - 8<i16>:word16] = SLICE(fn0800_8BCA(Mem301[ss:sp_290 - 4<i16>:word32]), word16, 0)
 	Mem319[ss:sp_290 - 10<i16>:word16] = 0<16>
 	Mem321[ss:sp_290 - 12<i16>:word16] = 0x18<16>
-	Mem324[ss:sp_290 - 14<i16>:word16] = wArg04_634
-	Mem327[ss:sp_290 - 16<i16>:word16] = wArg02_635
-	Mem338[ss:sp_290 - 18<i16>:word16] = SLICE(fn0800_8BBB(Mem327[ss:sp_290 - 18<i16>:word32], Mem327[ss:sp_290 - 14<i16>:word32], out cx_901), word16, 0)
+	Mem324[ss:sp_290 - 14<i16>:word16] = wArg04_618
+	Mem327[ss:sp_290 - 16<i16>:word16] = wArg02_619
+	Mem338[ss:sp_290 - 18<i16>:word16] = SLICE(fn0800_8BBB(Mem327[ss:sp_290 - 14<i16>:word32], out cx_880), word16, 0)
 	Mem341[ss:sp_290 - 20<i16>:word16] = 0<16>
 	Mem349[ss:sp_290 - 22<i16>:word16] = Mem341[ptrArg06:word16] + 0xF84E<16>
 	branch fn0800_C553(ds, Mem349[ss:sp_290 - 22<i16>:word16], Mem349[ss:sp_290 - 20<i16>:word16], Mem349[ss:sp_290 - 18<i16>:word16], Mem349[ss:sp_290 - 16<i16>:byte]) == 0<16> l0800_C2B4
 l0800_C2AC:
-	wArg04_640 = SLICE(dwArg02_878 + 1<32>, word16, 16) (alias)
-	wArg02_642 = wArg02_635 + 1<16> (alias)
+	wArg04_624 = SLICE(dwArg02_857 + 1<32>, word16, 16) (alias)
 l0800_C2B4:
-	Mem403[ptrArg0A + 1<i16>:byte] = SLICE(fn0800_8BCA(SEQ(wArg02_641, wArg04_857), SEQ(0x18<16>, wArg04_639)), byte, 0)
-	dx_ax_875 = fn0800_8BBB(SEQ(wArg02_641, 0<16>), SEQ(0x18<16>, wArg04_639), out cx_898)
-	ax_419 = SLICE(dx_ax_875, word16, 0) (alias)
-	wArg04_650 = SLICE(dx_ax_875 + 1<32>, word16, 16) (alias)
-	wArg04_857 = SLICE(dx_ax_875 + 1<32>, word16, 16) (alias)
-	dwArg02_881 = SEQ(wArg04_650, ax_419 + 1<16>) (alias)
+	Mem403[ptrArg0A + 1<i16>:byte] = SLICE(fn0800_8BCA(SEQ(0x18<16>, wArg04_623)), byte, 0)
+	dx_ax_854 = fn0800_8BBB(SEQ(0x18<16>, wArg04_623), out cx_877)
+	ax_419 = SLICE(dx_ax_854, word16, 0) (alias)
+	wArg04_634 = SLICE(dx_ax_854 + 1<32>, word16, 16) (alias)
+	dwArg02_860 = SEQ(wArg04_634, ax_419 + 1<16>) (alias)
 	branch (Mem435[ptrArg06:word16] & 3<16>) != 0<16> l0800_C326
 l0800_C2F3:
-	branch wArg04_650 < 0<16> l0800_C30B
+	branch wArg04_634 < 0<16> l0800_C30B
 l0800_C2F9:
-	branch wArg04_650 > 0<16> l0800_C301
+	branch wArg04_634 > 0<16> l0800_C301
 l0800_C2FB:
 	branch ax_419 <=u 0x3B<16> l0800_C30B
 l0800_C301:
-	dwArg02_882 = dx_ax_875 (alias)
+	dwArg02_861 = dx_ax_854 (alias)
 	goto l0800_C326
 l0800_C30B:
-	dwArg02_883 = SEQ(wArg04_650, ax_419 + 1<16>) (alias)
-	branch wArg04_650 != 0<16> l0800_C326
+	dwArg02_862 = SEQ(wArg04_634, ax_419 + 1<16>) (alias)
+	branch wArg04_634 != 0<16> l0800_C326
 l0800_C311:
-	dwArg02_884 = SEQ(wArg04_650, ax_419 + 1<16>) (alias)
+	dwArg02_863 = SEQ(wArg04_634, ax_419 + 1<16>) (alias)
 	branch ax_419 != 0x3B<16> l0800_C326
 l0800_C317:
 	Mem458[ptrArg06 + 3<i16>:byte] = 2<8>
@@ -16149,24 +16138,24 @@ l0800_C317:
 	goto l0800_C377
 l0800_C326:
 	Mem476[ptrArg06 + 3<i16>:byte] = 0<8>
-	dwArg02_879 = dwArg02_885 (alias)
+	dwArg02_858 = dwArg02_864 (alias)
 	goto l0800_C34D
 l0800_C330:
-	v61_v60_558 = dwArg02_880 - CONVERT(Mem479[ds:CONVERT(Mem479[ptrArg06 + 3<i16>:byte], int8, int16) + 0x26B4<16>:byte], int8, uint32)
+	v61_v60_558 = dwArg02_859 - CONVERT(Mem479[ds:CONVERT(Mem479[ptrArg06 + 3<i16>:byte], int8, int16) + 0x26B4<16>:byte], int8, uint32)
 	Mem521[ptrArg06 + 3<i16>:byte] = Mem517[ptrArg06 + 3<i16>:byte] + 1<8>
 l0800_C34D:
-	wArg02_662 = SLICE(dwArg02_880, word16, 0) (alias)
-	bArg02_670 = SLICE(wArg02_662, byte, 0) (alias)
-	wArg04_661 = SLICE(dwArg02_880, word16, 16) (alias)
+	wArg02_646 = SLICE(dwArg02_859, word16, 0) (alias)
+	bArg02_654 = SLICE(wArg02_646, byte, 0) (alias)
+	wArg04_645 = SLICE(dwArg02_859, word16, 16) (alias)
 	ax_488 = CONVERT(Mem479[ds:CONVERT(Mem479[ptrArg06 + 3<i16>:byte], int8, int16) + 0x26B4<16>:byte], int8, int16)
-	branch wArg04_661 > 0<16> l0800_C330
+	branch wArg04_645 > 0<16> l0800_C330
 l0800_C362:
-	branch wArg04_661 != 0<16> l0800_C369
+	branch wArg04_645 != 0<16> l0800_C369
 l0800_C364:
-	branch ax_488 <u wArg02_662 l0800_C330
+	branch ax_488 <u wArg02_646 l0800_C330
 l0800_C369:
 	Mem530[ptrArg06 + 3<i16>:byte] = Mem479[ptrArg06 + 3<i16>:byte] + 1<8>
-	Mem533[ptrArg06 + 2<i16>:byte] = bArg02_670
+	Mem533[ptrArg06 + 2<i16>:byte] = bArg02_654
 l0800_C377:
 	return
 fn0800_C177_exit:

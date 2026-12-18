@@ -358,9 +358,9 @@ l0738:
 fn0670_exit:
 
 
-void fn0754(word16 wArg00, word16 wArg02, word16 wArg04, word16 wArg06, word16 wArg08)
+void fn0754(word16 wArg02, word16 wArg04, word16 wArg06, word16 wArg08)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  Stack +0000:[0..15] Stack +0002:[0..15] Stack +0004:[0..15] Stack +0006:[0..15] Stack +0008:[0..15]
+// MayUse:  Stack +0002:[0..15] Stack +0004:[0..15] Stack +0006:[0..15] Stack +0008:[0..15]
 // LiveOut:
 // Trashed: NZVC r0 r1 r2 r3 r4 r5 sp
 // Preserved:
@@ -409,7 +409,7 @@ l07AC:
 	r0_116 = 0x202<16>
 l07B6:
 l07B6_thunk_fn07BA:
-	fn07BA(r4_r3_152, SEQ(r5_69, wArg04), r0_116, 0x7EC<16>, r4_4 + 0x2A<16>)
+	fn07BA(r4_r3_152, SEQ(r5_69, wArg04), r0_116, r4_4 + 0x2A<16>)
 	return
 l0808:
 	__syscall<word16>(0x898B<16>)
@@ -424,11 +424,11 @@ l0810:
 fn0754_exit:
 
 
-void fn07BA(ui32 r4_r3, ui32 r5_r1, word16 r0, word16 wArg00, word16 wArg04)
+void fn07BA(ui32 r4_r3, ui32 r5_r1, word16 r0, word16 wArg04)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn0754
-// MayUse:  r0:[0..15] Sequence r4:r3:[0..31] Sequence r5:r1:[0..31] Stack +0000:[0..15] Stack +0004:[0..15]
+// MayUse:  r0:[0..15] Sequence r4:r3:[0..31] Sequence r5:r1:[0..31] Stack +0004:[0..15]
 // LiveOut:
 // Trashed: NZVC r0 r2 r3 r4 r5 sp
 // Preserved: r1
@@ -664,7 +664,7 @@ l0B14:
 	Mem66[r3_6 + 0x52<16>:word16] = wArg00
 	Mem69[r3_6 + 0x44<16>:word16] = wArg02
 	call wArg04 (retsize: 2;)
-		uses: Mem:Mem69,Stack +0000:wArg04,Stack +0002:wArg06
+		uses: Mem:Mem69,Stack +0002:wArg06
 	call Mem69[r4:word16] (retsize: 0;)
 		uses: Mem:Mem69,Stack +0000:wArg06
 	return r3_6
@@ -919,11 +919,11 @@ l0E7C:
 fn0E0E_exit:
 
 
-void fn0EA8(word16 wArg00)
+void fn0EA8()
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn3B42
-// MayUse:  Stack +0000:[0..15]
+// MayUse: 
 // LiveOut:
 // Trashed: NZVC r3
 // Preserved: sp
@@ -936,7 +936,7 @@ l0EB8:
 	Mem15[r3_6 + 0x7E<16>:word16] = wArg00
 l0EC2:
 	call wArg00 (retsize: 2;)
-		uses: Mem:Mem27,Stack +0000:wArg00
+		uses: Mem:Mem27
 	r3_36 = Mem35[0x5424<p16>:word16]
 	branch Mem35[r3_36 + 0x74<16>:byte] != 0<8> l0EDA
 l0ED4:
@@ -1023,10 +1023,7 @@ l0F32:
 		uses: Mem:Mem74,r0:r0_100,Stack +0008:wArg00_143
 	return
 l0F34:
-	// Failed to bind call argument.
-	// Please report this issue at https://github.com/uxmal/reko
-	stackArg0 = <invalid>
-	fn3B42(stackArg0)
+	fn3B42()
 	r4_84 = Mem74[0x5424<p16>:word16]
 	Mem87[r4_84:word16] = wLoc04_126
 	Mem90[r4_84 + 0xE<16>:word16] = wLoc02_132
@@ -1476,9 +1473,9 @@ l145C:
 fn1420_exit:
 
 
-void fn145E(word16 r2, word16 wArg00, word16 wArg02, ptr16 ptrArg04)
+void fn145E(word16 r2, word16 wArg02, ptr16 ptrArg04)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  r2:[0..7] Stack +0000:[0..15] Stack +0002:[0..15] Stack +0004:[0..15]
+// MayUse:  r2:[0..7] Stack +0002:[0..15] Stack +0004:[0..15]
 // LiveOut:
 // Trashed: NZVC r0 r1 r2 r3 r4 r5 sp
 // Preserved:
@@ -1497,7 +1494,7 @@ l1478:
 	Mem39[r3_4 + 0x14<16>:word16] = r0_33
 	Mem41[r0_33:word16] = Mem39[r0_33:word16] & 0x800<16>
 	call wArg00 (retsize: 2;)
-		uses: Mem:Mem41,Stack +0000:wArg00
+		uses: Mem:Mem41
 		defs: r0:r0_46
 	v23_48 = Mem41[r0_46:word16] & 0x800<16>
 	Mem49[r0_46:word16] = v23_48
@@ -1674,9 +1671,9 @@ l1614:
 fn15CC_exit:
 
 
-void fn16DA(word16 r0, word16 r2, word16 r3, word16 r4)
+void fn16DA(word16 r2, word16 r3, word16 r4)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  r0:[0..15] r2:[0..15] r3:[0..15] r4:[0..15]
+// MayUse:  r2:[0..15] r3:[0..15] r4:[0..15]
 // LiveOut:
 // Trashed: NZVC r0 r2 r3 r4
 // Preserved: sp
@@ -1689,7 +1686,7 @@ l16E6:
 	Mem11[r4:word16] = v14_10
 	branch v14_10 == 0<16> l16F8
 l16EC:
-	r0 = fn1836(r3, r4, out r2_83, out r3, out r4)
+	fn1836(r3, r4, out r2_82, out r3, out r4)
 	Mem23[r4 + 0x18<16>:word16] = 0<16>
 	Mem26[r4:word16] = Mem23[r4:word16] & 0xFFFD<16>
 l16F8:
@@ -1700,10 +1697,10 @@ l1702:
 l170A:
 	branch Mem33[r4 + 0xE<16>:word16] == 0<16> l1718
 l1710:
-	r3 = fn18BE(r0, r3, r4, out r4_57)
-	Mem65[r4_57 + 0x16<16>:word16] = Mem33[r4_57 + 0x16<16>:word16] - 1<16>
+	r3 = fn18BE(r3, r4, out r4_54)
+	Mem62[r4_54 + 0x16<16>:word16] = Mem33[r4_54 + 0x16<16>:word16] - 1<16>
 l1718:
-	Mem70[r3 + 0x5E<16>:word16] = Mem68[r3 + 0x5E<16>:word16] + 1<16>
+	Mem67[r3 + 0x5E<16>:word16] = Mem65[r3 + 0x5E<16>:word16] + 1<16>
 	return
 fn16DA_exit:
 
@@ -1774,7 +1771,7 @@ word16 fn1836(word16 r3, word16 r4, word16 & r2Out, word16 & r3Out, word16 & r4O
 //      fn16DA
 //      fn1D30
 // MayUse:  r3:[0..15] r4:[0..15]
-// LiveOut: r0:[0..15]-fn16DA r2:[0..15]-fn1370 r3:[0..15]-fn1D30 r4:[0..15]-fn1D30
+// LiveOut: r0:[0..15]-fn1370 r2:[0..15]-fn1370 r3:[0..15]-fn1D30 r4:[0..15]-fn1D30
 // Trashed: NZVC r0 r2 r3 r4
 // Preserved: sp
 fn1836_entry:
@@ -1805,11 +1802,11 @@ l1860:
 fn1836_exit:
 
 
-word16 fn18BE(word16 r0, word16 r3, word16 r4, word16 & r4Out)
+word16 fn18BE(word16 r3, word16 r4, word16 & r4Out)
 // stackDelta: 0; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn16DA
-// MayUse:  r0:[0..15] r3:[0..15] r4:[0..15]
+// MayUse:  r3:[0..15] r4:[0..15]
 // LiveOut: r3:[0..15]-fn16DA r4:[0..15]-fn16DA
 // Trashed: NZVC r0 r2 r3 r4 sp
 // Preserved:
@@ -1877,7 +1874,7 @@ word16 fn1900(word16 r3, word16 r4, word16 & r3Out, word16 & r4Out)
 fn1900_entry:
 l1900:
 	call fp - 4<16> (retsize: 2;)
-		uses: Mem:Mem9,Stack +0002:Mem6[r4 + 0x11<16>:byte] | 0xA0<8>,Stack +0003:0x88<8>,Stack +0004:0x99E<16>
+		uses: Mem:Mem9,Stack +0002:Mem6[r4 + 0x11<16>:byte] | 0xA0<8>,Stack +0004:0x99E<16>
 		defs: NZVC:NZVC_12
 	branch NZVC_12 & 1<16> l190E_thunk_fn18FE
 	goto l1910
@@ -1897,27 +1894,27 @@ l1920:
 	branch Mem24[0x002A<p16>:byte] == 0<8> l1932
 	goto l1926
 l1924_thunk_fn1932:
-	r2_36 = fn1932(r3, r4, out r3_37, out r4_38)
-	r3Out = r3_37
-	r4Out = r4_38
-	return r2_36
+	r2_35 = fn1932(r3, r4, out r3_36, out r4_37)
+	r3Out = r3_36
+	r4Out = r4_37
+	return r2_35
 l1926:
-	Mem43[r3 + 0x70<16>:word16] = 0<16>
-	r4_45 = Mem43[r3 + 0x72<16>:word16]
-	branch r4_45 != 0<16> l194A
+	Mem42[r3 + 0x70<16>:word16] = 0<16>
+	r4_44 = Mem42[r3 + 0x72<16>:word16]
+	branch r4_44 != 0<16> l194A
 	goto l1930
 l192E_thunk_fn1932:
-	r2_50 = fn1932(r3, r4_45, out r3_51, out r4_52)
-	r3Out = r3_51
-	r4Out = r4_52
-	return r2_50
+	r2_49 = fn1932(r3, r4_44, out r3_50, out r4_51)
+	r3Out = r3_50
+	r4Out = r4_51
+	return r2_49
 l1930:
 	__syscall<word16>(0x8997<16>)
 l1930_thunk_fn1932:
-	r2_58 = fn1932(r3, r4_45, out r3_59, out r4_60)
-	r3Out = r3_59
-	r4Out = r4_60
-	return r2_58
+	r2_57 = fn1932(r3, r4_44, out r3_58, out r4_59)
+	r3Out = r3_58
+	r4Out = r4_59
+	return r2_57
 fn1900_exit:
 
 
@@ -2412,11 +2409,11 @@ l3B3C_thunk_fn0EF8:
 fn3B3C_exit:
 
 
-void fn3B42(word16 wArg00)
+void fn3B42()
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn3B3C
-// MayUse:  Stack +0000:[0..15]
+// MayUse: 
 // LiveOut:
 // Trashed: NZVC r0 r1 r2 r3 r4 r5
 // Preserved: sp
@@ -2557,7 +2554,7 @@ l3CEE:
 	Mem431[Mem426[0x5426<p16>:ptr16]:word16] = Mem426[Mem426[0x5426<p16>:ptr16]:word16] + 1<16>
 	fn0FA4(r0_412, wArg00, 0x5784<16>, 0x528E<16>, 0x5292<16>)
 	fn0AE2(r4_416, v158_376, 0x579A<16>, 0x5784<16>)
-	fn0EA8(v158_376)
+	fn0EA8()
 	Mem466[Mem448[0x5426<p16>:ptr16]:word16] = Mem448[Mem448[0x5426<p16>:ptr16]:word16] + 1<16>
 	Mem467[0x579C<p16>:word16] = 1<16>
 	Mem468[0x57AA<p16>:word16] = 0xA<16>

@@ -171,14 +171,13 @@ Eq_n fn10001388(Eq_n ecx, Eq_n edx, ptr32 ebx, ptr32 esi, word32 edi)
 	word32 esi_n;
 	word32 ebx_n;
 	ptr32 fp;
-	word32 dwLoc0C;
-	struct Eq_n * ebp_n = fn100017E8(ebx, esi, edi, dwLoc0C, 0x10);
+	struct Eq_n * ebp_n = fn100017E8(ebx, esi, edi, 0x10);
 	Eq_n ebx_n = ebp_n->t0008;
 	ebp_n->tFFE4 = 0x01;
 	ebp_n->dwFFFC = 0x00;
 	g_t10003008 = (DWORD) edx;
 	ebp_n->dwFFFC = 0x01;
-	struct Eq_n * esp_n = fp - 8;
+	ptr32 esp_n = fp - 8;
 	Eq_n edi_n = ecx;
 	Eq_n esi_n = edx;
 	if (edx == 0x00 && g_dw10003070 == 0x00)
@@ -197,7 +196,7 @@ l1000147A:
 			ebp_n->dwFFFC = ~0x01;
 			fn10001493();
 			Eq_n eax_n = ebp_n->tFFE4;
-			fn1000182D(ebp_n, esp_n->tFFFC.u0);
+			fn1000182D(ebp_n);
 			return eax_n;
 		}
 		struct Eq_n * esp_n = esp_n - 4;
@@ -206,7 +205,7 @@ l1000147A:
 		esp_n->tFFF8 = ebx_n;
 		Eq_n eax_n = fn100011E9(esp_n->tFFF8, esp_n->tFFFC, esp_n->t0000, out ebx_n, out esi_n, out edi_n);
 		ebp_n->tFFE4 = eax_n;
-		esp_n = (struct Eq_n *) ((char *) &esp_n->t0000 + 4);
+		esp_n = (char *) &esp_n->t0000 + 4;
 		if (eax_n == 0x00)
 			goto l1000147A;
 	}
@@ -216,7 +215,7 @@ l1000147A:
 	esp_n->tFFF8 = ebx_n;
 	Eq_n eax_n = fn100017C6(esp_n->tFFF8, esp_n->tFFFC);
 	ebp_n->tFFE4 = eax_n;
-	esp_n = (struct Eq_n *) ((char *) &esp_n->t0000 + 4);
+	ptr32 esp_n = (char *) &esp_n->t0000 + 4;
 	if (esi_n == 0x01 && eax_n == 0x00)
 	{
 		esp_n->t0000 = edi_n;
@@ -227,7 +226,7 @@ l1000147A:
 		esp_n->tFFFC = 0x00;
 		esp_n->tFFF8 = ebx_n;
 		fn100011E9(esp_n->tFFF8, esp_n->tFFFC, esp_n->t0000, out ebx_n, out esi_n, out edi_n);
-		esp_n = (struct Eq_n *) ((char *) &esp_n->t0000 + 4);
+		esp_n = (char *) &esp_n->t0000 + 4;
 		if (g_dw100020CC != 0x00)
 			fn00000000(ebx_n, 0x00, edi_n);
 	}
@@ -238,7 +237,6 @@ l1000147A:
 		esp_n->tFFFC = esi_n;
 		esp_n->tFFF8 = ebx_n;
 		Eq_n eax_n = fn100011E9(esp_n->tFFF8, esp_n->tFFFC, esp_n->t0000, out ebx_n, out esi_n, out edi_n);
-		esp_n = (struct Eq_n *) ((char *) &esp_n->t0000 + 4);
 		if (eax_n == 0x00)
 			ebp_n->tFFE4 &= eax_n;
 		if (ebp_n->tFFE4 != 0x00 && g_dw100020CC != 0x00)
@@ -308,23 +306,18 @@ struct Eq_n * fn10001700(struct Eq_n * dwArg04, uint32 dwArg08)
 //      fn100011E9
 ui32 fn10001742(ptr32 ebx, ptr32 esi, word32 edi, word32 & ediOut)
 {
-	word32 dwLoc0C;
-	struct Eq_n * ebp_n = fn100017E8(ebx, esi, edi, dwLoc0C, 0x08);
+	struct Eq_n * ebp_n = fn100017E8(ebx, esi, edi, 0x08);
 	ebp_n->dwFFFC = 0x00;
-	Eq_n dwLoc0C_n;
-	dwLoc0C_n.u1 = 0x10000000;
 	ui32 eax_n;
 	if (fn100016D0(&g_t10000000) != 0x00)
 	{
-		Eq_n eax_n = ebp_n->t0008;
-		dwLoc0C_n = eax_n - 0x10000000;
-		struct Eq_n * eax_n = fn10001700(&g_t10000000, eax_n - 0x10000000);
+		struct Eq_n * eax_n = fn10001700(&g_t10000000, ebp_n->t0008 - 0x10000000);
 		if (eax_n != null)
 		{
 			eax_n = ~(eax_n->dw0024 >> 0x1F) & 0x01;
 			ebp_n->dwFFFC = ~0x01;
 l100017A8:
-			ediOut = fn1000182D(ebp_n, dwLoc0C_n);
+			ediOut = fn1000182D(ebp_n);
 			return eax_n;
 		}
 	}
@@ -343,11 +336,11 @@ word32 fn100017C6(Eq_n dwArg04, Eq_n dwArg08)
 	return 0x01;
 }
 
-// 100017E8: Register ptr32 fn100017E8(Register ptr32 ebx, Register ptr32 esi, Register word32 edi, Stack word32 dwArg00, Stack ui32 dwArg08)
+// 100017E8: Register ptr32 fn100017E8(Register ptr32 ebx, Register ptr32 esi, Register word32 edi, Stack ui32 dwArg08)
 // Called from:
 //      fn10001388
 //      fn10001742
-ptr32 fn100017E8(ptr32 ebx, ptr32 esi, word32 edi, word32 dwArg00, ui32 dwArg08)
+ptr32 fn100017E8(ptr32 ebx, ptr32 esi, word32 edi, ui32 dwArg08)
 {
 	ptr32 fp;
 	struct Eq_n * esp_n = fp - 8 - dwArg08;
@@ -355,21 +348,23 @@ ptr32 fn100017E8(ptr32 ebx, ptr32 esi, word32 edi, word32 dwArg00, ui32 dwArg08)
 	esp_n->ptrFFF8 = esi;
 	esp_n->dwFFF4 = edi;
 	esp_n->dwFFF0 = g_dw10003000 ^ fp + 8;
+	word32 dwArg00;
 	esp_n->dwFFEC = dwArg00;
 	selector fs;
 	fs->ptr0000 = fp - 8;
 	return fp + 8;
 }
 
-// 1000182D: Register word32 fn1000182D(Register (ptr32 Eq_n) ebp, Stack Eq_n dwArg00)
+// 1000182D: Register word32 fn1000182D(Register (ptr32 Eq_n) ebp)
 // Called from:
 //      fn10001388
 //      fn10001742
-word32 fn1000182D(struct Eq_n * ebp, Eq_n dwArg00)
+word32 fn1000182D(struct Eq_n * ebp)
 {
 	selector fs;
 	fs->dw0000 = ebp->dwFFF0;
-	ebp->t0000.u0 = (ui32) dwArg00;
+	word32 dwArg00;
+	ebp->dw0000 = dwArg00;
 	word32 dwArg08;
 	return dwArg08;
 }

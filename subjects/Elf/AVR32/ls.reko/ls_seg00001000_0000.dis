@@ -1231,7 +1231,7 @@ l00003356:
 	branch r9 == (cond(r8 - 0<32>) & 1<32>) l00003370
 l0000335C:
 	call Mem36[r6_1006 + 60<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem36,r11:Mem36[r6_33 + 220<i32>:word32],r12:Mem36[r6_33 + 1152<i32>:word32],Stack +000C:tLoc02C8,Stack +02D4:dwArg00
+		uses: Mem:Mem36,r11:Mem36[r6_33 + 220<i32>:word32],r12:Mem36[r6_33 + 1152<i32>:word32],Stack +02D4:dwArg00
 l00003370:
 	r10_62 = Mem36[r6_1006 + 8<i32>:word32]
 	r11_63 = Mem36[r10_62 + 12<i32>:word32]
@@ -1246,7 +1246,7 @@ l0000338E:
 	r10_88 = Mem87[r6_1006 + 8<i32>:word32]
 	r4_1016 = Mem87[r10_88 + 20<i32>:word32] + Mem87[r10_88 + 12<i32>:word32] * 0x84<32>
 	call Mem87[r6_1006 + 44<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem87,r11:0<32>,r12:r4_94,Stack +000C:tLoc02C8,Stack +02D4:dwArg00
+		uses: Mem:Mem87,r11:0<32>,r12:r4_94,Stack +02D4:dwArg00
 		defs: r11:r11_116
 	Mem119[r4_1016 + 96<i32>:word64] = r9_r8
 	Mem120[r4_1016 + 104<i32>:word32] = r11
@@ -1301,21 +1301,21 @@ l0000344A:
 l00003458:
 	r10_236 = CONVERT(Mem120[dwArg00:byte], byte, word32)
 	r3_187 = 0<32>
-	bLoc02D1_1527 = SLICE(r10_236, byte, 0)
+	bLoc02D1_1525 = SLICE(r10_236, byte, 0)
 	branch SLICE(r10_236, byte, 0) != 0<8> l00003470
 l00003466:
 	r2_1122 = r12
 	goto l000034DA
 l00003470:
 	call Mem238[r6_1006 + 16<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem238,r11:r11_264,r12:r12,Stack +000C:tLoc02C8,Stack +02D4:dwArg00
+		uses: Mem:Mem238,r11:r11_264,r12:r12,Stack +02D4:dwArg00
 		defs: r11:r11_279,r12:r12_278
 	call Mem238[r6_1006 + 16<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem238,r11:r11_279,r12:dwArg00,Stack +000C:tLoc02C8,Stack +02D4:dwArg00
+		uses: Mem:Mem238,r11:r11_279,r12:dwArg00,Stack +02D4:dwArg00
 		defs: r12:r12_283
 	sp_291 = fp - 0x2D4<32> + ((r12_278 + r12_283) + 8<32> & 0xFFFFFFFC<32>)
 	r2_1122 = sp_291
-	branch bLoc02D1_1527 != 0x2E<8> l000034AA
+	branch bLoc02D1_1525 != 0x2E<8> l000034AA
 l00003498:
 	branch Mem238[dwArg00 + 1<i32>:byte] != 0<8> l000034AA
 l000034A0:
@@ -1550,7 +1550,7 @@ l0000373C:
 	sp_937 = sp_291 - 8<i32>
 	Mem940[sp_937:word64] = Mem918[r5_915 + 120<i32>:word64]
 	Mem945[sp_937 - 8<i32>:word64] = 0x200<64>
-	r0_1112 = fn000093B8(r1_r0_920, r0_1112, r1_1117, r2_1122, r3_187, r4_1016, r5_915, r6_1006, fp - 36<i32>, Mem945[r5_915 + -12<i32>:word32], &tLoc02C8, pc, Mem945[sp_937 - 8<i32>:word64], Mem945[sp_937:word64], out r1_1117, out r2_1122, out r3_1569, out r4_1016, out r5_980, out r6_1006, out r7_1132, out r11_1570, out r12_976)
+	r0_1112 = fn000093B8(r1_r0_920, r0_1112, r1_1117, r2_1122, r3_187, r4_1016, r5_915, r6_1006, fp - 36<i32>, Mem945[r5_915 + -12<i32>:word32], &tLoc02C8, pc, Mem945[sp_937 - 8<i32>:word64], Mem945[sp_937:word64], out r1_1117, out r2_1122, out r3_1561, out r4_1016, out r5_980, out r6_1006, out r7_1132, out r11_1562, out r12_976)
 	sp_985 = <invalid>
 	r11_1021 = fn00006AA8(r12_976, 0<32>, out r12_994)
 	sp_1001 = sp_985 + 0x10<32>
@@ -1645,7 +1645,7 @@ l0000387E:
 	sp_1224 = sp_1001 - 8<i32>
 	Mem1227[sp_1224:word64] = Mem1210[Mem1210[r6_1006 + 48<i32>:word32] + 4<i32>:word64]
 	Mem1232[sp_1224 - 8<i32>:word64] = 1<64>
-	fn000093B8(Mem1232[r4_1016 + 52<i32>:word64], r0_1112, r1_1117, r2_1122, r3_1178, r4_1016, r5_1177, r6_1006, r7_1132, Mem1232[r5_1177 + -12<i32>:word32], r7_1132 - 0x2A4<32>, pc, Mem1232[sp_1224 - 8<i32>:word64], Mem1232[sp_1224:word64], out r1_1245, out r2_1571, out r3_1250, out r4_1016, out r5_1252, out r6_1006, out r7_1132, out r11_1572, out r12_1248)
+	fn000093B8(Mem1232[r4_1016 + 52<i32>:word64], r0_1112, r1_1117, r2_1122, r3_1178, r4_1016, r5_1177, r6_1006, r7_1132, Mem1232[r5_1177 + -12<i32>:word32], r7_1132 - 0x2A4<32>, pc, Mem1232[sp_1224 - 8<i32>:word64], Mem1232[sp_1224:word64], out r1_1245, out r2_1563, out r3_1250, out r4_1016, out r5_1252, out r6_1006, out r7_1132, out r11_1564, out r12_1248)
 	fn00006AA8(r12_1248, r3_1250, out r12_1266)
 	branch Mem1232[r5_1252 + -60<i32>:word32] >= r12_1266 l000038B4
 l000038A8:
@@ -2188,7 +2188,7 @@ l000043B2:
 l000043C0:
 	branch Mem29[r12_68 + -20<i32>:word32] != 4<32> l000043EA
 l000043C6:
-	fn000093B8(Mem29[r12 + 64<i32>:word64], r0, r1, 0x200<32>, 0<32>, r4_110, r5, r6_112, r12, Mem29[r12_68 + -12<i32>:word32], &tLoc02B4, pc, 0x200<64>, Mem29[r12_68 + 120<i32>:word64], out r1_319, out r2_320, out r3_321, out r4_110, out r5_322, out r6_112, out r7_113, out r11_323, out r12_107)
+	fn000093B8(Mem29[r12 + 64<i32>:word64], r0, r1, 0x200<32>, 0<32>, r4_110, r5, r6_112, r12, Mem29[r12_68 + -12<i32>:word32], &tLoc02B4, pc, 0x200<64>, Mem29[r12_68 + 120<i32>:word64], out r1_316, out r2_317, out r3_318, out r4_110, out r5_319, out r6_112, out r7_113, out r11_320, out r12_107)
 	call Mem93[r6_112 + 16<i32>:word32] (retsize: 0;)
 		uses: Mem:Mem93,r12:r12_107
 		defs: r12:r12_121
@@ -2205,7 +2205,7 @@ l00004400:
 	branch Mem133[r10_135 + -20<i32>:word32] != 4<32> l00004410
 l00004406:
 	call Mem133[r6_112 + 16<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem133,r12:Mem133[r7_146 + -16<i32>:word32],Stack +0000:tLoc02B4,Stack +028C:dwLoc28
+		uses: Mem:Mem133,r12:Mem133[r7_146 + -16<i32>:word32]
 		defs: r12:r12_169
 	r12_144 = r12_169 + 1<32>
 	goto l00004416
@@ -2215,7 +2215,7 @@ l00004416:
 	r4_110 = r4_110 + r12_144
 l00004418:
 	r5_182 = Mem133[r6_112 + 8<i32>:word32]
-	fn0000418C(r5_182, fp - 0x28<32>, Mem133[r5_182 + 332<i32>:word32], Mem133[r7_113:word32], 0<32>, out r11_194, out r12_324)
+	fn0000418C(r5_182, fp - 0x28<32>, Mem133[r5_182 + 332<i32>:word32], Mem133[r7_113:word32], 0<32>, out r11_194, out r12_321)
 	r5_205 = r4_110 + dwLoc28
 	branch Mem133[r5_182 + 24<i32>:word32] == 0<32> l0000444C
 l00004436:
@@ -2624,13 +2624,13 @@ l00004896:
 	r8_60 = Mem29[r5_33 + 32<i32>:word32]
 l00004898:
 	call Mem71[r6_126 + 88<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem71,r11:r11_48,r12:Mem29[r6_32 + 184<i32>:word32],Stack +0000:r8_70,Stack +0004:r12_49,Stack +0008:tLoc02B0
+		uses: Mem:Mem71,r11:r11_48,r12:Mem29[r6_32 + 184<i32>:word32],Stack +0000:r8_70,Stack +0004:r12_49
 		defs: r11:r11_82
 l000048A6:
 	r5_88 = Mem87[r6_126 + 8<i32>:word32]
 	branch Mem87[r5_88 + 114<i32>:byte] == 0<8> l000048EC
 l000048B4:
-	fn000093B8(Mem87[r12 + 64<i32>:word64], r0, r1, 0x200<32>, 0<32>, r11, r5_88, r6_126, r12, Mem87[r5_88 + -12<i32>:word32], &tLoc02B0, pc, 0x200<64>, Mem87[r5_88 + 120<i32>:word64], out r1_397, out r2_398, out r3_399, out r4_124, out r5_125, out r6_126, out r7_127, out r11_120, out r12_121)
+	fn000093B8(Mem87[r12 + 64<i32>:word64], r0, r1, 0x200<32>, 0<32>, r11, r5_88, r6_126, r12, Mem87[r5_88 + -12<i32>:word32], &tLoc02B0, pc, 0x200<64>, Mem87[r5_88 + 120<i32>:word64], out r1_392, out r2_393, out r3_394, out r4_124, out r5_125, out r6_126, out r7_127, out r11_120, out r12_121)
 	sp_130 = <invalid>
 	branch Mem107[r5_125 + -20<i32>:word32] != 4<32> l000048DC
 l000048D8:
@@ -2658,7 +2658,7 @@ l00004906:
 	r8_179 = Mem168[r10_169 + 56<i32>:word32]
 l00004908:
 	call Mem191[r6_126 + 88<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem191,r11:r11_211,r12:Mem168[r6_167 + 184<i32>:word32],Stack +0000:r8_190,Stack +0004:r9_176,Stack +0008:tLoc02B0
+		uses: Mem:Mem191,r11:r11_211,r12:Mem168[r6_167 + 184<i32>:word32],Stack +0000:r8_190,Stack +0004:r9_176
 l00004916:
 	r10_224 = CONVERT(Mem221[r7_127 + 117<i32>:byte], byte, word32)
 	r5_226 = Mem221[r7_127 + 28<i32>:word32]
@@ -2671,7 +2671,7 @@ l0000492C:
 l00004930:
 	r11_232 = Mem221[r7_127 + 24<i32>:word32]
 l00004932:
-	fn000045F0(lr_227, r9_230, r10_224, r11_232, Mem221[r7_127:word32], 0<32>, r5_226, r4_124, out r12_400)
+	fn000045F0(lr_227, r9_230, r10_224, r11_232, Mem221[r7_127:word32], 0<32>, r5_226, r4_124, out r12_395)
 	branch Mem250[Mem250[r6_126 + 8<i32>:word32] + 24<i32>:word32] == 0<32> l0000495C
 l0000494C:
 	fn00002DB4(Mem250[r7_127 + 116<i32>:byte], Mem250[r7_127 + 24<i32>:word32], Mem250[r7_127 + -24<i32>:word32])
@@ -3303,11 +3303,11 @@ fn0000511C_entry:
 l0000511C:
 	r6_113 = 0x00005124<p32> - Mem29[0x000051E6<p32>:word32]
 	call Mem39[r6_113 + 28<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem39,r11:r11,r12:r12,Stack +0004:r11,Stack +0008:r12,Stack +0014:qwLoc02B0,Stack +006C:qwLoc0258
+		uses: Mem:Mem39,r11:r11,r12:r12,Stack +0004:r11,Stack +0008:r12
 		defs: r11:r11_40,r12:r12_41
 	Mem45[r12_41:word32] = 0<32>
 	call Mem45[r6_113 + 468<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem45,r11:r11_40,r12:r12,Stack +000C:r12_41,Stack +0014:qwLoc02B0,Stack +006C:qwLoc0258
+		uses: Mem:Mem45,r11:r11_40,r12:r12,Stack +000C:r12_41
 		defs: r11:r11_47,r12:r12_48,VNZC:VNZC_49
 	sp_116 = fp - 0x2C4<32>
 	branch VNZC_49 & 2<32> l00005150
@@ -3318,24 +3318,24 @@ l00005150:
 	branch Mem50[Mem50[r6_113 + 8<i32>:word32] + 324<i32>:word32] == 0<32> l0000521E
 l0000515A:
 	call Mem50[r6_113 + 504<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem50,r11:r11_47,r12:r12_48,Stack +0014:qwLoc02B0,Stack +006C:qwLoc0258
+		uses: Mem:Mem50,r11:r11_47,r12:r12_48
 		defs: r12:r12_57
 	branch r12_57 < 0<32> l0000516C
 l00005166:
 	call Mem50[r6_113 + 524<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem50,r11:fp - 0x2B0<32>,r12:r12_57,Stack +0014:qwLoc02B0,Stack +006C:qwLoc0258
+		uses: Mem:Mem50,r11:fp - 0x2B0<32>,r12:r12_57
 		defs: r12:r12_67
 	goto l00005172
 l0000516C:
 	call Mem50[r6_113 + 208<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem50,r11:fp - 0x2B0<32>,r12:r12,Stack +0014:qwLoc02B0,Stack +006C:qwLoc0258
+		uses: Mem:Mem50,r11:fp - 0x2B0<32>,r12:r12
 		defs: r12:r12_64
 l00005172:
 	r4_70 = r12_64 >>u 0x1F<32>
 	branch r4_70 == 0<32> l0000518E
 l00005178:
 	call Mem50[r6_113 + 232<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem50,r11:fn00003168(r12, r10, pc),r12:r12_48,Stack +0014:qwLoc02B0,Stack +006C:qwLoc0258
+		uses: Mem:Mem50,r11:fn00003168(r12, r10, pc),r12:r12_48
 	goto l0000556E
 l0000518E:
 	fn0000B95C(0x10<32>, pc, out r12_81)
@@ -3842,7 +3842,7 @@ fn00006814_entry:
 l00006814:
 	r6_32 = 0x0000681A<p32> - Mem29[0x0000692C<p32>:word32]
 	call Mem29[r6_32 + 24<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem29,r11:r11,r12:r12,Stack +000C:tLoc2C,Stack +0010:tLoc28
+		uses: Mem:Mem29,r11:r11,r12:r12
 		defs: VNZC:VNZC_40
 	r2_35 = r12
 	r4_37 = r11
@@ -3851,19 +3851,19 @@ l00006828:
 	goto l00006990
 l0000682A:
 	r2_35 = r2_35 + 1<32>
-	r4_37 = r4_714 + 1<32>
-	r4_714 = r4_37
-	branch SLICE(r9_45, byte, 0) == Mem41[r4_714:byte] l0000683C
+	r4_37 = r4_706 + 1<32>
+	r4_706 = r4_37
+	branch SLICE(r9_45, byte, 0) == Mem41[r4_706:byte] l0000683C
 l00006836:
 	goto l00006990
 l0000683C:
 	r9_45 = CONVERT(Mem41[r2_35:byte], byte, word32)
 	branch SLICE(r9_45, byte, 0) == 0x2E<8> l0000682A
 l00006846:
-	branch Mem41[r4_714:byte] == 0x2E<8> l0000682A
+	branch Mem41[r4_706:byte] == 0x2E<8> l0000682A
 l0000684E:
 	Mem69[&tLoc28:word32] = r2_35
-	Mem70[&tLoc2C:word32] = r4_714
+	Mem70[&tLoc2C:word32] = r4_706
 	r12_72 = fn00006768(&tLoc28)
 	r12_83 = fn00006768(&tLoc2C)
 	branch r12_72 == 0<32> l00006868
@@ -3882,19 +3882,19 @@ l00006872:
 l00006876:
 	r10_102 = Mem98[&tLoc2C:word32]
 l00006878:
-	r10_107 = r10_102 + r4_714
+	r10_107 = r10_102 + r4_706
 	dwLoc34_440 = r10_107
 	branch (r12_72 | r12_83) == 0<32> l0000689E
 l00006882:
 	branch r8_96 != r10_107 l0000689E
 l00006888:
 	call Mem115[r6_32 + 124<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem115,r11:r4_49,r12:r2_43,Stack +000C:tLoc2C,Stack +0010:tLoc28
+		uses: Mem:Mem115,r11:r4_49,r12:r2_43
 		defs: VNZC:VNZC_149
 	branch VNZC_149 & 2<32> l0000689E
 l00006892:
 	dwLoc38_439 = Mem115[&tLoc28:word32] + r2_35
-	dwLoc34_440 = Mem153[&tLoc2C:word32] + r4_714
+	dwLoc34_440 = Mem153[&tLoc2C:word32] + r4_706
 l0000689E:
 	r0_158 = 0<32>
 	r1_159 = 0<32>
@@ -3943,7 +3943,7 @@ l00006902:
 	r10_278 = r10_278 + 1<i32>
 	branch Mem412[r10_278:byte] == 0x30<8> l00006900
 l0000690C:
-	r10_300 = r4_714 + r1_159
+	r10_300 = r4_706 + r1_159
 	goto l00006914
 l00006912:
 	r1_159 = r1_159 + 1<32>
@@ -3952,7 +3952,7 @@ l00006914:
 	branch Mem412[r10_300:byte] == 0x30<8> l00006912
 l0000691E:
 	r7_316 = r2_35 + r0_158
-	r5_318 = r4_714 + r1_159
+	r5_318 = r4_706 + r1_159
 	r3_320 = 0<32>
 	goto l00006944
 l00006930:
@@ -3973,7 +3973,7 @@ l00006958:
 l00006962:
 	goto l0000698E
 l00006966:
-	branch fn0000BCDC(Mem412[r4_714 + r1_159:byte]) != 0<8> l0000698C
+	branch fn0000BCDC(Mem412[r4_706 + r1_159:byte]) != 0<8> l0000698C
 l00006972:
 	branch r3_320 != 0<32> l0000698E
 l00006976:
@@ -3981,7 +3981,7 @@ l00006976:
 l0000697C:
 	branch r1_159 >=u dwLoc34_440 l00006990
 l00006982:
-	r3_173 = r4_714 + r1_159
+	r3_173 = r4_706 + r1_159
 	r7_177 = r2_35 + r0_158
 	goto l000068D8
 l0000698C:
@@ -4005,7 +4005,7 @@ fn00006998_entry:
 l00006998:
 	r6_32 = 0x0000699E<p32> - Mem29[0x00006AA0<p32>:word32]
 	call Mem29[r6_32 + 172<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem29,r11:r11,r12:r12,Stack +0008:dwLoc28
+		uses: Mem:Mem29,r11:r11,r12:r12
 		defs: r11:r11_41,r12:r12_40
 	v34_257 = r10
 	r3_111 = r12 + r11
@@ -4037,7 +4037,7 @@ l000069FC:
 l00006A08:
 l00006A10:
 	call Mem110[r6_32 + 248<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem110,r11:r5_112,r12:fp - 0x28<32>,Stack +0008:dwLoc28
+		uses: Mem:Mem110,r11:r5_112,r12:fp - 0x28<32>
 		defs: r11:r11_128,r12:r12_127
 	r10 = r3_111 + r5_112
 	r7_130 = r12_127
@@ -4073,12 +4073,12 @@ l00006A54:
 	branch SLICE(r2_149, bool, 1) l00006A9C
 l00006A5A:
 	call Mem110[r6_32 + 556<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem110,r11:r11_142,r12:dwLoc28,Stack +0008:dwLoc28
+		uses: Mem:Mem110,r11:r11_142,r12:dwLoc28
 		defs: r11:r11_165,VNZC:VNZC_166
 	r4_124 = r4_124 + ((VNZC_166 & 2<32>) != 0<32>)
 l00006A64:
 	call Mem110[r6_32 + 144<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem110,r11:r11_188,r12:fp - 0x30<32>,Stack +0008:dwLoc28
+		uses: Mem:Mem110,r11:r11_188,r12:fp - 0x30<32>
 		defs: r11:r11_190,VNZC:VNZC_191
 	r5_112 = r5_112 + r7_130
 	branch VNZC_191 & 2<32> l00006A10
@@ -6896,7 +6896,7 @@ void fn0000895C(word32 r12)
 fn0000895C_entry:
 l0000895C:
 	call Mem17[0x00008962<p32> - Mem17[0x00008988<p32>:word32] + 596<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem17,r11:r12,r12:0<32>,Stack +0000:dwLoc1C,Stack +0004:dwLoc18
+		uses: Mem:Mem17,r11:r12,r12:0<32>
 		defs: VNZC:VNZC_28
 	branch VNZC_28 & 2<32> l00008984
 l00008970:
@@ -6928,7 +6928,7 @@ l0000898C:
 	r9_r8_56 = Mem55[r10_36 + 32<i32>:word64]
 	r8_60 = Mem59[r10_36 + 40<i32>:word32]
 	call Mem61[r6_32 + 476<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem61,Stack +0000:r3_48,Stack +0004:r2_49,Stack +0008:r1_50,Stack +000C:r0_51,Stack +0010:dwLoc40,Stack +0014:dwLoc3C,Stack +0018:dwLoc38,Stack +001C:dwLoc34,Stack +0020:r9_r8_56,Stack +0028:r8_60
+		uses: Mem:Mem61,Stack +0000:r3_48,Stack +0004:r2_49,Stack +0008:r1_50,Stack +000C:r0_51,Stack +0020:r9_r8_56,Stack +0028:r8_60
 	r10_67 = Mem61[r5_33:word32]
 	Mem68[r10_67 + -4<i32>:word32] = r0_51
 	Mem69[r10_67 + -8<i32>:word32] = r1_50
@@ -7838,13 +7838,13 @@ l000092D8:
 	branch r12 != 0<32> l0000930C
 l000092EA:
 	call Mem29[r6_32 + 56<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem29,r11:r11,r12:Mem29[r6_32 + 744<i32>:word32],Stack +0000:dwLoc28
+		uses: Mem:Mem29,r11:r11,r12:Mem29[r6_32 + 744<i32>:word32]
 		defs: r11:r11_43,r12:r12_42,VNZC:VNZC_44
 	r7_114 = r12_42
 	branch VNZC_44 & 2<32> l0000930C
 l000092F6:
 	call Mem29[r6_32 + 56<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem29,r11:r11_43,r12:Mem29[r6_32 + 740<i32>:word32],Stack +0000:dwLoc28
+		uses: Mem:Mem29,r11:r11_43,r12:Mem29[r6_32 + 740<i32>:word32]
 		defs: r12:r12_48,VNZC:VNZC_50
 	r7_114 = r12_48
 	branch VNZC_50 & 2<32> l0000930C
@@ -8902,7 +8902,7 @@ void fn00009E30(word32 r12, word32 r11)
 fn00009E30_entry:
 l00009E30:
 	call Mem42[0x00009E36<p32> - Mem29[0x00009E70<p32>:word32] + 44<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem42,r11:0<32>,r12:fp - 0x44<32>,Stack +0000:r11,Stack +0004:0<32>,Stack +0008:dwLoc44,Stack +000C:dwLoc40,Stack +0010:dwLoc3C,Stack +0014:dwLoc38,Stack +0018:dwLoc34,Stack +001C:dwLoc30,Stack +0020:qwLoc2C
+		uses: Mem:Mem42,r11:0<32>,r12:fp - 0x44<32>,Stack +0000:r11,Stack +0004:0<32>
 	Mem50[r12 + -4<i32>:word32] = dwLoc40
 	Mem51[r12 + -8<i32>:word32] = dwLoc44
 	Mem52[r12 + -12<i32>:word32] = 0<32>
@@ -8947,7 +8947,7 @@ fn00009EEC_entry:
 l00009EEC:
 	r6_32 = 0x00009EF2<p32> - Mem29[0x0000A010<p32>:word32]
 	call Mem48[r6_32 + 172<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem48,r11:r11,r12:r12,Stack +0000:dwArg04,Stack +0004:dwArg00,Stack +0014:r12,Stack +0038:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
+		uses: Mem:Mem48,r11:r11,r12:r12,Stack +0000:dwArg04,Stack +0004:dwArg00,Stack +0014:r12,Stack +0060:dwArg00,Stack +0064:dwArg04
 		defs: r11:r11_50,r12:r12_49
 	dwLoc58_1463 = r8
 	dwLoc54_1466 = r9
@@ -9069,7 +9069,7 @@ l0000A014:
 	goto l0000A036
 l0000A028:
 	call Mem55[r6_32 + 76<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem55,r11:r11_50,r12:r12_49,Stack +0038:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
+		uses: Mem:Mem55,r11:r11_50,r12:r12_49,Stack +0060:dwArg00,Stack +0064:dwArg04
 		defs: r11:r11_60
 l0000A02C:
 	dwLoc38_1470 = 0<32>
@@ -9090,7 +9090,7 @@ l0000A04C:
 	branch dwLoc44_1504 + dwLoc3C_1472 >u dwLoc54_1466 l0000A07E
 l0000A05A:
 	call Mem208[r6_32 + 168<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem208,r11:dwLoc40_2604,r12:r10 + dwLoc44_1506,Stack +0038:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
+		uses: Mem:Mem208,r11:dwLoc40_2604,r12:r10 + dwLoc44_1506,Stack +0060:dwArg00,Stack +0064:dwArg04
 		defs: VNZC:VNZC_263
 	r10_1115 = dwLoc3C_1472
 	branch VNZC_263 & 2<32> l0000A07E
@@ -9341,7 +9341,7 @@ l0000A3CC:
 	branch dwLoc54_1466 != 0xFFFFFFFF<32> l0000A3E2
 l0000A3DA:
 	call Mem625[r6_32 + 16<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem625,r11:dwLoc44_1506,r12:r10,Stack +0038:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
+		uses: Mem:Mem625,r11:dwLoc44_1506,r12:r10,Stack +0060:dwArg00,Stack +0064:dwArg04
 		defs: r12:r12_653
 	dwLoc54_1466 = r12_653
 l0000A3E2:
@@ -9351,7 +9351,7 @@ l0000A3E8:
 	r5_666 = r1_658 + dwLoc44_1504
 	r4_668 = r10 + r5_666
 	call Mem662[r6_32 + 248<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem662,r11:r4_668,r12:fp - 0x28<32>,Stack +0038:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
+		uses: Mem:Mem662,r11:r4_668,r12:fp - 0x28<32>,Stack +0060:dwArg00,Stack +0064:dwArg04
 		defs: r11:r11_682,r12:r12_681,VNZC:VNZC_683
 	r10_1115 = r12_681
 	branch VNZC_683 & 2<32> l0000A494
@@ -9400,7 +9400,7 @@ l0000A470:
 	branch r12_697 != r12_681 l0000A43A
 l0000A474:
 	call Mem662[r6_32 + 520<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem662,r11:r11_763,r12:dwLoc28,Stack +0038:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
+		uses: Mem:Mem662,r11:r11_763,r12:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
 		defs: r11:r11_768,VNZC:VNZC_769
 	r1_658 = r1_658 + r12_681
 	r8_770 = dwLoc34_1576
@@ -9409,7 +9409,7 @@ l0000A47E_1:
 	r8_770 = 0<32>
 l0000A482:
 	call Mem777[r6_32 + 144<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem777,r11:r11_768,r12:fp - 0x30<32>,Stack +002C:r8_776,Stack +0038:dwLoc28,Stack +0060:dwArg00,Stack +0064:dwArg04
+		uses: Mem:Mem777,r11:r11_768,r12:fp - 0x30<32>,Stack +002C:r8_776,Stack +0060:dwArg00,Stack +0064:dwArg04
 		defs: r11:r11_791,VNZC:VNZC_792
 	dwLoc34_1576 = r8_770
 	branch VNZC_792 & 2<32> l0000A494
@@ -9537,7 +9537,7 @@ l0000A5CA:
 	Mem1310[r3_1027:byte] = 0<8>
 	goto l0000A60E
 l0000A5D4:
-	fn00009EEC(dwLoc58_1463, dwLoc54_1466, r10, r11, r12, dwArg00 & 0xFFFFFFFD<u32>, 0<32>, out r11_119, out r12_1261, out lr_2926)
+	fn00009EEC(dwLoc58_1463, dwLoc54_1466, r10, r11, r12, dwArg00 & 0xFFFFFFFD<u32>, 0<32>, out r11_119, out r12_1261, out lr_2925)
 	lr_1109 = 0<32>
 	r10_1115 = r10
 	r3_1027 = r12_1261
@@ -11494,24 +11494,24 @@ l0000B818:
 	branch Z_55 l0000B876
 l0000B844:
 	call Mem37[r6_32 + 432<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem37,r11:1<32>,r12:r12_50,Stack +07D0:tLoc28
+		uses: Mem:Mem37,r11:1<32>,r12:r12_50
 		defs: r11:r11_64,r12:r12_63
 	branch r12_63 >=u r5_58 l0000B86A
 l0000B852:
 	branch r12_50 == fp - 0x7F8<32> l0000B87C
 l0000B856:
 	call Mem37[r6_32 + 28<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem37,r11:r11_64,r12:r12_63,Stack +07D0:tLoc28
+		uses: Mem:Mem37,r11:r11_64,r12:r12_63
 		defs: r11:r11_87,r12:r12_86
 	call Mem37[r6_32 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem37,r11:r11_87,r12:r12_50,Stack +07D0:tLoc28
+		uses: Mem:Mem37,r11:r11_87,r12:r12_50
 	Mem95[r12_86:word32] = Mem37[r12_86:word32]
 	goto l0000B882
 l0000B86A:
 	branch r5_58 >= 0<32> l0000B880
 l0000B86E:
 	call Mem37[r6_32 + 28<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem37,r11:r11_64,r12:r12_63,Stack +07D0:tLoc28
+		uses: Mem:Mem37,r11:r11_64,r12:r12_63
 		defs: r12:r12_71
 	Mem75[r12_71:word32] = 0x4B<32>
 l0000B876:
@@ -13172,7 +13172,6 @@ word32 fn0000CEEE(word32 r12, word32 r11, word32 r10)
 // Trashed: VNZC lr r10 r11 r12 r8 r9
 // Preserved: r0 r1 r2 r3 r4 r5 r6 r7 sp
 fn0000CEEE_entry:
-	dwLoc38 = SLICE(qwLoc3C, word32, 32)
 	dwLoc3C = SLICE(qwLoc3C, word32, 0)
 l0000CEEE:
 	r3_35 = Mem34[r12 + 16<i32>:word32]
@@ -13297,7 +13296,7 @@ l0000D114:
 	r1_393 = r1_384 + dwLocA8_535
 	r3_395 = r1_393 + r5_391
 	call r11 (retsize: 0;)
-		uses: Mem:Mem399,r11:fp - 0x5C<32>,r12:fp - 0x2C<32>,Stack +0010:qwLocC4,Stack +0018:qwLocBC,Stack +004C:tLoc88,Stack +006C:dwLoc68,Stack +0078:dwLoc5C,Stack +007C:dwLoc58,Stack +0080:dwLoc54,Stack +0084:dwLoc50,Stack +0088:dwLoc4C,Stack +008C:dwLoc48,Stack +0090:dwLoc44,Stack +0094:dwLoc40,Stack +0098:dwLoc3C,Stack +009C:dwLoc38,Stack +00A0:dwLoc34,Stack +00A4:tLoc30,Stack +00A8:r3_395,Stack +00AC:tLoc28
+		uses: Mem:Mem399,r11:fp - 0x5C<32>,r12:fp - 0x2C<32>,Stack +00A8:r3_395
 		defs: r12:r12_420
 	branch (CONVERT(r3_395 < r5_391, bool, word32) ^ r1_393 << 0x1F<8> | CONVERT(r5_391 < r2_388, bool, word32) ^ lr_50 << 0x1F<8> | CONVERT(r12_420 == 0<32>, bool, word32)) != 0<32> l0000D19C
 l0000D14E:
@@ -13384,7 +13383,7 @@ l0000D220:
 	V_53 = <invalid>
 	branch (N_54 | V_53) != 0<32> l0000D258
 l0000D24E:
-	dwLoc0338_4903 = 0<32>
+	dwLoc0338_4897 = 0<32>
 	goto l0000E676
 l0000D258:
 	fn0000EA4C(r9, &tLoc30, out r11_118)
@@ -13393,17 +13392,17 @@ l0000D258:
 	branch (N_67 | V_66) != 0<32> l0000D284
 l0000D262:
 	call Mem47[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem47,r11:r11_62,r12:Mem47[&tLoc40 + 4<i32>:word32],Stack +0000:dwLoc035C,Stack +004C:dwLoc0310,Stack +0060:dwLoc02FC,Stack +0064:dwLoc02F8,Stack +031C:tLoc40,Stack +032C:tLoc30,Stack +0334:tLoc28
+		uses: Mem:Mem47,r11:r11_62,r12:Mem47[&tLoc40 + 4<i32>:word32]
 		defs: r11:r11_4426
 	r12_4428 = Mem47[&tLoc30 + 4<i32>:word32]
 	branch r12_4428 == 0<32> l0000D276
 l0000D272:
 	call Mem47[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem47,r11:r11_4426,r12:r12_4428,Stack +0000:dwLoc035C,Stack +004C:dwLoc0310,Stack +0060:dwLoc02FC,Stack +0064:dwLoc02F8,Stack +031C:tLoc40,Stack +032C:tLoc30,Stack +0334:tLoc28
+		uses: Mem:Mem47,r11:r11_4426,r12:r12_4428
 		defs: r11:r11_4432,r12:r12_4431
 l0000D276:
 	call Mem47[r6_33 + 28<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem47,r11:r11_4446,r12:r12_4445,Stack +0000:dwLoc035C,Stack +004C:dwLoc0310,Stack +0060:dwLoc02FC,Stack +0064:dwLoc02F8,Stack +031C:tLoc40,Stack +032C:tLoc30,Stack +0334:tLoc28
+		uses: Mem:Mem47,r11:r11_4446,r12:r12_4445
 		defs: r12:r12_4449
 	goto l0000E3DE
 l0000D284:
@@ -13425,58 +13424,58 @@ l0000D2A8:
 	branch r12_84 >u 0xF9F<32> l0000D2C6
 l0000D2B0:
 	sp_125 = fp - 0x35C<32> + (r9_79 + 0xC<32> & 0xFFFFFFFC<32>)
-	dwLoc0344_4878 = sp_125
-	dwLoc0340_4877 = 0<32>
+	dwLoc0344_4872 = sp_125
+	dwLoc0340_4871 = 0<32>
 	goto l0000D2DC
 l0000D2C6:
 	branch r12_84 == 0xFFFFFFFF<32> l0000E654
 l0000D2CC:
 	call Mem47[r6_33 + 32<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem47,r11:r11_62,r12:r12_84,Stack +0000:dwLoc035C,Stack +004C:dwLoc0310,Stack +0060:dwLoc02FC,Stack +0064:dwLoc02F8,Stack +031C:tLoc40,Stack +032C:tLoc30,Stack +0334:tLoc28
+		uses: Mem:Mem47,r11:r11_62,r12:r12_84
 		defs: r11:r11_118,r12:r12_117,VNZC:VNZC_119
 	branch VNZC_119 & 2<32> l0000E654
 l0000D2D4:
-	dwLoc0340_4877 = r12_117
-	dwLoc0344_4878 = r12_117
+	dwLoc0340_4871 = r12_117
+	dwLoc0344_4872 = r12_117
 l0000D2DC:
 	branch r12 != 0<32> l0000D2EE
 l0000D2E4:
-	dwLoc0304_4887 = r12
+	dwLoc0304_4881 = r12
 	goto l0000D300
 l0000D2EE:
-	dwLoc0304_4887 = Mem131[r11:word32]
+	dwLoc0304_4881 = Mem131[r11:word32]
 l0000D300:
 	r8_144 = Mem143[&tLoc40 + 4<i32>:word32]
-	dwLoc0338_4903 = r12
+	dwLoc0338_4897 = r12
 	r11_1090 = 0<32>
-	dwLoc0334_4891 = 0<32>
-	dwLoc0308_4892 = r8_144 + 0x24<32>
-	dwLoc030C_4893 = r8_144 + 0x28<32>
-	dwLoc033C_4894 = 0<32>
+	dwLoc0334_4885 = 0<32>
+	dwLoc0308_4886 = r8_144 + 0x24<32>
+	dwLoc030C_4887 = r8_144 + 0x28<32>
+	dwLoc033C_4888 = 0<32>
 l0000D31C:
-	r10_156 = Mem154[dwLoc030C_4893 + -40<i32>:word32]
+	r10_156 = Mem154[dwLoc030C_4887 + -40<i32>:word32]
 	branch r4_157 == r10_156 l0000D3D8
 l0000D328:
 	r2 = r10_156 + r4_157
-	r1 = r2 + dwLoc0334_4891
-	r12_163 = dwLoc0304_4887
-	branch r1 >=u dwLoc0334_4891 l0000D33E
+	r1 = r2 + dwLoc0334_4885
+	r12_163 = dwLoc0304_4881
+	branch r1 >=u dwLoc0334_4885 l0000D33E
 l0000D33A_1:
 	r1 = 0xFFFFFFFF<32>
 l0000D33E:
-	branch r1 <=u dwLoc0304_4887 l0000D3C2
+	branch r1 <=u dwLoc0304_4881 l0000D3C2
 l0000D344:
-	branch dwLoc0304_4887 != 0<32> l0000D34C
+	branch dwLoc0304_4881 != 0<32> l0000D34C
 l0000D348:
 	r12_163 = 0xC<32>
 	goto l0000D360
 l0000D34C:
-	r11_1090 = dwLoc0304_4887
-	branch dwLoc0304_4887 < 0<32> l0000D35C
+	r11_1090 = dwLoc0304_4881
+	branch dwLoc0304_4881 < 0<32> l0000D35C
 l0000D358_1:
-	r12_163 = dwLoc0304_4887 << 1<i32>
+	r12_163 = dwLoc0304_4881 << 1<i32>
 l0000D35C:
-	branch dwLoc0304_4887 >= 0<32> l0000D360
+	branch dwLoc0304_4881 >= 0<32> l0000D360
 l0000D35C_1:
 	r12_163 = 0xFFFFFFFF<32>
 l0000D360:
@@ -13484,13 +13483,13 @@ l0000D360:
 l0000D362_1:
 	r12_163 = r1
 l0000D366:
-	dwLoc0304_4887 = r12_163
+	dwLoc0304_4881 = r12_163
 	branch r12_163 == 0xFFFFFFFF<32> l0000E630
 l0000D370:
-	r3_1145 = CONVERT(dwLoc0338_4903 == r12, bool, word32)
+	r3_1145 = CONVERT(dwLoc0338_4897 == r12, bool, word32)
 	branch r3_1145 != 0<32> l0000D384
 l0000D380:
-	branch dwLoc0338_4903 != 0<32> l0000D394
+	branch dwLoc0338_4897 != 0<32> l0000D394
 l0000D384:
 	call Mem195[r6_33 + 32<i32>:word32] (retsize: 0;)
 		uses: Mem:Mem195,r11:r11_260,r12:r12_191
@@ -13498,63 +13497,63 @@ l0000D384:
 	goto l0000D3A0
 l0000D394:
 	call Mem195[r6_33 + 80<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem195,r11:r12_191,r12:dwLoc0338_4903
+		uses: Mem:Mem195,r11:r12_191,r12:dwLoc0338_4897
 		defs: r11:r11_244,r12:r12_243
 l0000D3A0:
 	branch r12_243 == 0<32> l0000E630
 l0000D3A8:
 	branch r3_1145 == 0<32> l0000D3BE
 l0000D3AC:
-	branch dwLoc0334_4891 == 0<32> l0000D3BE
+	branch dwLoc0334_4885 == 0<32> l0000D3BE
 l0000D3B4:
 	call Mem195[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem195,r11:dwLoc0338_4903,r12:r12_269
+		uses: Mem:Mem195,r11:dwLoc0338_4897,r12:r12_269
 l0000D3BE:
-	dwLoc0338_4903 = r12_243
+	dwLoc0338_4897 = r12_243
 l0000D3C2:
 	call Mem298[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem298,r11:r4_157,r12:dwLoc0338_4922 + dwLoc0334_4896
-	dwLoc0334_4891 = r1
+		uses: Mem:Mem298,r11:r4_157,r12:dwLoc0338_4916 + dwLoc0334_4890
+	dwLoc0334_4885 = r1
 l0000D3D8:
 	r8_333 = Mem332[&tLoc40:word32]
-	branch dwLoc033C_4894 == r8_333 l0000E4CE
+	branch dwLoc033C_4888 == r8_333 l0000E4CE
 l0000D3E6:
-	r10_1141 = dwLoc030C_4893
-	r9_644 = CONVERT(Mem332[dwLoc0308_4892:byte], byte, word32)
+	r10_1141 = dwLoc030C_4887
+	r9_644 = CONVERT(Mem332[dwLoc0308_4886:byte], byte, word32)
 	r11_1090 = 0x25<32>
-	r12_1229 = Mem332[dwLoc030C_4893:word32]
+	r12_1229 = Mem332[dwLoc030C_4887:word32]
 	branch SLICE(r9_644, byte, 0) != 0x25<8> l0000D4A4
 l0000D3FA:
 	branch r12_1229 != 0xFFFFFFFF<32> l0000E330
 l0000D400:
-	r4_4104 = dwLoc0334_4891 + 1<32>
-	branch dwLoc0334_4891 + 1<32> >=u dwLoc0334_4891 l0000D414
+	r4_4104 = dwLoc0334_4885 + 1<32>
+	branch dwLoc0334_4885 + 1<32> >=u dwLoc0334_4885 l0000D414
 l0000D410_1:
 	r4_4104 = 0xFFFFFFFF<32>
 l0000D414:
-	branch r4_4104 <=u dwLoc0304_4887 l0000D48E
+	branch r4_4104 <=u dwLoc0304_4881 l0000D48E
 l0000D41A:
-	branch dwLoc0304_4887 != 0<32> l0000D422
+	branch dwLoc0304_4881 != 0<32> l0000D422
 l0000D41E:
 	r12_1229 = 0xC<32>
 	goto l0000D432
 l0000D422:
-	r11_1090 = dwLoc0304_4887
-	branch dwLoc0304_4887 < 0<32> l0000D432
+	r11_1090 = dwLoc0304_4881
+	branch dwLoc0304_4881 < 0<32> l0000D432
 l0000D42E_1:
-	r12_1229 = dwLoc0304_4887 << 1<i32>
+	r12_1229 = dwLoc0304_4881 << 1<i32>
 l0000D432:
 	branch r12_1229 >=u r4_4104 l0000D438
 l0000D434_1:
 	r12_1229 = r4_4104
 l0000D438:
-	dwLoc0304_4887 = r12_1229
+	dwLoc0304_4881 = r12_1229
 	branch r12_1229 == 0xFFFFFFFF<32> l0000E630
 l0000D442:
-	r3_1145 = CONVERT(dwLoc0338_4903 == r12, bool, word32)
+	r3_1145 = CONVERT(dwLoc0338_4897 == r12, bool, word32)
 	branch r3_1145 != 0<32> l0000D456
 l0000D452:
-	branch dwLoc0338_4903 != 0<32> l0000D460
+	branch dwLoc0338_4897 != 0<32> l0000D460
 l0000D456:
 	call Mem4133[r6_33 + 32<i32>:word32] (retsize: 0;)
 		uses: Mem:Mem4133,r11:r11_4186,r12:r12_4130
@@ -13562,22 +13561,22 @@ l0000D456:
 	goto l0000D46C
 l0000D460:
 	call Mem4133[r6_33 + 80<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem4133,r11:r12_4130,r12:dwLoc0338_4959
+		uses: Mem:Mem4133,r11:r12_4130,r12:dwLoc0338_4953
 		defs: r11:r11_4170,r12:r12_4169
 l0000D46C:
 	branch r12_4169 == 0<32> l0000E630
 l0000D474:
 	branch r3_1145 == 0<32> l0000D48A
 l0000D478:
-	branch dwLoc0334_4891 == 0<32> l0000D48A
+	branch dwLoc0334_4885 == 0<32> l0000D48A
 l0000D480:
 	call Mem4133[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem4133,r11:dwLoc0338_4959,r12:r12_4193
+		uses: Mem:Mem4133,r11:dwLoc0338_4953,r12:r12_4193
 l0000D48A:
-	dwLoc0338_4903 = r12_4169
+	dwLoc0338_4897 = r12_4169
 l0000D48E:
-	Mem4407[dwLoc0334_4891:byte] = 0x25<8>
-	dwLoc0334_4891 = r4_4104
+	Mem4407[dwLoc0334_4885:byte] = 0x25<8>
+	dwLoc0334_4885 = r4_4104
 	goto l0000E4A8
 l0000D4A4:
 	branch r12_1229 == 0xFFFFFFFF<32> l0000E330
@@ -13600,21 +13599,21 @@ l0000D4E0:
 l0000D4E4:
 	goto l0000D518
 l0000D4E8:
-	Mem3251[Mem332[r12_1229 + 4<i32>:word32]:byte] = SLICE(dwLoc0334_4891, byte, 0)
+	Mem3251[Mem332[r12_1229 + 4<i32>:word32]:byte] = SLICE(dwLoc0334_4885, byte, 0)
 	goto l0000E4A8
 l0000D4F4:
-	Mem3248[Mem332[r12_1229 + 4<i32>:word32]:word16] = SLICE(dwLoc0334_4891, word16, 0)
+	Mem3248[Mem332[r12_1229 + 4<i32>:word32]:word16] = SLICE(dwLoc0334_4885, word16, 0)
 	goto l0000E4A8
 l0000D500:
-	Mem3245[Mem332[r12_1229 + 4<i32>:word32]:word32] = dwLoc0334_4891
+	Mem3245[Mem332[r12_1229 + 4<i32>:word32]:word32] = dwLoc0334_4885
 	goto l0000E4A8
 l0000D50C:
-	Mem3242[Mem332[r12_1229 + 4<i32>:word32]:word32] = dwLoc0334_4891
+	Mem3242[Mem332[r12_1229 + 4<i32>:word32]:word32] = dwLoc0334_4885
 	goto l0000E4A8
 l0000D518:
 	r9_3235 = Mem332[r12_1229 + 4<i32>:word32]
 	Mem3237[r9_3235:word32] = 0<32>
-	Mem3239[r9_3235 + 4<i32>:word32] = dwLoc0334_4891
+	Mem3239[r9_3235 + 4<i32>:word32] = dwLoc0334_4885
 	goto l0000E4A8
 l0000D528:
 	branch SLICE(r9_644, byte, 0) == 0x61<8> l0000D53A
@@ -13622,19 +13621,19 @@ l0000D530:
 	branch SLICE(r9_644, byte, 0) != 0x41<8> l0000DE30
 l0000D53A:
 	lr_1150 = Mem332[&tLoc30 + 4<i32>:word32]
-	r8_1156 = Mem332[dwLoc030C_4893 + -32<i32>:word32]
+	r8_1156 = Mem332[dwLoc030C_4887 + -32<i32>:word32]
 	r5_1153 = Mem332[lr_1150 + r12_1229 * 0xC<32>:word32]
-	r10_1141 = Mem332[dwLoc030C_4893 + -28<i32>:word32]
-	r4_1155 = Mem332[dwLoc030C_4893 + -24<i32>:word32]
-	dwLoc0330_5291 = r8_1156
+	r10_1141 = Mem332[dwLoc030C_4887 + -28<i32>:word32]
+	r4_1155 = Mem332[dwLoc030C_4887 + -24<i32>:word32]
+	dwLoc0330_5285 = r8_1156
 	branch r10_1141 != r4_1155 l0000D56A
 l0000D55E:
-	dwLoc0328_5292 = 0<32>
-	dwLoc032C_5295 = 0<32>
+	dwLoc0328_5286 = 0<32>
+	dwLoc032C_5289 = 0<32>
 	goto l0000D5F0
 l0000D56A:
-	r11_1090 = dwLoc030C_4893
-	r8_1161 = Mem1157[dwLoc030C_4893 + -20<i32>:word32]
+	r11_1090 = dwLoc030C_4887
+	r8_1161 = Mem1157[dwLoc030C_4887 + -20<i32>:word32]
 	branch r8_1161 == 0xFFFFFFFF<32> l0000D5B0
 l0000D576:
 	r9_1203 = lr_1150 + r8_1161 * 0xC<32>
@@ -13643,43 +13642,43 @@ l0000D586:
 	r8_1207 = Mem1157[r9_1203 + 4<i32>:word32]
 	branch r8_1207 >= 0<32> l0000D5A4
 l0000D58C:
-	dwLoc0330_5291 = r8_1156 | 2<u32>
-	dwLoc0328_5292 = -r8_1207
-	dwLoc032C_5295 = 1<32>
+	dwLoc0330_5285 = r8_1156 | 2<u32>
+	dwLoc0328_5286 = -r8_1207
+	dwLoc032C_5289 = 1<32>
 	goto l0000D5F0
 l0000D5A4:
-	dwLoc0328_5292 = r8_1207
-	dwLoc032C_5295 = 1<32>
+	dwLoc0328_5286 = r8_1207
+	dwLoc032C_5289 = 1<32>
 	goto l0000D5F0
 l0000D5B0:
-	dwLoc0328_5292 = 0<32>
+	dwLoc0328_5286 = 0<32>
 l0000D5B6:
 	r10_1141 = r10_1141 + 1<i32>
 	r11_1173 = CONVERT(Mem1166[r10_1141:byte], byte, word32)
-	branch dwLoc0328_5292 <=u Mem1166[0x0000D636<p32>:word32] l0000D5C8
+	branch dwLoc0328_5286 <=u Mem1166[0x0000D636<p32>:word32] l0000D5C8
 l0000D5C4:
 	r9_1179 = 0xFFFFFFFF<32>
 	goto l0000D5D4
 l0000D5C8:
-	r9_1179 = dwLoc0328_5292 * 0xA<32>
+	r9_1179 = dwLoc0328_5286 * 0xA<32>
 l0000D5D4:
 	r8_1185 = r9_1179 + (r11_1173 - 0x30<32>)
 	branch r8_1185 >=u r9_1179 l0000D5E2
 l0000D5DE_1:
 	r8_1185 = 0xFFFFFFFF<32>
 l0000D5E2:
-	dwLoc0328_5292 = r8_1185
+	dwLoc0328_5286 = r8_1185
 	branch r10_1141 != r4_1155 l0000D5B6
 l0000D5EA:
 	r11_1090 = 1<32>
-	dwLoc032C_5295 = 1<32>
+	dwLoc032C_5289 = 1<32>
 l0000D5F0:
-	r10_1141 = dwLoc030C_4893
-	r9_1228 = Mem1226[dwLoc030C_4893 + -16<i32>:word32]
-	r12_1229 = Mem1226[dwLoc030C_4893 + -12<i32>:word32]
+	r10_1141 = dwLoc030C_4887
+	r9_1228 = Mem1226[dwLoc030C_4887 + -16<i32>:word32]
+	r12_1229 = Mem1226[dwLoc030C_4887 + -12<i32>:word32]
 	branch r9_1228 == r12_1229 l0000D666
 l0000D600:
-	r8_1232 = Mem1226[dwLoc030C_4893 + -8<i32>:word32]
+	r8_1232 = Mem1226[dwLoc030C_4887 + -8<i32>:word32]
 	branch r8_1232 == 0xFFFFFFFF<32> l0000D622
 l0000D608:
 	r9_1228 = lr_1150 + r8_1232 * 0xC<32>
@@ -13733,16 +13732,16 @@ l0000D674:
 	r8_1293 = 0xFFFFFFFF<32>
 	goto l0000D682
 l0000D678:
-	branch r8_1293 >=u dwLoc0328_5292 l0000D682
+	branch r8_1293 >=u dwLoc0328_5286 l0000D682
 l0000D67E_1:
-	r8_1293 = dwLoc0328_5292
+	r8_1293 = dwLoc0328_5286
 l0000D682:
 	r12_1315 = r8_1293 + 1<32>
 	branch r12_1315 <u r8_1293 l0000E630
 l0000D690:
 	branch r12_1315 >u 0x2BC<32> l0000D6A2
 l0000D698:
-	dwLoc0324_5317 = fp - 0x2FC<32>
+	dwLoc0324_5311 = fp - 0x2FC<32>
 	goto l0000D6BA
 l0000D6A2:
 	branch r12_1315 == 0xFFFFFFFF<32> l0000E630
@@ -13752,10 +13751,10 @@ l0000D6AC:
 		defs: r11:r11_1432,r12:r12_1431,VNZC:VNZC_1433
 	branch VNZC_1433 & 2<32> l0000E630
 l0000D6B6:
-	dwLoc0324_5317 = r12_1431
+	dwLoc0324_5311 = r12_1431
 l0000D6BA:
 	r11_1442 = Mem1440[&tLoc30 + 4<i32>:word32]
-	r12_1443 = Mem1440[dwLoc030C_4893:word32]
+	r12_1443 = Mem1440[dwLoc030C_4887:word32]
 	branch r5_1153 != 0xC<32> l0000D9A6
 l0000D6CA:
 	r5_r4_2120 = Mem1440[r11_1442 + r12_1443 * 0xC<32> + 4<i32>:word64]
@@ -13763,56 +13762,56 @@ l0000D6CA:
 	r5_2123 = SLICE(r5_r4_2120, word32, 32) (alias)
 	branch fn00010CFC(r5_r4_2120, r5_r4_2120, pc, out r12_1229) l0000D70C
 l0000D6E4:
-	r11_1090 = CONVERT(Mem1440[dwLoc0308_4892:byte], byte, word32)
-	r10_2108 = dwLoc0324_5317 + 1<32>
+	r11_1090 = CONVERT(Mem1440[dwLoc0308_4886:byte], byte, word32)
+	r10_2108 = dwLoc0324_5311 + 1<32>
 	branch SLICE(r11_1090, byte, 0) != 0x41<8> l0000D702
 l0000D6F8:
-	Mem2790[dwLoc0324_5317:byte] = 0x4E<8>
-	r12_1229 = dwLoc0324_5317
+	Mem2790[dwLoc0324_5311:byte] = 0x4E<8>
+	r12_1229 = dwLoc0324_5311
 	goto l0000D9DC
 l0000D702:
-	Mem2783[dwLoc0324_5317:byte] = 0x6E<8>
-	r11_1090 = dwLoc0324_5317
+	Mem2783[dwLoc0324_5311:byte] = 0x6E<8>
+	r11_1090 = dwLoc0324_5311
 	goto l0000D9F0
 l0000D70C:
 	branch fn0000F278(r5_r4_2120, pc) l0000D72C
 l0000D716:
 	r5_2123 = r5_2123 ^ Mem1440[0x0000D856<p32>:word32]
-	Mem2178[dwLoc0324_5317:byte] = 0x2D<8>
-	dwLoc035C = dwLoc0324_5317 + 1<i32>
+	Mem2178[dwLoc0324_5311:byte] = 0x2D<8>
+	dwLoc035C = dwLoc0324_5311 + 1<i32>
 	goto l0000D764
 l0000D72C:
-	branch SLICE(dwLoc0330_5291, bool, 2) l0000D744
+	branch SLICE(dwLoc0330_5285, bool, 2) l0000D744
 l0000D736:
-	Mem2169[dwLoc0324_5317:byte] = 0x2B<8>
-	dwLoc035C = dwLoc0324_5317 + 1<i32>
+	Mem2169[dwLoc0324_5311:byte] = 0x2B<8>
+	dwLoc035C = dwLoc0324_5311 + 1<i32>
 	goto l0000D764
 l0000D744:
-	branch SLICE(dwLoc0330_5291, bool, 3) l0000D758
+	branch SLICE(dwLoc0330_5285, bool, 3) l0000D758
 l0000D74E:
-	dwLoc035C = dwLoc0324_5317
+	dwLoc035C = dwLoc0324_5311
 	goto l0000D764
 l0000D758:
-	Mem2162[dwLoc0324_5317:byte] = 0x20<8>
-	dwLoc035C = dwLoc0324_5317 + 1<i32>
+	Mem2162[dwLoc0324_5311:byte] = 0x20<8>
+	dwLoc035C = dwLoc0324_5311 + 1<i32>
 l0000D764:
-	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r5_2123, r4_2121, out r12_2188, out lr_9095) l0000D79C
+	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r5_2123, r4_2121, out r12_2188, out lr_9082) l0000D79C
 l0000D772:
-	r11_r10_9096 = __avr32_f64_add(r5_2123, r4_2121, r5_2123, r4_2121, out r8_9097)
-	branch __avr32_f64_cmp_eq(SLICE(r11_r10_9096, word32, 32), SLICE(r11_r10_9096, word32, 0), r5_2123, r4_2121, out r12_1229) l0000DA7A
+	r11_r10_9083 = __avr32_f64_add(r5_2123, r4_2121, r5_2123, r4_2121, out r8_9084)
+	branch __avr32_f64_cmp_eq(SLICE(r11_r10_9083, word32, 32), SLICE(r11_r10_9083, word32, 0), r5_2123, r4_2121, out r12_1229) l0000DA7A
 l0000D78A:
-	qwLoc0320_5415 = fn0000E868(r4_2121, r5_2123, &tLoc28, pc)
+	qwLoc0320_5409 = fn0000E868(r4_2121, r5_2123, &tLoc28, pc)
 	goto l0000D7A8
 l0000D79C:
 	Mem2200[&tLoc28:word32] = r12_2188
-	qwLoc0320_5415 = 0<64>
+	qwLoc0320_5409 = 0<64>
 l0000D7A8:
 	branch r3_1145 == 0<32> l0000D8A2
 l0000D7AC:
 	branch r1 >u 0xD<32> l0000D8A2
 l0000D7B2:
-	r4_2280 = SLICE(qwLoc0320_5415, word32, 0) (alias)
-	r5_2282 = SLICE(qwLoc0320_5415, word32, 32) (alias)
+	r4_2280 = SLICE(qwLoc0320_5409, word32, 0) (alias)
+	r5_2282 = SLICE(qwLoc0320_5409, word32, 32) (alias)
 	r0_2279 = r1
 l0000D7B8:
 	r12_2285 = __avr32_f64_to_s32(r5_2282, r4_2280)
@@ -13823,7 +13822,7 @@ l0000D7DC:
 l0000D7E6:
 	r9_r8_2363 = Mem2292[pc + 118<i32>:word64]
 	r5_2376 = r0_2279
-	branch __avr32_f64_cmp_ge(r11_2309, r10_2308, SLICE(r9_r8_2363, word32, 32), SLICE(r9_r8_2363, word32, 0), out r12_9100, out lr_2353) l0000D7F8
+	branch __avr32_f64_cmp_ge(r11_2309, r10_2308, SLICE(r9_r8_2363, word32, 32), SLICE(r9_r8_2363, word32, 0), out r12_9087, out lr_2353) l0000D7F8
 l0000D7F4_1:
 	r5_2376 = 1<32>
 l0000D7F8:
@@ -13832,7 +13831,7 @@ l0000D7F8:
 l0000D7FE:
 	r11_r10_2345 = Mem2292[pc + 94<i32>:word64]
 	r8_2358 = r0_2279
-	branch __avr32_f64_cmp_lt(SLICE(r11_r10_2345, word32, 32), SLICE(r11_r10_2345, word32, 0), r11_2309, r10_2308, out r12_9099, out lr_2353) l0000D810
+	branch __avr32_f64_cmp_lt(SLICE(r11_r10_2345, word32, 32), SLICE(r11_r10_2345, word32, 0), r11_2309, r10_2308, out r12_9086, out lr_2353) l0000D810
 l0000D80C_1:
 	r8_2358 = 1<32>
 l0000D810:
@@ -13849,39 +13848,39 @@ l0000D828:
 	r5_2396 = r11_2309 ^ Mem2292[0x0000D858<p32>:word32]
 	goto l0000D844
 l0000D832:
-	r11_r10_9098 = __avr32_f64_mul(Mem2292[pc + 66<i32>:word64], r10_2308, r11_2309)
+	r11_r10_9085 = __avr32_f64_mul(Mem2292[pc + 66<i32>:word64], r10_2308, r11_2309)
 	r0_2279 = r0_2279 - 1<32>
-	r4_2280 = SLICE(r11_r10_9098, word32, 0)
-	r5_2282 = SLICE(r11_r10_9098, word32, 32)
+	r4_2280 = SLICE(r11_r10_9085, word32, 0)
+	r5_2282 = SLICE(r11_r10_9085, word32, 32)
 	goto l0000D7B8
 l0000D844:
-	branch __avr32_f64_cmp_eq(r5_2396, r4_2392, 0<32>, 0<32>, out r12_9101) l0000D892
+	branch __avr32_f64_cmp_eq(r5_2396, r4_2392, 0<32>, 0<32>, out r12_9088) l0000D892
 l0000D852:
 	r3_2439 = r1
 	goto l0000D88E
 l0000D87C:
-	r11_r10_9103 = __avr32_f64_mul(Mem2292[pc + -16<i32>:word64], r4_2392, r5_2396)
+	r11_r10_9090 = __avr32_f64_mul(Mem2292[pc + -16<i32>:word64], r4_2392, r5_2396)
 	r3_2439 = r3_2439 - 1<32>
-	r4_2392 = SLICE(r11_r10_9103, word32, 0)
-	r5_2396 = SLICE(r11_r10_9103, word32, 32)
+	r4_2392 = SLICE(r11_r10_9090, word32, 0)
+	r5_2396 = SLICE(r11_r10_9090, word32, 32)
 l0000D88E:
 	branch r3_2439 != 0<32> l0000D87C
 l0000D892:
-	qwLoc0320_5415 = __avr32_f64_add(SLICE(qwLoc0320_5415, word32, 32), SLICE(qwLoc0320_5415, word32, 0), r5_2396, r4_2392, out r8_9102)
+	qwLoc0320_5409 = __avr32_f64_add(SLICE(qwLoc0320_5409, word32, 32), SLICE(qwLoc0320_5409, word32, 0), r5_2396, r4_2392, out r8_9089)
 l0000D8A2:
 	Mem2497[dwLoc035C:byte] = 0x30<8>
-	Mem2505[dwLoc035C + 1<i32>:byte] = Mem2500[dwLoc0308_4892:byte] + 0x17<8>
-	r12_2511 = __avr32_f64_to_s32(SLICE(qwLoc0320_5415, word32, 32), SLICE(qwLoc0320_5415, word32, 0))
-	r10_2537 = __avr32_f64_sub(__avr32_s32_to_f64(r12_2511, out r11_2521, out lr_2519), r11_2521, SLICE(qwLoc0320_5415, word32, 0), SLICE(qwLoc0320_5415, word32, 32), lr_2519, out r11_2538)
+	Mem2505[dwLoc035C + 1<i32>:byte] = Mem2500[dwLoc0308_4886:byte] + 0x17<8>
+	r12_2511 = __avr32_f64_to_s32(SLICE(qwLoc0320_5409, word32, 32), SLICE(qwLoc0320_5409, word32, 0))
+	r10_2537 = __avr32_f64_sub(__avr32_s32_to_f64(r12_2511, out r11_2521, out lr_2519), r11_2521, SLICE(qwLoc0320_5409, word32, 0), SLICE(qwLoc0320_5409, word32, 32), lr_2519, out r11_2538)
 	Mem2546[dwLoc035C + 2<i32>:byte] = SLICE(r12_2511, byte, 0) + 0x30<8>
 	dwLoc035C = dwLoc035C + 1<i32>
 	r0 = dwLoc035C + 2<i32>
 	r4_2547 = dwLoc035C + 3<i32>
 	r2 = r10_2537
 	r3_1145 = r11_2538
-	branch SLICE(dwLoc0330_5291, bool, 4) l0000D8FA
+	branch SLICE(dwLoc0330_5285, bool, 4) l0000D8FA
 l0000D8E8:
-	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r11_2538, r10_2537, out r12_9104, out lr_9105) l0000D8FA
+	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r11_2538, r10_2537, out r12_9091, out lr_9092) l0000D8FA
 l0000D8F6:
 	branch r1 == 0<32> l0000D976
 l0000D8FA:
@@ -13889,16 +13888,16 @@ l0000D8FA:
 	r5_2579 = dwLoc035C + 4<i32>
 	goto l0000D954
 l0000D904:
-	r11_r10_9108 = __avr32_f64_mul(Mem2595[pc + -144<i32>:word64], r2, r3_1145)
-	r10_2601 = SLICE(r11_r10_9108, word32, 0) (alias)
-	r11_2602 = SLICE(r11_r10_9108, word32, 32) (alias)
+	r11_r10_9095 = __avr32_f64_mul(Mem2595[pc + -144<i32>:word64], r2, r3_1145)
+	r10_2601 = SLICE(r11_r10_9095, word32, 0) (alias)
+	r11_2602 = SLICE(r11_r10_9095, word32, 32) (alias)
 	r12_2615 = __avr32_f64_to_s32(r11_2602, r10_2601)
 	branch r12_2615 > 9<32> l0000D924
 l0000D920:
 	r9_2629 = 0x30<32>
 	goto l0000D930
 l0000D924:
-	r9_2629 = CONVERT(Mem2595[dwLoc0308_4892:byte] - 0xA<8>, byte, word32)
+	r9_2629 = CONVERT(Mem2595[dwLoc0308_4886:byte] - 0xA<8>, byte, word32)
 l0000D930:
 	Mem2640[r5_2579:byte] = SLICE(r9_2629 + r12_2615, byte, 0)
 	r8_2637 = r1 - 1<32>
@@ -13910,7 +13909,7 @@ l0000D93E:
 	r2 = __avr32_f64_sub(__avr32_s32_to_f64(r12_2615, out r11_2647, out lr_2645), r11_2647, r10_2601, r11_2602, lr_2645, out r11_2668)
 	r3_1145 = r11_2668
 l0000D954:
-	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r3_1145, r2, out r12_9106, out lr_9107) l0000D904
+	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r3_1145, r2, out r12_9093, out lr_9094) l0000D904
 l0000D962:
 	r5_2686 = r5_2579
 	goto l0000D96E
@@ -13924,7 +13923,7 @@ l0000D972:
 	r4_2547 = r5_2579 + r1
 l0000D976:
 	r11_2714 = Mem2695[r6_33 + 344<i32>:word32]
-	Mem2719[r4_2547:byte] = Mem2695[dwLoc0308_4892:byte] + 0xF<8>
+	Mem2719[r4_2547:byte] = Mem2695[dwLoc0308_4886:byte] + 0xF<8>
 	Mem2740[sp_125 - 4<i32>:word32] = Mem2719[&tLoc28:word32]
 	r4_2720 = r4_2547 + 1<i32>
 	call Mem2740[r6_33 + 100<i32>:word32] (retsize: 0;)
@@ -13944,11 +13943,11 @@ l0000D9A6:
 	r5_1453 = SLICE(r5_r4_1450, word32, 32) (alias)
 	branch fn00010CFC(r5_r4_1450, r5_r4_1450, pc, out r12_1229) l0000D9F6
 l0000D9C0:
-	r11_1090 = CONVERT(Mem1440[dwLoc0308_4892:byte], byte, word32)
-	r10_2108 = dwLoc0324_5317 + 1<32>
+	r11_1090 = CONVERT(Mem1440[dwLoc0308_4886:byte], byte, word32)
+	r10_2108 = dwLoc0324_5311 + 1<32>
 	branch SLICE(r11_1090, byte, 0) != 0x41<8> l0000D9E8
 l0000D9D4:
-	Mem2116[dwLoc0324_5317:byte] = 0x4E<8>
+	Mem2116[dwLoc0324_5311:byte] = 0x4E<8>
 l0000D9DC:
 	Mem2793[r10_2108:byte] = SLICE(r11_1090, byte, 0)
 	r9_2241 = 0x4E<32>
@@ -13961,8 +13960,8 @@ l0000D9E0:
 	r5_2093 = r8_2242 + 1<i32>
 	goto l0000DCCE
 l0000D9E8:
-	Mem2113[dwLoc0324_5317:byte] = 0x6E<8>
-	r12_1229 = dwLoc0324_5317
+	Mem2113[dwLoc0324_5311:byte] = 0x6E<8>
+	r12_1229 = dwLoc0324_5311
 l0000D9F0:
 	Mem2786[r10_2108:byte] = 0x61<8>
 	r9_2241 = 0x6E<32>
@@ -13972,31 +13971,31 @@ l0000D9F6:
 	branch fn0000F278(r5_r4_1450, pc) l0000DA16
 l0000DA00:
 	r5_1453 = r5_1453 ^ Mem1440[0x0000DAC4<p32>:word32]
-	Mem1535[dwLoc0324_5317:byte] = 0x2D<8>
-	dwLoc035C = dwLoc0324_5317 + 1<i32>
+	Mem1535[dwLoc0324_5311:byte] = 0x2D<8>
+	dwLoc035C = dwLoc0324_5311 + 1<i32>
 	goto l0000DA56
 l0000DA16:
-	branch SLICE(dwLoc0330_5291, bool, 2) l0000DA2E
+	branch SLICE(dwLoc0330_5285, bool, 2) l0000DA2E
 l0000DA20:
-	Mem1526[dwLoc0324_5317:byte] = 0x2B<8>
-	dwLoc035C = dwLoc0324_5317 + 1<i32>
+	Mem1526[dwLoc0324_5311:byte] = 0x2B<8>
+	dwLoc035C = dwLoc0324_5311 + 1<i32>
 	goto l0000DA56
 l0000DA2E:
-	branch SLICE(dwLoc0330_5291, bool, 3) l0000DA42
+	branch SLICE(dwLoc0330_5285, bool, 3) l0000DA42
 l0000DA38:
-	dwLoc035C = dwLoc0324_5317
+	dwLoc035C = dwLoc0324_5311
 	goto l0000DA56
 l0000DA42:
-	Mem1519[dwLoc0324_5317:byte] = 0x20<8>
-	dwLoc035C = dwLoc0324_5317 + 1<i32>
+	Mem1519[dwLoc0324_5311:byte] = 0x20<8>
+	dwLoc035C = dwLoc0324_5311 + 1<i32>
 l0000DA56:
-	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r5_1453, r4_1451, out r12_1545, out lr_9109) l0000DAD8
+	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r5_1453, r4_1451, out r12_1545, out lr_9096) l0000DAD8
 l0000DA64:
-	r11_r10_9110 = __avr32_f64_add(r5_1453, r4_1451, r5_1453, r4_1451, out r8_9111)
-	branch __avr32_f64_cmp_eq(SLICE(r11_r10_9110, word32, 32), SLICE(r11_r10_9110, word32, 0), r5_1453, r4_1451, out r12_1229) l0000DAB2
+	r11_r10_9097 = __avr32_f64_add(r5_1453, r4_1451, r5_1453, r4_1451, out r8_9098)
+	branch __avr32_f64_cmp_eq(SLICE(r11_r10_9097, word32, 32), SLICE(r11_r10_9097, word32, 0), r5_1453, r4_1451, out r12_1229) l0000DAB2
 l0000DA7A:
-	r11_1090 = dwLoc0308_4892
-	branch Mem2225[dwLoc0308_4892:byte] != 0x41<8> l0000DAA0
+	r11_1090 = dwLoc0308_4886
+	branch Mem2225[dwLoc0308_4886:byte] != 0x41<8> l0000DAA0
 l0000DA8E:
 	Mem2245[dwLoc035C:byte] = 0x49<8>
 	Mem2247[dwLoc035C + 1<32>:byte] = 0x4E<8>
@@ -14011,18 +14010,18 @@ l0000DAA0:
 	r8_2242 = dwLoc035C + 2<32>
 	goto l0000D9E0
 l0000DAB2:
-	qwLoc0318_5349 = fn0000E684(r4_1451, r5_1453, &tLoc28, pc)
+	qwLoc0318_5343 = fn0000E684(r4_1451, r5_1453, &tLoc28, pc)
 	goto l0000DAE4
 l0000DAD8:
 	Mem1557[&tLoc28:word32] = r12_1545
-	qwLoc0318_5349 = 0<64>
+	qwLoc0318_5343 = 0<64>
 l0000DAE4:
 	branch r3_1145 == 0<32> l0000DBB8
 l0000DAE8:
 	branch r1 >u 0xD<32> l0000DBB8
 l0000DAEE:
-	r4_1612 = SLICE(qwLoc0318_5349, word32, 0) (alias)
-	r5_1614 = SLICE(qwLoc0318_5349, word32, 32) (alias)
+	r4_1612 = SLICE(qwLoc0318_5343, word32, 0) (alias)
+	r5_1614 = SLICE(qwLoc0318_5343, word32, 32) (alias)
 	r0_1611 = r1
 l0000DAF4:
 	r12_1617 = __avr32_f64_to_s32(r5_1614, r4_1612)
@@ -14033,7 +14032,7 @@ l0000DB18:
 l0000DB22:
 	r9_r8_1695 = Mem1624[pc + -90<i32>:word64]
 	r5_1708 = r0_1611
-	branch __avr32_f64_cmp_ge(r11_1641, r10_1640, SLICE(r9_r8_1695, word32, 32), SLICE(r9_r8_1695, word32, 0), out r12_9114, out lr_1685) l0000DB34
+	branch __avr32_f64_cmp_ge(r11_1641, r10_1640, SLICE(r9_r8_1695, word32, 32), SLICE(r9_r8_1695, word32, 0), out r12_9101, out lr_1685) l0000DB34
 l0000DB30_1:
 	r5_1708 = 1<32>
 l0000DB34:
@@ -14042,7 +14041,7 @@ l0000DB34:
 l0000DB3A:
 	r11_r10_1677 = Mem1624[pc + -114<i32>:word64]
 	r8_1690 = r0_1611
-	branch __avr32_f64_cmp_lt(SLICE(r11_r10_1677, word32, 32), SLICE(r11_r10_1677, word32, 0), r11_1641, r10_1640, out r12_9113, out lr_1685) l0000DB4C
+	branch __avr32_f64_cmp_lt(SLICE(r11_r10_1677, word32, 32), SLICE(r11_r10_1677, word32, 0), r11_1641, r10_1640, out r12_9100, out lr_1685) l0000DB4C
 l0000DB48_1:
 	r8_1690 = 1<32>
 l0000DB4C:
@@ -14059,39 +14058,39 @@ l0000DB64:
 	r5_1728 = r11_1641 ^ Mem1624[0x0000DCA8<p32>:word32]
 	goto l0000DB80
 l0000DB6E:
-	r11_r10_9112 = __avr32_f64_mul(Mem1624[pc + 322<i32>:word64], r10_1640, r11_1641)
+	r11_r10_9099 = __avr32_f64_mul(Mem1624[pc + 322<i32>:word64], r10_1640, r11_1641)
 	r0_1611 = r0_1611 - 1<32>
-	r4_1612 = SLICE(r11_r10_9112, word32, 0)
-	r5_1614 = SLICE(r11_r10_9112, word32, 32)
+	r4_1612 = SLICE(r11_r10_9099, word32, 0)
+	r5_1614 = SLICE(r11_r10_9099, word32, 32)
 	goto l0000DAF4
 l0000DB80:
-	branch __avr32_f64_cmp_eq(r5_1728, r4_1724, 0<32>, 0<32>, out r12_9115) l0000DBA8
+	branch __avr32_f64_cmp_eq(r5_1728, r4_1724, 0<32>, 0<32>, out r12_9102) l0000DBA8
 l0000DB8E:
 	r3_1771 = r1
 	goto l0000DBA4
 l0000DB92:
-	r11_r10_9117 = __avr32_f64_mul(Mem1624[pc + 294<i32>:word64], r4_1724, r5_1728)
+	r11_r10_9104 = __avr32_f64_mul(Mem1624[pc + 294<i32>:word64], r4_1724, r5_1728)
 	r3_1771 = r3_1771 - 1<32>
-	r4_1724 = SLICE(r11_r10_9117, word32, 0)
-	r5_1728 = SLICE(r11_r10_9117, word32, 32)
+	r4_1724 = SLICE(r11_r10_9104, word32, 0)
+	r5_1728 = SLICE(r11_r10_9104, word32, 32)
 l0000DBA4:
 	branch r3_1771 != 0<32> l0000DB92
 l0000DBA8:
-	qwLoc0318_5349 = __avr32_f64_add(SLICE(qwLoc0318_5349, word32, 32), SLICE(qwLoc0318_5349, word32, 0), r5_1728, r4_1724, out r8_9116)
+	qwLoc0318_5343 = __avr32_f64_add(SLICE(qwLoc0318_5343, word32, 32), SLICE(qwLoc0318_5343, word32, 0), r5_1728, r4_1724, out r8_9103)
 l0000DBB8:
 	Mem1829[dwLoc035C:byte] = 0x30<8>
-	Mem1837[dwLoc035C + 1<i32>:byte] = Mem1832[dwLoc0308_4892:byte] + 0x17<8>
-	r12_1843 = __avr32_f64_to_s32(SLICE(qwLoc0318_5349, word32, 32), SLICE(qwLoc0318_5349, word32, 0))
-	r10_1869 = __avr32_f64_sub(__avr32_s32_to_f64(r12_1843, out r11_1853, out lr_1851), r11_1853, SLICE(qwLoc0318_5349, word32, 0), SLICE(qwLoc0318_5349, word32, 32), lr_1851, out r11_1870)
+	Mem1837[dwLoc035C + 1<i32>:byte] = Mem1832[dwLoc0308_4886:byte] + 0x17<8>
+	r12_1843 = __avr32_f64_to_s32(SLICE(qwLoc0318_5343, word32, 32), SLICE(qwLoc0318_5343, word32, 0))
+	r10_1869 = __avr32_f64_sub(__avr32_s32_to_f64(r12_1843, out r11_1853, out lr_1851), r11_1853, SLICE(qwLoc0318_5343, word32, 0), SLICE(qwLoc0318_5343, word32, 32), lr_1851, out r11_1870)
 	Mem1878[dwLoc035C + 2<i32>:byte] = SLICE(r12_1843, byte, 0) + 0x30<8>
 	dwLoc035C = dwLoc035C + 1<i32>
 	r0 = dwLoc035C + 2<i32>
 	r4_1879 = dwLoc035C + 3<i32>
 	r2 = r10_1869
 	r3_1145 = r11_1870
-	branch SLICE(dwLoc0330_5291, bool, 4) l0000DC10
+	branch SLICE(dwLoc0330_5285, bool, 4) l0000DC10
 l0000DBFE:
-	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r11_1870, r10_1869, out r12_9118, out lr_9119) l0000DC10
+	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r11_1870, r10_1869, out r12_9105, out lr_9106) l0000DC10
 l0000DC0C:
 	branch r1 == 0<32> l0000DC8C
 l0000DC10:
@@ -14099,16 +14098,16 @@ l0000DC10:
 	r5_1911 = dwLoc035C + 4<i32>
 	goto l0000DC6A
 l0000DC1A:
-	r11_r10_9122 = __avr32_f64_mul(Mem1927[pc + 150<i32>:word64], r2, r3_1145)
-	r10_1933 = SLICE(r11_r10_9122, word32, 0) (alias)
-	r11_1934 = SLICE(r11_r10_9122, word32, 32) (alias)
+	r11_r10_9109 = __avr32_f64_mul(Mem1927[pc + 150<i32>:word64], r2, r3_1145)
+	r10_1933 = SLICE(r11_r10_9109, word32, 0) (alias)
+	r11_1934 = SLICE(r11_r10_9109, word32, 32) (alias)
 	r12_1947 = __avr32_f64_to_s32(r11_1934, r10_1933)
 	branch r12_1947 > 9<32> l0000DC3A
 l0000DC36:
 	r9_1961 = 0x30<32>
 	goto l0000DC46
 l0000DC3A:
-	r9_1961 = CONVERT(Mem1927[dwLoc0308_4892:byte] - 0xA<8>, byte, word32)
+	r9_1961 = CONVERT(Mem1927[dwLoc0308_4886:byte] - 0xA<8>, byte, word32)
 l0000DC46:
 	Mem1972[r5_1911:byte] = SLICE(r9_1961 + r12_1947, byte, 0)
 	r8_1969 = r1 - 1<32>
@@ -14120,7 +14119,7 @@ l0000DC54:
 	r2 = __avr32_f64_sub(__avr32_s32_to_f64(r12_1947, out r11_1979, out lr_1977), r11_1979, r10_1933, r11_1934, lr_1977, out r11_2000)
 	r3_1145 = r11_2000
 l0000DC6A:
-	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r3_1145, r2, out r12_9120, out lr_9121) l0000DC1A
+	branch __avr32_f64_cmp_lt(0<32>, 0<32>, r3_1145, r2, out r12_9107, out lr_9108) l0000DC1A
 l0000DC78:
 	r5_2018 = r5_1911
 	goto l0000DC84
@@ -14134,7 +14133,7 @@ l0000DC88:
 	r4_1879 = r5_1911 + r1
 l0000DC8C:
 	r11_2047 = Mem2027[r6_33 + 344<i32>:word32]
-	Mem2052[r4_1879:byte] = Mem2027[dwLoc0308_4892:byte] + 0xF<8>
+	Mem2052[r4_1879:byte] = Mem2027[dwLoc0308_4886:byte] + 0xF<8>
 	Mem2074[sp_125 - 4<i32>:word32] = Mem2052[&tLoc28:word32]
 	r4_2053 = r4_1879 + 1<i32>
 	call Mem2074[r6_33 + 100<i32>:word32] (retsize: 0;)
@@ -14149,16 +14148,16 @@ l0000DCC2:
 l0000DCCC:
 	r9_2773 = r0
 l0000DCCE:
-	branch dwLoc032C_5295 == 0<32> l0000DD50
+	branch dwLoc032C_5289 == 0<32> l0000DD50
 l0000DCD6:
-	r12_1229 = dwLoc0324_5317
-	r11_1090 = dwLoc0328_5292
-	r8_2823 = r5_2093 + dwLoc0324_5317
-	branch r8_2823 >=u dwLoc0328_5292 l0000DD50
+	r12_1229 = dwLoc0324_5311
+	r11_1090 = dwLoc0328_5286
+	r8_2823 = r5_2093 + dwLoc0324_5311
+	branch r8_2823 >=u dwLoc0328_5286 l0000DD50
 l0000DCE6:
-	r10_2827 = dwLoc0328_5292 + r8_2823
+	r10_2827 = dwLoc0328_5286 + r8_2823
 	r12_1229 = r5_2093 + r10_2827
-	branch (dwLoc0330_5291 & 2<32>) != 0<32> l0000DD00
+	branch (dwLoc0330_5285 & 2<32>) != 0<32> l0000DD00
 l0000DCF8:
 	goto l0000DD06
 l0000DCFA:
@@ -14170,7 +14169,7 @@ l0000DD00:
 l0000DD04:
 	goto l0000DD4E
 l0000DD06:
-	branch SLICE(dwLoc0330_5291, bool, 5) l0000DD14
+	branch SLICE(dwLoc0330_5285, bool, 5) l0000DD14
 l0000DD10:
 	branch r9_2773 != 0<32> l0000DD18
 l0000DD14:
@@ -14200,8 +14199,8 @@ l0000DD34:
 	r9_2872 = r9_2872 - 1<i32>
 	Mem2884[r9_2872:byte] = Mem2874[r5_2093:byte]
 l0000DD38:
-	r11_1090 = dwLoc0324_5317
-	branch r5_2093 >u dwLoc0324_5317 l0000DD34
+	r11_1090 = dwLoc0324_5311
+	branch r5_2093 >u dwLoc0324_5311 l0000DD34
 l0000DD42:
 	goto l0000DD4A
 l0000DD44:
@@ -14213,31 +14212,31 @@ l0000DD4A:
 l0000DD4E:
 	r5_2093 = r12_1229
 l0000DD50:
-	r10_1141 = dwLoc0324_5317
-	r4_2915 = r5_2093 + dwLoc0324_5317
+	r10_1141 = dwLoc0324_5311
+	r4_2915 = r5_2093 + dwLoc0324_5311
 	branch r4_2915 >=u r12_1315 l0000E330
 l0000DD62:
-	r12_2919 = dwLoc0334_4891
-	branch r4_2915 <u dwLoc0304_4887 + dwLoc0334_4891 l0000DDFE
+	r12_2919 = dwLoc0334_4885
+	branch r4_2915 <u dwLoc0304_4881 + dwLoc0334_4885 l0000DDFE
 l0000DD70:
-	r10_2923 = r4_2915 + dwLoc0334_4891
-	r11_1090 = dwLoc0304_4887
-	branch r10_2923 >=u dwLoc0334_4891 l0000DD7E
+	r10_2923 = r4_2915 + dwLoc0334_4885
+	r11_1090 = dwLoc0304_4881
+	branch r10_2923 >=u dwLoc0334_4885 l0000DD7E
 l0000DD7A_1:
 	r10_2923 = 0xFFFFFFFF<32>
 l0000DD7E:
-	branch r10_2923 <=u dwLoc0304_4887 l0000DDFE
+	branch r10_2923 <=u dwLoc0304_4881 l0000DDFE
 l0000DD84:
-	branch dwLoc0304_4887 != 0<32> l0000DD8C
+	branch dwLoc0304_4881 != 0<32> l0000DD8C
 l0000DD88:
 	r12_2919 = 0xC<32>
 	goto l0000DDA0
 l0000DD8C:
-	branch dwLoc0304_4887 < 0<32> l0000DD9C
+	branch dwLoc0304_4881 < 0<32> l0000DD9C
 l0000DD98_1:
-	r12_2919 = dwLoc0304_4887 << 1<i32>
+	r12_2919 = dwLoc0304_4881 << 1<i32>
 l0000DD9C:
-	branch dwLoc0304_4887 >= 0<32> l0000DDA0
+	branch dwLoc0304_4881 >= 0<32> l0000DDA0
 l0000DD9C_1:
 	r12_2919 = 0xFFFFFFFF<32>
 l0000DDA0:
@@ -14245,54 +14244,54 @@ l0000DDA0:
 l0000DDA2_1:
 	r12_2919 = r10_2923
 l0000DDA6:
-	dwLoc0304_4887 = r12_2919
+	dwLoc0304_4881 = r12_2919
 	branch r12_2919 == 0xFFFFFFFF<32> l0000E630
 l0000DDB0:
-	r3_1145 = CONVERT(dwLoc0338_4903 == r12, bool, word32)
+	r3_1145 = CONVERT(dwLoc0338_4897 == r12, bool, word32)
 	branch r3_1145 != 0<32> l0000DDC4
 l0000DDC0:
-	branch dwLoc0338_4903 != 0<32> l0000DDCE
+	branch dwLoc0338_4897 != 0<32> l0000DDCE
 l0000DDC4:
 	call Mem2957[r6_33 + 32<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem2957,r11:dwLoc0304_4935,r12:r12_2953
+		uses: Mem:Mem2957,r11:dwLoc0304_4929,r12:r12_2953
 		defs: r11:r11_3135,r12:r12_3134
 	goto l0000DDDA
 l0000DDCE:
 	call Mem2957[r6_33 + 80<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem2957,r11:r12_2953,r12:dwLoc0338_4959
+		uses: Mem:Mem2957,r11:r12_2953,r12:dwLoc0338_4953
 		defs: r11:r11_3114,r12:r12_3113
 l0000DDDA:
 	branch r12_3113 == 0<32> l0000E630
 l0000DDE2:
 	branch r3_1145 == 0<32> l0000DDFA
 l0000DDE6:
-	branch dwLoc0334_4891 == 0<32> l0000DDFA
+	branch dwLoc0334_4885 == 0<32> l0000DDFA
 l0000DDEE:
 	call Mem2957[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem2957,r11:dwLoc0338_4959,r12:r12_3137
+		uses: Mem:Mem2957,r11:dwLoc0338_4953,r12:r12_3137
 l0000DDFA:
-	dwLoc0338_4903 = r12_3113
+	dwLoc0338_4897 = r12_3113
 l0000DDFE:
 	call Mem3166[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3166,r11:dwLoc0324_5343,r12:dwLoc0338_5954 + dwLoc0334_4934
+		uses: Mem:Mem3166,r11:dwLoc0324_5337,r12:dwLoc0338_5948 + dwLoc0334_4928
 		defs: r11:r11_3209
-	branch dwLoc0324_5317 == fp - 0x2FC<32> l0000DE22
+	branch dwLoc0324_5311 == fp - 0x2FC<32> l0000DE22
 l0000DE1E:
 	call Mem3166[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3166,r11:r11_3209,r12:dwLoc0324_5343
+		uses: Mem:Mem3166,r11:r11_3209,r12:dwLoc0324_5337
 l0000DE22:
-	dwLoc0334_4891 = dwLoc0334_4891 + r4_2915
+	dwLoc0334_4885 = dwLoc0334_4885 + r4_2915
 	goto l0000E4A8
 l0000DE30:
 	r8_666 = Mem332[Mem332[&tLoc30 + 4<i32>:word32] + r12_1229 * 0xC<32>:word32]
-	r10_663 = Mem332[dwLoc030C_4893 + -32<i32>:word32]
-	Mem668[dwLoc0344_4878:byte] = 0x25<8>
+	r10_663 = Mem332[dwLoc030C_4887 + -32<i32>:word32]
+	Mem668[dwLoc0344_4872:byte] = 0x25<8>
 	dwLoc0310 = r8_666
-	r4_669 = dwLoc0344_4878 + 1<i32>
+	r4_669 = dwLoc0344_4872 + 1<i32>
 	branch SLICE(r10_663, bool, 0) l0000DE58
 l0000DE54:
-	Mem674[dwLoc0344_4878 + 1<i32>:byte] = 0x27<8>
-	r4_669 = dwLoc0344_4878 + 2<i32>
+	Mem674[dwLoc0344_4872 + 1<i32>:byte] = 0x27<8>
+	r4_669 = dwLoc0344_4872 + 2<i32>
 l0000DE58:
 	branch SLICE(r10_663, bool, 1) l0000DE62
 l0000DE5E:
@@ -14319,17 +14318,17 @@ l0000DE86:
 	Mem714[r4_669:byte] = 0x30<8>
 	r4_669 = r4_669 + 1<i32>
 l0000DE8A:
-	r11_729 = Mem722[dwLoc030C_4893 + -28<i32>:word32]
-	r5_730 = Mem722[dwLoc030C_4893 + -24<i32>:word32]
+	r11_729 = Mem722[dwLoc030C_4887 + -28<i32>:word32]
+	r5_730 = Mem722[dwLoc030C_4887 + -24<i32>:word32]
 	branch r11_729 == r5_730 l0000DEA6
 l0000DE9A:
 	call Mem722[r6_33 + 36<i32>:word32] (retsize: 0;)
 		uses: Mem:Mem722,r11:r11_729,r12:r4_735
 	r4_669 = r4_669 + (r5_730 + r11_729)
 l0000DEA6:
-	r12_1229 = dwLoc030C_4893
-	r11_795 = Mem722[dwLoc030C_4893 + -16<i32>:word32]
-	r5_796 = Mem722[dwLoc030C_4893 + -12<i32>:word32]
+	r12_1229 = dwLoc030C_4887
+	r11_795 = Mem722[dwLoc030C_4887 + -16<i32>:word32]
+	r5_796 = Mem722[dwLoc030C_4887 + -12<i32>:word32]
 	branch r11_795 == r5_796 l0000DEC2
 l0000DEB6:
 	call Mem722[r6_33 + 36<i32>:word32] (retsize: 0;)
@@ -14358,13 +14357,13 @@ l0000DEF6:
 	Mem846[r4_669:byte] = SLICE(r8_833, byte, 0)
 	r4_669 = r4_669 + 1<i32>
 l0000DEF8:
-	Mem856[r4_669:byte] = Mem851[dwLoc0308_4892:byte]
+	Mem856[r4_669:byte] = Mem851[dwLoc0308_4886:byte]
 	r0 = r4_669 + 1<i32>
 	Mem859[r0:byte] = 0x25<8>
 	Mem861[r4_669 + 3<i32>:byte] = 0<8>
 	Mem863[r4_669 + 2<i32>:byte] = 0x6E<8>
-	r10_1141 = dwLoc0308_4892
-	r8_865 = Mem863[dwLoc030C_4893 + -20<i32>:word32]
+	r10_1141 = dwLoc0308_4886
+	r8_865 = Mem863[dwLoc030C_4887 + -20<i32>:word32]
 	branch r8_865 != 0xFFFFFFFF<32> l0000DF1E
 l0000DF1A:
 	r2 = 0<32>
@@ -14376,8 +14375,8 @@ l0000DF32:
 	r2 = 1<32>
 	dwLoc02FC = Mem863[r9_870 + 4<i32>:word32]
 l0000DF3A:
-	r12_1229 = dwLoc030C_4893
-	r8_881 = Mem879[dwLoc030C_4893 + -8<i32>:word32]
+	r12_1229 = dwLoc030C_4887
+	r8_881 = Mem879[dwLoc030C_4887 + -8<i32>:word32]
 	branch r8_881 == 0xFFFFFFFF<32> l0000DF66
 l0000DF46:
 	r9_886 = Mem879[&tLoc30 + 4<i32>:word32] + r8_881 * 0xC<32>
@@ -14387,87 +14386,87 @@ l0000DF5A:
 	Mem895[r8_881 + -728<i32>:word32] = Mem879[r9_886 + 4<i32>:word32]
 	r2 = r2 + 1<32>
 l0000DF66:
-	r11_1090 = dwLoc0334_4891
-	branch dwLoc0334_4891 + 2<32> <u dwLoc0334_4891 l0000DF7A
+	r11_1090 = dwLoc0334_4885
+	branch dwLoc0334_4885 + 2<32> <u dwLoc0334_4885 l0000DF7A
 l0000DF76_1:
-	r8_881 = dwLoc0334_4891 + 2<32>
+	r8_881 = dwLoc0334_4885 + 2<32>
 l0000DF7A:
-	branch dwLoc0334_4891 + 2<32> >=u dwLoc0334_4891 l0000DF7E
+	branch dwLoc0334_4885 + 2<32> >=u dwLoc0334_4885 l0000DF7E
 l0000DF7A_1:
 	r8_881 = 0xFFFFFFFF<32>
 l0000DF7E:
-	branch r8_881 <=u dwLoc0304_4887 l0000E022
+	branch r8_881 <=u dwLoc0304_4881 l0000E022
 l0000DF84:
-	branch dwLoc0304_4887 != 0<32> l0000DF90
+	branch dwLoc0304_4881 != 0<32> l0000DF90
 l0000DF88:
 	r8_922 = 0xC<32>
-	dwLoc0304_4887 = 0xC<32>
+	dwLoc0304_4881 = 0xC<32>
 	goto l0000DFA8
 l0000DF90:
-	r12_921 = dwLoc0304_4887
-	r8_922 = dwLoc0304_4887 << 1<i32>
-	branch dwLoc0304_4887 < 0<32> l0000DFA0
+	r12_921 = dwLoc0304_4881
+	r8_922 = dwLoc0304_4881 << 1<i32>
+	branch dwLoc0304_4881 < 0<32> l0000DFA0
 l0000DF9C_1:
-	r12_921 = dwLoc0304_4887 << 1<i32>
+	r12_921 = dwLoc0304_4881 << 1<i32>
 l0000DFA0:
-	branch dwLoc0304_4887 >= 0<32> l0000DFA4
+	branch dwLoc0304_4881 >= 0<32> l0000DFA4
 l0000DFA0_1:
 	r12_921 = 0xFFFFFFFF<32>
 l0000DFA4:
-	dwLoc0304_4887 = r12_921
+	dwLoc0304_4881 = r12_921
 l0000DFA8:
-	r11_1090 = dwLoc0334_4891
-	branch dwLoc0334_4891 + 2<32> <u dwLoc0334_4891 l0000DFB6
+	r11_1090 = dwLoc0334_4885
+	branch dwLoc0334_4885 + 2<32> <u dwLoc0334_4885 l0000DFB6
 l0000DFB2_1:
-	r8_922 = dwLoc0334_4891 + 2<32>
+	r8_922 = dwLoc0334_4885 + 2<32>
 l0000DFB6:
-	branch dwLoc0334_4891 + 2<32> >=u dwLoc0334_4891 l0000DFBA
+	branch dwLoc0334_4885 + 2<32> >=u dwLoc0334_4885 l0000DFBA
 l0000DFB6_1:
 	r8_922 = 0xFFFFFFFF<32>
 l0000DFBA:
-	branch r8_922 <=u dwLoc0304_4887 l0000DFCA
+	branch r8_922 <=u dwLoc0304_4881 l0000DFCA
 l0000DFC0:
-	branch dwLoc0334_4891 + 2<32> <u dwLoc0334_4891 l0000E630
+	branch dwLoc0334_4885 + 2<32> <u dwLoc0334_4885 l0000E630
 l0000DFC6:
-	dwLoc0304_4887 = dwLoc0334_4891 + 2<32>
+	dwLoc0304_4881 = dwLoc0334_4885 + 2<32>
 l0000DFCA:
-	branch dwLoc0304_4887 == 0xFFFFFFFF<32> l0000E630
+	branch dwLoc0304_4881 == 0xFFFFFFFF<32> l0000E630
 l0000DFD4:
-	r4_978 = CONVERT(dwLoc0338_4903 == r12, bool, word32)
+	r4_978 = CONVERT(dwLoc0338_4897 == r12, bool, word32)
 	branch r4_978 != 0<32> l0000DFE8
 l0000DFE4:
-	branch dwLoc0338_4903 != 0<32> l0000DFF2
+	branch dwLoc0338_4897 != 0<32> l0000DFF2
 l0000DFE8:
 	call Mem968[r6_33 + 32<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem968,r11:dwLoc0334_4934,r12:dwLoc0304_5163
+		uses: Mem:Mem968,r11:dwLoc0334_4928,r12:dwLoc0304_5157
 		defs: r11:r11_1109,r12:r12_1108
 	goto l0000DFFE
 l0000DFF2:
 	call Mem968[r6_33 + 80<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem968,r11:dwLoc0304_5163,r12:dwLoc0338_4959
+		uses: Mem:Mem968,r11:dwLoc0304_5157,r12:dwLoc0338_4953
 		defs: r11:r11_1090,r12:r12_1089
 l0000DFFE:
 	branch r12_1089 == 0<32> l0000E630
 l0000E006:
 	branch r4_978 == 0<32> l0000E01E
 l0000E00A:
-	r11_1090 = dwLoc0334_4891
-	branch dwLoc0334_4891 == 0<32> l0000E01E
+	r11_1090 = dwLoc0334_4885
+	branch dwLoc0334_4885 == 0<32> l0000E01E
 l0000E012:
 	call Mem968[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem968,r11:dwLoc0338_4959,r12:r12_1111
+		uses: Mem:Mem968,r11:dwLoc0338_4953,r12:r12_1111
 		defs: r11:r11_1134
 l0000E01E:
-	dwLoc0338_4903 = r12_1089
+	dwLoc0338_4897 = r12_1089
 l0000E022:
-	Mem1144[dwLoc0334_4891:byte] = 0<8>
-	r10_1141 = dwLoc0338_4903
+	Mem1144[dwLoc0334_4885:byte] = 0<8>
+	r10_1141 = dwLoc0338_4897
 	r3_1145 = dwLoc02FC
 	r1 = dwLoc02F8
 l0000E038:
 	Mem3529[&tLoc28:word32] = 0xFFFFFFFF<32>
-	r8_3532 = dwLoc0304_4887 + dwLoc0334_4891
-	r12_1229 = dwLoc0334_4891
+	r8_3532 = dwLoc0304_4881 + dwLoc0334_4885
+	r12_1229 = dwLoc0334_4885
 	dwLoc035C = r8_3532
 	branch r8_3532 >= 0<32> l0000E054
 l0000E04E:
@@ -14476,9 +14475,9 @@ l0000E04E:
 l0000E054:
 	branch dwLoc0310 >u 0x11<32> || dwLoc0310 <u 1<32> l0000E330
 l0000E060:
-	r10_1141 = dwLoc030C_4893
+	r10_1141 = dwLoc030C_4887
 	r11_1090 = Mem3539[&tLoc30 + 4<i32>:word32]
-	r12_1229 = Mem3539[dwLoc030C_4893:word32]
+	r12_1229 = Mem3539[dwLoc030C_4887:word32]
 	switch (dwLoc0310 - 1<32>) { l0000E074 l0000E078 l0000E07C l0000E080 l0000E084 l0000E088 l0000E08C l0000E090 l0000E094 l0000E098 l0000E09C l0000E0A0 l0000E0A4 l0000E0A8 l0000E0AC l0000E0B0 l0000E0B4 }
 l0000E074:
 	goto l0000E0B8
@@ -14536,21 +14535,21 @@ l0000E0FE:
 l0000E104:
 	goto l0000E13C
 l0000E106:
-	r12_3561 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3561 = dwLoc0338_4897 + dwLoc0334_4885
 l0000E118:
 	sp_3687 = sp_125 - 4<i32>
 	Mem3688[sp_3687:word32] = &tLoc28
 	Mem3697[sp_3687 - 8<i32>:word64] = r5_r4_3647
 l0000E120:
 	call Mem3874[r6_33 + 204<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3874,r11:dwLoc035C_6017,r12:r12_3896
+		uses: Mem:Mem3874,r11:dwLoc035C_6011,r12:r12_3896
 		defs: r11:r11_3907,r12:r12_3906
 	goto l0000E30A
 l0000E128:
-	r12_3569 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3569 = dwLoc0338_4897 + dwLoc0334_4885
 	goto l0000E192
 l0000E13C:
-	r12_3577 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3577 = dwLoc0338_4897 + dwLoc0334_4885
 	goto l0000E1AE
 l0000E150:
 	r5_r4_3647 = Mem3539[r11_1090 + r12_1229 * 0xC<32> + 4<i32>:word64]
@@ -14562,17 +14561,17 @@ l0000E164:
 l0000E16A:
 	goto l0000E19C
 l0000E16C:
-	r12_3561 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3561 = dwLoc0338_4897 + dwLoc0334_4885
 	goto l0000E118
 l0000E180:
-	r12_3569 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3569 = dwLoc0338_4897 + dwLoc0334_4885
 l0000E192:
 	sp_3710 = sp_125 - 4<i32>
 	Mem3711[sp_3710:word32] = &tLoc28
 	Mem3716[sp_3710 - 8<i32>:word64] = r5_r4_3647
 	goto l0000E302
 l0000E19C:
-	r12_3577 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3577 = dwLoc0338_4897 + dwLoc0334_4885
 l0000E1AE:
 	sp_3729 = sp_125 - 4<i32>
 	Mem3730[sp_3729:word32] = &tLoc28
@@ -14588,13 +14587,13 @@ l0000E1D0:
 l0000E1D6:
 	goto l0000E200
 l0000E1D8:
-	r12_3561 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3561 = dwLoc0338_4897 + dwLoc0334_4885
 	goto l0000E242
 l0000E1EC:
-	r12_3569 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3569 = dwLoc0338_4897 + dwLoc0334_4885
 	goto l0000E25E
 l0000E200:
-	r12_3577 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3577 = dwLoc0338_4897 + dwLoc0334_4885
 	goto l0000E27A
 l0000E214:
 	r5_r4_3552 = Mem3539[r11_1090 + r12_1229 * 0xC<32> + 4<i32>:word64]
@@ -14606,21 +14605,21 @@ l0000E228:
 l0000E22E:
 	goto l0000E268
 l0000E230:
-	r12_3561 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3561 = dwLoc0338_4897 + dwLoc0334_4885
 l0000E242:
 	sp_3596 = sp_125 - 4<i32>
 	Mem3597[sp_3596:word32] = &tLoc28
 	Mem3606[sp_3596 - 8<i32>:word64] = r5_r4_3552
 	goto l0000E120
 l0000E24C:
-	r12_3569 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3569 = dwLoc0338_4897 + dwLoc0334_4885
 l0000E25E:
 	sp_3619 = sp_125 - 4<i32>
 	Mem3620[sp_3619:word32] = &tLoc28
 	Mem3625[sp_3619 - 8<i32>:word64] = r5_r4_3552
 	goto l0000E302
 l0000E268:
-	r12_3577 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3577 = dwLoc0338_4897 + dwLoc0334_4885
 l0000E27A:
 	sp_3638 = sp_125 - 4<i32>
 	Mem3639[sp_3638:word32] = &tLoc28
@@ -14630,7 +14629,7 @@ l0000E282:
 	Mem3743[sp_3736 - 4<i32>:word32] = r1
 	Mem3750[sp_3736 - 8<i32>:word32] = r3_1145
 	call Mem3750[r6_33 + 204<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3750,r11:dwLoc035C_6017,r12:r12_3775
+		uses: Mem:Mem3750,r11:dwLoc035C_6011,r12:r12_3775
 		defs: r11:r11_3785,r12:r12_3784
 	goto l0000E30A
 l0000E28E:
@@ -14648,7 +14647,7 @@ l0000E2A6:
 	Mem3829[sp_3828:word32] = &tLoc28
 	Mem3832[sp_3828 - 4<i32>:word32] = r9_3795
 	call Mem3832[r6_33 + 204<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3832,r11:dwLoc035C_6017,r12:dwLoc0338_6013 + dwLoc0334_4934
+		uses: Mem:Mem3832,r11:dwLoc035C_6011,r12:dwLoc0338_6007 + dwLoc0334_4928
 		defs: r11:r11_3852,r12:r12_3851
 	goto l0000E30A
 l0000E2C8:
@@ -14656,18 +14655,18 @@ l0000E2C8:
 	Mem3866[sp_3865:word32] = &tLoc28
 	Mem3868[sp_3865 - 4<i32>:word32] = r9_3795
 	Mem3870[sp_3865 - 8<i32>:word32] = r3_1145
-	r12_3561 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3561 = dwLoc0338_4897 + dwLoc0334_4885
 	goto l0000E120
 l0000E2E6:
 	sp_3920 = sp_125 - 4<i32>
 	Mem3921[sp_3920:word32] = &tLoc28
 	Mem3923[sp_3920 - 4<i32>:word32] = r9_3795
 	Mem3925[sp_3920 - 8<i32>:word32] = r1
-	r12_3569 = dwLoc0338_4903 + dwLoc0334_4891
+	r12_3569 = dwLoc0338_4897 + dwLoc0334_4885
 l0000E302:
 	Mem3931[sp_125 - 16<i32>:word32] = r3_1145
 	call Mem3931[r6_33 + 204<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3931,r11:dwLoc035C_6017,r12:r12_3953
+		uses: Mem:Mem3931,r11:dwLoc035C_6011,r12:r12_3953
 		defs: r11:r11_3963,r12:r12_3962
 l0000E30A:
 	r10_1141 = Mem3968[&tLoc28:word32]
@@ -14676,7 +14675,7 @@ l0000E312:
 	r11_1090 = dwLoc035C
 	branch r10_1141 >=u dwLoc035C l0000E334
 l0000E31A:
-	branch Mem3968[dwLoc0334_4891 + dwLoc0338_4903 + r10_1141:byte] == 0<8> l0000E334
+	branch Mem3968[dwLoc0334_4885 + dwLoc0338_4897 + r10_1141:byte] == 0<8> l0000E334
 l0000E330:
 	call Mem3255[r6_33 + 76<i32>:word32] (retsize: 0;)
 		uses: Mem:Mem3255,r11:r11_3266,r12:r12_3265
@@ -14693,9 +14692,9 @@ l0000E346:
 l0000E34A:
 	branch r12_1229 >= 0<32> l0000E392
 l0000E34E:
-	r12_3286 = dwLoc0304_4887
-	r8_3982 = dwLoc0304_4887 << 1<i32>
-	branch dwLoc0304_4887 >= 0<32> l0000E35E
+	r12_3286 = dwLoc0304_4881
+	r8_3982 = dwLoc0304_4881 << 1<i32>
+	branch dwLoc0304_4881 >= 0<32> l0000E35E
 l0000E35A_1:
 	r8_3982 = 0xFFFFFFFF<32>
 l0000E35E:
@@ -14704,19 +14703,19 @@ l0000E35E:
 l0000E364_1:
 	r10_1141 = 0xFFFFFFFF<32>
 l0000E368:
-	branch r10_1141 <=u dwLoc0304_4887 l0000E038
+	branch r10_1141 <=u dwLoc0304_4881 l0000E038
 l0000E36E:
-	branch dwLoc0304_4887 != 0<32> l0000E376
+	branch dwLoc0304_4881 != 0<32> l0000E376
 l0000E372:
 	r12_3286 = 0xC<32>
 	goto l0000E38A
 l0000E376:
-	r11_1090 = dwLoc0304_4887
-	branch dwLoc0304_4887 < 0<32> l0000E386
+	r11_1090 = dwLoc0304_4881
+	branch dwLoc0304_4881 < 0<32> l0000E386
 l0000E382_1:
-	r12_3286 = dwLoc0304_4887 << 1<i32>
+	r12_3286 = dwLoc0304_4881 << 1<i32>
 l0000E386:
-	branch dwLoc0304_4887 >= 0<32> l0000E38A
+	branch dwLoc0304_4881 >= 0<32> l0000E38A
 l0000E386_1:
 	r12_3286 = 0xFFFFFFFF<32>
 l0000E38A:
@@ -14732,18 +14731,18 @@ l0000E396:
 	branch r9_3283 >= 0<32> l0000E3E2
 l0000E39E:
 	r11_4030 = r12
-	branch dwLoc0338_4903 == r12 l0000E3B2
+	branch dwLoc0338_4897 == r12 l0000E3B2
 l0000E3AA:
-	branch dwLoc0338_4903 == 0<32> l0000E3B2
+	branch dwLoc0338_4897 == 0<32> l0000E3B2
 l0000E3AE:
 	call Mem3281[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3281,r11:r12,r12:dwLoc0338_5974
+		uses: Mem:Mem3281,r11:r12,r12:dwLoc0338_5968
 		defs: r11:r11_4036
 l0000E3B2:
-	branch dwLoc0340_4877 == 0<32> l0000E3C0
+	branch dwLoc0340_4871 == 0<32> l0000E3C0
 l0000E3BA:
 	call Mem3281[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3281,r11:r11_4052,r12:dwLoc0340_6759
+		uses: Mem:Mem3281,r11:r11_4052,r12:dwLoc0340_6750
 		defs: r11:r11_4056
 l0000E3C0:
 	call Mem3281[r6_33 + 12<i32>:word32] (retsize: 0;)
@@ -14768,15 +14767,15 @@ l0000E3E2:
 l0000E3EE:
 	branch dwLoc035C == Mem3281[0x0000E556<p32>:word32] l0000E5EC
 l0000E3F6:
-	r11_1090 = dwLoc0334_4891
-	r10_1141 = dwLoc0304_4887
-	r8_3404 = r9_3283 + 2<32> + dwLoc0334_4891
-	r9_3405 = dwLoc0304_4887 << 1<i32>
-	branch dwLoc0304_4887 >= 0<32> l0000E410
+	r11_1090 = dwLoc0334_4885
+	r10_1141 = dwLoc0304_4881
+	r8_3404 = r9_3283 + 2<32> + dwLoc0334_4885
+	r9_3405 = dwLoc0304_4881 << 1<i32>
+	branch dwLoc0304_4881 >= 0<32> l0000E410
 l0000E40C_1:
 	r9_3405 = 0xFFFFFFFF<32>
 l0000E410:
-	branch r8_3404 >=u dwLoc0334_4891 l0000E416
+	branch r8_3404 >=u dwLoc0334_4885 l0000E416
 l0000E412_1:
 	r8_3404 = 0xFFFFFFFF<32>
 l0000E416:
@@ -14784,19 +14783,19 @@ l0000E416:
 l0000E418_1:
 	r9_3405 = r8_3404
 l0000E41C:
-	branch r9_3405 <=u dwLoc0304_4887 l0000E038
+	branch r9_3405 <=u dwLoc0304_4881 l0000E038
 l0000E422:
-	branch dwLoc0304_4887 != 0<32> l0000E42A
+	branch dwLoc0304_4881 != 0<32> l0000E42A
 l0000E426:
 	r12_3286 = 0xC<32>
 	goto l0000E43E
 l0000E42A:
-	r11_1090 = dwLoc0304_4887
-	branch dwLoc0304_4887 < 0<32> l0000E43A
+	r11_1090 = dwLoc0304_4881
+	branch dwLoc0304_4881 < 0<32> l0000E43A
 l0000E436_1:
-	r12_3286 = dwLoc0304_4887 << 1<i32>
+	r12_3286 = dwLoc0304_4881 << 1<i32>
 l0000E43A:
-	branch dwLoc0304_4887 >= 0<32> l0000E43E
+	branch dwLoc0304_4881 >= 0<32> l0000E43E
 l0000E43A_1:
 	r12_3286 = 0xFFFFFFFF<32>
 l0000E43E:
@@ -14804,14 +14803,14 @@ l0000E43E:
 l0000E440_1:
 	r12_3286 = r9_3405
 l0000E444:
-	dwLoc0304_4887 = r12_3286
+	dwLoc0304_4881 = r12_3286
 	branch r12_3286 == 0xFFFFFFFF<32> l0000E630
 l0000E44E:
-	r10_1141 = dwLoc0338_4903
-	r4_3462 = CONVERT(dwLoc0338_4903 == r12, bool, word32)
+	r10_1141 = dwLoc0338_4897
+	r4_3462 = CONVERT(dwLoc0338_4897 == r12, bool, word32)
 	branch r4_3462 != 0<32> l0000E462
 l0000E45E:
-	branch dwLoc0338_4903 != 0<32> l0000E46C
+	branch dwLoc0338_4897 != 0<32> l0000E46C
 l0000E462:
 	call Mem3455[r6_33 + 32<i32>:word32] (retsize: 0;)
 		uses: Mem:Mem3455,r11:r11_3493,r12:r12_3453
@@ -14819,122 +14818,122 @@ l0000E462:
 	goto l0000E478
 l0000E46C:
 	call Mem3455[r6_33 + 80<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3455,r11:r12_3453,r12:dwLoc0338_5995
+		uses: Mem:Mem3455,r11:r12_3453,r12:dwLoc0338_5989
 		defs: r11:r11_3478,r12:r12_3477
 l0000E478:
 	branch r12_3477 == 0<32> l0000E630
 l0000E480:
 	branch r4_3462 == 0<32> l0000E496
 l0000E484:
-	branch dwLoc0334_4891 == 0<32> l0000E496
+	branch dwLoc0334_4885 == 0<32> l0000E496
 l0000E48C:
 	call Mem3455[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3455,r11:dwLoc0338_5995,r12:r12_3499
+		uses: Mem:Mem3455,r11:dwLoc0338_5989,r12:r12_3499
 		defs: r11:r11_3522
-	r10_1141 = dwLoc0334_4891
+	r10_1141 = dwLoc0334_4885
 l0000E496:
-	dwLoc0338_4903 = r12_3477
+	dwLoc0338_4897 = r12_3477
 	goto l0000E038
 l0000E49E:
-	dwLoc0334_4891 = dwLoc0334_4891 + r9_3283
+	dwLoc0334_4885 = dwLoc0334_4885 + r9_3283
 l0000E4A8:
-	r4_157 = Mem4412[dwLoc030C_4893 + -36<i32>:word32]
-	r11_1090 = dwLoc030C_4893 + 0x2C<32>
-	dwLoc033C_4894 = dwLoc033C_4894 + 1<32>
-	dwLoc030C_4893 = dwLoc030C_4893 + 0x2C<32>
-	dwLoc0308_4892 = dwLoc0308_4892 + 0x2C<32>
+	r4_157 = Mem4412[dwLoc030C_4887 + -36<i32>:word32]
+	r11_1090 = dwLoc030C_4887 + 0x2C<32>
+	dwLoc033C_4888 = dwLoc033C_4888 + 1<32>
+	dwLoc030C_4887 = dwLoc030C_4887 + 0x2C<32>
+	dwLoc0308_4886 = dwLoc0308_4886 + 0x2C<32>
 	goto l0000D31C
 l0000E4CE:
-	branch dwLoc0334_4891 + 1<32> <u dwLoc0334_4891 l0000E4E2
+	branch dwLoc0334_4885 + 1<32> <u dwLoc0334_4885 l0000E4E2
 l0000E4DE_1:
-	r8_333 = dwLoc0334_4891 + 1<32>
+	r8_333 = dwLoc0334_4885 + 1<32>
 l0000E4E2:
-	branch dwLoc0334_4891 + 1<32> >=u dwLoc0334_4891 l0000E4E6
+	branch dwLoc0334_4885 + 1<32> >=u dwLoc0334_4885 l0000E4E6
 l0000E4E2_1:
 	r8_333 = 0xFFFFFFFF<32>
 l0000E4E6:
-	branch r8_333 <=u dwLoc0304_4887 l0000E58A
+	branch r8_333 <=u dwLoc0304_4881 l0000E58A
 l0000E4EC:
-	branch dwLoc0304_4887 != 0<32> l0000E4F8
+	branch dwLoc0304_4881 != 0<32> l0000E4F8
 l0000E4F0:
-	dwLoc0304_4941 = 0xC<32>
+	dwLoc0304_4935 = 0xC<32>
 	goto l0000E510
 l0000E4F8:
-	r9_359 = dwLoc0304_4887
-	r8_333 = dwLoc0304_4887 << 1<i32>
-	branch dwLoc0304_4887 < 0<32> l0000E508
+	r9_359 = dwLoc0304_4881
+	r8_333 = dwLoc0304_4881 << 1<i32>
+	branch dwLoc0304_4881 < 0<32> l0000E508
 l0000E504_1:
-	r9_359 = dwLoc0304_4887 << 1<i32>
+	r9_359 = dwLoc0304_4881 << 1<i32>
 l0000E508:
-	branch dwLoc0304_4887 >= 0<32> l0000E50C
+	branch dwLoc0304_4881 >= 0<32> l0000E50C
 l0000E508_1:
 	r9_359 = 0xFFFFFFFF<32>
 l0000E50C:
-	dwLoc0304_4941 = r9_359
+	dwLoc0304_4935 = r9_359
 l0000E510:
-	r11_1090 = dwLoc0304_4941
-	branch dwLoc0334_4891 + 1<32> <u dwLoc0334_4891 l0000E51E
+	r11_1090 = dwLoc0304_4935
+	branch dwLoc0334_4885 + 1<32> <u dwLoc0334_4885 l0000E51E
 l0000E51A_1:
-	r8_333 = dwLoc0334_4891 + 1<32>
+	r8_333 = dwLoc0334_4885 + 1<32>
 l0000E51E:
-	branch dwLoc0334_4891 + 1<32> >=u dwLoc0334_4891 l0000E522
+	branch dwLoc0334_4885 + 1<32> >=u dwLoc0334_4885 l0000E522
 l0000E51E_1:
 	r8_333 = 0xFFFFFFFF<32>
 l0000E522:
-	dwLoc0304_4887 = dwLoc0304_4941
-	branch r8_333 <=u dwLoc0304_4941 l0000E532
+	dwLoc0304_4881 = dwLoc0304_4935
+	branch r8_333 <=u dwLoc0304_4935 l0000E532
 l0000E528:
-	branch dwLoc0334_4891 + 1<32> <u dwLoc0334_4891 l0000E630
+	branch dwLoc0334_4885 + 1<32> <u dwLoc0334_4885 l0000E630
 l0000E52E:
-	dwLoc0304_4887 = dwLoc0334_4891 + 1<32>
+	dwLoc0304_4881 = dwLoc0334_4885 + 1<32>
 l0000E532:
-	branch dwLoc0304_4887 == 0xFFFFFFFF<32> l0000E630
+	branch dwLoc0304_4881 == 0xFFFFFFFF<32> l0000E630
 l0000E53A:
-	r4_416 = CONVERT(dwLoc0338_4903 == r12, bool, word32)
+	r4_416 = CONVERT(dwLoc0338_4897 == r12, bool, word32)
 	branch r4_416 != 0<32> l0000E54E
 l0000E54A:
-	branch dwLoc0338_4903 != 0<32> l0000E55C
+	branch dwLoc0338_4897 != 0<32> l0000E55C
 l0000E54E:
 	call Mem406[r6_33 + 32<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem406,r11:dwLoc0304_4948,r12:dwLoc0304_4950
+		uses: Mem:Mem406,r11:dwLoc0304_4942,r12:dwLoc0304_4944
 		defs: r11:r11_509,r12:r12_508
 	goto l0000E568
 l0000E55C:
 	call Mem406[r6_33 + 80<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem406,r11:dwLoc0304_4950,r12:dwLoc0338_4959
+		uses: Mem:Mem406,r11:dwLoc0304_4944,r12:dwLoc0338_4953
 		defs: r11:r11_490,r12:r12_489
 l0000E568:
 	branch r12_489 == 0<32> l0000E630
 l0000E56E:
 	branch r4_416 == 0<32> l0000E586
 l0000E572:
-	branch dwLoc0334_4891 == 0<32> l0000E586
+	branch dwLoc0334_4885 == 0<32> l0000E586
 l0000E57A:
 	call Mem406[r6_33 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem406,r11:dwLoc0338_4959,r12:r12_511
+		uses: Mem:Mem406,r11:dwLoc0338_4953,r12:r12_511
 l0000E586:
-	dwLoc0338_4903 = r12_489
+	dwLoc0338_4897 = r12_489
 l0000E58A:
-	Mem545[dwLoc0334_4891:byte] = 0<8>
-	r11_542 = dwLoc0338_4903
-	branch dwLoc0338_4903 == r12 l0000E5BE
+	Mem545[dwLoc0334_4885:byte] = 0<8>
+	r11_542 = dwLoc0338_4897
+	branch dwLoc0338_4897 == r12 l0000E5BE
 l0000E5A0:
-	branch dwLoc0334_4891 + 1<32> >=u dwLoc0304_4887 l0000E5BE
+	branch dwLoc0334_4885 + 1<32> >=u dwLoc0304_4881 l0000E5BE
 l0000E5A8:
 	call Mem545[r6_33 + 80<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem545,r11:dwLoc0334_4934 + 1<32>,r12:dwLoc0338_4994
+		uses: Mem:Mem545,r11:dwLoc0334_4928 + 1<32>,r12:dwLoc0338_4988
 		defs: r12:r12_574,VNZC:VNZC_576
-	r11_542 = dwLoc0338_4903
+	r11_542 = dwLoc0338_4897
 	branch VNZC_576 & 2<32> l0000E5BA
 l0000E5B6_1:
 	r11_542 = r12_574
 l0000E5BA:
-	dwLoc0338_4903 = r11_542
+	dwLoc0338_4897 = r11_542
 l0000E5BE:
-	branch dwLoc0340_4877 == 0<32> l0000E5CC
+	branch dwLoc0340_4871 == 0<32> l0000E5CC
 l0000E5C6:
 	call Mem584[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem584,r11:r11_605,r12:dwLoc0340_6759
+		uses: Mem:Mem584,r11:r11_605,r12:dwLoc0340_6750
 		defs: r11:r11_611
 l0000E5CC:
 	call Mem584[r6_33 + 12<i32>:word32] (retsize: 0;)
@@ -14946,22 +14945,22 @@ l0000E5DC:
 	call Mem584[r6_33 + 12<i32>:word32] (retsize: 0;)
 		uses: Mem:Mem584,r11:r11_629,r12:r12_631
 l0000E5E0:
-	Mem641[r11:word32] = dwLoc0334_4891
+	Mem641[r11:word32] = dwLoc0334_4885
 	goto l0000E676
 l0000E5EC:
 	r11_3298 = r12
-	branch dwLoc0338_4903 == r12 l0000E600
+	branch dwLoc0338_4897 == r12 l0000E600
 l0000E5F8:
-	branch dwLoc0338_4903 == 0<32> l0000E600
+	branch dwLoc0338_4897 == 0<32> l0000E600
 l0000E5FC:
 	call Mem3281[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3281,r11:r12,r12:dwLoc0338_5974
+		uses: Mem:Mem3281,r11:r12,r12:dwLoc0338_5968
 		defs: r11:r11_3333
 l0000E600:
-	branch dwLoc0340_4877 == 0<32> l0000E60E
+	branch dwLoc0340_4871 == 0<32> l0000E60E
 l0000E608:
 	call Mem3281[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem3281,r11:r11_3349,r12:dwLoc0340_6759
+		uses: Mem:Mem3281,r11:r11_3349,r12:dwLoc0340_6750
 		defs: r11:r11_3353
 l0000E60E:
 	call Mem3281[r6_33 + 12<i32>:word32] (retsize: 0;)
@@ -14980,18 +14979,18 @@ l0000E622:
 	r8_3398 = 0x4B<32>
 	goto l0000E674
 l0000E630:
-	branch dwLoc0338_4903 == r12 l0000E646
+	branch dwLoc0338_4897 == r12 l0000E646
 l0000E63C:
-	branch dwLoc0338_4903 == 0<32> l0000E646
+	branch dwLoc0338_4897 == 0<32> l0000E646
 l0000E640:
 	call Mem4199[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem4199,r11:r11_4291,r12:dwLoc0338_6085
+		uses: Mem:Mem4199,r11:r11_4291,r12:dwLoc0338_6079
 l0000E646:
-	r11_118 = dwLoc0340_4877
-	branch dwLoc0340_4877 == 0<32> l0000E654
+	r11_118 = dwLoc0340_4871
+	branch dwLoc0340_4871 == 0<32> l0000E654
 l0000E64E:
 	call Mem4199[r6_33 + 12<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem4199,r11:dwLoc0340_6759,r12:dwLoc0340_6759
+		uses: Mem:Mem4199,r11:dwLoc0340_6750,r12:dwLoc0340_6750
 		defs: r11:r11_4342
 l0000E654:
 	call Mem4345[r6_33 + 12<i32>:word32] (retsize: 0;)
@@ -15010,9 +15009,9 @@ l0000E668:
 	r8_3398 = 0xC<32>
 l0000E674:
 	Mem4458[r12_3394:word32] = r8_3398
-	dwLoc0338_4903 = 0<32>
+	dwLoc0338_4897 = 0<32>
 l0000E676:
-	r12Out = dwLoc0338_4903
+	r12Out = dwLoc0338_4897
 	return (cond(fp - 0x24<32>) & 2<32>) != 0<32>
 fn0000D220_exit:
 

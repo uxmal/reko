@@ -945,14 +945,15 @@ int16 fn100C(int16 r4)
 	return (r4 * 0x03 >> 3) + 0x17;
 }
 
-// 103C: void fn103C(Register word16 r0, Register (ptr16 Eq_n) r3, Register (ptr16 Eq_n) r5, Stack (ptr16 Eq_n) wArg00)
-void fn103C(word16 r0, struct Eq_n * r3, struct Eq_n * r5, struct Eq_n * wArg00)
+// 103C: void fn103C(Register word16 r0, Register (ptr16 Eq_n) r3, Register (ptr16 Eq_n) r5)
+void fn103C(word16 r0, struct Eq_n * r3, struct Eq_n * r5)
 {
 	if (r5 > &g_t1F96)
 		return;
 	r5->w0000 = 0x9800;
 	r5->w0002 = r0;
 	ci16 r4_n = fn100C(r3->w0002) + fn100C(r3->w0000);
+	struct Eq_n * wArg00;
 	g_w0046 = wArg00->w0000;
 	int16 r4_n = (r4_n >> 1) + wArg00->w0002;
 	g_w0084 = wArg00->w0004;

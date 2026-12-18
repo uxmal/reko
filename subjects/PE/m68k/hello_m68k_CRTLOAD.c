@@ -29,9 +29,10 @@ void fn0000149C()
 	__syscall<word16>(~0x560B);
 }
 
-// 000014E8: void fn000014E8(Register word32 a3, Register word32 a5, Stack word16 wArg00, Stack int32 dwArg02)
-void fn000014E8(word32 a3, word32 a5, word16 wArg00, int32 dwArg02)
+// 000014E8: void fn000014E8(Register word32 a3, Register word32 a5)
+void fn000014E8(word32 a3, word32 a5)
 {
+	word16 wArg00;
 	word16 wLoc12;
 	0x00 = 0x00;
 	__syscall<word16>(43424);
@@ -94,6 +95,7 @@ l00001556:
 					d0_n = SEQ(SLICE(SEQ(SLICE(v29_n, word16, 8), (word16) SEQ(v29_n, a3_n[2]) << 0x08), word24, 8), a3_n[3]) * 0x02;
 l00001578:
 					a2_n = (union Eq_n *) ((char *) &a2_n->u0 + d0_n);
+					int32 dwArg02;
 					if (dwArg02 != 0x00 && a2_n->u0 >= 0x00)
 						a2_n->u0 = (a2_n->u0 + dwArg02)->t0002.u0;
 					else

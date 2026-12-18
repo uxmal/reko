@@ -518,19 +518,19 @@ Eq_1117: (fn void ())
 Eq_1120: (fn void ())
 	T_1120 (in __halt @ 080D : ptr32)
 	T_1121 (in signature of __halt : void)
-Eq_1130: (union "Eq_1130" (word16 u0) ((ptr32 byte) u1))
-	T_1130 (in wArg02 @ 0826 : Eq_1130)
-	T_1268 (in de_582 @ 0940 : Eq_1130)
+Eq_1129: (union "Eq_1129" (word16 u0) ((ptr32 byte) u1))
+	T_1129 (in wArg02 @ 0826 : Eq_1129)
+	T_1268 (in de_582 @ 0940 : Eq_1129)
 	T_1827 (in de_582 + 1<i16> @ 0B5D : word16)
-Eq_1131: (union "Eq_1131" (word16 u0) ((ptr32 byte) u1))
-	T_1131 (in wArg28 @ 0826 : Eq_1131)
-	T_1832 (in de_594 @ 0B63 : Eq_1131)
+Eq_1130: (union "Eq_1130" (word16 u0) ((ptr32 byte) u1))
+	T_1130 (in wArg28 @ 0826 : Eq_1130)
+	T_1832 (in de_594 @ 0B63 : Eq_1130)
 	T_1847 (in de_594 + 1<i16> @ 0B6C : word16)
-Eq_1147: (union "Eq_1147" (int32 u0) (word16 u1))
-	T_1147 (in 8<16> @ 0926 : word16)
-Eq_1148: (union "Eq_1148" (int16 u0) ((ptr32 byte) u1))
-	T_1148 (in fp + 8<16> @ 0926 : word16)
-	T_1149 (in de_30 @ 0926 : Eq_1148)
+Eq_1146: (union "Eq_1146" (int32 u0) (word16 u1))
+	T_1146 (in 8<16> @ 0926 : word16)
+Eq_1147: (union "Eq_1147" (int16 u0) ((ptr32 byte) u1))
+	T_1147 (in fp + 8<16> @ 0926 : word16)
+	T_1148 (in de_30 @ 0926 : Eq_1147)
 	T_1164 (in de_30 + 1<i16> @ 092A : word16)
 Eq_1151: (union "Eq_1151" (word16 u0) ((ptr32 byte) u1))
 	T_1151 (in wArg00 + 8<16> @ 0926 : word16)
@@ -5383,90 +5383,90 @@ T_1128: (in ix @ 0826 : (ptr16 Eq_10))
 		(FFFFFFFFFFFFFFFB T_1389 tFFFB)
 		(FFFFFFFFFFFFFFFC T_1319 tFFFC)
 		(FFFFFFFFFFFFFFFD T_1331 tFFFD)))
-T_1129: (in wArg00 @ 0826 : word16)
+T_1129: (in wArg02 @ 0826 : Eq_1129)
   Class: Eq_1129
-  DataType: word16
+  DataType: Eq_1129
   OrigDataType: word16
-T_1130: (in wArg02 @ 0826 : Eq_1130)
+T_1130: (in wArg28 @ 0826 : Eq_1130)
   Class: Eq_1130
   DataType: Eq_1130
   OrigDataType: word16
-T_1131: (in wArg28 @ 0826 : Eq_1131)
+T_1131: (in 0<16> @ 0915 : word16)
   Class: Eq_1131
-  DataType: Eq_1131
+  DataType: word16
   OrigDataType: word16
-T_1132: (in 0<16> @ 0915 : word16)
+T_1132: (in hl + 0<16> @ 0915 : word16)
   Class: Eq_1132
   DataType: word16
   OrigDataType: word16
-T_1133: (in hl + 0<16> @ 0915 : word16)
+T_1133: (in Mem4[hl + 0<16>:byte] @ 0915 : byte)
   Class: Eq_1133
-  DataType: word16
-  OrigDataType: word16
-T_1134: (in Mem4[hl + 0<16>:byte] @ 0915 : byte)
-  Class: Eq_1134
   DataType: byte
   OrigDataType: byte
-T_1135: (in 0<16> @ 0915 : word16)
+T_1134: (in 0<16> @ 0915 : word16)
+  Class: Eq_1134
+  DataType: word16
+  OrigDataType: word16
+T_1135: (in de + 0<16> @ 0915 : word16)
   Class: Eq_1135
   DataType: word16
   OrigDataType: word16
-T_1136: (in de + 0<16> @ 0915 : word16)
-  Class: Eq_1136
-  DataType: word16
-  OrigDataType: word16
-T_1137: (in Mem7[de + 0<16>:byte] @ 0915 : byte)
-  Class: Eq_1134
+T_1136: (in Mem7[de + 0<16>:byte] @ 0915 : byte)
+  Class: Eq_1133
   DataType: byte
   OrigDataType: byte
-T_1138: (in 1<i16> @ 0915 : int16)
-  Class: Eq_1138
+T_1137: (in 1<i16> @ 0915 : int16)
+  Class: Eq_1137
   DataType: (ptr32 byte)
   OrigDataType: (union ((ptr32 (struct 0001 (0 byte b0000))) u0) ((ptr32 byte) u1))
-T_1139: (in hl + 1<i16> @ 0915 : word16)
+T_1138: (in hl + 1<i16> @ 0915 : word16)
   Class: Eq_1127
   DataType: (ptr32 byte)
   OrigDataType: (union ((ptr32 (struct 0001 (0 byte b0000))) u0) ((ptr32 byte) u1))
-T_1140: (in 1<i16> @ 0915 : int16)
-  Class: Eq_1140
+T_1139: (in 1<i16> @ 0915 : int16)
+  Class: Eq_1139
   DataType: (ptr32 byte)
   OrigDataType: (union ((ptr32 (struct 0001 (0 byte b0000))) u0) ((ptr32 byte) u1))
-T_1141: (in de + 1<i16> @ 0915 : word16)
+T_1140: (in de + 1<i16> @ 0915 : word16)
   Class: Eq_1126
   DataType: (ptr32 byte)
   OrigDataType: (union ((ptr32 (struct 0001 (0 byte b0000))) u0) ((ptr32 byte) u1))
-T_1142: (in 1<16> @ 0915 : word16)
-  Class: Eq_1142
+T_1141: (in 1<16> @ 0915 : word16)
+  Class: Eq_1141
   DataType: word16
   OrigDataType: word16
-T_1143: (in bc - 1<16> @ 0915 : word16)
+T_1142: (in bc - 1<16> @ 0915 : word16)
   Class: Eq_1125
   DataType: word16
   OrigDataType: word16
-T_1144: (in 0<16> @ 0915 : word16)
+T_1143: (in 0<16> @ 0915 : word16)
   Class: Eq_1125
   DataType: word16
   OrigDataType: word16
-T_1145: (in bc != 0<16> @ 0915 : bool)
-  Class: Eq_1145
+T_1144: (in bc != 0<16> @ 0915 : bool)
+  Class: Eq_1144
   DataType: bool
   OrigDataType: bool
-T_1146: (in fp @ 0926 : ptr32)
-  Class: Eq_1146
+T_1145: (in fp @ 0926 : ptr32)
+  Class: Eq_1145
   DataType: ptr32
   OrigDataType: ptr32
-T_1147: (in 8<16> @ 0926 : word16)
-  Class: Eq_1147
+T_1146: (in 8<16> @ 0926 : word16)
+  Class: Eq_1146
   DataType: int32
   OrigDataType: (union (int32 u0) (word16 u1))
-T_1148: (in fp + 8<16> @ 0926 : word16)
-  Class: Eq_1148
-  DataType: Eq_1148
+T_1147: (in fp + 8<16> @ 0926 : word16)
+  Class: Eq_1147
+  DataType: Eq_1147
   OrigDataType: ptr32
-T_1149: (in de_30 @ 0926 : Eq_1148)
-  Class: Eq_1148
-  DataType: Eq_1148
+T_1148: (in de_30 @ 0926 : Eq_1147)
+  Class: Eq_1147
+  DataType: Eq_1147
   OrigDataType: (union (int16 u0) ((ptr32 (struct 0001 (0 byte b0000))) u1))
+T_1149: (in wArg00 @ 0926 : word16)
+  Class: Eq_1149
+  DataType: word16
+  OrigDataType: word16
 T_1150: (in 8<16> @ 0926 : word16)
   Class: Eq_1150
   DataType: word16
@@ -5524,8 +5524,8 @@ T_1163: (in 1<i16> @ 092A : int16)
   DataType: int16
   OrigDataType: (union ((ptr32 byte) u1) (int16 u0))
 T_1164: (in de_30 + 1<i16> @ 092A : word16)
-  Class: Eq_1148
-  DataType: Eq_1148
+  Class: Eq_1147
+  DataType: Eq_1147
   OrigDataType: (union ((ptr32 byte) u1) (int16 u0))
 T_1165: (in 1<16> @ 092A : word16)
   Class: Eq_1165
@@ -5939,9 +5939,9 @@ T_1267: (in Mem110[ix + -15<i16>:byte] @ 097B : byte)
   Class: Eq_1219
   DataType: byte
   OrigDataType: byte
-T_1268: (in de_582 @ 0940 : Eq_1130)
-  Class: Eq_1130
-  DataType: Eq_1130
+T_1268: (in de_582 @ 0940 : Eq_1129)
+  Class: Eq_1129
+  DataType: Eq_1129
   OrigDataType: (union (word16 u2) ((ptr32 byte) u1))
 T_1269: (in 4<8> @ 098C : byte)
   Class: Eq_1269
@@ -8176,8 +8176,8 @@ T_1826: (in 1<i16> @ 0B5D : int16)
   DataType: word16
   OrigDataType: (union (word16 u2) ((ptr32 byte) u1))
 T_1827: (in de_582 + 1<i16> @ 0B5D : word16)
-  Class: Eq_1130
-  DataType: Eq_1130
+  Class: Eq_1129
+  DataType: Eq_1129
   OrigDataType: (union (word16 u2) ((ptr32 byte) u1))
 T_1828: (in 1<16> @ 0B5D : word16)
   Class: Eq_1828
@@ -8195,9 +8195,9 @@ T_1831: (in bc_578 != 0<16> @ 0B5D : bool)
   Class: Eq_1831
   DataType: bool
   OrigDataType: bool
-T_1832: (in de_594 @ 0B63 : Eq_1131)
-  Class: Eq_1131
-  DataType: Eq_1131
+T_1832: (in de_594 @ 0B63 : Eq_1130)
+  Class: Eq_1130
+  DataType: Eq_1130
   OrigDataType: (union (word16 u2) ((ptr32 byte) u1))
 T_1833: (in 0x1C<16> @ 0B67 : word16)
   Class: Eq_1833
@@ -8256,8 +8256,8 @@ T_1846: (in 1<i16> @ 0B6C : int16)
   DataType: word16
   OrigDataType: (union (word16 u2) ((ptr32 byte) u1))
 T_1847: (in de_594 + 1<i16> @ 0B6C : word16)
-  Class: Eq_1131
-  DataType: Eq_1131
+  Class: Eq_1130
+  DataType: Eq_1130
   OrigDataType: (union (word16 u2) ((ptr32 byte) u1))
 T_1848: (in 1<16> @ 0B6C : word16)
   Class: Eq_1848
@@ -13009,25 +13009,25 @@ typedef void (Eq_1117)();
 
 typedef void (Eq_1120)();
 
+typedef union Eq_1129 {
+	word16 u0;
+	byte * u1;
+} Eq_1129;
+
 typedef union Eq_1130 {
 	word16 u0;
 	byte * u1;
 } Eq_1130;
 
-typedef union Eq_1131 {
-	word16 u0;
-	byte * u1;
-} Eq_1131;
-
-typedef union Eq_1147 {
+typedef union Eq_1146 {
 	int32 u0;
 	word16 u1;
-} Eq_1147;
+} Eq_1146;
 
-typedef union Eq_1148 {
+typedef union Eq_1147 {
 	int16 u0;
 	byte * u1;
-} Eq_1148;
+} Eq_1147;
 
 typedef union Eq_1151 {
 	word16 u0;

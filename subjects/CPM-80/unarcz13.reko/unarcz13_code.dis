@@ -13,21 +13,18 @@ l015A:
 	fn01FB()
 	fn0F2A(0<8>, 0x12<8>, 0x1742<16>, out hl_360)
 	fn0226(f)
-	// Failed to bind call argument.
-	// Please report this issue at https://github.com/uxmal/reko
-	stackArg0 = <invalid>
-	fn0602(b, stackArg0)
+	fn0602(b)
 l0177:
 	bc_39 = <invalid>
 	sp_264 = 0x1742<16>
 	b_46 = SLICE(bc_39, byte, 8) (alias)
-	branch SLICE(fn052E(out b_367, out de_368, out hl_369), byte, 8) == 0x1A<8> l0187
+	branch SLICE(fn052E(out b_366, out de_367, out hl_368), byte, 8) == 0x1A<8> l0187
 l017E:
 	branch b_46 != 1<8> l0177
 l0180:
-	branch SLICE(fn052E(out b_370, out de_371, out hl_275), byte, 8) != 0x1A<8> l01CD
+	branch SLICE(fn052E(out b_369, out de_370, out hl_275), byte, 8) != 0x1A<8> l01CD
 l0187:
-	af_135 = fn052E(out b_364, out de_365, out hl_366)
+	af_135 = fn052E(out b_363, out de_364, out hl_365)
 	sp_129 = fp
 	f_175 = SLICE(af_135, byte, 0) (alias)
 	branch SLICE(af_135, byte, 8) == 0<8> l01AE
@@ -43,7 +40,7 @@ l019E_thunk_fn01BF:
 	fn01BF()
 	return
 l01A0:
-	fn0F13(0x17A7<16>, out de_375)
+	fn0F13(0x17A7<16>, out de_374)
 	fn0563(c_d, b, e)
 	sp_264 = sp_129
 	goto l0180
@@ -75,11 +72,11 @@ l01BC_thunk_fn01BF:
 	return
 l01CD:
 	fn055D(hl_275)
-	a_276 = SLICE(fn052E(out b_372, out de_373, out hl_275), byte, 8) (alias)
+	a_276 = SLICE(fn052E(out b_371, out de_372, out hl_275), byte, 8) (alias)
 l01D3:
 	branch a_276 != 0x1A<8> l01CD
 l01D7:
-	af_83 = fn052E(out b_380, out de_381, out hl_81)
+	af_83 = fn052E(out b_379, out de_380, out hl_81)
 	Mem87[sp_264 - 2<16>:word16] = af_83
 	f_105 = SLICE(af_83, byte, 0) (alias)
 	branch SLICE(af_83, byte, 8) >=u 0xA<8> l01F5
@@ -1181,11 +1178,11 @@ l05FF_thunk_fn0F2A:
 fn05C2_exit:
 
 
-void fn0602(byte b, byte bArg00)
+void fn0602(byte b)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      CpmCom_Start
-// MayUse:  b:[0..7] Stack +0000:[8..15]
+// MayUse:  b:[0..7]
 // LiveOut:
 // Trashed: SZPC af af' bc de hl
 // Preserved: sp

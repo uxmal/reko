@@ -451,9 +451,9 @@ l0823:
 fn0823_exit:
 
 
-void fn0914(word16 bc, word16 de, word16 hl, word16 ix, word16 wArg00, word16 wArg02, word16 wArg28)
+void fn0914(word16 bc, word16 de, word16 hl, word16 ix, word16 wArg02, word16 wArg28)
 // stackDelta: 2; fpuStackDelta: 0; fpuMaxParam: -1
-// MayUse:  bc:[0..15] de:[0..15] hl:[0..15] ix:[0..15] Stack +0000:[0..15] Stack +0002:[0..15] Stack +0028:[0..15]
+// MayUse:  bc:[0..15] de:[0..15] hl:[0..15] ix:[0..15] Stack +0002:[0..15] Stack +0028:[0..15]
 // LiveOut:
 // Trashed: SZHVNC af bc de hl ix sp
 // Preserved:

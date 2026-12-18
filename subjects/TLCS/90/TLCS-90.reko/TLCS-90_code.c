@@ -414,8 +414,8 @@ void fn0823()
 {
 }
 
-// 0914: void fn0914(Register word16 bc, Register (ptr32 byte) de, Register (ptr32 byte) hl, Register (ptr16 Eq_n) ix, Stack word16 wArg00, Stack Eq_n wArg02, Stack Eq_n wArg28)
-void fn0914(word16 bc, byte * de, byte * hl, struct Eq_n * ix, word16 wArg00, Eq_n wArg02, Eq_n wArg28)
+// 0914: void fn0914(Register word16 bc, Register (ptr32 byte) de, Register (ptr32 byte) hl, Register (ptr16 Eq_n) ix, Stack Eq_n wArg02, Stack Eq_n wArg28)
+void fn0914(word16 bc, byte * de, byte * hl, struct Eq_n * ix, Eq_n wArg02, Eq_n wArg28)
 {
 	ui8 v96_n;
 	uint8 v82_n;
@@ -423,6 +423,7 @@ void fn0914(word16 bc, byte * de, byte * hl, struct Eq_n * ix, word16 wArg00, Eq
 	ui8 v60_n;
 	uint8 v46_n;
 	Eq_n v45_n;
+	word16 wArg00;
 	ptr32 fp;
 	do
 	{

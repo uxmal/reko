@@ -3261,7 +3261,7 @@ l00406610:
 l00406664:
 	r2_40 = vsnprintf(&bLoc0418, SLICE(1023<i32>, size_t, 0), r5, fp + 8<i32>)
 	call 0x0040697C<p32> (retsize: 0;)
-		uses: Mem:Mem43,r2:&bLoc0418,r25:0x0040697C<p32>,r3:r3_58,r4:Mem43[Mem43[0x10000A20<32>:word32]:word32],r5:r4,r6:r2_40,r7:&bLoc0418,Stack +0018:fp + 8<i32>,Stack +0020:bLoc0418,Stack +0420:r2_40
+		uses: Mem:Mem43,r2:&bLoc0418,r25:0x0040697C<p32>,r3:r3_58,r4:Mem43[Mem43[0x10000A20<32>:word32]:word32],r5:r4,r6:r2_40,r7:&bLoc0418,Stack +0018:fp + 8<i32>,Stack +0420:r2_40
 		defs: r25:r25_52,r3:r3_58,r4:r4_56,r5:r5_53,r6:r6_54,r7:r7_55
 l004066D4:
 	r5Out = r5

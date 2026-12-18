@@ -2320,7 +2320,7 @@ l0800_172B:
 	branch al_30 == 0x25<8> l0800_178B
 l0800_172F:
 	call 0x800<16>:wArg02 (retsize: 2;)
-		uses: ax:di_807,bx:bx_833,cx:cx_837,dx:dx_834,Mem:Mem822,Stack +0000:wLoc04_1576,Stack +0002:wArg06,Stack +0006:wArg02,Stack +0008:wArg04,Stack +000A:wArg06,Stack +000C:wArg08_1559
+		uses: ax:di_807,bx:bx_833,cx:cx_837,dx:dx_834,Mem:Mem822,Stack +0002:wArg06,Stack +0006:wArg02,Stack +0008:wArg04,Stack +000A:wArg06,Stack +000C:wArg08_1559
 		defs: ax:ax_831,bx:bx_833,dx:dx_834,sp:sp_830
 	ax_806 = CONVERT(al_32, int8, int16)
 	wLoc28_1088 = wLoc28_1088 + 1<16>
@@ -2466,7 +2466,6 @@ l0800_1844:
 l0800_184A:
 	bLoc2B_1092 = bLoc2B_1092 | 4<8>
 l0800_184E:
-	wLoc04 = fp - 40<i16>
 	ax_118 = __scantol(ds, wArg02, wArg04, wArg06, si_117, wLoc24_1606 & 0x7FFF<16>, fp - 40<i16>, fp - 38<i16>, out dx, out bx, out di, out es)
 	branch wLoc26 <= 0<16> l0800_188D
 l0800_1875:
@@ -2513,7 +2512,6 @@ l0800_1905_thunk_fn0800_1AEB:
 	return dx
 l0800_1908:
 	__scantod(ds)
-	wLoc04 = fp - 40<i16>
 	branch wLoc26 <= 0<16> l0800_1964
 l0800_192C:
 	branch (bLoc2B_1092 & 1<8>) == 0<8> l0800_1935
@@ -2533,7 +2531,6 @@ l0800_194C:
 l0800_1951:
 l0800_1953:
 	__scanrslt(ds)
-	wLoc04 = di
 	goto l0800_1723
 l0800_195E:
 	__scanpop(ds)
@@ -2571,7 +2568,6 @@ l0800_19DD:
 		uses: bx:bx_707,cx:wArg06,dx:dx_708,Mem:Mem700,Stack +0002:wArg06,Stack +0004:es_1044,Stack +0008:wArg02,Stack +000A:wArg04,Stack +000C:wArg06,Stack +000E:si_58
 		defs: ax:ax_705,bx:bx_707,dx:dx_708
 	wLoc28_1088 = wLoc28_1088 + 1<16>
-	wLoc04 = wArg06
 	al_719 = SLICE(ax_705, byte, 0) (alias)
 	branch (bLoc2B_1092 & 1<8>) != 0<8> l0800_19F0
 l0800_19EF:
@@ -2674,7 +2670,6 @@ l0800_1A7A:
 		uses: bx:bx_232,cx:wArg06,dx:dx_233,Mem:Mem226,Stack +0002:wArg06,Stack +0004:es_222,Stack +0008:wArg02,Stack +000A:wArg04,Stack +000C:wArg06,Stack +000E:si_179
 		defs: ax:ax_230,bx:bx_232,dx:dx_233
 	wLoc28_1088 = wLoc28_1088 + 1<16>
-	wLoc04 = wArg06
 	branch ax_230 < 0<16> l0800_1AD9
 l0800_1A8A:
 	si_197 = si_211
@@ -2701,7 +2696,6 @@ l0800_1AB6:
 	call 0x800<16>:wArg04 (retsize: 2;)
 		uses: bx:bx_353,cx:cx_359,dx:dx_354,Mem:Mem346,Stack +0002:ax_230,Stack +0004:wArg06,Stack +0006:es_222,Stack +000A:wArg02,Stack +000C:wArg04,Stack +000E:wArg06,Stack +0010:si_179
 		defs: bx:bx_353,dx:dx_354,sp:sp_350
-	wLoc04 = wArg06
 	cx_359 = Mem346[ss:sp_350 + 2<i16>:word16]
 	es = Mem346[ss:sp_350 + 4<i16>:selector]
 	dx = dx_354

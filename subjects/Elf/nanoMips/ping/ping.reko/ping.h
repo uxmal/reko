@@ -321,9 +321,9 @@ Eq_2: (union "Eq_2"
 	T_99 (in r6 @ 0040017E : Eq_2)
 	T_101 (in &tLoc40 @ 0040017E : (ptr32 (struct 0004)))
 	T_103 (in 0x20<32> @ 0040017E : word32)
-	T_105 (in out r6_837 @ 0040017E : word32)
+	T_105 (in out r6_819 @ 0040017E : word32)
 	T_106 (in r6Out @ 0040017E : Eq_2)
-	T_111 (in out r8_839 @ 0040017E : word32)
+	T_111 (in out r8_821 @ 0040017E : word32)
 	T_112 (in r8Out @ 0040017E : Eq_2)
 	T_124 (in r0 @ 0040019A : Eq_2)
 	T_129 (in Mem45[r5 + 0<32>:word32] @ 0040019E : word32)
@@ -332,22 +332,22 @@ Eq_2: (union "Eq_2"
 	T_134 (in sp_18 @ 00400170 : Eq_2)
 	T_136 (in r18_126 @ 00400176 : Eq_2)
 	T_139 (in r4 @ 004001A6 : Eq_2)
-	T_144 (in out r6_842 @ 004001A6 : word32)
+	T_144 (in out r6_824 @ 004001A6 : word32)
 	T_145 (in r6Out @ 004001A6 : Eq_2)
-	T_147 (in out r7_843 @ 004001A6 : word32)
+	T_147 (in out r7_825 @ 004001A6 : word32)
 	T_148 (in r7Out @ 004001A6 : Eq_2)
-	T_149 (in strlen(r17_54, out r5_841, out r6_842, out r7_843) @ 004001A6 : word32)
+	T_149 (in strlen(r17_54, out r5_823, out r6_824, out r7_825) @ 004001A6 : word32)
 	T_160 (in 2<32> @ 004001AE : word32)
 	T_161 (in dwLoc3C @ 004001AE : Eq_2)
 	T_168 (in r18_126 + (r7_91 << 2<8>) @ 00400722 : word32)
-	T_191 (in usage(out r3_844, out r7_845, out r11_846, out r12_847, out r17_848) @ 00400728 : word32)
+	T_191 (in usage(out r3_826, out r7_827, out r11_828, out r12_829, out r17_830) @ 00400728 : word32)
 	T_206 (in r0 @ 004001B6 : Eq_2)
 	T_208 (in r5 @ 004001B6 : Eq_2)
 	T_224 (in r4 @ 004001E6 : Eq_2)
 	T_225 (in r5 @ 004001E6 : Eq_2)
 	T_226 (in 0x004108C4<p32> @ 004001E6 : ptr32)
 	T_228 (in Mem90[0x00412EF0<p32>:word32] @ 004001E6 : word32)
-	T_249 (in fputs_unlocked(0x004108C4<p32>, stderr.u2, out r3_849, out r4_850, out r5_851, out r6_852, out r8_299, out r11_853, out r12_854) @ 004001E6 : word32)
+	T_249 (in fputs_unlocked(0x004108C4<p32>, stderr.u2, out r3_831, out r4_832, out r5_833, out r6_834, out r8_299, out r11_835, out r12_836) @ 004001E6 : word32)
 	T_257 (in r6 @ 00400750 : Eq_2)
 	T_261 (in r6_148 @ 00400750 : Eq_2)
 	T_271 (in out r7_149 @ 00400750 : word32)
@@ -357,14 +357,14 @@ Eq_2: (union "Eq_2"
 	T_280 (in r18_126[(r16_121 + 0x3FFFFFFF<32>) * 4<32>] @ 00400736 : word32)
 	T_281 (in r20_130 @ 00400736 : Eq_2)
 	T_284 (in r0 @ 0040073A : Eq_2)
-	T_308 (in modify_capability(r0, 1<32>, out r3_856, out r4_857, out r6_148, out r7_149, out r8_150, out r11_858, out r12_859, out r17_860) @ 0040073A : word32)
+	T_308 (in modify_capability(r0, 1<32>, out r3_838, out r4_839, out r6_148, out r7_149, out r8_150, out r11_840, out r12_841, out r17_842) @ 0040073A : word32)
 	T_309 (in r18_153 @ 0040073E : Eq_2)
 	T_314 (in r3_207 @ 00400770 : Eq_2)
-	T_330 (in modify_capability(r0, 0<32>, out r3_207, out r4_208, out r6_210, out r7_211, out r8_861, out r11_862, out r12_199, out r17_863) @ 00400770 : word32)
+	T_330 (in modify_capability(r0, 0<32>, out r3_207, out r4_208, out r6_210, out r7_211, out r8_843, out r11_844, out r12_199, out r17_845) @ 00400770 : word32)
 	T_331 (in r2_204 @ 00400770 : Eq_2)
 	T_332 (in r17_216 @ 00400774 : Eq_2)
-	T_346 (in out r7_866 @ 0040076A : word32)
-	T_348 (in out r8_867 @ 0040076A : word32)
+	T_346 (in out r7_848 @ 0040076A : word32)
+	T_348 (in out r8_849 @ 0040076A : word32)
 	T_350 (in 0xFFFFFFFF<32> @ 0040075A : word32)
 	T_359 (in 0xFFFFFFFF<32> @ 004007AA : word32)
 	T_361 (in 0xA<32> @ 00400780 : word32)
@@ -372,7 +372,7 @@ Eq_2: (union "Eq_2"
 	T_367 (in 0xFFFFFFFF<32> @ 0040078E : word32)
 	T_372 (in out r3_207 @ 004007A0 : word32)
 	T_373 (in r3Out @ 004007A0 : Eq_2)
-	T_382 (in setsockopt(out r3_207, out r4_208, out r5_868, out r7_869) @ 004007A0 : word32)
+	T_382 (in setsockopt(out r3_207, out r4_208, out r5_850, out r7_851) @ 004007A0 : word32)
 	T_390 (in set_socket_option.isra.0.part.1(out r4_208, out r6_210, out r7_218) @ 004007A6 : word32)
 	T_391 (in 2<32> @ 004007B0 : word32)
 	T_392 (in 0xFFFFFFFF<32> @ 00400782 : word32)
@@ -383,18 +383,18 @@ Eq_2: (union "Eq_2"
 	T_399 (in r5 @ 004007DC : Eq_2)
 	T_402 (in r20 @ 004007DC : Eq_2)
 	T_403 (in 0<32> @ 004007DC : word32)
-	T_407 (in out r4_870 @ 004007DC : word32)
+	T_407 (in out r4_852 @ 004007DC : word32)
 	T_408 (in r4Out @ 004007DC : Eq_2)
 	T_411 (in r11_286 @ 004007DC : Eq_2)
 	T_412 (in out r11_286 @ 004007DC : word32)
 	T_413 (in r11Out @ 004007DC : Eq_2)
-	T_417 (in getaddrinfo(r0, r2_204, r3_207, r20_130, 0<32>, fp - 0x40<32>, r12_199, r20_130, out r4_870, out r8_299, out r11_286, out r12_871) @ 004007DC : word32)
+	T_417 (in getaddrinfo(r0, r2_204, r3_207, r20_130, 0<32>, fp - 0x40<32>, r12_199, r20_130, out r4_852, out r8_299, out r11_286, out r12_853) @ 004007DC : word32)
 	T_418 (in dwLoc5C @ 004007E0 : Eq_2)
 	T_419 (in r4_302 @ 004007E0 : Eq_2)
 	T_420 (in 0<32> @ 004007E4 : word32)
 	T_422 (in 0xFFFFFFFF<32> @ 004007BE : word32)
 	T_426 (in out r3_207 @ 004007CE : word32)
-	T_433 (in setsockopt(out r3_207, out r4_257, out r5_872, out r7_873) @ 004007CE : word32)
+	T_433 (in setsockopt(out r3_207, out r4_257, out r5_854, out r7_855) @ 004007CE : word32)
 	T_436 (in 0<32> @ 0040081E : word32)
 	T_440 (in r4 @ 004007E6 : Eq_2)
 	T_441 (in gai_strerror(dwLoc5C) @ 004007E6 : word32)
@@ -402,7 +402,7 @@ Eq_2: (union "Eq_2"
 	T_451 (in r0 @ 00400814 : Eq_2)
 	T_452 (in r4 @ 00400814 : Eq_2)
 	T_453 (in r11 @ 00400814 : Eq_2)
-	T_460 (in freeaddrinfo(r0, r4_302, r11_286, out r3_875, out r11_876) @ 00400814 : word32)
+	T_460 (in freeaddrinfo(r0, r4_302, r11_286, out r3_857, out r11_858) @ 00400814 : word32)
 	T_469 (in r0 @ 00400802 : Eq_2)
 	T_470 (in r2 @ 00400802 : Eq_2)
 	T_471 (in r3 @ 00400802 : Eq_2)
@@ -1323,7 +1323,7 @@ Eq_2: (union "Eq_2"
 	T_4105 (in r6_123 @ 00401EEA : Eq_2)
 	T_4106 (in 0<32> @ 00401EF0 : word32)
 	T_4114 (in __ext<word32,word32>(r6_123, 5<32>, 0xB<32>) @ 00401F06 : word32)
-	T_4124 (in print_timestamp(out r11_819) @ 00401F08 : word32)
+	T_4124 (in print_timestamp(out r11_813) @ 00401F08 : word32)
 	T_4126 (in 0x0041131C<p32> @ 00401F1C : ptr32)
 	T_4137 (in Mem121[0x00412EF4<p32>:word32] @ 00401F26 : word32)
 	T_4140 (in fflush_unlocked(stdout.u2, out r16_17, out r17_106) @ 00401F26 : word32)
@@ -1346,8 +1346,8 @@ Eq_2: (union "Eq_2"
 	T_4225 (in Mem212[0x00430070<p32>:word32] @ 0040201A : word32)
 	T_4226 (in r5_220 @ 0040201A : Eq_2)
 	T_4227 (in Mem212[0x00430088<p32>:word32] @ 00402026 : word32)
-	T_4232 (in out r7_824 @ 00402038 : word32)
-	T_4233 (in in_flight(out r7_824) @ 00402038 : word32)
+	T_4232 (in out r7_818 @ 00402038 : word32)
+	T_4233 (in in_flight(out r7_818) @ 00402038 : word32)
 	T_4235 (in Mem212[0x00430078<p32>:word32] @ 00402030 : word32)
 	T_4245 (in Mem355[0x0043008C<p32>:word32] @ 004020E4 : word32)
 	T_4246 (in r7_391 @ 004020E4 : Eq_2)
@@ -6054,32 +6054,32 @@ Eq_2: (union "Eq_2"
 	T_24368 (in r2_14 @ 004099EA : Eq_2)
 	T_24373 (in fp - 0xF8<32> @ 004099FC : word32)
 	T_24374 (in 0x10<32> @ 004099FC : word32)
-	T_24376 (in out r3_390 @ 004099FC : word32)
-	T_24378 (in out r5_391 @ 004099FC : word32)
-	T_24380 (in out r6_392 @ 004099FC : word32)
-	T_24382 (in out r7_393 @ 004099FC : word32)
-	T_24384 (in out r8_394 @ 004099FC : word32)
-	T_24386 (in out r9_395 @ 004099FC : word32)
-	T_24390 (in out r12_397 @ 004099FC : word32)
-	T_24392 (in out r13_398 @ 004099FC : word32)
-	T_24395 (in memcpy(fp - 0xF8<32>, r6, 0x10<32>, out r3_390, out r5_391, out r6_392, out r7_393, out r8_394, out r9_395, out r11_396, out r12_397, out r13_398, out r14_399) @ 004099FC : word32)
+	T_24376 (in out r3_387 @ 004099FC : word32)
+	T_24378 (in out r5_388 @ 004099FC : word32)
+	T_24380 (in out r6_389 @ 004099FC : word32)
+	T_24382 (in out r7_390 @ 004099FC : word32)
+	T_24384 (in out r8_391 @ 004099FC : word32)
+	T_24386 (in out r9_392 @ 004099FC : word32)
+	T_24390 (in out r12_394 @ 004099FC : word32)
+	T_24392 (in out r13_395 @ 004099FC : word32)
+	T_24395 (in memcpy(fp - 0xF8<32>, r6, 0x10<32>, out r3_387, out r5_388, out r6_389, out r7_390, out r8_391, out r9_392, out r11_393, out r12_394, out r13_395, out r14_396) @ 004099FC : word32)
 	T_24398 (in &tLocE8 @ 00409A08 : (ptr32 (struct 0004)))
 	T_24400 (in 0x28<32> @ 00409A08 : word32)
-	T_24402 (in out r6_400 @ 00409A08 : word32)
-	T_24406 (in out r8_402 @ 00409A08 : word32)
+	T_24402 (in out r6_397 @ 00409A08 : word32)
+	T_24406 (in out r8_399 @ 00409A08 : word32)
 	T_24416 (in fp - 0x108<32> @ 00409A20 : word32)
 	T_24418 (in fp - 0xF8<32> @ 00409A20 : word32)
 	T_24419 (in 0x10<32> @ 00409A20 : word32)
-	T_24421 (in out r3_404 @ 00409A20 : word32)
-	T_24423 (in out r5_405 @ 00409A20 : word32)
-	T_24425 (in out r6_406 @ 00409A20 : word32)
-	T_24427 (in out r7_407 @ 00409A20 : word32)
-	T_24429 (in out r8_408 @ 00409A20 : word32)
-	T_24431 (in out r9_409 @ 00409A20 : word32)
+	T_24421 (in out r3_401 @ 00409A20 : word32)
+	T_24423 (in out r5_402 @ 00409A20 : word32)
+	T_24425 (in out r6_403 @ 00409A20 : word32)
+	T_24427 (in out r7_404 @ 00409A20 : word32)
+	T_24429 (in out r8_405 @ 00409A20 : word32)
+	T_24431 (in out r9_406 @ 00409A20 : word32)
 	T_24432 (in r11_64 @ 00409A20 : Eq_2)
-	T_24435 (in out r12_410 @ 00409A20 : word32)
+	T_24435 (in out r12_407 @ 00409A20 : word32)
 	T_24437 (in out r13_57 @ 00409A20 : word32)
-	T_24440 (in memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_404, out r5_405, out r6_406, out r7_407, out r8_408, out r9_409, out r11_64, out r12_410, out r13_57, out r14_411) @ 00409A20 : word32)
+	T_24440 (in memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_401, out r5_402, out r6_403, out r7_404, out r8_405, out r9_406, out r11_64, out r12_407, out r13_57, out r14_408) @ 00409A20 : word32)
 	T_24441 (in 0<32> @ 00409A20 : word32)
 	T_24443 (in fp - 0x108<32> @ 00409A20 : word32)
 	T_24445 (in out r3_151 @ 00409A20 : word32)
@@ -6089,28 +6089,28 @@ Eq_2: (union "Eq_2"
 	T_24451 (in out r7_212 @ 00409A20 : word32)
 	T_24452 (in r11_160 @ 00409A20 : Eq_2)
 	T_24453 (in out r11_160 @ 00409A20 : word32)
-	T_24458 (in printf_core(memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_404, out r5_405, out r6_406, out r7_407, out r8_408, out r9_409, out r11_64, out r12_410, out r13_57, out r14_411), 0<32>, r5, fp - 0x108<32>, r11_64, r13_57, r5, out r3_151, out r4_79, out r5_214, out r7_212, out r11_160, out r13_89, out r14_163) @ 00409A20 : word32)
+	T_24458 (in printf_core(memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_401, out r5_402, out r6_403, out r7_404, out r8_405, out r9_406, out r11_64, out r12_407, out r13_57, out r14_408), 0<32>, r5, fp - 0x108<32>, r11_64, r13_57, r5, out r3_151, out r4_79, out r5_214, out r7_212, out r11_160, out r13_89, out r14_163) @ 00409A20 : word32)
 	T_24459 (in r2_146 @ 00409A20 : Eq_2)
 	T_24466 (in Mem17[r4 + 76<i32>:word32] @ 00409A2E : word32)
 	T_24467 (in 0<32> @ 00409A2E : word32)
 	T_24471 (in Mem17[r4 + 0<32>:word32] @ 00409A38 : word32)
 	T_24472 (in r7_110 @ 00409A38 : Eq_2)
-	T_24480 (in out r3_412 @ 00409A32 : word32)
-	T_24489 (in __lockfile(r4, out r3_412, out r4_101, out r5_413, out r8_414, out r9_415) @ 00409A32 : word32)
+	T_24480 (in out r3_409 @ 00409A32 : word32)
+	T_24489 (in __lockfile(r4, out r3_409, out r4_101, out r5_410, out r8_411, out r9_412) @ 00409A32 : word32)
 	T_24498 (in 0<32> @ 00409A46 : word32)
 	T_24501 (in __ins<word32,word32>(r7_110, 0<32>, 5<32>, 1<32>) @ 00409A46 : word32)
 	T_24504 (in fp - 0x108<32> @ 00409A6E : word32)
 	T_24505 (in out r3_151 @ 00409A6E : word32)
 	T_24507 (in out r4_152 @ 00409A6E : word32)
-	T_24509 (in out r5_416 @ 00409A6E : word32)
-	T_24511 (in out r7_417 @ 00409A6E : word32)
+	T_24509 (in out r5_413 @ 00409A6E : word32)
+	T_24511 (in out r7_414 @ 00409A6E : word32)
 	T_24512 (in out r11_160 @ 00409A6E : word32)
-	T_24516 (in printf_core(r2_146, r4, r5, fp - 0x108<32>, r11_160, r13_89, r5, out r3_151, out r4_152, out r5_416, out r7_417, out r11_160, out r13_418, out r14_163) @ 00409A6E : word32)
+	T_24516 (in printf_core(r2_146, r4, r5, fp - 0x108<32>, r11_160, r13_89, r5, out r3_151, out r4_152, out r5_413, out r7_414, out r11_160, out r13_415, out r14_163) @ 00409A6E : word32)
 	T_24524 (in Mem211[r4 + 0<32>:word32] @ 00409A90 : word32)
 	T_24535 (in Mem170[r4 + 20<i32>:word32] @ 00409A84 : word32)
 	T_24536 (in 0<32> @ 00409A84 : word32)
-	T_24544 (in out r4_419 @ 00409AA4 : word32)
-	T_24553 (in __unlockfile(r4, out r4_419, out r5_214, out r6_420, out r7_212, out r8_421, out r9_422) @ 00409AA4 : word32)
+	T_24544 (in out r4_416 @ 00409AA4 : word32)
+	T_24553 (in __unlockfile(r4, out r4_416, out r5_214, out r6_417, out r7_212, out r8_418, out r9_419) @ 00409AA4 : word32)
 	T_24555 (in r5 @ 00409AA4 : Eq_2)
 	T_24556 (in r6 @ 00409AA4 : Eq_2)
 	T_24563 (in Mem15[r4 + 28<i32>:word32] @ 00409ABC : word32)
@@ -8704,7 +8704,7 @@ Eq_2: (union "Eq_2"
 	T_36172 (in 0<32> @ 0040DD18 : word32)
 	T_36200 (in __syscall(out r4_9, out r5_15, out r6_16, out r7_17, out r8_18, out r9_19) @ 0040DD36 : word32)
 	T_36204 (in __errno_location(out r4_11) @ 0040DD42 : word32)
-	T_36230 (in __syscall(out r4_180, out r5_181, out r6_182, out r7_183, out r8_184, out r9_185) @ 0040DD5C : word32)
+	T_36230 (in __syscall(out r4_174, out r5_175, out r6_176, out r7_177, out r8_178, out r9_179) @ 0040DD5C : word32)
 	T_36234 (in r7_43 @ 0040DD8A : Eq_2)
 	T_36235 (in r6_45 @ 0040DD8A : Eq_2)
 	T_36238 (in 0x00432F18<p32> @ 0040DD7E : ptr32)
@@ -8724,7 +8724,7 @@ Eq_2: (union "Eq_2"
 	T_36267 (in 0<32> @ 0040DDEE : word32)
 	T_36272 (in r6_59 @ 0040DDAC : Eq_2)
 	T_36295 (in __errno_location(out r4_143) @ 0040DDDC : word32)
-	T_36312 (in __syscall(out r4_186, out r5_187, out r6_188, out r7_189, out r8_190, out r9_191) @ 0040DDB8 : word32)
+	T_36312 (in __syscall(out r4_180, out r5_181, out r6_182, out r7_183, out r8_184, out r9_185) @ 0040DDB8 : word32)
 	T_36314 (in Mem42[0x00432F0C<p32>:word32] @ 0040DD98 : word32)
 	T_36316 (in __load_linked<word32>(&0x00432F0C<p32>) @ 0040DD98 : word32)
 	T_36320 (in r4 @ 0040DE06 : Eq_2)
@@ -10450,9 +10450,9 @@ Eq_95: (fn Eq_98 (Eq_2, Eq_98, Eq_2, Eq_2, Eq_98, Eq_2, (ptr32 Eq_114)))
 Eq_98: (union "Eq_98" ((ptr32 (arr Eq_27124)) u0) ((ptr32 Eq_41454) u1))
 	T_98 (in r5 @ 0040017E : Eq_98)
 	T_102 (in 0<32> @ 0040017E : word32)
-	T_108 (in out r7_838 @ 0040017E : word32)
+	T_108 (in out r7_820 @ 0040017E : word32)
 	T_109 (in r7Out @ 0040017E : Eq_98)
-	T_116 (in memset(&tLoc40, 0<32>, 0x20<32>, out r6_837, out r7_838, out r8_839, out r10_840) @ 0040017E : word32)
+	T_116 (in memset(&tLoc40, 0<32>, 0x20<32>, out r6_819, out r7_820, out r8_821, out r10_822) @ 0040017E : word32)
 	T_881 (in r5 @ 00400AEE : Eq_98)
 	T_885 (in 0<32> @ 00400AEE : word32)
 	T_1073 (in out r7_15 @ 00400B4E : word32)
@@ -10556,8 +10556,8 @@ Eq_98: (union "Eq_98" ((ptr32 (arr Eq_27124)) u0) ((ptr32 Eq_41454) u1))
 	T_24037 (in 0x30<32> @ 00409934 : word32)
 	T_24047 (in out r5_8386 @ 00409934 : word32)
 	T_24399 (in 0<32> @ 00409A08 : word32)
-	T_24404 (in out r7_401 @ 00409A08 : word32)
-	T_24409 (in memset(&tLocE8, 0<32>, 0x28<32>, out r6_400, out r7_401, out r8_402, out r10_403) @ 00409A08 : word32)
+	T_24404 (in out r7_398 @ 00409A08 : word32)
+	T_24409 (in memset(&tLocE8, 0<32>, 0x28<32>, out r6_397, out r7_398, out r8_399, out r10_400) @ 00409A08 : word32)
 	T_24677 (in 0<32> @ 00409B3A : word32)
 	T_24682 (in out r7_187 @ 00409B3A : word32)
 	T_24687 (in memset(&tLocB0, 0<32>, 0x90<32>, out r6_186, out r7_187, out r8_188, out r10_189) @ 00409B3A : word32)
@@ -10608,7 +10608,7 @@ Eq_114: (struct "Eq_114"
 		(FFFFFFFFFFFFFFFD int8 bFFFD)
 		(FFFFFFFFFFFFFFFE int8 bFFFE)
 		(FFFFFFFFFFFFFFFF Eq_27124 tFFFF))
-	T_114 (in out r10_840 @ 0040017E : word32)
+	T_114 (in out r10_822 @ 0040017E : word32)
 	T_115 (in r10Out @ 0040017E : (ptr32 Eq_114))
 	T_1077 (in out r10_17 @ 00400B4E : word32)
 	T_2372 (in out r10_17 @ 00401366 : word32)
@@ -10629,7 +10629,7 @@ Eq_114: (struct "Eq_114"
 	T_18377 (in out r10_1459 @ 004078B6 : word32)
 	T_19706 (in out r10_121 @ 0040807C : word32)
 	T_21829 (in out r10_150 @ 00408B4C : word32)
-	T_24408 (in out r10_403 @ 00409A08 : word32)
+	T_24408 (in out r10_400 @ 00409A08 : word32)
 	T_24686 (in out r10_189 @ 00409B3A : word32)
 	T_24818 (in out r10_97 @ 00409BAA : word32)
 	T_25589 (in out r10_134 @ 00409F5E : word32)
@@ -10666,7 +10666,7 @@ Eq_137: (fn Eq_2 (Eq_2, up32, Eq_2, Eq_2))
 	T_27423 (in strlen @ 0040A874 : ptr32)
 	T_37237 (in strlen @ 0040E46E : ptr32)
 Eq_150: (struct "Eq_150" (-1 byte bFFFF))
-	T_150 (in r17_54 + strlen(r17_54, out r5_841, out r6_842, out r7_843) @ 004001A6 : word32)
+	T_150 (in r17_54 + strlen(r17_54, out r5_823, out r6_824, out r7_825) @ 004001A6 : word32)
 Eq_174: (fn Eq_2 (word32, word32, word32, word32, int32))
 	T_174 (in usage @ 00400728 : ptr32)
 	T_175 (in signature of usage @ 0040094E : void)
@@ -10709,9 +10709,9 @@ Eq_282: (fn Eq_2 (Eq_2, word32, word32, word32, word32, word32, word32, word32, 
 	T_7470 (in modify_capability @ 00403752 : ptr32)
 	T_7661 (in modify_capability @ 00403798 : ptr32)
 Eq_306: (struct "Eq_306" (2 word16 w0002) (8 Eq_2 t0008) (C Eq_2 t000C) (10 Eq_2 t0010) (14 Eq_2 t0014))
-	T_306 (in out r17_860 @ 0040073A : word32)
+	T_306 (in out r17_842 @ 0040073A : word32)
 	T_307 (in r17Out @ 0040073A : (ptr32 Eq_306))
-	T_329 (in out r17_863 @ 00400770 : word32)
+	T_329 (in out r17_845 @ 00400770 : word32)
 	T_1335 (in out r17_1822 @ 00400CB6 : word32)
 	T_1372 (in out r17_1834 @ 00400CD8 : word32)
 	T_3759 (in out r17_146 @ 00401CE0 : word32)
@@ -11832,7 +11832,7 @@ Eq_3985: (fn word32 ((ptr32 Eq_890), word32, word32, (ptr32 Eq_3998)))
 Eq_3998: (struct "Eq_3998" (4 Eq_2 t0004))
 	T_3998 (in out r17_90 @ 00401E6C : word32)
 	T_3999 (in r17Out @ 00401E6C : (ptr32 Eq_3998))
-	T_4066 (in out r17_816 @ 00401F8E : word32)
+	T_4066 (in out r17_810 @ 00401F8E : word32)
 	T_4089 (in out r17_106 @ 00401EC8 : word32)
 	T_4405 (in r17_9 @ 004021B0 : (ptr32 Eq_3998))
 	T_4581 (in out r17_604 @ 00402396 : word32)
@@ -12665,8 +12665,8 @@ Eq_9448: (struct "Eq_9448" (0 Eq_2 t0000) (4C Eq_2 t004C) (50 uint32 dw0050))
 	T_34415 (in out r4_42 @ 0040D2F8 : word32)
 	T_34475 (in out r4_28 @ 0040D33E : word32)
 	T_36189 (in out r4_9 @ 0040DD36 : word32)
-	T_36219 (in out r4_180 @ 0040DD5C : word32)
-	T_36301 (in out r4_186 @ 0040DDB8 : word32)
+	T_36219 (in out r4_174 @ 0040DD5C : word32)
+	T_36301 (in out r4_180 @ 0040DDB8 : word32)
 	T_36449 (in out r4_568 @ 0040DF1C : word32)
 	T_36535 (in out r4_202 @ 0040DFAE : word32)
 	T_36621 (in out r4_6 @ 0040E00C : word32)
@@ -12761,8 +12761,8 @@ Eq_9454: (struct "Eq_9454" (-8 Eq_2 tFFF8) (-4 Eq_2 tFFFC))
 	T_34419 (in out r6_142 @ 0040D2F8 : word32)
 	T_34479 (in out r6_69 @ 0040D33E : word32)
 	T_36193 (in out r6_16 @ 0040DD36 : word32)
-	T_36223 (in out r6_182 @ 0040DD5C : word32)
-	T_36305 (in out r6_188 @ 0040DDB8 : word32)
+	T_36223 (in out r6_176 @ 0040DD5C : word32)
+	T_36305 (in out r6_182 @ 0040DDB8 : word32)
 	T_36453 (in out r6_570 @ 0040DF1C : word32)
 	T_36539 (in out r6_578 @ 0040DFAE : word32)
 	T_36625 (in out r6_13 @ 0040E00C : word32)
@@ -12865,8 +12865,8 @@ Eq_9463: (struct "Eq_9463"
 	T_34425 (in out r9_145 @ 0040D2F8 : word32)
 	T_34485 (in out r9_72 @ 0040D33E : word32)
 	T_36199 (in out r9_19 @ 0040DD36 : word32)
-	T_36229 (in out r9_185 @ 0040DD5C : word32)
-	T_36311 (in out r9_191 @ 0040DDB8 : word32)
+	T_36229 (in out r9_179 @ 0040DD5C : word32)
+	T_36311 (in out r9_185 @ 0040DDB8 : word32)
 	T_36459 (in out r9_573 @ 0040DF1C : word32)
 	T_36545 (in out r9_581 @ 0040DFAE : word32)
 	T_36631 (in out r9_16 @ 0040E00C : word32)
@@ -18178,11 +18178,11 @@ T_103: (in 0x20<32> @ 0040017E : word32)
   Class: Eq_2
   DataType: cu8
   OrigDataType: word32
-T_104: (in r6_837 @ 0040017E : word32)
+T_104: (in r6_819 @ 0040017E : word32)
   Class: Eq_104
   DataType: word32
   OrigDataType: word32
-T_105: (in out r6_837 @ 0040017E : word32)
+T_105: (in out r6_819 @ 0040017E : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -18190,11 +18190,11 @@ T_106: (in r6Out @ 0040017E : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_107: (in r7_838 @ 0040017E : word32)
+T_107: (in r7_820 @ 0040017E : word32)
   Class: Eq_107
   DataType: word32
   OrigDataType: word32
-T_108: (in out r7_838 @ 0040017E : word32)
+T_108: (in out r7_820 @ 0040017E : word32)
   Class: Eq_98
   DataType: Eq_98
   OrigDataType: word32
@@ -18202,11 +18202,11 @@ T_109: (in r7Out @ 0040017E : Eq_98)
   Class: Eq_98
   DataType: Eq_98
   OrigDataType: word32
-T_110: (in r8_839 @ 0040017E : word32)
+T_110: (in r8_821 @ 0040017E : word32)
   Class: Eq_110
   DataType: word32
   OrigDataType: word32
-T_111: (in out r8_839 @ 0040017E : word32)
+T_111: (in out r8_821 @ 0040017E : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -18214,11 +18214,11 @@ T_112: (in r8Out @ 0040017E : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_113: (in r10_840 @ 0040017E : word32)
+T_113: (in r10_822 @ 0040017E : word32)
   Class: Eq_113
   DataType: word32
   OrigDataType: word32
-T_114: (in out r10_840 @ 0040017E : word32)
+T_114: (in out r10_822 @ 0040017E : word32)
   Class: Eq_114
   DataType: (ptr32 Eq_114)
   OrigDataType: word32
@@ -18226,7 +18226,7 @@ T_115: (in r10Out @ 0040017E : (ptr32 Eq_114))
   Class: Eq_114
   DataType: (ptr32 Eq_114)
   OrigDataType: word32
-T_116: (in memset(&tLoc40, 0<32>, 0x20<32>, out r6_837, out r7_838, out r8_839, out r10_840) @ 0040017E : word32)
+T_116: (in memset(&tLoc40, 0<32>, 0x20<32>, out r6_819, out r7_820, out r8_821, out r10_822) @ 0040017E : word32)
   Class: Eq_98
   DataType: Eq_98
   OrigDataType: word32
@@ -18322,11 +18322,11 @@ T_139: (in r4 @ 004001A6 : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: (ptr32 (struct 0001 (0 (union (byte u1) (word32 u0) (Eq_27510 u2) (Eq_27526 u3) (Eq_41264 u4)) u0000)))
-T_140: (in r5_841 @ 004001A6 : word32)
+T_140: (in r5_823 @ 004001A6 : word32)
   Class: Eq_140
   DataType: word32
   OrigDataType: word32
-T_141: (in out r5_841 @ 004001A6 : word32)
+T_141: (in out r5_823 @ 004001A6 : word32)
   Class: Eq_141
   DataType: up32
   OrigDataType: word32
@@ -18334,11 +18334,11 @@ T_142: (in r5Out @ 004001A6 : up32)
   Class: Eq_141
   DataType: up32
   OrigDataType: word32
-T_143: (in r6_842 @ 004001A6 : word32)
+T_143: (in r6_824 @ 004001A6 : word32)
   Class: Eq_143
   DataType: word32
   OrigDataType: word32
-T_144: (in out r6_842 @ 004001A6 : word32)
+T_144: (in out r6_824 @ 004001A6 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -18346,11 +18346,11 @@ T_145: (in r6Out @ 004001A6 : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_146: (in r7_843 @ 004001A6 : word32)
+T_146: (in r7_825 @ 004001A6 : word32)
   Class: Eq_146
   DataType: word32
   OrigDataType: word32
-T_147: (in out r7_843 @ 004001A6 : word32)
+T_147: (in out r7_825 @ 004001A6 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -18358,11 +18358,11 @@ T_148: (in r7Out @ 004001A6 : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_149: (in strlen(r17_54, out r5_841, out r6_842, out r7_843) @ 004001A6 : word32)
+T_149: (in strlen(r17_54, out r5_823, out r6_824, out r7_825) @ 004001A6 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: int32
-T_150: (in r17_54 + strlen(r17_54, out r5_841, out r6_842, out r7_843) @ 004001A6 : word32)
+T_150: (in r17_54 + strlen(r17_54, out r5_823, out r6_824, out r7_825) @ 004001A6 : word32)
   Class: Eq_150
   DataType: (ptr32 Eq_150)
   OrigDataType: (ptr32 (struct (-1 T_153 tFFFF)))
@@ -18370,15 +18370,15 @@ T_151: (in -1<i32> @ 004001A6 : int32)
   Class: Eq_151
   DataType: int32
   OrigDataType: int32
-T_152: (in r17_54 + strlen(r17_54, out r5_841, out r6_842, out r7_843) + -1<i32> @ 004001A6 : word32)
+T_152: (in r17_54 + strlen(r17_54, out r5_823, out r6_824, out r7_825) + -1<i32> @ 004001A6 : word32)
   Class: Eq_152
   DataType: word32
   OrigDataType: word32
-T_153: (in Mem45[r17_54 + strlen(r17_54, out r5_841, out r6_842, out r7_843) + -1<i32>:byte] @ 004001A6 : byte)
+T_153: (in Mem45[r17_54 + strlen(r17_54, out r5_823, out r6_824, out r7_825) + -1<i32>:byte] @ 004001A6 : byte)
   Class: Eq_153
   DataType: byte
   OrigDataType: byte
-T_154: (in CONVERT(Mem45[r17_54 + strlen(r17_54, out r5_841, out r6_842, out r7_843) + -1<i32>:byte], byte, word32) @ 004001A6 : word32)
+T_154: (in CONVERT(Mem45[r17_54 + strlen(r17_54, out r5_823, out r6_824, out r7_825) + -1<i32>:byte], byte, word32) @ 004001A6 : word32)
   Class: Eq_154
   DataType: word32
   OrigDataType: word32
@@ -18466,11 +18466,11 @@ T_175: (in signature of usage @ 0040094E : void)
   Class: Eq_174
   DataType: (ptr32 Eq_174)
   OrigDataType: 
-T_176: (in r3_844 @ 00400728 : word32)
+T_176: (in r3_826 @ 00400728 : word32)
   Class: Eq_176
   DataType: word32
   OrigDataType: word32
-T_177: (in out r3_844 @ 00400728 : word32)
+T_177: (in out r3_826 @ 00400728 : word32)
   Class: Eq_177
   DataType: word32
   OrigDataType: word32
@@ -18478,11 +18478,11 @@ T_178: (in r3Out @ 00400728 : word32)
   Class: Eq_177
   DataType: word32
   OrigDataType: word32
-T_179: (in r7_845 @ 00400728 : word32)
+T_179: (in r7_827 @ 00400728 : word32)
   Class: Eq_179
   DataType: word32
   OrigDataType: word32
-T_180: (in out r7_845 @ 00400728 : word32)
+T_180: (in out r7_827 @ 00400728 : word32)
   Class: Eq_180
   DataType: word32
   OrigDataType: word32
@@ -18490,11 +18490,11 @@ T_181: (in r7Out @ 00400728 : word32)
   Class: Eq_180
   DataType: word32
   OrigDataType: word32
-T_182: (in r11_846 @ 00400728 : word32)
+T_182: (in r11_828 @ 00400728 : word32)
   Class: Eq_182
   DataType: word32
   OrigDataType: word32
-T_183: (in out r11_846 @ 00400728 : word32)
+T_183: (in out r11_828 @ 00400728 : word32)
   Class: Eq_183
   DataType: word32
   OrigDataType: word32
@@ -18502,11 +18502,11 @@ T_184: (in r11Out @ 00400728 : word32)
   Class: Eq_183
   DataType: word32
   OrigDataType: word32
-T_185: (in r12_847 @ 00400728 : word32)
+T_185: (in r12_829 @ 00400728 : word32)
   Class: Eq_185
   DataType: word32
   OrigDataType: word32
-T_186: (in out r12_847 @ 00400728 : word32)
+T_186: (in out r12_829 @ 00400728 : word32)
   Class: Eq_186
   DataType: word32
   OrigDataType: word32
@@ -18514,11 +18514,11 @@ T_187: (in r12Out @ 00400728 : word32)
   Class: Eq_186
   DataType: word32
   OrigDataType: word32
-T_188: (in r17_848 @ 00400728 : word32)
+T_188: (in r17_830 @ 00400728 : word32)
   Class: Eq_188
   DataType: word32
   OrigDataType: word32
-T_189: (in out r17_848 @ 00400728 : word32)
+T_189: (in out r17_830 @ 00400728 : word32)
   Class: Eq_189
   DataType: int32
   OrigDataType: word32
@@ -18526,7 +18526,7 @@ T_190: (in r17Out @ 00400728 : int32)
   Class: Eq_189
   DataType: int32
   OrigDataType: word32
-T_191: (in usage(out r3_844, out r7_845, out r11_846, out r12_847, out r17_848) @ 00400728 : word32)
+T_191: (in usage(out r3_826, out r7_827, out r11_828, out r12_829, out r17_830) @ 00400728 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -18678,11 +18678,11 @@ T_228: (in Mem90[0x00412EF0<p32>:word32] @ 004001E6 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_229: (in r3_849 @ 004001E6 : word32)
+T_229: (in r3_831 @ 004001E6 : word32)
   Class: Eq_229
   DataType: word32
   OrigDataType: word32
-T_230: (in out r3_849 @ 004001E6 : word32)
+T_230: (in out r3_831 @ 004001E6 : word32)
   Class: Eq_230
   DataType: word32
   OrigDataType: word32
@@ -18690,11 +18690,11 @@ T_231: (in r3Out @ 004001E6 : word32)
   Class: Eq_230
   DataType: word32
   OrigDataType: word32
-T_232: (in r4_850 @ 004001E6 : word32)
+T_232: (in r4_832 @ 004001E6 : word32)
   Class: Eq_232
   DataType: word32
   OrigDataType: word32
-T_233: (in out r4_850 @ 004001E6 : word32)
+T_233: (in out r4_832 @ 004001E6 : word32)
   Class: Eq_233
   DataType: word32
   OrigDataType: word32
@@ -18702,11 +18702,11 @@ T_234: (in r4Out @ 004001E6 : word32)
   Class: Eq_233
   DataType: word32
   OrigDataType: word32
-T_235: (in r5_851 @ 004001E6 : word32)
+T_235: (in r5_833 @ 004001E6 : word32)
   Class: Eq_235
   DataType: word32
   OrigDataType: word32
-T_236: (in out r5_851 @ 004001E6 : word32)
+T_236: (in out r5_833 @ 004001E6 : word32)
   Class: Eq_236
   DataType: int32
   OrigDataType: word32
@@ -18714,11 +18714,11 @@ T_237: (in r5Out @ 004001E6 : int32)
   Class: Eq_236
   DataType: int32
   OrigDataType: word32
-T_238: (in r6_852 @ 004001E6 : word32)
+T_238: (in r6_834 @ 004001E6 : word32)
   Class: Eq_238
   DataType: word32
   OrigDataType: word32
-T_239: (in out r6_852 @ 004001E6 : word32)
+T_239: (in out r6_834 @ 004001E6 : word32)
   Class: Eq_239
   DataType: word32
   OrigDataType: word32
@@ -18734,11 +18734,11 @@ T_242: (in r8Out @ 004001E6 : word32)
   Class: Eq_241
   DataType: word32
   OrigDataType: word32
-T_243: (in r11_853 @ 004001E6 : word32)
+T_243: (in r11_835 @ 004001E6 : word32)
   Class: Eq_243
   DataType: word32
   OrigDataType: word32
-T_244: (in out r11_853 @ 004001E6 : word32)
+T_244: (in out r11_835 @ 004001E6 : word32)
   Class: Eq_244
   DataType: word32
   OrigDataType: word32
@@ -18746,11 +18746,11 @@ T_245: (in r11Out @ 004001E6 : word32)
   Class: Eq_244
   DataType: word32
   OrigDataType: word32
-T_246: (in r12_854 @ 004001E6 : word32)
+T_246: (in r12_836 @ 004001E6 : word32)
   Class: Eq_246
   DataType: word32
   OrigDataType: word32
-T_247: (in out r12_854 @ 004001E6 : word32)
+T_247: (in out r12_836 @ 004001E6 : word32)
   Class: Eq_247
   DataType: word32
   OrigDataType: word32
@@ -18758,7 +18758,7 @@ T_248: (in r12Out @ 004001E6 : word32)
   Class: Eq_247
   DataType: word32
   OrigDataType: word32
-T_249: (in fputs_unlocked(0x004108C4<p32>, stderr.u2, out r3_849, out r4_850, out r5_851, out r6_852, out r8_299, out r11_853, out r12_854) @ 004001E6 : word32)
+T_249: (in fputs_unlocked(0x004108C4<p32>, stderr.u2, out r3_831, out r4_832, out r5_833, out r6_834, out r8_299, out r11_835, out r12_836) @ 004001E6 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -18826,11 +18826,11 @@ T_265: (in CONVERT(r8_150 == 2<32>, bool, word32) @ 00400750 : word32)
   Class: Eq_258
   DataType: word32
   OrigDataType: word32
-T_266: (in r3_855 @ 00400750 : word32)
+T_266: (in r3_837 @ 00400750 : word32)
   Class: Eq_266
   DataType: word32
   OrigDataType: word32
-T_267: (in out r3_855 @ 00400750 : word32)
+T_267: (in out r3_837 @ 00400750 : word32)
   Class: Eq_39
   DataType: word32
   OrigDataType: word32
@@ -18862,7 +18862,7 @@ T_274: (in r8Out @ 00400750 : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_275: (in create_socket(fp - 0x58<32>, r6_148, (word32) (r8_150 == 2<32>), out r3_855, out r6_148, out r7_149, out r8_150) @ 00400750 : word32)
+T_275: (in create_socket(fp - 0x58<32>, r6_148, (word32) (r8_150 == 2<32>), out r3_837, out r6_148, out r7_149, out r8_150) @ 00400750 : word32)
   Class: Eq_275
   DataType: word32
   OrigDataType: word32
@@ -18910,11 +18910,11 @@ T_286: (in 1<32> @ 0040073A : word32)
   Class: Eq_285
   DataType: word32
   OrigDataType: word32
-T_287: (in r3_856 @ 0040073A : word32)
+T_287: (in r3_838 @ 0040073A : word32)
   Class: Eq_287
   DataType: word32
   OrigDataType: word32
-T_288: (in out r3_856 @ 0040073A : word32)
+T_288: (in out r3_838 @ 0040073A : word32)
   Class: Eq_288
   DataType: word32
   OrigDataType: word32
@@ -18922,11 +18922,11 @@ T_289: (in r3Out @ 0040073A : word32)
   Class: Eq_288
   DataType: word32
   OrigDataType: word32
-T_290: (in r4_857 @ 0040073A : word32)
+T_290: (in r4_839 @ 0040073A : word32)
   Class: Eq_290
   DataType: word32
   OrigDataType: word32
-T_291: (in out r4_857 @ 0040073A : word32)
+T_291: (in out r4_839 @ 0040073A : word32)
   Class: Eq_291
   DataType: word32
   OrigDataType: word32
@@ -18958,11 +18958,11 @@ T_298: (in r8Out @ 0040073A : word32)
   Class: Eq_297
   DataType: word32
   OrigDataType: word32
-T_299: (in r11_858 @ 0040073A : word32)
+T_299: (in r11_840 @ 0040073A : word32)
   Class: Eq_299
   DataType: word32
   OrigDataType: word32
-T_300: (in out r11_858 @ 0040073A : word32)
+T_300: (in out r11_840 @ 0040073A : word32)
   Class: Eq_300
   DataType: word32
   OrigDataType: word32
@@ -18970,11 +18970,11 @@ T_301: (in r11Out @ 0040073A : word32)
   Class: Eq_300
   DataType: word32
   OrigDataType: word32
-T_302: (in r12_859 @ 0040073A : word32)
+T_302: (in r12_841 @ 0040073A : word32)
   Class: Eq_302
   DataType: word32
   OrigDataType: word32
-T_303: (in out r12_859 @ 0040073A : word32)
+T_303: (in out r12_841 @ 0040073A : word32)
   Class: Eq_303
   DataType: word32
   OrigDataType: word32
@@ -18982,11 +18982,11 @@ T_304: (in r12Out @ 0040073A : word32)
   Class: Eq_303
   DataType: word32
   OrigDataType: word32
-T_305: (in r17_860 @ 0040073A : word32)
+T_305: (in r17_842 @ 0040073A : word32)
   Class: Eq_305
   DataType: word32
   OrigDataType: word32
-T_306: (in out r17_860 @ 0040073A : word32)
+T_306: (in out r17_842 @ 0040073A : word32)
   Class: Eq_306
   DataType: (ptr32 Eq_306)
   OrigDataType: word32
@@ -18994,7 +18994,7 @@ T_307: (in r17Out @ 0040073A : (ptr32 Eq_306))
   Class: Eq_306
   DataType: (ptr32 Eq_306)
   OrigDataType: word32
-T_308: (in modify_capability(r0, 1<32>, out r3_856, out r4_857, out r6_148, out r7_149, out r8_150, out r11_858, out r12_859, out r17_860) @ 0040073A : word32)
+T_308: (in modify_capability(r0, 1<32>, out r3_838, out r4_839, out r6_148, out r7_149, out r8_150, out r11_840, out r12_841, out r17_842) @ 0040073A : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -19050,19 +19050,19 @@ T_321: (in out r7_211 @ 00400770 : word32)
   Class: Eq_295
   DataType: word32
   OrigDataType: word32
-T_322: (in r8_861 @ 00400770 : word32)
+T_322: (in r8_843 @ 00400770 : word32)
   Class: Eq_322
   DataType: word32
   OrigDataType: word32
-T_323: (in out r8_861 @ 00400770 : word32)
+T_323: (in out r8_843 @ 00400770 : word32)
   Class: Eq_297
   DataType: word32
   OrigDataType: word32
-T_324: (in r11_862 @ 00400770 : word32)
+T_324: (in r11_844 @ 00400770 : word32)
   Class: Eq_324
   DataType: word32
   OrigDataType: word32
-T_325: (in out r11_862 @ 00400770 : word32)
+T_325: (in out r11_844 @ 00400770 : word32)
   Class: Eq_300
   DataType: word32
   OrigDataType: word32
@@ -19074,15 +19074,15 @@ T_327: (in out r12_199 @ 00400770 : word32)
   Class: Eq_303
   DataType: word32
   OrigDataType: word32
-T_328: (in r17_863 @ 00400770 : word32)
+T_328: (in r17_845 @ 00400770 : word32)
   Class: Eq_328
   DataType: word32
   OrigDataType: word32
-T_329: (in out r17_863 @ 00400770 : word32)
+T_329: (in out r17_845 @ 00400770 : word32)
   Class: Eq_306
   DataType: (ptr32 Eq_306)
   OrigDataType: word32
-T_330: (in modify_capability(r0, 0<32>, out r3_207, out r4_208, out r6_210, out r7_211, out r8_861, out r11_862, out r12_199, out r17_863) @ 00400770 : word32)
+T_330: (in modify_capability(r0, 0<32>, out r3_207, out r4_208, out r6_210, out r7_211, out r8_843, out r11_844, out r12_199, out r17_845) @ 00400770 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -19126,39 +19126,39 @@ T_340: (in CONVERT(r8_150 <u 0<32>, bool, word32) @ 0040076A : word32)
   Class: Eq_258
   DataType: word32
   OrigDataType: word32
-T_341: (in r3_864 @ 0040076A : word32)
+T_341: (in r3_846 @ 0040076A : word32)
   Class: Eq_341
   DataType: word32
   OrigDataType: word32
-T_342: (in out r3_864 @ 0040076A : word32)
+T_342: (in out r3_846 @ 0040076A : word32)
   Class: Eq_39
   DataType: word32
   OrigDataType: word32
-T_343: (in r6_865 @ 0040076A : word32)
+T_343: (in r6_847 @ 0040076A : word32)
   Class: Eq_343
   DataType: word32
   OrigDataType: word32
-T_344: (in out r6_865 @ 0040076A : word32)
+T_344: (in out r6_847 @ 0040076A : word32)
   Class: Eq_269
   DataType: word32
   OrigDataType: word32
-T_345: (in r7_866 @ 0040076A : word32)
+T_345: (in r7_848 @ 0040076A : word32)
   Class: Eq_345
   DataType: word32
   OrigDataType: word32
-T_346: (in out r7_866 @ 0040076A : word32)
+T_346: (in out r7_848 @ 0040076A : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_347: (in r8_867 @ 0040076A : word32)
+T_347: (in r8_849 @ 0040076A : word32)
   Class: Eq_347
   DataType: word32
   OrigDataType: word32
-T_348: (in out r8_867 @ 0040076A : word32)
+T_348: (in out r8_849 @ 0040076A : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_349: (in create_socket(fp - 0x4C<32>, r6_148, (word32) (r8_150 < 0<32>), out r3_864, out r6_865, out r7_866, out r8_867) @ 0040076A : word32)
+T_349: (in create_socket(fp - 0x4C<32>, r6_148, (word32) (r8_150 < 0<32>), out r3_846, out r6_847, out r7_848, out r8_849) @ 0040076A : word32)
   Class: Eq_275
   DataType: word32
   OrigDataType: word32
@@ -19266,11 +19266,11 @@ T_375: (in r4Out @ 004007A0 : word32)
   Class: Eq_374
   DataType: word32
   OrigDataType: word32
-T_376: (in r5_868 @ 004007A0 : word32)
+T_376: (in r5_850 @ 004007A0 : word32)
   Class: Eq_376
   DataType: word32
   OrigDataType: word32
-T_377: (in out r5_868 @ 004007A0 : word32)
+T_377: (in out r5_850 @ 004007A0 : word32)
   Class: Eq_377
   DataType: word32
   OrigDataType: word32
@@ -19278,11 +19278,11 @@ T_378: (in r5Out @ 004007A0 : word32)
   Class: Eq_377
   DataType: word32
   OrigDataType: word32
-T_379: (in r7_869 @ 004007A0 : word32)
+T_379: (in r7_851 @ 004007A0 : word32)
   Class: Eq_379
   DataType: word32
   OrigDataType: word32
-T_380: (in out r7_869 @ 004007A0 : word32)
+T_380: (in out r7_851 @ 004007A0 : word32)
   Class: Eq_380
   DataType: word32
   OrigDataType: word32
@@ -19290,7 +19290,7 @@ T_381: (in r7Out @ 004007A0 : word32)
   Class: Eq_380
   DataType: word32
   OrigDataType: word32
-T_382: (in setsockopt(out r3_207, out r4_208, out r5_868, out r7_869) @ 004007A0 : word32)
+T_382: (in setsockopt(out r3_207, out r4_208, out r5_850, out r7_851) @ 004007A0 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -19396,11 +19396,11 @@ T_405: (in fp - 0x40<32> @ 004007DC : word32)
   Class: Eq_400
   DataType: (ptr32 Eq_400)
   OrigDataType: ptr32
-T_406: (in r4_870 @ 004007DC : word32)
+T_406: (in r4_852 @ 004007DC : word32)
   Class: Eq_406
   DataType: word32
   OrigDataType: word32
-T_407: (in out r4_870 @ 004007DC : word32)
+T_407: (in out r4_852 @ 004007DC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -19428,11 +19428,11 @@ T_413: (in r11Out @ 004007DC : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_414: (in r12_871 @ 004007DC : word32)
+T_414: (in r12_853 @ 004007DC : word32)
   Class: Eq_414
   DataType: word32
   OrigDataType: word32
-T_415: (in out r12_871 @ 004007DC : word32)
+T_415: (in out r12_853 @ 004007DC : word32)
   Class: Eq_326
   DataType: int32
   OrigDataType: word32
@@ -19440,7 +19440,7 @@ T_416: (in r12Out @ 004007DC : int32)
   Class: Eq_326
   DataType: int32
   OrigDataType: word32
-T_417: (in getaddrinfo(r0, r2_204, r3_207, r20_130, 0<32>, fp - 0x40<32>, r12_199, r20_130, out r4_870, out r8_299, out r11_286, out r12_871) @ 004007DC : word32)
+T_417: (in getaddrinfo(r0, r2_204, r3_207, r20_130, 0<32>, fp - 0x40<32>, r12_199, r20_130, out r4_852, out r8_299, out r11_286, out r12_853) @ 004007DC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -19488,23 +19488,23 @@ T_428: (in out r4_257 @ 004007CE : word32)
   Class: Eq_374
   DataType: word32
   OrigDataType: word32
-T_429: (in r5_872 @ 004007CE : word32)
+T_429: (in r5_854 @ 004007CE : word32)
   Class: Eq_429
   DataType: word32
   OrigDataType: word32
-T_430: (in out r5_872 @ 004007CE : word32)
+T_430: (in out r5_854 @ 004007CE : word32)
   Class: Eq_377
   DataType: word32
   OrigDataType: word32
-T_431: (in r7_873 @ 004007CE : word32)
+T_431: (in r7_855 @ 004007CE : word32)
   Class: Eq_431
   DataType: word32
   OrigDataType: word32
-T_432: (in out r7_873 @ 004007CE : word32)
+T_432: (in out r7_855 @ 004007CE : word32)
   Class: Eq_380
   DataType: word32
   OrigDataType: word32
-T_433: (in setsockopt(out r3_207, out r4_257, out r5_872, out r7_873) @ 004007CE : word32)
+T_433: (in setsockopt(out r3_207, out r4_257, out r5_854, out r7_855) @ 004007CE : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -19544,15 +19544,15 @@ T_442: (in fprintf @ 004007F6 : ptr32)
   Class: Eq_57
   DataType: (ptr32 Eq_57)
   OrigDataType: (ptr32 (fn T_445 (T_444)))
-T_443: (in r7_874 @ 004007F6 : word32)
+T_443: (in r7_856 @ 004007F6 : word32)
   Class: Eq_443
   DataType: word32
   OrigDataType: word32
-T_444: (in out r7_874 @ 004007F6 : word32)
+T_444: (in out r7_856 @ 004007F6 : word32)
   Class: Eq_60
   DataType: word32
   OrigDataType: word32
-T_445: (in fprintf(out r7_874) @ 004007F6 : word32)
+T_445: (in fprintf(out r7_856) @ 004007F6 : word32)
   Class: Eq_62
   DataType: word32
   OrigDataType: word32
@@ -19588,11 +19588,11 @@ T_453: (in r11 @ 00400814 : Eq_2)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_454: (in r3_875 @ 00400814 : word32)
+T_454: (in r3_857 @ 00400814 : word32)
   Class: Eq_454
   DataType: word32
   OrigDataType: word32
-T_455: (in out r3_875 @ 00400814 : word32)
+T_455: (in out r3_857 @ 00400814 : word32)
   Class: Eq_455
   DataType: word32
   OrigDataType: word32
@@ -19600,11 +19600,11 @@ T_456: (in r3Out @ 00400814 : word32)
   Class: Eq_455
   DataType: word32
   OrigDataType: word32
-T_457: (in r11_876 @ 00400814 : word32)
+T_457: (in r11_858 @ 00400814 : word32)
   Class: Eq_457
   DataType: word32
   OrigDataType: word32
-T_458: (in out r11_876 @ 00400814 : word32)
+T_458: (in out r11_858 @ 00400814 : word32)
   Class: Eq_458
   DataType: word32
   OrigDataType: word32
@@ -19612,7 +19612,7 @@ T_459: (in r11Out @ 00400814 : word32)
   Class: Eq_458
   DataType: word32
   OrigDataType: word32
-T_460: (in freeaddrinfo(r0, r4_302, r11_286, out r3_875, out r11_876) @ 00400814 : word32)
+T_460: (in freeaddrinfo(r0, r4_302, r11_286, out r3_857, out r11_858) @ 00400814 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -19848,15 +19848,15 @@ T_518: (in fprintf @ 004002B6 : ptr32)
   Class: Eq_57
   DataType: (ptr32 Eq_57)
   OrigDataType: (ptr32 (fn T_521 (T_520)))
-T_519: (in r7_884 @ 004002B6 : word32)
+T_519: (in r7_866 @ 004002B6 : word32)
   Class: Eq_519
   DataType: word32
   OrigDataType: word32
-T_520: (in out r7_884 @ 004002B6 : word32)
+T_520: (in out r7_866 @ 004002B6 : word32)
   Class: Eq_60
   DataType: word32
   OrigDataType: word32
-T_521: (in fprintf(out r7_884) @ 004002B6 : word32)
+T_521: (in fprintf(out r7_866) @ 004002B6 : word32)
   Class: Eq_62
   DataType: word32
   OrigDataType: word32
@@ -34161,23 +34161,23 @@ T_4062: (in out r4_37 @ 00401F8E : word32)
   Class: Eq_3992
   DataType: word32
   OrigDataType: word32
-T_4063: (in r6_815 @ 00401F8E : word32)
+T_4063: (in r6_809 @ 00401F8E : word32)
   Class: Eq_4063
   DataType: word32
   OrigDataType: word32
-T_4064: (in out r6_815 @ 00401F8E : word32)
+T_4064: (in out r6_809 @ 00401F8E : word32)
   Class: Eq_3995
   DataType: word32
   OrigDataType: word32
-T_4065: (in r17_816 @ 00401F8E : word32)
+T_4065: (in r17_810 @ 00401F8E : word32)
   Class: Eq_4065
   DataType: word32
   OrigDataType: word32
-T_4066: (in out r17_816 @ 00401F8E : word32)
+T_4066: (in out r17_810 @ 00401F8E : word32)
   Class: Eq_3998
   DataType: (ptr32 Eq_3998)
   OrigDataType: word32
-T_4067: (in fn004021B0(fp - 0x28<32>, out r4_37, out r6_815, out r17_816) @ 00401F8E : word32)
+T_4067: (in fn004021B0(fp - 0x28<32>, out r4_37, out r6_809, out r17_810) @ 00401F8E : word32)
   Class: Eq_1401
   DataType: word32
   OrigDataType: word32
@@ -34245,19 +34245,19 @@ T_4083: (in fn004021B0 @ 00401EC8 : ptr32)
   Class: Eq_3985
   DataType: (ptr32 Eq_3985)
   OrigDataType: (ptr32 (fn T_4090 (T_4047, T_4085, T_4087, T_4089)))
-T_4084: (in r4_817 @ 00401EC8 : word32)
+T_4084: (in r4_811 @ 00401EC8 : word32)
   Class: Eq_4084
   DataType: word32
   OrigDataType: word32
-T_4085: (in out r4_817 @ 00401EC8 : word32)
+T_4085: (in out r4_811 @ 00401EC8 : word32)
   Class: Eq_3992
   DataType: word32
   OrigDataType: word32
-T_4086: (in r6_818 @ 00401EC8 : word32)
+T_4086: (in r6_812 @ 00401EC8 : word32)
   Class: Eq_4086
   DataType: word32
   OrigDataType: word32
-T_4087: (in out r6_818 @ 00401EC8 : word32)
+T_4087: (in out r6_812 @ 00401EC8 : word32)
   Class: Eq_3995
   DataType: word32
   OrigDataType: word32
@@ -34269,7 +34269,7 @@ T_4089: (in out r17_106 @ 00401EC8 : word32)
   Class: Eq_3998
   DataType: (ptr32 Eq_3998)
   OrigDataType: word32
-T_4090: (in fn004021B0(&g_ptr454490, out r4_817, out r6_818, out r17_106) @ 00401EC8 : word32)
+T_4090: (in fn004021B0(&g_ptr454490, out r4_811, out r6_812, out r17_106) @ 00401EC8 : word32)
   Class: Eq_1401
   DataType: word32
   OrigDataType: word32
@@ -34397,15 +34397,15 @@ T_4121: (in print_timestamp @ 00401F08 : ptr32)
   Class: Eq_3117
   DataType: (ptr32 Eq_3117)
   OrigDataType: (ptr32 (fn T_4124 (T_4123)))
-T_4122: (in r11_819 @ 00401F08 : word32)
+T_4122: (in r11_813 @ 00401F08 : word32)
   Class: Eq_4122
   DataType: word32
   OrigDataType: word32
-T_4123: (in out r11_819 @ 00401F08 : word32)
+T_4123: (in out r11_813 @ 00401F08 : word32)
   Class: Eq_3120
   DataType: word32
   OrigDataType: word32
-T_4124: (in print_timestamp(out r11_819) @ 00401F08 : word32)
+T_4124: (in print_timestamp(out r11_813) @ 00401F08 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -34417,39 +34417,39 @@ T_4126: (in 0x0041131C<p32> @ 00401F1C : ptr32)
   Class: Eq_2
   DataType: cu8
   OrigDataType: ptr32
-T_4127: (in r4_820 @ 00401F1C : word32)
+T_4127: (in r4_814 @ 00401F1C : word32)
   Class: Eq_4127
   DataType: word32
   OrigDataType: word32
-T_4128: (in out r4_820 @ 00401F1C : word32)
+T_4128: (in out r4_814 @ 00401F1C : word32)
   Class: Eq_794
   DataType: word32
   OrigDataType: word32
-T_4129: (in r7_821 @ 00401F1C : word32)
+T_4129: (in r7_815 @ 00401F1C : word32)
   Class: Eq_4129
   DataType: word32
   OrigDataType: word32
-T_4130: (in out r7_821 @ 00401F1C : word32)
+T_4130: (in out r7_815 @ 00401F1C : word32)
   Class: Eq_797
   DataType: word32
   OrigDataType: word32
-T_4131: (in r11_822 @ 00401F1C : word32)
+T_4131: (in r11_816 @ 00401F1C : word32)
   Class: Eq_4131
   DataType: word32
   OrigDataType: word32
-T_4132: (in out r11_822 @ 00401F1C : word32)
+T_4132: (in out r11_816 @ 00401F1C : word32)
   Class: Eq_800
   DataType: word32
   OrigDataType: word32
-T_4133: (in r14_823 @ 00401F1C : word32)
+T_4133: (in r14_817 @ 00401F1C : word32)
   Class: Eq_4133
   DataType: word32
   OrigDataType: word32
-T_4134: (in out r14_823 @ 00401F1C : word32)
+T_4134: (in out r14_817 @ 00401F1C : word32)
   Class: Eq_803
   DataType: word32
   OrigDataType: word32
-T_4135: (in printf(0x0041131C<p32>, out r4_820, out r7_821, out r11_822, out r14_823) @ 00401F1C : word32)
+T_4135: (in printf(0x0041131C<p32>, out r4_814, out r7_815, out r11_816, out r14_817) @ 00401F1C : word32)
   Class: Eq_805
   DataType: word32
   OrigDataType: word32
@@ -34833,19 +34833,19 @@ T_4230: (in signature of in_flight @ 00401BB0 : void)
   Class: Eq_4229
   DataType: (ptr32 Eq_4229)
   OrigDataType: 
-T_4231: (in r7_824 @ 00402038 : word32)
+T_4231: (in r7_818 @ 00402038 : word32)
   Class: Eq_4231
   DataType: word32
   OrigDataType: word32
-T_4232: (in out r7_824 @ 00402038 : word32)
+T_4232: (in out r7_818 @ 00402038 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_4233: (in in_flight(out r7_824) @ 00402038 : word32)
+T_4233: (in in_flight(out r7_818) @ 00402038 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: int32
-T_4234: (in in_flight(out r7_824) >= r5_220 @ 00402038 : bool)
+T_4234: (in in_flight(out r7_818) >= r5_220 @ 00402038 : bool)
   Class: Eq_4234
   DataType: bool
   OrigDataType: bool
@@ -34961,43 +34961,43 @@ T_4262: (in 0x00411340<p32> @ 00402122 : ptr32)
   Class: Eq_2
   DataType: cu8
   OrigDataType: ptr32
-T_4263: (in r3_825 @ 00402122 : word32)
+T_4263: (in r3_819 @ 00402122 : word32)
   Class: Eq_4263
   DataType: word32
   OrigDataType: word32
-T_4264: (in out r3_825 @ 00402122 : word32)
+T_4264: (in out r3_819 @ 00402122 : word32)
   Class: Eq_3709
   DataType: word32
   OrigDataType: word32
-T_4265: (in r6_826 @ 00402122 : word32)
+T_4265: (in r6_820 @ 00402122 : word32)
   Class: Eq_4265
   DataType: word32
   OrigDataType: word32
-T_4266: (in out r6_826 @ 00402122 : word32)
+T_4266: (in out r6_820 @ 00402122 : word32)
   Class: Eq_3712
   DataType: word32
   OrigDataType: word32
-T_4267: (in r7_827 @ 00402122 : word32)
+T_4267: (in r7_821 @ 00402122 : word32)
   Class: Eq_4267
   DataType: word32
   OrigDataType: word32
-T_4268: (in out r7_827 @ 00402122 : word32)
+T_4268: (in out r7_821 @ 00402122 : word32)
   Class: Eq_3715
   DataType: word32
   OrigDataType: word32
-T_4269: (in r8_828 @ 00402122 : word32)
+T_4269: (in r8_822 @ 00402122 : word32)
   Class: Eq_4269
   DataType: word32
   OrigDataType: word32
-T_4270: (in out r8_828 @ 00402122 : word32)
+T_4270: (in out r8_822 @ 00402122 : word32)
   Class: Eq_3718
   DataType: word32
   OrigDataType: word32
-T_4271: (in r11_829 @ 00402122 : word32)
+T_4271: (in r11_823 @ 00402122 : word32)
   Class: Eq_4271
   DataType: word32
   OrigDataType: word32
-T_4272: (in out r11_829 @ 00402122 : word32)
+T_4272: (in out r11_823 @ 00402122 : word32)
   Class: Eq_3721
   DataType: word32
   OrigDataType: word32
@@ -35005,15 +35005,15 @@ T_4273: (in out r12 @ 00402122 : word32)
   Class: Eq_3724
   DataType: word32
   OrigDataType: word32
-T_4274: (in r17_830 @ 00402122 : word32)
+T_4274: (in r17_824 @ 00402122 : word32)
   Class: Eq_4274
   DataType: word32
   OrigDataType: word32
-T_4275: (in out r17_830 @ 00402122 : word32)
+T_4275: (in out r17_824 @ 00402122 : word32)
   Class: Eq_3727
   DataType: word32
   OrigDataType: word32
-T_4276: (in fn00401E7A(0x00411340<p32>, out r3_825, out r6_826, out r7_827, out r8_828, out r11_829, out r12, out r17_830) @ 00402122 : word32)
+T_4276: (in fn00401E7A(0x00411340<p32>, out r3_819, out r6_820, out r7_821, out r8_822, out r11_823, out r12, out r17_824) @ 00402122 : word32)
   Class: Eq_3701
   DataType: word32
   OrigDataType: word32
@@ -115668,87 +115668,87 @@ T_24374: (in 0x10<32> @ 004099FC : word32)
   Class: Eq_2
   DataType: cu8
   OrigDataType: word32
-T_24375: (in r3_390 @ 004099FC : word32)
+T_24375: (in r3_387 @ 004099FC : word32)
   Class: Eq_24375
   DataType: word32
   OrigDataType: word32
-T_24376: (in out r3_390 @ 004099FC : word32)
+T_24376: (in out r3_387 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24377: (in r5_391 @ 004099FC : word32)
+T_24377: (in r5_388 @ 004099FC : word32)
   Class: Eq_24377
   DataType: word32
   OrigDataType: word32
-T_24378: (in out r5_391 @ 004099FC : word32)
+T_24378: (in out r5_388 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24379: (in r6_392 @ 004099FC : word32)
+T_24379: (in r6_389 @ 004099FC : word32)
   Class: Eq_24379
   DataType: word32
   OrigDataType: word32
-T_24380: (in out r6_392 @ 004099FC : word32)
+T_24380: (in out r6_389 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24381: (in r7_393 @ 004099FC : word32)
+T_24381: (in r7_390 @ 004099FC : word32)
   Class: Eq_24381
   DataType: word32
   OrigDataType: word32
-T_24382: (in out r7_393 @ 004099FC : word32)
+T_24382: (in out r7_390 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24383: (in r8_394 @ 004099FC : word32)
+T_24383: (in r8_391 @ 004099FC : word32)
   Class: Eq_24383
   DataType: word32
   OrigDataType: word32
-T_24384: (in out r8_394 @ 004099FC : word32)
+T_24384: (in out r8_391 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24385: (in r9_395 @ 004099FC : word32)
+T_24385: (in r9_392 @ 004099FC : word32)
   Class: Eq_24385
   DataType: word32
   OrigDataType: word32
-T_24386: (in out r9_395 @ 004099FC : word32)
+T_24386: (in out r9_392 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24387: (in r11_396 @ 004099FC : word32)
+T_24387: (in r11_393 @ 004099FC : word32)
   Class: Eq_24387
   DataType: word32
   OrigDataType: word32
-T_24388: (in out r11_396 @ 004099FC : word32)
+T_24388: (in out r11_393 @ 004099FC : word32)
   Class: Eq_931
   DataType: (ptr32 Eq_2)
   OrigDataType: word32
-T_24389: (in r12_397 @ 004099FC : word32)
+T_24389: (in r12_394 @ 004099FC : word32)
   Class: Eq_24389
   DataType: word32
   OrigDataType: word32
-T_24390: (in out r12_397 @ 004099FC : word32)
+T_24390: (in out r12_394 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24391: (in r13_398 @ 004099FC : word32)
+T_24391: (in r13_395 @ 004099FC : word32)
   Class: Eq_24391
   DataType: word32
   OrigDataType: word32
-T_24392: (in out r13_398 @ 004099FC : word32)
+T_24392: (in out r13_395 @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24393: (in r14_399 @ 004099FC : word32)
+T_24393: (in r14_396 @ 004099FC : word32)
   Class: Eq_24393
   DataType: word32
   OrigDataType: word32
-T_24394: (in out r14_399 @ 004099FC : word32)
+T_24394: (in out r14_396 @ 004099FC : word32)
   Class: Eq_940
   DataType: ui32
   OrigDataType: word32
-T_24395: (in memcpy(fp - 0xF8<32>, r6, 0x10<32>, out r3_390, out r5_391, out r6_392, out r7_393, out r8_394, out r9_395, out r11_396, out r12_397, out r13_398, out r14_399) @ 004099FC : word32)
+T_24395: (in memcpy(fp - 0xF8<32>, r6, 0x10<32>, out r3_387, out r5_388, out r6_389, out r7_390, out r8_391, out r9_392, out r11_393, out r12_394, out r13_395, out r14_396) @ 004099FC : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -115772,39 +115772,39 @@ T_24400: (in 0x28<32> @ 00409A08 : word32)
   Class: Eq_2
   DataType: cu8
   OrigDataType: word32
-T_24401: (in r6_400 @ 00409A08 : word32)
+T_24401: (in r6_397 @ 00409A08 : word32)
   Class: Eq_24401
   DataType: word32
   OrigDataType: word32
-T_24402: (in out r6_400 @ 00409A08 : word32)
+T_24402: (in out r6_397 @ 00409A08 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24403: (in r7_401 @ 00409A08 : word32)
+T_24403: (in r7_398 @ 00409A08 : word32)
   Class: Eq_24403
   DataType: word32
   OrigDataType: word32
-T_24404: (in out r7_401 @ 00409A08 : word32)
+T_24404: (in out r7_398 @ 00409A08 : word32)
   Class: Eq_98
   DataType: Eq_98
   OrigDataType: word32
-T_24405: (in r8_402 @ 00409A08 : word32)
+T_24405: (in r8_399 @ 00409A08 : word32)
   Class: Eq_24405
   DataType: word32
   OrigDataType: word32
-T_24406: (in out r8_402 @ 00409A08 : word32)
+T_24406: (in out r8_399 @ 00409A08 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24407: (in r10_403 @ 00409A08 : word32)
+T_24407: (in r10_400 @ 00409A08 : word32)
   Class: Eq_24407
   DataType: word32
   OrigDataType: word32
-T_24408: (in out r10_403 @ 00409A08 : word32)
+T_24408: (in out r10_400 @ 00409A08 : word32)
   Class: Eq_114
   DataType: (ptr32 Eq_114)
   OrigDataType: word32
-T_24409: (in memset(&tLocE8, 0<32>, 0x28<32>, out r6_400, out r7_401, out r8_402, out r10_403) @ 00409A08 : word32)
+T_24409: (in memset(&tLocE8, 0<32>, 0x28<32>, out r6_397, out r7_398, out r8_399, out r10_400) @ 00409A08 : word32)
   Class: Eq_98
   DataType: Eq_98
   OrigDataType: word32
@@ -115848,51 +115848,51 @@ T_24419: (in 0x10<32> @ 00409A20 : word32)
   Class: Eq_2
   DataType: cu8
   OrigDataType: word32
-T_24420: (in r3_404 @ 00409A20 : word32)
+T_24420: (in r3_401 @ 00409A20 : word32)
   Class: Eq_24420
   DataType: word32
   OrigDataType: word32
-T_24421: (in out r3_404 @ 00409A20 : word32)
+T_24421: (in out r3_401 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24422: (in r5_405 @ 00409A20 : word32)
+T_24422: (in r5_402 @ 00409A20 : word32)
   Class: Eq_24422
   DataType: word32
   OrigDataType: word32
-T_24423: (in out r5_405 @ 00409A20 : word32)
+T_24423: (in out r5_402 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24424: (in r6_406 @ 00409A20 : word32)
+T_24424: (in r6_403 @ 00409A20 : word32)
   Class: Eq_24424
   DataType: word32
   OrigDataType: word32
-T_24425: (in out r6_406 @ 00409A20 : word32)
+T_24425: (in out r6_403 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24426: (in r7_407 @ 00409A20 : word32)
+T_24426: (in r7_404 @ 00409A20 : word32)
   Class: Eq_24426
   DataType: word32
   OrigDataType: word32
-T_24427: (in out r7_407 @ 00409A20 : word32)
+T_24427: (in out r7_404 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24428: (in r8_408 @ 00409A20 : word32)
+T_24428: (in r8_405 @ 00409A20 : word32)
   Class: Eq_24428
   DataType: word32
   OrigDataType: word32
-T_24429: (in out r8_408 @ 00409A20 : word32)
+T_24429: (in out r8_405 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24430: (in r9_409 @ 00409A20 : word32)
+T_24430: (in r9_406 @ 00409A20 : word32)
   Class: Eq_24430
   DataType: word32
   OrigDataType: word32
-T_24431: (in out r9_409 @ 00409A20 : word32)
+T_24431: (in out r9_406 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -115904,11 +115904,11 @@ T_24433: (in out r11_64 @ 00409A20 : word32)
   Class: Eq_931
   DataType: (ptr32 Eq_2)
   OrigDataType: word32
-T_24434: (in r12_410 @ 00409A20 : word32)
+T_24434: (in r12_407 @ 00409A20 : word32)
   Class: Eq_24434
   DataType: word32
   OrigDataType: word32
-T_24435: (in out r12_410 @ 00409A20 : word32)
+T_24435: (in out r12_407 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -115920,15 +115920,15 @@ T_24437: (in out r13_57 @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24438: (in r14_411 @ 00409A20 : word32)
+T_24438: (in r14_408 @ 00409A20 : word32)
   Class: Eq_24438
   DataType: word32
   OrigDataType: word32
-T_24439: (in out r14_411 @ 00409A20 : word32)
+T_24439: (in out r14_408 @ 00409A20 : word32)
   Class: Eq_940
   DataType: ui32
   OrigDataType: word32
-T_24440: (in memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_404, out r5_405, out r6_406, out r7_407, out r8_408, out r9_409, out r11_64, out r12_410, out r13_57, out r14_411) @ 00409A20 : word32)
+T_24440: (in memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_401, out r5_402, out r6_403, out r7_404, out r8_405, out r9_406, out r11_64, out r12_407, out r13_57, out r14_408) @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -116000,7 +116000,7 @@ T_24457: (in out r14_163 @ 00409A20 : word32)
   Class: Eq_21926
   DataType: word32
   OrigDataType: word32
-T_24458: (in printf_core(memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_404, out r5_405, out r6_406, out r7_407, out r8_408, out r9_409, out r11_64, out r12_410, out r13_57, out r14_411), 0<32>, r5, fp - 0x108<32>, r11_64, r13_57, r5, out r3_151, out r4_79, out r5_214, out r7_212, out r11_160, out r13_89, out r14_163) @ 00409A20 : word32)
+T_24458: (in printf_core(memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_401, out r5_402, out r6_403, out r7_404, out r8_405, out r9_406, out r11_64, out r12_407, out r13_57, out r14_408), 0<32>, r5, fp - 0x108<32>, r11_64, r13_57, r5, out r3_151, out r4_79, out r5_214, out r7_212, out r11_160, out r13_89, out r14_163) @ 00409A20 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -116084,11 +116084,11 @@ T_24478: (in __lockfile @ 00409A32 : ptr32)
   Class: Eq_19886
   DataType: (ptr32 Eq_19886)
   OrigDataType: (ptr32 (fn T_24489 (T_20220, T_24480, T_24482, T_24484, T_24486, T_24488)))
-T_24479: (in r3_412 @ 00409A32 : word32)
+T_24479: (in r3_409 @ 00409A32 : word32)
   Class: Eq_24479
   DataType: word32
   OrigDataType: word32
-T_24480: (in out r3_412 @ 00409A32 : word32)
+T_24480: (in out r3_409 @ 00409A32 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -116100,31 +116100,31 @@ T_24482: (in out r4_101 @ 00409A32 : word32)
   Class: Eq_19893
   DataType: ptr32
   OrigDataType: word32
-T_24483: (in r5_413 @ 00409A32 : word32)
+T_24483: (in r5_410 @ 00409A32 : word32)
   Class: Eq_24483
   DataType: word32
   OrigDataType: word32
-T_24484: (in out r5_413 @ 00409A32 : word32)
+T_24484: (in out r5_410 @ 00409A32 : word32)
   Class: Eq_19896
   DataType: word32
   OrigDataType: word32
-T_24485: (in r8_414 @ 00409A32 : word32)
+T_24485: (in r8_411 @ 00409A32 : word32)
   Class: Eq_24485
   DataType: word32
   OrigDataType: word32
-T_24486: (in out r8_414 @ 00409A32 : word32)
+T_24486: (in out r8_411 @ 00409A32 : word32)
   Class: Eq_19899
   DataType: word32
   OrigDataType: word32
-T_24487: (in r9_415 @ 00409A32 : word32)
+T_24487: (in r9_412 @ 00409A32 : word32)
   Class: Eq_24487
   DataType: word32
   OrigDataType: word32
-T_24488: (in out r9_415 @ 00409A32 : word32)
+T_24488: (in out r9_412 @ 00409A32 : word32)
   Class: Eq_19902
   DataType: word32
   OrigDataType: word32
-T_24489: (in __lockfile(r4, out r3_412, out r4_101, out r5_413, out r8_414, out r9_415) @ 00409A32 : word32)
+T_24489: (in __lockfile(r4, out r3_409, out r4_101, out r5_410, out r8_411, out r9_412) @ 00409A32 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -116200,19 +116200,19 @@ T_24507: (in out r4_152 @ 00409A6E : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24508: (in r5_416 @ 00409A6E : word32)
+T_24508: (in r5_413 @ 00409A6E : word32)
   Class: Eq_24508
   DataType: word32
   OrigDataType: word32
-T_24509: (in out r5_416 @ 00409A6E : word32)
+T_24509: (in out r5_413 @ 00409A6E : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24510: (in r7_417 @ 00409A6E : word32)
+T_24510: (in r7_414 @ 00409A6E : word32)
   Class: Eq_24510
   DataType: word32
   OrigDataType: word32
-T_24511: (in out r7_417 @ 00409A6E : word32)
+T_24511: (in out r7_414 @ 00409A6E : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -116220,11 +116220,11 @@ T_24512: (in out r11_160 @ 00409A6E : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
-T_24513: (in r13_418 @ 00409A6E : word32)
+T_24513: (in r13_415 @ 00409A6E : word32)
   Class: Eq_24513
   DataType: word32
   OrigDataType: word32
-T_24514: (in out r13_418 @ 00409A6E : word32)
+T_24514: (in out r13_415 @ 00409A6E : word32)
   Class: Eq_21310
   DataType: int32
   OrigDataType: word32
@@ -116232,7 +116232,7 @@ T_24515: (in out r14_163 @ 00409A6E : word32)
   Class: Eq_21926
   DataType: word32
   OrigDataType: word32
-T_24516: (in printf_core(r2_146, r4, r5, fp - 0x108<32>, r11_160, r13_89, r5, out r3_151, out r4_152, out r5_416, out r7_417, out r11_160, out r13_418, out r14_163) @ 00409A6E : word32)
+T_24516: (in printf_core(r2_146, r4, r5, fp - 0x108<32>, r11_160, r13_89, r5, out r3_151, out r4_152, out r5_413, out r7_414, out r11_160, out r13_415, out r14_163) @ 00409A6E : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -116340,11 +116340,11 @@ T_24542: (in __unlockfile @ 00409AA4 : ptr32)
   Class: Eq_19925
   DataType: (ptr32 Eq_19925)
   OrigDataType: (ptr32 (fn T_24553 (T_20220, T_24544, T_24545, T_24547, T_24548, T_24550, T_24552)))
-T_24543: (in r4_419 @ 00409AA4 : word32)
+T_24543: (in r4_416 @ 00409AA4 : word32)
   Class: Eq_24543
   DataType: word32
   OrigDataType: word32
-T_24544: (in out r4_419 @ 00409AA4 : word32)
+T_24544: (in out r4_416 @ 00409AA4 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -116352,11 +116352,11 @@ T_24545: (in out r5_214 @ 00409AA4 : word32)
   Class: Eq_19932
   DataType: ui32
   OrigDataType: ui32
-T_24546: (in r6_420 @ 00409AA4 : word32)
+T_24546: (in r6_417 @ 00409AA4 : word32)
   Class: Eq_24546
   DataType: word32
   OrigDataType: word32
-T_24547: (in out r6_420 @ 00409AA4 : word32)
+T_24547: (in out r6_417 @ 00409AA4 : word32)
   Class: Eq_19935
   DataType: word32
   OrigDataType: word32
@@ -116364,23 +116364,23 @@ T_24548: (in out r7_212 @ 00409AA4 : word32)
   Class: Eq_19938
   DataType: uint32
   OrigDataType: ui32
-T_24549: (in r8_421 @ 00409AA4 : word32)
+T_24549: (in r8_418 @ 00409AA4 : word32)
   Class: Eq_24549
   DataType: word32
   OrigDataType: word32
-T_24550: (in out r8_421 @ 00409AA4 : word32)
+T_24550: (in out r8_418 @ 00409AA4 : word32)
   Class: Eq_19941
   DataType: word32
   OrigDataType: word32
-T_24551: (in r9_422 @ 00409AA4 : word32)
+T_24551: (in r9_419 @ 00409AA4 : word32)
   Class: Eq_24551
   DataType: word32
   OrigDataType: word32
-T_24552: (in out r9_422 @ 00409AA4 : word32)
+T_24552: (in out r9_419 @ 00409AA4 : word32)
   Class: Eq_19944
   DataType: word32
   OrigDataType: word32
-T_24553: (in __unlockfile(r4, out r4_419, out r5_214, out r6_420, out r7_212, out r8_421, out r9_422) @ 00409AA4 : word32)
+T_24553: (in __unlockfile(r4, out r4_416, out r5_214, out r6_417, out r7_212, out r8_418, out r9_419) @ 00409AA4 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -163336,55 +163336,55 @@ T_36217: (in __syscall @ 0040DD5C : ptr32)
   Class: Eq_9445
   DataType: (ptr32 Eq_9445)
   OrigDataType: (ptr32 (fn T_36230 (T_36219, T_36221, T_36223, T_36225, T_36227, T_36229)))
-T_36218: (in r4_180 @ 0040DD5C : word32)
+T_36218: (in r4_174 @ 0040DD5C : word32)
   Class: Eq_36218
   DataType: word32
   OrigDataType: word32
-T_36219: (in out r4_180 @ 0040DD5C : word32)
+T_36219: (in out r4_174 @ 0040DD5C : word32)
   Class: Eq_9448
   DataType: (ptr32 Eq_9448)
   OrigDataType: word32
-T_36220: (in r5_181 @ 0040DD5C : word32)
+T_36220: (in r5_175 @ 0040DD5C : word32)
   Class: Eq_36220
   DataType: word32
   OrigDataType: word32
-T_36221: (in out r5_181 @ 0040DD5C : word32)
+T_36221: (in out r5_175 @ 0040DD5C : word32)
   Class: Eq_9451
   DataType: (ptr32 word32)
   OrigDataType: word32
-T_36222: (in r6_182 @ 0040DD5C : word32)
+T_36222: (in r6_176 @ 0040DD5C : word32)
   Class: Eq_36222
   DataType: word32
   OrigDataType: word32
-T_36223: (in out r6_182 @ 0040DD5C : word32)
+T_36223: (in out r6_176 @ 0040DD5C : word32)
   Class: Eq_9454
   DataType: (ptr32 Eq_9454)
   OrigDataType: word32
-T_36224: (in r7_183 @ 0040DD5C : word32)
+T_36224: (in r7_177 @ 0040DD5C : word32)
   Class: Eq_36224
   DataType: word32
   OrigDataType: word32
-T_36225: (in out r7_183 @ 0040DD5C : word32)
+T_36225: (in out r7_177 @ 0040DD5C : word32)
   Class: Eq_9457
   DataType: word32
   OrigDataType: word32
-T_36226: (in r8_184 @ 0040DD5C : word32)
+T_36226: (in r8_178 @ 0040DD5C : word32)
   Class: Eq_36226
   DataType: word32
   OrigDataType: word32
-T_36227: (in out r8_184 @ 0040DD5C : word32)
+T_36227: (in out r8_178 @ 0040DD5C : word32)
   Class: Eq_9460
   DataType: int32
   OrigDataType: word32
-T_36228: (in r9_185 @ 0040DD5C : word32)
+T_36228: (in r9_179 @ 0040DD5C : word32)
   Class: Eq_36228
   DataType: word32
   OrigDataType: word32
-T_36229: (in out r9_185 @ 0040DD5C : word32)
+T_36229: (in out r9_179 @ 0040DD5C : word32)
   Class: Eq_9463
   DataType: (ptr32 Eq_9463)
   OrigDataType: word32
-T_36230: (in __syscall(out r4_180, out r5_181, out r6_182, out r7_183, out r8_184, out r9_185) @ 0040DD5C : word32)
+T_36230: (in __syscall(out r4_174, out r5_175, out r6_176, out r7_177, out r8_178, out r9_179) @ 0040DD5C : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32
@@ -163664,55 +163664,55 @@ T_36299: (in __syscall @ 0040DDB8 : ptr32)
   Class: Eq_9445
   DataType: (ptr32 Eq_9445)
   OrigDataType: (ptr32 (fn T_36312 (T_36301, T_36303, T_36305, T_36307, T_36309, T_36311)))
-T_36300: (in r4_186 @ 0040DDB8 : word32)
+T_36300: (in r4_180 @ 0040DDB8 : word32)
   Class: Eq_36300
   DataType: word32
   OrigDataType: word32
-T_36301: (in out r4_186 @ 0040DDB8 : word32)
+T_36301: (in out r4_180 @ 0040DDB8 : word32)
   Class: Eq_9448
   DataType: (ptr32 Eq_9448)
   OrigDataType: word32
-T_36302: (in r5_187 @ 0040DDB8 : word32)
+T_36302: (in r5_181 @ 0040DDB8 : word32)
   Class: Eq_36302
   DataType: word32
   OrigDataType: word32
-T_36303: (in out r5_187 @ 0040DDB8 : word32)
+T_36303: (in out r5_181 @ 0040DDB8 : word32)
   Class: Eq_9451
   DataType: (ptr32 word32)
   OrigDataType: word32
-T_36304: (in r6_188 @ 0040DDB8 : word32)
+T_36304: (in r6_182 @ 0040DDB8 : word32)
   Class: Eq_36304
   DataType: word32
   OrigDataType: word32
-T_36305: (in out r6_188 @ 0040DDB8 : word32)
+T_36305: (in out r6_182 @ 0040DDB8 : word32)
   Class: Eq_9454
   DataType: (ptr32 Eq_9454)
   OrigDataType: word32
-T_36306: (in r7_189 @ 0040DDB8 : word32)
+T_36306: (in r7_183 @ 0040DDB8 : word32)
   Class: Eq_36306
   DataType: word32
   OrigDataType: word32
-T_36307: (in out r7_189 @ 0040DDB8 : word32)
+T_36307: (in out r7_183 @ 0040DDB8 : word32)
   Class: Eq_9457
   DataType: word32
   OrigDataType: word32
-T_36308: (in r8_190 @ 0040DDB8 : word32)
+T_36308: (in r8_184 @ 0040DDB8 : word32)
   Class: Eq_36308
   DataType: word32
   OrigDataType: word32
-T_36309: (in out r8_190 @ 0040DDB8 : word32)
+T_36309: (in out r8_184 @ 0040DDB8 : word32)
   Class: Eq_9460
   DataType: int32
   OrigDataType: word32
-T_36310: (in r9_191 @ 0040DDB8 : word32)
+T_36310: (in r9_185 @ 0040DDB8 : word32)
   Class: Eq_36310
   DataType: word32
   OrigDataType: word32
-T_36311: (in out r9_191 @ 0040DDB8 : word32)
+T_36311: (in out r9_185 @ 0040DDB8 : word32)
   Class: Eq_9463
   DataType: (ptr32 Eq_9463)
   OrigDataType: word32
-T_36312: (in __syscall(out r4_186, out r5_187, out r6_188, out r7_189, out r8_190, out r9_191) @ 0040DDB8 : word32)
+T_36312: (in __syscall(out r4_180, out r5_181, out r6_182, out r7_183, out r8_184, out r9_185) @ 0040DDB8 : word32)
   Class: Eq_2
   DataType: Eq_2
   OrigDataType: word32

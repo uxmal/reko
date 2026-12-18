@@ -1987,19 +1987,17 @@ l0800_n:
 					Eq_n si_n = wLoc24_n;
 					if (wLoc24_n < 0x00)
 						si_n.u0 = 0x01;
-					Eq_n wLoc04;
 					if (wLoc24_n != 0x00)
 					{
 						do
 						{
 							(seg0800->*wArg02)();
 							wLoc28_n.u1 = (word16) wLoc28_n.u1 + 1;
-							wLoc04 = wArg06;
 							byte al_n = (byte) ax_n;
 							if ((bLoc2B_n & 0x01) == 0x00)
 							{
 								es->*di = al_n;
-								di = (word16) di + 1;
+								++di;
 							}
 							uint16 bx_n;
 							Eq_n dx_n;
@@ -2025,7 +2023,6 @@ l0800_n:
 					goto l0800_n;
 				case 0x0A:
 					__scantod(ds);
-					wLoc04 = fp - 40;
 					ci16 wLoc26;
 					if (wLoc26 > 0x00)
 					{
@@ -2037,7 +2034,6 @@ l0800_n:
 							di = (word16) es_di_n;
 							es = SLICE(es_di_n, selector, 16);
 							__scanrslt(ds);
-							wLoc04 = di;
 						}
 						goto l0800_n;
 					}
@@ -2126,7 +2122,6 @@ l0800_nA23:
 									break;
 								(seg0800->*wArg02)();
 								wLoc28_n.u1 = (word16) wLoc28_n.u1 + 1;
-								wLoc04 = wArg06;
 								wchar_t ax_n;
 								Eq_n dx_n;
 								if (ax_n < 0x00)
@@ -2167,7 +2162,6 @@ l0800_nA23:
 								{
 l0800_nAB6:
 									(seg0800->*wArg04)();
-									wLoc04 = wArg06;
 									word16 cx_n = (ss->*sp_n).w0002;
 									es = (ss->*sp_n).ptr0004;
 									Eq_n dx_n;
@@ -2186,7 +2180,7 @@ l0800_nAB6:
 								if ((bLoc2B_n & 0x01) == 0x00)
 								{
 									es_di_n->t0000.u0 = (byte) al_n;
-									es_di_n = (struct Eq_n *) ((word16) di + 1);
+									es_di_n = (struct Eq_n *) (di + 1);
 									dx = dx_n;
 								}
 							}
@@ -2194,7 +2188,7 @@ l0800_nAB6:
 							{
 l0800_nAD3:
 								es->*di = 0x00;
-								di = (word16) di + 1;
+								++di;
 							}
 							goto l0800_n;
 						}
@@ -2229,7 +2223,6 @@ l0800_nAD3:
 l0800_n:
 					if ((ax_n & 0x20) == 0x00)
 						bLoc2B_n |= 0x04;
-					wLoc04 = fp - 40;
 					ax_n = __scantol(ds, wArg02, wArg04, wArg06, si_n, wLoc24_n & 0x7FFF, fp - 40, fp - 38, out dx, out bx, out di, out es);
 					if (wLoc26 > 0x00)
 					{

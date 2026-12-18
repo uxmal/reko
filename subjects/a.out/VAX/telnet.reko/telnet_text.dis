@@ -594,7 +594,7 @@ l00000DEC:
 	sp_285 = sp_116 - 4<32>
 	Mem286[sp_285:word32] = 1<32>
 	Mem289[sp_285 - 4<32>:word32] = 0x000050C8<p32>
-	ap_11 = fn0000176E(ap_11, fp_111, Mem289[sp_285 + 0xFFFFFFF8<32>:int32], out fp_111)
+	ap_11 = fn0000176E(ap_11, fp_111, out fp_111)
 	sp_116 = <invalid>
 l00000DFB:
 	Mem308[sp_116 - 4<32>:word32] = Mem306[fp_111 + -4<i32>:word32]
@@ -832,7 +832,7 @@ l000014DC:
 	sp_90 = <invalid>
 	Mem96[sp_90 - 4<32>:word32] = 0xFFFFFFFF<32>
 	Mem99[sp_90 - 8<32>:word32] = 0x000050F0<p32>
-	fn0000176E(ap_87, fp_88, Mem99[sp_90 - 0xC<32>:int32], out fp)
+	fn0000176E(ap_87, fp_88, out fp)
 l0000150F:
 	Mem114[fp + -4<i32>:word32] = 0<32>
 l00001512:
@@ -1090,12 +1090,12 @@ l00001746:
 fn00001746_exit:
 
 
-word32 fn0000176E(word32 ap, word32 fp, int32 dwArg00, word32 & fpOut)
+word32 fn0000176E(word32 ap, word32 fp, word32 & fpOut)
 // stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn00000D40
 //      fn0000149A
-// MayUse:  ap:[0..31] fp:[0..31] Stack +0000:[0..31]
+// MayUse:  ap:[0..31] fp:[0..31]
 // LiveOut: ap:[0..31]-fn00000D40 fp:[0..31]-fn00000D40 sp:[0..31]-fn00000D40
 // Trashed: CVZN ap fp r0 r1 sp
 // Preserved:
@@ -1428,7 +1428,7 @@ fn000019AA_entry:
 l000019AA:
 	branch Mem0[0x000042F4<p32>:word32] != 0<32> l000019CE
 l000019B2:
-	Mem49[0x000042F4<p32>:word32] = fn00001F52(ap, fp, dwLoc0C, out r10_19, out r11_78, out ap_16, out fp_17)
+	Mem49[0x000042F4<p32>:word32] = fn00001F52(ap, fp, out r10_19, out r11_77, out ap_16, out fp_17)
 	goto l000019DB
 l000019CE:
 	r10_19 = fn0000296A(ap, fp, out ap_16, out fp_17)
@@ -1477,7 +1477,7 @@ l00001A0C:
 	sp_114 = fp - 4<32>
 	branch Mem0[0x000042F4<p32>:word32] != 0<32> l00001A36
 l00001A17:
-	r0_22 = fn00001F52(ap, fp, dwLoc10, out r10, out r11_24, out ap, out fp)
+	r0_22 = fn00001F52(ap, fp, out r10, out r11_24, out ap, out fp)
 	Mem33[0x000042F4<p32>:word32] = r0_22
 	sp_114 = <invalid>
 	branch r0_22 != 0<32> l00001A36
@@ -1685,7 +1685,7 @@ fn00001BCA_entry:
 l00001BCA:
 	branch Mem0[0x0000431C<p32>:word32] != 0<32> l00001BEE
 l00001BD2:
-	Mem49[0x0000431C<p32>:word32] = fn00001F52(ap, fp, dwLoc0C, out r10_19, out r11_78, out ap_16, out fp_17)
+	Mem49[0x0000431C<p32>:word32] = fn00001F52(ap, fp, out r10_19, out r11_77, out ap_16, out fp_17)
 	goto l00001BFB
 l00001BEE:
 	r10_19 = fn0000296A(ap, fp, out ap_16, out fp_17)
@@ -1734,7 +1734,7 @@ l00001C2C:
 	sp_116 = fp - 4<32>
 	branch Mem0[0x0000431C<p32>:word32] != 0<32> l00001C56
 l00001C37:
-	r0_22 = fn00001F52(ap, fp, dwLoc10, out r10, out r11_380, out ap, out fp)
+	r0_22 = fn00001F52(ap, fp, out r10, out r11_379, out ap, out fp)
 	Mem33[0x0000431C<p32>:word32] = r0_22
 	sp_116 = <invalid>
 	branch r0_22 != 0<32> l00001C56
@@ -1749,7 +1749,7 @@ l00001C56:
 	Mem42[sp_39:word32] = Mem40[0x0000431C<p32>:word32]
 	Mem44[sp_39 - 4<32>:word32] = 0x400<32>
 	Mem47[sp_39 - 8<32>:word32] = 0x00009E3C<p32>
-	r0_56 = fn00001DEE(r10, ap, fp, out r10, out r11_379, out ap, out fp)
+	r0_56 = fn00001DEE(r10, ap, fp, out r10, out r11_378, out ap, out fp)
 	Mem66[fp + -4<i32>:word32] = r0_56
 	sp_116 = <invalid>
 	branch r0_56 == 0<32> l00001C53
@@ -2073,16 +2073,14 @@ l00001ECA:
 l00001ED3:
 	branch (Mem94[0x000043F8<p32>:word32] & 0x80<32>) == 0<32> l00001EE8
 l00001EDB:
-	sp_97 = sp_111 - 4<32>
-	Mem99[sp_97:word32] = 0x000043E8<p32>
-	fn0000342C(ap, fp, Mem99[sp_97 + -4<i32>:int32], out r9, out r10, out r11_110, out ap, out fp)
+	Mem99[sp_111 - 4<32>:word32] = 0x000043E8<p32>
+	fn0000342C(ap, fp, out r9, out r10, out r11_110, out ap, out fp)
 	sp_111 = <invalid>
 l00001EE8:
 	branch (Mem118[0x0000440C<p32>:word32] & 0x80<32>) == 0<32> l00001EFD
 l00001EF0:
-	sp_120 = sp_111 - 4<32>
-	Mem122[sp_120:word32] = 0x000043FC<p32>
-	fn0000342C(ap, fp, Mem122[sp_120 + -4<i32>:int32], out r9, out r10, out r11_110, out ap_286, out fp)
+	Mem122[sp_111 - 4<32>:word32] = 0x000043FC<p32>
+	fn0000342C(ap, fp, out r9, out r10, out r11_110, out ap_286, out fp)
 	sp_111 = <invalid>
 l00001EFD:
 	branch (Mem141[r11_110 + 16<i32>:word32] & 4<32>) == 0<32> l00001F07
@@ -2128,14 +2126,14 @@ l00001F48:
 fn00001E3A_exit:
 
 
-word32 fn00001F52(word32 ap, word32 fp, int32 dwArg00, word32 & r10Out, word32 & r11Out, word32 & apOut, word32 & fpOut)
+word32 fn00001F52(word32 ap, word32 fp, word32 & r10Out, word32 & r11Out, word32 & apOut, word32 & fpOut)
 // stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn000019AA
 //      fn00001A0C
 //      fn00001BCA
 //      fn00001C2C
-// MayUse:  ap:[0..31] fp:[0..31] Stack +0000:[0..31]
+// MayUse:  ap:[0..31] fp:[0..31]
 // LiveOut: ap:[0..31]-fn00001BCA fp:[0..31]-fn00001BCA r0:[0..31]-fn00001BCA r10:[0..31]-fn00001BCA r11:[0..31]-fn00001A0C sp:[0..31]-fn00001C2C
 // Trashed: CVZN ap fp r0 r10 r11 r8 r9 sp
 // Preserved:
@@ -2489,7 +2487,7 @@ word32 fn0000296A(word32 ap, word32 fp, word32 & apOut, word32 & fpOut)
 // Preserved:
 fn0000296A_entry:
 l0000296A:
-	fn0000342C(ap, fp, dwLoc08, out r9_75, out r10_17, out r11_15, out ap_76, out fp_13)
+	fn0000342C(ap, fp, out r9_74, out r10_17, out r11_15, out ap_75, out fp_13)
 	sp_16 = <invalid>
 	Mem24[sp_16 - 4<32>:word32] = 0<32>
 	Mem26[sp_16 - 8<32>:word32] = 0<32>
@@ -3045,13 +3043,13 @@ l00003425:
 fn000032CE_exit:
 
 
-word32 fn0000342C(word32 ap, word32 fp, int32 dwArg00, word32 & r9Out, word32 & r10Out, word32 & r11Out, word32 & apOut, word32 & fpOut)
+word32 fn0000342C(word32 ap, word32 fp, word32 & r9Out, word32 & r10Out, word32 & r11Out, word32 & apOut, word32 & fpOut)
 // stackDelta: 4; fpuStackDelta: 0; fpuMaxParam: -1
 // Called from:
 //      fn00001E3A
 //      fn0000296A
 //      fn000034A8
-// MayUse:  ap:[0..31] fp:[0..31] Stack +0000:[0..31]
+// MayUse:  ap:[0..31] fp:[0..31]
 // LiveOut: ap:[0..31]-fn00001E3A fp:[0..31]-fn0000296A r0:[0..31]-fn000034A8 r10:[0..31]-fn0000296A r11:[0..31]-fn0000296A r9:[0..31]-fn00001E3A sp:[0..31]-fn0000296A
 // Trashed: CVZN ap fp r0 r10 r11 r9 sp
 // Preserved:
@@ -3142,7 +3140,7 @@ l000034A8:
 l000034B7:
 	branch (Mem0[r11_21 + 16<i32>:word32] & 0x40<32>) != 0<32> l000034E9
 l000034BC:
-	r10_29 = fn0000342C(ap, fp, dwLoc08, out r9_103, out r10_104, out r11_21, out ap_105, out fp_19)
+	r10_29 = fn0000342C(ap, fp, out r9_102, out r10_103, out r11_21, out ap_104, out fp_19)
 	sp_22 = <invalid>
 	Mem32[sp_22 - 4<32>:int32] = CONVERT(Mem13[r11_21 + 18<i32>:int8], int8, int32)
 	sp_38 = <invalid>
@@ -3153,7 +3151,7 @@ l000034DA:
 	branch (Mem32[r11_21 + 16<i32>:word32] & 8<32>) == 0<32> l000034E9
 l000034DF:
 	Mem54[sp_38 - 4<32>:word32] = Mem32[r11_21 + 8<i32>:word32]
-	r10_29 = fn000036E0(ap_35, fp, out r11_21, out ap_106, out fp)
+	r10_29 = fn000036E0(ap_35, fp, out r11_21, out ap_105, out fp)
 l000034E9:
 	Mem72[r11_21:word32] = 0<32>
 	Mem74[r11_21 + 8<i32>:word32] = 0<32>

@@ -90,14 +90,14 @@ void main(word32 r0, word32 r4, word32 r5)
 // Preserved: r0 r16 r17 r18 r19 r20 r21 ra sp
 main_entry:
 l00400170:
-	memset(&tLoc40, 0<32>, 0x20<32>, out r6_837, out r7_838, out r8_839, out r10_840)
+	memset(&tLoc40, 0<32>, 0x20<32>, out r6_819, out r7_820, out r8_821, out r10_822)
 	Mem45[&tLoc40:word32] = 2<32>
 	r8_299 = limit_capabilities(r0)
 	r17_54 = Mem45[r5:word32]
 	sp_18 = fp - 96<i32>
 	r16_121 = r4
 	r18_126 = r5
-	r7_62 = CONVERT(Mem45[r17_54 + strlen(r17_54, out r5_841, out r6_842, out r7_843) - 1<i32>:byte], byte, word32)
+	r7_62 = CONVERT(Mem45[r17_54 + strlen(r17_54, out r5_823, out r6_824, out r7_825) - 1<i32>:byte], byte, word32)
 	branch r7_62 != 0x34<32> l004001D0
 l004001AE:
 	dwLoc3C = 2<32>
@@ -117,7 +117,7 @@ l004001D4:
 l004001D8:
 	branch r7_97 == 0<32> l004001F0
 l004001DC:
-	fputs_unlocked(0x004108C4<p32>, Mem90[0x00412EF0<p32>:word32], out r3_849, out r4_850, out r5_851, out r6_852, out r8_299, out r11_853, out r12_854)
+	fputs_unlocked(0x004108C4<p32>, Mem90[0x00412EF0<p32>:word32], out r3_831, out r4_832, out r5_833, out r6_834, out r8_299, out r11_835, out r12_836)
 l004001EA:
 	exit()
 	sp_18 = <invalid>
@@ -131,7 +131,7 @@ l0040027A:
 l00400280:
 	goto l004001DC
 l004002B0:
-	fprintf(out r7_884)
+	fprintf(out r7_866)
 	goto l004001EA
 l0040071A:
 	r7_91 = Mem90[0x00430254<p32>:word32]
@@ -139,21 +139,21 @@ l0040071A:
 	r18_126 = r18_126 + (r7_91 << 2<8>)
 	branch r16_121 != 0<32> l0040072C
 l00400728:
-	usage(out r3_844, out r7_845, out r11_846, out r12_847, out r17_848)
+	usage(out r3_826, out r7_827, out r11_828, out r12_829, out r17_830)
 l0040072C:
 	r20_130 = Mem90[r18_126 + (r16_121 + 0x3FFFFFFF<32>) * 4<32>:word32]
-	modify_capability(r0, 1<32>, out r3_856, out r4_857, out r6_148, out r7_149, out r8_150, out r11_858, out r12_859, out r17_860)
+	modify_capability(r0, 1<32>, out r3_838, out r4_839, out r6_148, out r7_149, out r8_150, out r11_840, out r12_841, out r17_842)
 	r18_153 = dwLoc3C
 	branch r8_150 == 0xA<32> l00400754
 l00400744:
-	create_socket(fp - 0x58<32>, r6_148, CONVERT(r8_150 == 2<32>, bool, word32), out r3_855, out r6_148, out r7_149, out r8_150)
+	create_socket(fp - 0x58<32>, r6_148, CONVERT(r8_150 == 2<32>, bool, word32), out r3_837, out r6_148, out r7_149, out r8_150)
 l00400754:
 	branch r7_149 == 2<32> l0040076E
 l0040075A:
-	create_socket(fp - 0x4C<32>, r6_148, CONVERT(r8_150 <u 0<32>, bool, word32), out r3_864, out r6_865, out r7_866, out r8_867)
+	create_socket(fp - 0x4C<32>, r6_148, CONVERT(r8_150 <u 0<32>, bool, word32), out r3_846, out r6_847, out r7_848, out r8_849)
 	r18_153 = 0xFFFFFFFF<32>
 l0040076E:
-	r2_204 = modify_capability(r0, 0<32>, out r3_207, out r4_208, out r6_210, out r7_211, out r8_861, out r11_862, out r12_199, out r17_863)
+	r2_204 = modify_capability(r0, 0<32>, out r3_207, out r4_208, out r6_210, out r7_211, out r8_843, out r11_844, out r12_199, out r17_845)
 	r17_216 = dwLoc3C
 	branch r7_211 != 0<32> l00400784
 l00400778:
@@ -171,7 +171,7 @@ l0040078C:
 	r17_216 = 0xFFFFFFFF<32>
 	branch r4_208 == 0xFFFFFFFF<32> l004007B4
 l00400794:
-	r2_204 = setsockopt(out r3_207, out r4_208, out r5_868, out r7_869)
+	r2_204 = setsockopt(out r3_207, out r4_208, out r5_850, out r7_851)
 	branch r4_208 != 0xFFFFFFFF<32> l004007B4
 l004007A6:
 	r3_207 = set_socket_option.isra.0.part.1(out r4_208, out r6_210, out r7_218)
@@ -187,15 +187,15 @@ l004007BC:
 	r17_216 = 0xFFFFFFFF<32>
 	branch r4_208 == 0xFFFFFFFF<32> l004007D6
 l004007C2:
-	r2_204 = setsockopt(out r3_207, out r4_257, out r5_872, out r7_873)
+	r2_204 = setsockopt(out r3_207, out r4_257, out r5_854, out r7_855)
 	branch r4_257 == 0xFFFFFFFF<32> l004007A6
 l004007D6:
-	getaddrinfo(r0, r2_204, r3_207, r20_130, 0<32>, fp - 0x40<32>, r12_199, r20_130, out r4_870, out r8_299, out r11_286, out r12_871)
+	getaddrinfo(r0, r2_204, r3_207, r20_130, 0<32>, fp - 0x40<32>, r12_199, r20_130, out r4_852, out r8_299, out r11_286, out r12_853)
 	r4_302 = dwLoc5C
 	branch dwLoc5C == 0<32> l0040081E
 l004007E6:
 	gai_strerror(dwLoc5C)
-	fprintf(out r7_874)
+	fprintf(out r7_856)
 	goto l004001EA
 l004007FE:
 	ping4_run(r0, r2, r3, r16_121, r18_153, r17_216, fp - 0x58<32>, r11, r12, r22)
@@ -203,7 +203,7 @@ l00400806:
 	r4_302 = ping6_run(r0, r2, r3, r16_121, r18_153, r17_216, fp - 0x4C<32>, r12, r20_130, r21, r22, r23, r28, ra, out r8_299, out r11_286)
 	branch r4_302 != 0<32> l0040081C
 l00400812:
-	freeaddrinfo(r0, r4_302, r11_286, out r3_875, out r11_876)
+	freeaddrinfo(r0, r4_302, r11_286, out r3_857, out r11_858)
 	return
 l0040081C:
 	r17_216 = Mem223[r17_216 + 28<i32>:word32]
@@ -2544,7 +2544,7 @@ l00401EAA:
 l00401EB4:
 	branch Mem13[0x00454490<p32>:word32] != 0<32> l00401F8C
 l00401EC4:
-	fn004021B0(0x00454490<p32>, out r4_817, out r6_818, out r17_106)
+	fn004021B0(0x00454490<p32>, out r4_811, out r6_812, out r17_106)
 	Mem120[0x00454544<p32>:word32] = (Mem13[0x00430088<p32>:word32] + 0xFFFFFFFF<32>) *s Mem13[0x0043008C<p32>:word32]
 l00401EE0:
 	branch __bit<word32,word32>(Mem121[0x004544EC<p32>:word32], 0x14<32>) l00401F2A
@@ -2554,12 +2554,12 @@ l00401EEA:
 l00401EF4:
 	branch (1<32> << r6_123 & Mem121[0x00452340<p32> + __ext<word32,word32>(r6_123, 5<32>, 0xB<32>) * 4<32>:word32]) != 0<32> l00401F2A
 l00401F08:
-	print_timestamp(out r11_819)
-	printf(0x0041131C<p32>, out r4_820, out r7_821, out r11_822, out r14_823)
+	print_timestamp(out r11_813)
+	printf(0x0041131C<p32>, out r4_814, out r7_815, out r11_816, out r14_817)
 	fflush_unlocked(Mem121[0x00412EF4<p32>:word32], out r16_17, out r17_106)
 l00401F2A:
 	call Mem185[r16_17:word32] (retsize: 0;)
-		uses: Mem:Mem185,r10:r10_201,r11:r11_205,r12:r12_206,r13:r13_207,r14:r14_208,r15:r15_209,r2:r2_203,r24:r24_210,r3:r3_204,r4:r17_189,r5:0x00432F40<p32>,r6:0x1F400<32>,r8:r8_199,r9:r9_200,Stack +0008:dwLoc28,Stack +000C:dwLoc24
+		uses: Mem:Mem185,r10:r10_201,r11:r11_205,r12:r12_206,r13:r13_207,r14:r14_208,r15:r15_209,r2:r2_203,r24:r24_210,r3:r3_204,r4:r17_189,r5:0x00432F40<p32>,r6:0x1F400<32>,r8:r8_199,r9:r9_200
 		defs: r10:r10_201,r11:r11_205,r12:r12_206,r13:r13_207,r14:r14_208,r15:r15_209,r2:r2_203,r24:r24_210,r3:r3_204,r4:r4_196,r5:r5_197,r8:r8_199,r9:r9_200
 	branch r4_196 == 0<32> l00402002
 l00401F40:
@@ -2572,7 +2572,7 @@ l00401F54:
 	branch Mem185[fn004021AC():word32] == 0xB<32> l00402106
 l00401F5C:
 	call Mem185[r16_17 + 4<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem185,r10:r10_321,r11:r11_325,r12:r12_326,r13:r13_327,r14:r14_328,r15:r15_329,r2:r2_323,r24:r24_330,r3:r3_324,r4:r17_189,r5:r5_197,r6:r6_318,r8:r8_319,r9:r9_320,Stack +0008:dwLoc28,Stack +000C:dwLoc24
+		uses: Mem:Mem185,r10:r10_321,r11:r11_325,r12:r12_326,r13:r13_327,r14:r14_328,r15:r15_329,r2:r2_323,r24:r24_330,r3:r3_324,r4:r17_189,r5:r5_197,r6:r6_318,r8:r8_319,r9:r9_320
 		defs: r10:r10_321,r11:r11_325,r12:r12_326,r13:r13_327,r14:r14_328,r15:r15_329,r2:r2_323,r24:r24_330,r3:r3_324,r4:r4_316,r6:r6_318,r8:r8_319,r9:r9_320
 	r18_331 = r4_316
 	branch r4_316 > 0<32> l004020C4
@@ -2590,7 +2590,7 @@ l00401F84:
 l00401F8A:
 	goto l004020C6
 l00401F8C:
-	fn004021B0(fp - 0x28<32>, out r4_37, out r6_815, out r17_816)
+	fn004021B0(fp - 0x28<32>, out r4_37, out r6_809, out r17_810)
 	r8_43 = Mem13[0x00454490<p32>:word32]
 	r7_46 = 0x00454490<p32>
 	r9_51 = Mem13[0x00430088<p32>:word32]
@@ -2631,7 +2631,7 @@ l0040201A:
 l0040202A:
 	branch Mem212[0x00430078<p32>:word32] < r5_220 l0040203C
 l00402034:
-	branch in_flight(out r7_824) >= r5_220 l00402044
+	branch in_flight(out r7_818) >= r5_220 l00402044
 l0040203C:
 	write_stdout(1<32>)
 l00402044:
@@ -2697,7 +2697,7 @@ l00402106:
 	r12Out = r12
 	return 0xA<32>
 l0040211E:
-	fn00401E7A(0x00411340<p32>, out r3_825, out r6_826, out r7_827, out r8_828, out r11_829, out r12, out r17_830)
+	fn00401E7A(0x00411340<p32>, out r3_819, out r6_820, out r7_821, out r8_822, out r11_823, out r12, out r17_824)
 	goto l004020E4
 pinger_exit:
 
@@ -14582,16 +14582,16 @@ word32 vfprintf(word32 r4, word32 r5, word32 r6, word32 & r4Out, word32 & r5Out,
 // Preserved: r16 r17 r18 r19 r20 r21 ra sp
 vfprintf_entry:
 l004099EE:
-	memcpy(fp - 0xF8<32>, r6, 0x10<32>, out r3_390, out r5_391, out r6_392, out r7_393, out r8_394, out r9_395, out r11_396, out r12_397, out r13_398, out r14_399)
-	memset(&tLocE8, 0<32>, 0x28<32>, out r6_400, out r7_401, out r8_402, out r10_403)
+	memcpy(fp - 0xF8<32>, r6, 0x10<32>, out r3_387, out r5_388, out r6_389, out r7_390, out r8_391, out r9_392, out r11_393, out r12_394, out r13_395, out r14_396)
+	memset(&tLocE8, 0<32>, 0x28<32>, out r6_397, out r7_398, out r8_399, out r10_400)
 	r17_168 = 0xFFFFFFFF<32>
-	r2_146 = printf_core(memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_404, out r5_405, out r6_406, out r7_407, out r8_408, out r9_409, out r11_64, out r12_410, out r13_57, out r14_411), 0<32>, r5, fp - 0x108<32>, r11_64, r13_57, r5, out r3_151, out r4_79, out r5_214, out r7_212, out r11_160, out r13_89, out r14_163)
+	r2_146 = printf_core(memcpy(fp - 0x108<32>, fp - 0xF8<32>, 0x10<32>, out r3_401, out r5_402, out r6_403, out r7_404, out r8_405, out r9_406, out r11_64, out r12_407, out r13_57, out r14_408), 0<32>, r5, fp - 0x108<32>, r11_64, r13_57, r5, out r3_151, out r4_79, out r5_214, out r7_212, out r11_160, out r13_89, out r14_163)
 	branch r4_79 < 0<32> l00409AA8
 l00409A28:
 	r20_107 = 0<32>
 	branch Mem17[r4 + 76<i32>:word32] < 0<32> l00409A38
 l00409A32:
-	r2_146 = __lockfile(r4, out r3_412, out r4_101, out r5_413, out r8_414, out r9_415)
+	r2_146 = __lockfile(r4, out r3_409, out r4_101, out r5_410, out r8_411, out r9_412)
 	r20_107 = r4_101
 l00409A38:
 	r7_110 = Mem17[r4:word32]
@@ -14604,12 +14604,12 @@ l00409A4C:
 l00409A52:
 	r19_119 = Mem117[r4 + 44<i32>:word32]
 l00409A64:
-	printf_core(r2_146, r4, r5, fp - 0x108<32>, r11_160, r13_89, r5, out r3_151, out r4_152, out r5_416, out r7_417, out r11_160, out r13_418, out r14_163)
+	printf_core(r2_146, r4, r5, fp - 0x108<32>, r11_160, r13_89, r5, out r3_151, out r4_152, out r5_413, out r7_414, out r11_160, out r13_415, out r14_163)
 	r17_168 = r4_152
 	branch r19_119 == 0<32> l00409A90
 l00409A76:
 	call Mem170[r4 + 36<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem170,r4:r4,r5:0<32>,r6:0<32>,Stack +0028:tLocE8
+		uses: Mem:Mem170,r4:r4,r5:0<32>,r6:0<32>
 		defs: r11:r11_192,r14:r14_194,r3:r3_198
 	branch Mem170[r4 + 20<i32>:word32] != 0<32> l00409A88
 l00409A84_1:
@@ -14624,7 +14624,7 @@ l00409A9A_1:
 l00409A9E:
 	branch r20_107 == 0<32> l00409AA8
 l00409AA4:
-	__unlockfile(r4, out r4_419, out r5_214, out r6_420, out r7_212, out r8_421, out r9_422)
+	__unlockfile(r4, out r4_416, out r5_214, out r6_417, out r7_212, out r8_418, out r9_419)
 l00409AA8:
 	r4Out = r17_168
 	r5Out = r5_214
@@ -21165,7 +21165,7 @@ l0040D3E0:
 	branch __toread(r4, out r6_13, out r7_14, out r16_15) != 0<32> l0040D400
 l0040D3EA:
 	call Mem7[r16_15 + 32<i32>:word32] (retsize: 0;)
-		uses: Mem:Mem7,r4:r16_15,r5:fp - 0x11<32>,r6:1<32>,Stack +000F:bLoc11
+		uses: Mem:Mem7,r4:r16_15,r5:fp - 0x11<32>,r6:1<32>
 		defs: r4:r4_20,r5:r5_23,r6:r6_22,r7:r7_21
 	branch r4_20 != 1<32> l0040D400
 l0040D3FA:
@@ -22063,7 +22063,7 @@ l0040DD40:
 	r16_12 = Mem7[r4_11:word32]
 	sem_init(0<32>)
 	sem_init(0<32>)
-	__syscall(out r4_180, out r5_181, out r6_182, out r7_183, out r8_184, out r9_185)
+	__syscall(out r4_174, out r5_175, out r6_176, out r7_177, out r8_178, out r9_179)
 l0040DD62:
 	r5_40 = Mem39[0x00432F18<p32>:word32]
 	__sync(0<32>)
@@ -22087,11 +22087,11 @@ l0040DDA0:
 	__sync(0<32>)
 	branch r6_59 != r7_57 l0040DDBC
 l0040DDAE:
-	__syscall(out r4_186, out r5_187, out r6_188, out r7_189, out r8_190, out r9_191)
+	__syscall(out r4_180, out r5_181, out r6_182, out r7_183, out r8_184, out r9_185)
 l0040DDBC:
 	sem_wait(fp - 0x30<32>)
 	call Mem42[0x00432F08<p32>:word32] (retsize: 0;)
-		uses: Mem:Mem42,r4:Mem42[0x00432F04<p32>:word32],Stack +0020:tLoc20
+		uses: Mem:Mem42,r4:Mem42[0x00432F04<p32>:word32]
 	sem_post(&tLoc20)
 	sem_wait(fp - 0x30<32>)
 	__errno_location(out r4_143)

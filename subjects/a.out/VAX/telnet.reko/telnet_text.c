@@ -649,7 +649,7 @@ l00000DDF:
 			struct Eq_n * sp_n = sp_n - 0x04;
 			sp_n->dw0000 = 0x01;
 			sp_n->tFFFC.u2 = (void *) 0x50C8;
-			ap_n = fn0000176E(ap_n, fp_n, sp_n->tFFF8.u2, out fp_n);
+			ap_n = fn0000176E(ap_n, fp_n, out fp_n);
 			sp_n = (struct Eq_n *) <invalid>;
 		}
 		sp_n->tFFFC.u2 = fp_n->tFFFC.u2;
@@ -780,7 +780,7 @@ Eq_n fn00001438(Eq_n ap, struct Eq_n * fp, struct Eq_n & fpOut)
 	fp->tFFFC.u2 = (void *) r0_n;
 	if (r0_n > 0x00)
 	{
-		Eq_n dwLoc04;
+		int32 dwLoc04;
 		word32 ap_n;
 		fp->tFFFC.u2 = (void *) fn000038B6(fp, ap.u3[4], g_t3CB4.u2, r0_n, dwLoc04, out ap_n, out fp);
 	}
@@ -818,7 +818,7 @@ Eq_n fn0000149A(Eq_n ap, struct Eq_n * fp, struct Eq_n & fpOut)
 	struct Eq_n * sp_n = fp - 0x04;
 	if (r0_n > 0x00)
 	{
-		Eq_n dwLoc04;
+		int32 dwLoc04;
 		fp->tFFFC.u2 = (void *) fn000038B6(fp, ap.u3[4], g_t3CBC.u2, r0_n, dwLoc04, out ap, out fp);
 		sp_n = (struct Eq_n *) <invalid>;
 	}
@@ -843,7 +843,7 @@ Eq_n fn0000149A(Eq_n ap, struct Eq_n * fp, struct Eq_n & fpOut)
 			struct Eq_n * sp_n = (struct Eq_n *) <invalid>;
 			sp_n->tFFFC.u2 = (void *) ~0x00;
 			sp_n->tFFF8.u2 = (void *) 0x50F0;
-			fn0000176E(ap_n, fp_n, sp_n->tFFF4.u2, out fp);
+			fn0000176E(ap_n, fp_n, out fp);
 		}
 		fp->tFFFC.u2 = (void *) 0x00;
 	}
@@ -1065,11 +1065,11 @@ Eq_n fn00001746(Eq_n r0, struct Eq_n * fp, word32 & apOut, word32 & fpOut)
 	return 0x00;
 }
 
-// 0000176E: Register Eq_n fn0000176E(Register Eq_n ap, Register (ptr32 Eq_n) fp, Stack Eq_n dwArg00, Register out (ptr32 Eq_n) fpOut)
+// 0000176E: Register Eq_n fn0000176E(Register Eq_n ap, Register (ptr32 Eq_n) fp, Register out (ptr32 Eq_n) fpOut)
 // Called from:
 //      fn00000D40
 //      fn0000149A
-Eq_n fn0000176E(Eq_n ap, struct Eq_n * fp, Eq_n dwArg00, struct Eq_n & fpOut)
+Eq_n fn0000176E(Eq_n ap, struct Eq_n * fp, struct Eq_n & fpOut)
 {
 	Eq_n r0_n;
 	r0_n.u2 = ap.u3[8];
@@ -1105,6 +1105,7 @@ Eq_n fn0000176E(Eq_n ap, struct Eq_n * fp, Eq_n dwArg00, struct Eq_n & fpOut)
 			return ap_n;
 		}
 	}
+	int32 dwArg00;
 	word32 ap_n;
 	word32 fp_n;
 	fn000038B6(fp, 0x02, 0x3EB4, 0x0E, dwArg00, out ap_n, out fp_n);
@@ -1374,9 +1375,8 @@ word32 fn000019AA(Eq_n ap, struct Eq_n * fp, word32 & apOut, word32 & fpOut)
 	word32 fp_n;
 	if (g_dw42F4 == 0x00)
 	{
-		int32 dwLoc0C;
 		word32 r11_n;
-		g_dw42F4 = fn00001F52(ap, fp, dwLoc0C, out r10_n, out r11_n, out ap_n, out fp_n);
+		g_dw42F4 = fn00001F52(ap, fp, out r10_n, out r11_n, out ap_n, out fp_n);
 	}
 	else
 		r10_n = fn0000296A(ap, fp, out ap_n, out fp_n);
@@ -1413,12 +1413,11 @@ union Eq_n * fn00001A0C(struct Eq_n * r10, Eq_n ap, struct Eq_n * fp, byte & r11
 	struct Eq_n * fp_n;
 	Eq_n ap_n;
 	byte ** r10_n;
-	int32 dwLoc10;
 	struct Eq_n * sp_n = fp - 0x04;
 	byte * r11_n;
 	if (g_dw42F4 == 0x00)
 	{
-		word32 r0_n = fn00001F52(ap, fp, dwLoc10, out r10, out r11_n, out ap, out fp);
+		word32 r0_n = fn00001F52(ap, fp, out r10, out r11_n, out ap, out fp);
 		g_dw42F4 = r0_n;
 		sp_n = (struct Eq_n *) <invalid>;
 		if (r0_n == 0x00)
@@ -1617,9 +1616,8 @@ word32 fn00001BCA(Eq_n ap, struct Eq_n * fp, word32 & apOut, word32 & fpOut)
 	word32 fp_n;
 	if (g_dw431C == 0x00)
 	{
-		int32 dwLoc0C;
 		word32 r11_n;
-		g_dw431C = fn00001F52(ap, fp, dwLoc0C, out r10_n, out r11_n, out ap_n, out fp_n);
+		g_dw431C = fn00001F52(ap, fp, out r10_n, out r11_n, out ap_n, out fp_n);
 	}
 	else
 		r10_n = fn0000296A(ap, fp, out ap_n, out fp_n);
@@ -1657,11 +1655,10 @@ union Eq_n * fn00001C2C(struct Eq_n * r10, Eq_n ap, struct Eq_n * fp, struct Eq_
 	union Eq_n * r10_n;
 	word32 r11_n;
 	word32 r11_n;
-	int32 dwLoc10;
 	struct Eq_n * sp_n = fp - 0x04;
 	if (g_dw431C == 0x00)
 	{
-		word32 r0_n = fn00001F52(ap, fp, dwLoc10, out r10, out r11_n, out ap, out fp);
+		word32 r0_n = fn00001F52(ap, fp, out r10, out r11_n, out ap, out fp);
 		g_dw431C = r0_n;
 		sp_n = (struct Eq_n *) <invalid>;
 		if (r0_n == 0x00)
@@ -1968,17 +1965,15 @@ Eq_n fn00001E3A(Eq_n ap, struct Eq_n * fp, word32 & r9Out, word32 & r10Out, unio
 		{
 			if ((g_dw43F8 & 0x80) != 0x00)
 			{
-				struct Eq_n * sp_n = sp_n - 0x04;
-				sp_n->t0000.u2 = (void *) 0x43E8;
-				fn0000342C(ap, fp, sp_n->tFFFC.u2, out r9, out r10, out r11_n, out ap, out fp);
+				sp_n->tFFFC.u2 = (void *) 0x43E8;
+				fn0000342C(ap, fp, out r9, out r10, out r11_n, out ap, out fp);
 				sp_n = (struct Eq_n *) <invalid>;
 			}
 			if ((g_dw440C & 0x80) != 0x00)
 			{
-				struct Eq_n * sp_n = sp_n - 0x04;
-				sp_n->t0000.u2 = (void *) 17404;
+				sp_n->tFFFC.u2 = (void *) 17404;
 				word32 ap_n;
-				fn0000342C(ap, fp, sp_n->tFFFC.u2, out r9, out r10, out r11_n, out ap_n, out fp);
+				fn0000342C(ap, fp, out r9, out r10, out r11_n, out ap_n, out fp);
 				sp_n = (struct Eq_n *) <invalid>;
 			}
 		}
@@ -2033,13 +2028,13 @@ Eq_n fn00001E3A(Eq_n ap, struct Eq_n * fp, word32 & r9Out, word32 & r10Out, unio
 	return -1;
 }
 
-// 00001F52: Register Eq_n fn00001F52(Register Eq_n ap, Register (ptr32 Eq_n) fp, Stack int32 dwArg00, Register out Eq_n r10Out, Register out (ptr32 Eq_n) r11Out, Register out word32 apOut, Register out (ptr32 Eq_n) fpOut)
+// 00001F52: Register Eq_n fn00001F52(Register Eq_n ap, Register (ptr32 Eq_n) fp, Register out Eq_n r10Out, Register out (ptr32 Eq_n) r11Out, Register out word32 apOut, Register out (ptr32 Eq_n) fpOut)
 // Called from:
 //      fn000019AA
 //      fn00001A0C
 //      fn00001BCA
 //      fn00001C2C
-Eq_n fn00001F52(Eq_n ap, struct Eq_n * fp, int32 dwArg00, union Eq_n & r10Out, struct Eq_n & r11Out, word32 & apOut, struct Eq_n & fpOut)
+Eq_n fn00001F52(Eq_n ap, struct Eq_n * fp, union Eq_n & r10Out, struct Eq_n & r11Out, word32 & apOut, struct Eq_n & fpOut)
 {
 	struct Eq_n * ap_n;
 	Eq_n r11_n;
@@ -2056,6 +2051,7 @@ Eq_n fn00001F52(Eq_n ap, struct Eq_n * fp, int32 dwArg00, union Eq_n & r10Out, s
 				r0_n = 0x01;
 			else
 				r0_n = 0x00;
+			int32 dwArg00;
 			ptr32 sp_n;
 			if (r11_n.u3->b0000 != 0x77)
 			{
@@ -2363,13 +2359,12 @@ Eq_n g_a227C[] = // 0000227C
 //      fn00001BCA
 word32 fn0000296A(Eq_n ap, struct Eq_n * fp, union Eq_n & apOut, struct Eq_n & fpOut)
 {
-	Eq_n dwLoc08;
 	word32 r9_n;
 	word32 r10_n;
 	struct Eq_n * r11_n;
 	word32 ap_n;
 	struct Eq_n * fp_n;
-	fn0000342C(ap, fp, dwLoc08, out r9_n, out r10_n, out r11_n, out ap_n, out fp_n);
+	fn0000342C(ap, fp, out r9_n, out r10_n, out r11_n, out ap_n, out fp_n);
 	struct Eq_n * sp_n = (struct Eq_n *) <invalid>;
 	sp_n->tFFFC.u2 = (void *) 0x00;
 	sp_n->tFFF8.u2 = (void *) 0x00;
@@ -2742,7 +2737,7 @@ Eq_n fn000032CE(Eq_n ap, struct Eq_n * fp, union Eq_n & r8Out, struct Eq_n & apO
 				sp_n->tFFFC.u2 = (void *) &fp->bFFFF;
 				sp_n->tFFF8.u2 = (int32) r11_n.u3[18];
 				r8.u0 = 0x01;
-				r9_n = fn000038B6(fp, sp_n->tFFF8.u2, sp_n->tFFFC, sp_n->t0000.u2, sp_n->t0004.u2, out ap, out fp);
+				r9_n = fn000038B6(fp, sp_n->tFFF8.u2, sp_n->tFFFC, sp_n->t0000.u2, sp_n->dw0004, out ap, out fp);
 				goto l00003311;
 			}
 			Eq_n r10_n;
@@ -2758,7 +2753,7 @@ Eq_n fn000032CE(Eq_n ap, struct Eq_n * fp, union Eq_n & r8Out, struct Eq_n & apO
 					sp_n->t0000.u2 = (void *) r9_n;
 					sp_n->tFFFC.u2 = (void *) r10_n;
 					sp_n->tFFF8.u2 = (int32) r11_n.u3[18];
-					r9_n = fn000038B6(fp, sp_n->tFFF8.u2, sp_n->tFFFC, sp_n->t0000.u2, sp_n->t0004.u2, out ap, out fp);
+					r9_n = fn000038B6(fp, sp_n->tFFF8.u2, sp_n->tFFFC, sp_n->t0000.u2, sp_n->dw0004, out ap, out fp);
 				}
 				*r11_n = r11_n.u3[0x0C] - 0x01;
 				r10_n.u3->b0000 = (int8) ap.u3[4];
@@ -2808,7 +2803,7 @@ Eq_n fn000032CE(Eq_n ap, struct Eq_n * fp, union Eq_n & r8Out, struct Eq_n & apO
 			sp_n->t0000.u2 = (void *) r0_n;
 			sp_n->tFFFC.u2 = (void *) r10_n;
 			sp_n->tFFF8.u2 = (int32) r11_n.u3[18];
-			r9_n = fn000038B6(fp, sp_n->tFFF8.u2, sp_n->tFFFC, sp_n->t0000.u2, sp_n->t0004.u2, out ap, out fp);
+			r9_n = fn000038B6(fp, sp_n->tFFF8.u2, sp_n->tFFFC, sp_n->t0000.u2, sp_n->dw0004, out ap, out fp);
 			r11_n.u3[4] = (struct Eq_n) r10_n;
 			r8 = r0_n;
 		}
@@ -2838,12 +2833,12 @@ l00003419:
 	return -1;
 }
 
-// 0000342C: Register int32 fn0000342C(Register Eq_n ap, Register (ptr32 Eq_n) fp, Stack Eq_n dwArg00, Register out Eq_n r9Out, Register out Eq_n r10Out, Register out (ptr32 Eq_n) r11Out, Register out Eq_n apOut, Register out (ptr32 Eq_n) fpOut)
+// 0000342C: Register int32 fn0000342C(Register Eq_n ap, Register (ptr32 Eq_n) fp, Register out Eq_n r9Out, Register out Eq_n r10Out, Register out (ptr32 Eq_n) r11Out, Register out Eq_n apOut, Register out (ptr32 Eq_n) fpOut)
 // Called from:
 //      fn00001E3A
 //      fn0000296A
 //      fn000034A8
-int32 fn0000342C(Eq_n ap, struct Eq_n * fp, Eq_n dwArg00, union Eq_n & r9Out, union Eq_n & r10Out, struct Eq_n & r11Out, union Eq_n & apOut, struct Eq_n & fpOut)
+int32 fn0000342C(Eq_n ap, struct Eq_n * fp, union Eq_n & r9Out, union Eq_n & r10Out, struct Eq_n & r11Out, union Eq_n & apOut, struct Eq_n & fpOut)
 {
 	Eq_n r11_n;
 	r11_n.u2 = ap.u3[4];
@@ -2864,6 +2859,7 @@ int32 fn0000342C(Eq_n ap, struct Eq_n * fp, Eq_n dwArg00, union Eq_n & r9Out, un
 				else
 					r0_n.u2 = r11_n.u3[0x0C];
 				*r11_n = r0_n;
+				int32 dwArg00;
 				word32 ap_n;
 				if (fn000038B6(fp, (int32) r11_n.u3[18], r10, r9, dwArg00, out ap_n, out fp) != r9)
 				{
@@ -2924,12 +2920,11 @@ int32 fn000034A8(Eq_n ap, struct Eq_n * fp, union Eq_n & r11Out, word32 & apOut,
 	int32 r10_n = -1;
 	if ((r11_n.u3[16] & 0x0103) != 0x00 && ((r11_n.u3)[16] & 0x40) == 0x00)
 	{
-		Eq_n dwLoc08;
 		word32 r9_n;
 		word32 r10_n;
 		word32 ap_n;
 		struct Eq_n * fp_n;
-		r10_n = fn0000342C(ap, fp, dwLoc08, out r9_n, out r10_n, out r11_n, out ap_n, out fp_n);
+		r10_n = fn0000342C(ap, fp, out r9_n, out r10_n, out r11_n, out ap_n, out fp_n);
 		struct Eq_n * sp_n = (struct Eq_n *) <invalid>;
 		sp_n->tFFFC.u2 = (int32) r11_n.u3[18];
 		struct Eq_n * sp_n = (struct Eq_n *) <invalid>;
@@ -3291,14 +3286,14 @@ Eq_n fn0000381A(Eq_n ap, struct Eq_n * fp, struct Eq_n & fpOut)
 	}
 }
 
-// 000038B6: Register Eq_n fn000038B6(Register (ptr32 Eq_n) fp, Stack Eq_n dwArg04, Stack Eq_n ptrArg08, Stack Eq_n tArg0C, Stack Eq_n dwArg10, Register out Eq_n apOut, Register out (ptr32 Eq_n) fpOut)
+// 000038B6: Register Eq_n fn000038B6(Register (ptr32 Eq_n) fp, Stack Eq_n dwArg04, Stack Eq_n ptrArg08, Stack Eq_n tArg0C, Stack int32 dwArg10, Register out Eq_n apOut, Register out (ptr32 Eq_n) fpOut)
 // Called from:
 //      fn00001438
 //      fn0000149A
 //      fn0000176E
 //      fn000032CE
 //      fn0000342C
-Eq_n fn000038B6(struct Eq_n * fp, Eq_n dwArg04, Eq_n ptrArg08, Eq_n tArg0C, Eq_n dwArg10, union Eq_n & apOut, struct Eq_n & fpOut)
+Eq_n fn000038B6(struct Eq_n * fp, Eq_n dwArg04, Eq_n ptrArg08, Eq_n tArg0C, int32 dwArg10, union Eq_n & apOut, struct Eq_n & fpOut)
 {
 	Eq_n r0_n = sys_write(dwArg04, ptrArg08, tArg0C, dwArg10);
 	Eq_n C;
