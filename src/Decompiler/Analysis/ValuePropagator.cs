@@ -417,21 +417,18 @@ public class ValuePropagator : IAnalysis<SsaState>
             if (dynamicLinker is not null && 
                 e is MemoryAccess mem)
             {
-                Constant? c = mem.EffectiveAddress switch
+                var stm = evalCtx.Statement!;
+                var pc = mem.EffectiveAddress switch
                 {
-                    Constant cEa => cEa,
-                    Address addr when !addr.Selector.HasValue => addr.ToConstant(),
+                    Constant cEa => dynamicLinker.ResolveToImportedValue(stm, cEa),
+                    Address addr => dynamicLinker.ResolveToImportedValue(stm, addr),
                     _ => null
                 };
-                if (c is not null)
+
+                if (pc is not null)
                 {
-                    var stm = evalCtx.Statement!;
-                    var pc = dynamicLinker.ResolveToImportedValue(stm, c);
-                    if (pc is not null)
-                    {
-                        trace.Verbose("VP: Const: {0} was replaced with ", c, pc);
-                        return (pc, true);
-                    }
+                    trace.Verbose("VP: Const: {0} was replaced with ", mem.EffectiveAddress, pc);
+                    return (pc, true);
                 }
             }
             return (e, false);

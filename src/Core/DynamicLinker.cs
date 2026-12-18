@@ -121,9 +121,18 @@ namespace Reko.Core
         /// $TODO: write me!
         /// </summary>
         /// <param name="stm"></param>
-        /// <param name="c"></param>
+        /// <param name="cAddr"></param>
         /// <returns></returns>
-        Expression? ResolveToImportedValue(Statement stm, Constant c);
+        Expression? ResolveToImportedValue(Statement stm, Constant cAddr);
+
+        /// <summary>
+        /// Resolves an access to the address <paramref name="addrImportThunk"/> from the
+        /// given statement.
+        /// </summary>
+        /// <param name="stm">Statement at which the access occurs.</param>
+        /// <param name="addrImportThunk">Address of the import thunk being accessed.</param>
+        /// <returns></returns>
+        Expression? ResolveToImportedValue(Statement stm, Address addrImportThunk);
     }
 
     /// <summary>
@@ -394,11 +403,17 @@ namespace Reko.Core
         /// <inheritdoc/>
         public Expression? ResolveToImportedValue(Statement stm, Constant c)
         {
-            var addrInstruction = stm.Address;
             var addrImportThunk = program.Platform.MakeAddressFromConstant(c, true);
             if (addrImportThunk is null)
                 return null;
-            if (!program.ImportReferences.TryGetValue(addrImportThunk.Value, out var impref))
+            return ResolveToImportedValue(stm, addrImportThunk.Value);
+        }
+
+        /// <inheritdoc/>
+        public Expression? ResolveToImportedValue(Statement stm, Address addrImportThunk)
+        {
+            var addrInstruction = stm.Address;
+            if (!program.ImportReferences.TryGetValue(addrImportThunk, out var impref))
                 return null;
 
             if (impref.SymbolType == SymbolType.Procedure)

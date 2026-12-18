@@ -95,18 +95,14 @@ namespace Reko.Analysis
         {
             if (access.MemoryId.Storage == MemoryStorage.Instance)
             {
-                Constant? c = access.EffectiveAddress switch
+                var pc = access.EffectiveAddress switch
                 {
-                    Constant cEa => cEa,
-                    Address addr when !addr.Selector.HasValue => addr.ToConstant(),
+                    Constant cEa => dynamicLinker.ResolveToImportedValue(this.Statement!, cEa),
+                    Address addr => dynamicLinker.ResolveToImportedValue(this.Statement!, addr),
                     _ => null
                 };
-                if (c is not null)
-                {
-                    var pc = dynamicLinker.ResolveToImportedValue(this.Statement!, c);
-                    if (pc is not null)
-                        return pc;
-                }
+                if (pc is not null)
+                    return pc;
             }
             return access;
         }

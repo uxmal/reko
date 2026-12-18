@@ -314,6 +314,11 @@ namespace Reko.Environments.Windows
             throw new NotImplementedException();
         }
 
+        public Expression ResolveToImportedValue(Statement stm, Address addr)
+        {
+            throw new NotImplementedException();
+        }
+
         public Expression ResolveImport(string? moduleName, string name, IPlatform platform)
         {
             throw new NotImplementedException();

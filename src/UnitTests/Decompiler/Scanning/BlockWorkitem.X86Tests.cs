@@ -162,6 +162,11 @@ namespace Reko.UnitTests.Decompiler.Scanning
                 throw new NotImplementedException();
             }
 
+            public Expression ResolveToImportedValue(Statement stm, Address addrImportThunk)
+            {
+                throw new NotImplementedException();
+            }
+
             public bool TryRead(IProcessorArchitecture arch, Address addr, PrimitiveType dt, out Constant value)
             {
                 throw new NotImplementedException();

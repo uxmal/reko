@@ -245,7 +245,11 @@ public class SysVMainProcedureFinder
         public Expression ResolveToImportedValue(Statement stm, Constant c)
         {
             throw new NotImplementedException();
+        }
 
+        public Expression? ResolveToImportedValue(Statement stm, Address addrImportThunk)
+        {
+            return null;
         }
     }
 }

@@ -4954,7 +4954,7 @@ SsaResolveImportedAddress_exit:
 
             dynamicLinker.Setup(i => i.ResolveToImportedValue(
                 It.IsAny<Statement>(),
-                It.Is<Constant>(c => c.ToUInt32() == 0x00031234)))
+                It.Is<Address>(a => a.ToLinear() == 0x00031234)))
                 .Returns(Constant.Create(PrimitiveType.Ptr32, 0x00040000));
 
             var proc = Given_Procedure(nameof(SsaResolveImportedAddress), m =>

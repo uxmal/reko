@@ -1237,12 +1237,16 @@ namespace Reko.Analysis
                     c = null;
                 }
             }
-            else if (ea is Address addr && !addr.Selector.HasValue)
+            else if (ea is Address addr && 
+                access.MemoryId.Storage == MemoryStorage.Instance)
             {
-                c = addr.ToConstant();
+                var e = dynamicLinker.ResolveToImportedValue(stmCur, addr);
+                if (e is not null)
+                    return e;
+                c = null;
             }
             else
-            {
+            { 
                 c = ea as Constant;
             }
 
