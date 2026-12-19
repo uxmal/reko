@@ -65,11 +65,11 @@ The types in the system form a tree, rooted in the abstract base type `DataType`
 and the edges from the root leading to ever more specialized types.
 Types can be either **primitive**, implying that they have no known 
 substructure, **composite**, implying that the type can be obtained
-by applying one or more type contstructors to other types, or **unknown**,
+by applying one or more type constructors to other types, or **unknown**,
 implying that nothing is known about the type.
 
 ### Primitives
-Each primtive type can be regarded as a combination of a size (in bits)
+Each primitive type can be regarded as a combination of a size (in bits)
 and a member of one or more type domains. Some typical type domains are
 `SignedInteger`, `UnsignedInteger`, `Character` and `Real`.
 

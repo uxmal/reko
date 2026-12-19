@@ -21,7 +21,7 @@ The goal of the Reko build process is to generate a coherent set of executable f
 The bulk of the source code is written in C#, but because users have requested the Reko project to support extensions written in
 C/C++, the build system had to be modified. Reko was initially developed with Visual Studio. The Reko solution contained a
 mixture of `csproj` (C#) and `vcxproj` (C++) projects. Users requested support for MonoDevelop,
-which didn't have support for `vcxproj` files. This was accomodated by switching to MonoDevelop specific `cproj` files, and
+which didn't have support for `vcxproj` files. This was accommodated by switching to MonoDevelop specific `cproj` files, and
 using advanced hackery to switch between "Windows" and "Unix" flavors of the solution.
 
 At the time of writing (February 2018), we are regrettably seeing how MonoDevelop is withdrawing its mainline support
