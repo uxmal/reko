@@ -5,6 +5,9 @@
 /*
 // Equivalence classes ////////////
 Eq_1: (struct "Globals"
+		(400416 code t400416)
+		(400426 code t400426)
+		(400436 code t400436)
 		(40053D Eq_19 t40053D)
 		(400550 Eq_22 t400550)
 		(4005C0 Eq_23 t4005C0)
@@ -475,6 +478,9 @@ T_102:
   OrigDataType: (arr T_101)
 */
 typedef struct Globals {
+	<anonymous> t400416;	// 400416
+	<anonymous> t400426;	// 400426
+	<anonymous> t400436;	// 400436
 	Eq_19 t40053D;	// 40053D
 	Eq_22 t400550;	// 400550
 	Eq_23 t4005C0;	// 4005C0
