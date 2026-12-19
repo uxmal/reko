@@ -2,7 +2,7 @@
 
 This document formalizes the programming style conventions in use in the Reko project. When many 
 contributors make changes to a shared codebase it becomes necessary to state the coding conventions 
-in use to avoid unneccesary merge conflicts and disputes. None of these rules are absolute, but in
+in use to avoid unnecessary merge conflicts and disputes. None of these rules are absolute, but in
 general please adhere to these style rules unless you have a very good reason not to.
 
 ### Formatting
@@ -58,7 +58,7 @@ return (x);
 ```
 
 Statements inside the substatements of `if`, `while`, `do-while`, and `for` statements are always enclosed
-in blocks, even if there is only a single statement. The only exceptions are if the single statemet is a 
+in blocks, even if there is only a single statement. The only exceptions are if the single statement is a 
 control transfer instruction like `return`, `break`, `continue`, `goto` or `throw` or the empty statement of 
 a while loop:
 ```C#
@@ -132,7 +132,7 @@ Private C# fields and local variables are written with an initial lower case let
 ```C#
 private int xRange;
 ```
-Avoid using prefixes or suffixes to distinguish member varaibles from local variables. Use "this." to 
+Avoid using prefixes or suffixes to distinguish member variables from local variables. Use "this." to 
 disambiguate:
 ```C#
 private int xRange;
