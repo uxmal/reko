@@ -10,6 +10,7 @@
     <AssemblyName>reko-avalonia</AssemblyName>
     <Platforms>x86;x64;ARM64</Platforms>
     <Configurations>Debug;Release</Configurations>
+    <RollForward>LatestMajor</RollForward>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.2.3" />

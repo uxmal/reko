@@ -12,6 +12,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Reko.CmdLine</RootNamespace>
     <AssemblyName>reko</AssemblyName>
+    <RollForward>LatestMajor</RollForward>	  
     <Platforms>x86;x64;ARM64</Platforms>
     <Configurations>Debug;Release</Configurations>
   </PropertyGroup>
